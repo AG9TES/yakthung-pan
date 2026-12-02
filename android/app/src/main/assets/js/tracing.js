@@ -695,6 +695,23 @@ function advanceTraceStep() {
     if (session.stepIdx < total - 1) {
         playTone(587.33, 'note');
         session.stepIdx++;
+        const stepPct = Math.round((session.stepIdx / total) * 100);
+        const lvlNum = Number(session.activeLevel && session.activeLevel.levelNum) || 1;
+        const levelKey = 'level_' + lvlNum;
+        if (!progress.levelCompletionMap) progress.levelCompletionMap = {};
+        const nextLevelPct = Math.max(Number(progress.levelCompletionMap[levelKey]) || 0, stepPct);
+        progress.levelCompletionMap[levelKey] = nextLevelPct;
+        progress.levelProgress = stepPct;
+        try {
+            const authUid = (typeof window !== 'undefined' && window.firebase && window.firebase.auth && window.firebase.auth().currentUser && window.firebase.auth().currentUser.uid) || null;
+            if (authUid && typeof recordUserProgress === 'function') {
+                recordUserProgress(authUid, {
+                    progressPct: stepPct,
+                    levelKey: levelKey,
+                    levelPct: nextLevelPct
+                });
+            }
+        } catch (e) {}
         loadCurrentTraceCard();
     } else {
         const avgAcc = session.stepAccuracies.reduce((a, b) => a + b, 0) / Math.max(1, session.stepAccuracies.length);

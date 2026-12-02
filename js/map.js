@@ -11,9 +11,24 @@ function isLevelLocked(lvl) {
     const num = Number(lvl.levelNum);
     if (num <= 1) return false;
 
+    // Real-time Admin Toolbox: Short-Term VIP / All-Access Pass
+    if (typeof isShortTermVipActive === 'function' && isShortTermVipActive()) {
+        return false;
+    }
+
+    // Real-time Admin Toolbox: Granular unlockedLevels or levelCompletionMap
+    if (typeof progress !== 'undefined') {
+        if (Array.isArray(progress.unlockedLevels) && progress.unlockedLevels.map(Number).includes(num)) {
+            return false;
+        }
+        if (progress.levelCompletionMap && Number(progress.levelCompletionMap['level_' + num]) > 0) {
+            return false;
+        }
+    }
+
     // A level is unlocked if its number is within the player's unlocked level
-    const effective = (typeof getEffectiveUnlockedLevel === 'function') 
-        ? getEffectiveUnlockedLevel() 
+    const effective = (typeof getEffectiveUnlockedLevel === 'function')
+        ? getEffectiveUnlockedLevel()
         : (Number(progress.unlockedLevel) || 1);
 
     if (num <= effective) {
@@ -187,16 +202,19 @@ function renderWindingMap(targetLvlOverride) {
     }
 
     // Render Interactive Level Nodes
-    const effectiveUnlocked = (typeof getEffectiveUnlockedLevel === 'function') 
-        ? getEffectiveUnlockedLevel() 
+    const effectiveUnlocked = (typeof getEffectiveUnlockedLevel === 'function')
+        ? getEffectiveUnlockedLevel()
         : (progress.unlockedLevel || 1);
 
     coords.forEach(({ lvl, xPct, yPx }) => {
         const numKey = lvl.levelNum;
-        const isDone = (Number(numKey) < Number(effectiveUnlocked)) || Boolean(progress.levelStars[numKey] || progress.levelStars[String(numKey)]);
+        const pctFromMap = (progress.levelCompletionMap && Number(progress.levelCompletionMap['level_' + numKey])) || 0;
+        const isDone = (pctFromMap >= 100) || (Number(numKey) < Number(effectiveUnlocked)) || Boolean(progress.levelStars[numKey] || progress.levelStars[String(numKey)]);
         const isCurrent = String(lvl.levelNum) === String(effectiveUnlocked);
         const isLocked = isLevelLocked(lvl);
         let stars = progress.levelStars[numKey] || progress.levelStars[String(numKey)] || 0;
+        if (pctFromMap >= 100) stars = 3;
+        else if (pctFromMap >= 70) stars = Math.max(stars, 2);
         if (isDone && stars === 0) stars = 3;
 
         const wrapper = document.createElement('div');
@@ -227,10 +245,9 @@ function renderWindingMap(targetLvlOverride) {
             btnColors = 'bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-600 border-[3.5px] border-white text-white shadow-[0_6px_0_#065f46] hover:brightness-105';
         } else if (isCurrent) {
             btnColors = 'bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 border-[3.5px] border-white text-slatebrand-900 shadow-[0_6px_0_#b45309] hover:brightness-105';
-        } else if (devMode) {
-            btnColors = 'bg-gradient-to-b from-emerald-500 to-teal-700 border-[3.5px] border-white text-white shadow-[0_6px_0_#064e3b] hover:brightness-105';
         } else {
-            btnColors = 'bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 border-[3.5px] border-slate-100 text-slate-500 shadow-[0_6px_0_#94a3b8]';
+            // Granular unlock, Short-Term VIP Pass, or Dev Mode open node
+            btnColors = 'bg-gradient-to-b from-emerald-500 to-teal-700 border-[3.5px] border-white text-white shadow-[0_6px_0_#064e3b] hover:brightness-105';
         }
 
         const sizeClass = lvl.isBoss ? 'w-[74px] h-[74px]' : 'w-[68px] h-[68px]';

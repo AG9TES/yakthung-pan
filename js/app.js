@@ -163,41 +163,54 @@ function startAdventureLevel(lvl) {
 
 function completeLevelWithStars(stars, xpEarned, subDetails) {
     const lvl = session.activeLevel || { levelNum: 1, title: 'Level 1' };
-    const prevStars = progress.levelStars[lvl.levelNum] || progress.levelStars[String(lvl.levelNum)] || 0;
+    const lvlNum = Number(lvl.levelNum) || 1;
+    const prevStars = progress.levelStars[lvlNum] || progress.levelStars[String(lvlNum)] || 0;
     if (stars > prevStars) {
-        progress.levelStars[lvl.levelNum] = stars;
-        progress.levelStars[String(lvl.levelNum)] = stars;
+        progress.levelStars[lvlNum] = stars;
+        progress.levelStars[String(lvlNum)] = stars;
     }
 
     // Dynamic progression advance:
-    const nextUn = (typeof getEffectiveUnlockedLevel === 'function') 
-        ? getEffectiveUnlockedLevel() 
-        : (Number(lvl.levelNum) + 1);
-    progress.unlockedLevel = nextUn;
+    const nextUn = (typeof getEffectiveUnlockedLevel === 'function')
+        ? getEffectiveUnlockedLevel()
+        : (lvlNum + 1);
+    progress.unlockedLevel = Math.max(Number(progress.unlockedLevel) || 1, nextUn);
 
-    const earnedXp = (xpEarned || 40);
-    progress.xp += earnedXp;
-    saveProgress();
-    if (typeof syncCloudProgress === 'function') {
-        try { syncCloudProgress(false); } catch (e) {}
+    let earnedXp = (xpEarned || 40);
+    if (typeof hasActiveDoubleXpBooster === 'function' && hasActiveDoubleXpBooster()) {
+        earnedXp = earnedXp * 2;
     }
+    progress.xp = (Number(progress.xp) || 0) + earnedXp;
+    progress.widgetsEarned = (Number(progress.widgetsEarned) || 0) + 1;
 
-    // Direct Cloud Firestore hook for users/{uid} collection (increment xp & score, update currentLevel & lastLoginAt)
+    const levelPct = stars >= 3 ? 100 : (stars === 2 ? 85 : 70);
+    if (!progress.levelCompletionMap || typeof progress.levelCompletionMap !== 'object') {
+        progress.levelCompletionMap = {};
+    }
+    const levelKey = 'level_' + lvlNum;
+    progress.levelCompletionMap[levelKey] = Math.max(Number(progress.levelCompletionMap[levelKey]) || 0, levelPct);
+    progress.levelProgress = levelPct;
+
+    if (!Array.isArray(progress.unlockedLevels)) progress.unlockedLevels = [1];
+    if (!progress.unlockedLevels.includes(lvlNum)) progress.unlockedLevels.push(lvlNum);
+    if (!progress.unlockedLevels.includes(nextUn)) progress.unlockedLevels.push(nextUn);
+
+    saveProgress();
+
+    // Record progress to Cloud Firestore via recordUserProgress (syncs XP, widgets, currentLevel, levelCompletionMap)
     try {
         const authUid = (typeof window !== 'undefined' && window.firebase && window.firebase.auth && window.firebase.auth().currentUser && window.firebase.auth().currentUser.uid)
-            || (typeof currentUser !== 'undefined' && currentUser ? (currentUser.id || currentUser.uid) : null);
-        const db = (typeof window !== 'undefined' && window.firebase && window.firebase.firestore) ? window.firebase.firestore() : null;
+            || null;
 
-        if (db && authUid && (!currentUser || !currentUser.isLocalAccount || (window.firebase && window.firebase.auth && window.firebase.auth().currentUser))) {
-            db.collection('users').doc(authUid).update({
-                currentLevel: nextUn,
-                xp: window.firebase.firestore.FieldValue.increment(earnedXp),
-                score: window.firebase.firestore.FieldValue.increment(earnedXp),
-                lastLoginAt: window.firebase.firestore.FieldValue.serverTimestamp()
-            }).then(() => {
-                console.log('[Firestore] Successfully updated users/' + authUid + ' with incremented XP & score');
-            }).catch(e => {
-                console.warn('[Firestore] Notice updating users/' + authUid + ':', e);
+        if (authUid && typeof recordUserProgress === 'function') {
+            recordUserProgress(authUid, {
+                xpToAdd: earnedXp,
+                widgetsToAdd: 1,
+                newLevel: progress.unlockedLevel,
+                progressPct: levelPct,
+                levelKey: levelKey,
+                levelPct: progress.levelCompletionMap[levelKey],
+                unlockedLevels: [lvlNum, progress.unlockedLevel]
             });
         }
     } catch (fsErr) {
@@ -207,9 +220,9 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
     // Telemetry: Log level completion for the Admin Dashboard
     if (typeof recordAdminActivity === 'function') {
         recordAdminActivity('level_complete', {
-            level: nextUn,
+            level: progress.unlockedLevel,
             xp: progress.xp,
-            details: `Completed Level ${lvl.levelNum} with ${stars} Stars (+${xpEarned || 40} XP)`
+            details: `Completed Level ${lvlNum} with ${stars} Stars (+${earnedXp} XP)`
         });
     }
 
@@ -230,10 +243,10 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
     }
 
     const badgeEl = document.getElementById('victoryBadgeText');
-    if (badgeEl) badgeEl.textContent = `Level ${lvl.levelNum} Complete!`;
+    if (badgeEl) badgeEl.textContent = `Level ${lvlNum} Complete!`;
 
     const xpEl = document.getElementById('victoryXpPill');
-    if (xpEl) xpEl.textContent = `+${xpEarned || 40} XP`;
+    if (xpEl) xpEl.textContent = `+${earnedXp} XP`;
 
     const headlineEl = document.getElementById('victoryHeadline');
     if (headlineEl) headlineEl.textContent = lvl.title || 'Well Done!';

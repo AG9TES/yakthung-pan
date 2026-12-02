@@ -1,649 +1,2229 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Yakthung Pan • Enterprise Admin Console & Telemetry</title>
-    
-    <!-- Favicon & PWA info -->
-    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        limbu: ['"Noto Sans Limbu"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
-                    },
-                    colors: {
-                        brand: {
-                            obsidian: '#080c14',
-                            surface: '#0d1524',
-                            surfaceHover: '#131e33',
-                            border: 'rgba(255, 255, 255, 0.08)',
-                            borderHover: 'rgba(16, 185, 129, 0.35)',
-                            emerald: '#10b981',
-                            teal: '#14b8a6',
-                            amber: '#f59e0b',
-                            purple: '#a855f7',
-                            blue: '#3b82f6'
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Limbu&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Firebase Compat SDKs for Live Firestore Telemetry -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-
-    <!-- ========================================================================= -->
-    <!-- FIREBASE CONFIGURATION                                                    -->
-    <!-- If connecting to your own Firebase project, PASTE YOUR FIREBASE CONFIG    -->
-    <!-- OBJECT IN THE 'firebaseConfig' VARIABLE BELOW:                            -->
-    <!-- ========================================================================= -->
-    <script>
-        // PASTE YOUR FIREBASE CONFIG HERE:
-        var firebaseConfig = {
-            apiKey: "AIzaSyCTtRZBe_CGc0k0xZzQ8KDzJEAFoN9Huo8",
-            authDomain: "yakthung-pan.firebaseapp.com",
-            projectId: "yakthung-pan",
-            storageBucket: "yakthung-pan.firebasestorage.app",
-            messagingSenderId: "923150025349",
-            appId: "1:923150025349:web:5d46d111c3f8b1ca5edfec"
-        };
-
-        // Initialize Firebase for Admin Dashboard
-        (function() {
-            try {
-                if (window.firebase && !window.firebase.apps.length) {
-                    window.firebase.initializeApp(firebaseConfig);
-                }
-            } catch (e) {
-                console.warn('[Admin Firebase] Init note:', e);
-            }
-        })();
-    </script>
-
-    <style>
-        /* Sleek custom scrollbars */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yakthung Pan — Admin Control Center</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
         }
-        ::-webkit-scrollbar-track {
-            background: #080c14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1c2840;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #10b981;
-        }
-
-        /* Ambient subtle grid pattern */
-        .ambient-grid {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-
-        /* Glass surfaces */
-        .glass-panel {
-            background: rgba(13, 21, 36, 0.75);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-panel-hover {
-            transition: all 0.25s ease;
-        }
-        .glass-panel-hover:hover {
-            border-color: rgba(16, 185, 129, 0.35);
-            box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.12);
-        }
-
-        /* Shimmer button animation */
-        @keyframes subtleShimmer {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .btn-shimmer {
-            background-size: 200% 200%;
-            animation: subtleShimmer 4s ease infinite;
-        }
-
-        /* Realtime row highlight pulse */
-        @keyframes liveInsertPulse {
-            0% {
-                background-color: rgba(16, 185, 129, 0.28);
-                box-shadow: inset 3px 0 0 #10b981;
-            }
-            100% {
-                background-color: transparent;
-                box-shadow: inset 0 0 0 transparent;
-            }
-        }
-        .row-live-highlight {
-            animation: liveInsertPulse 3.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    /* Custom scrollbar for dark mode */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
 </head>
-<body class="bg-[#080c14] text-slate-100 font-sans min-h-screen antialiased flex flex-col selection:bg-emerald-500 selection:text-white relative overflow-x-hidden ambient-grid">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Top Ambient Radiant Mesh Glow -->
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[420px] bg-gradient-to-b from-emerald-500/10 via-teal-500/5 to-transparent blur-3xl pointer-events-none -z-10"></div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ========================================================= -->
-    <!-- GATE OVERLAY: ADMIN PASSCODE LOCK (SHOWN WHEN LOCKED)     -->
-    <!-- ========================================================= -->
-    <div id="adminGateOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080c14]/90 backdrop-blur-2xl">
-        <div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-white/10 text-center space-y-6 relative overflow-hidden">
-            
-            <!-- Radiant orb behind emblem -->
-            <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-40 h-40 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
-
-            <!-- Emblem Badge -->
-            <div class="relative w-18 h-18 mx-auto">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-emerald-400 p-[1.5px] shadow-[0_0_30px_rgba(16,185,129,0.35)]">
-                    <div class="w-full h-full bg-[#0d1524] rounded-[14px] flex items-center justify-center">
-                        <span class="font-limbu text-3xl text-emerald-400 font-bold drop-shadow">ᤕ</span>
-                    </div>
-                </div>
-                <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 text-[#080c14] flex items-center justify-center text-[11px] font-black shadow-lg">
-                    🛡️
-                </div>
-            </div>
-
-            <!-- Title & Eyebrow -->
-            <div class="space-y-1.5">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-widest uppercase">
-                    <span>Executive Gateway</span>
-                </div>
-                <h1 class="text-2xl font-black text-white tracking-tight">Yakthung Pan Admin</h1>
-                <p class="text-xs text-slate-400 font-medium">Restricted enterprise telemetry & user session audit</p>
-            </div>
-
-            <!-- Passcode / Email Form -->
-            <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4 text-left">
-                <label class="block space-y-1.5">
-                    <span class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Administrator Email (Optional if using passcode)</span>
-                    <span class="relative flex items-center bg-[#080c14] border border-white/10 rounded-2xl focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all duration-200 overflow-hidden shadow-inner">
-                        <span class="pl-3.5 text-sm text-slate-500 select-none">✉️</span>
-                        <input id="adminEmailInput" type="email" placeholder="admin@yakthung.com" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-sm font-medium focus:outline-none">
-                    </span>
-                </label>
-
-                <div class="space-y-1.5">
-                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Administrator Password / Passcode</label>
-                    <div class="relative flex items-center bg-[#080c14] border border-white/10 rounded-2xl focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all duration-200 overflow-hidden shadow-inner">
-                        <span class="pl-3.5 text-sm text-slate-500 select-none">🔒</span>
-                        <input id="adminPasscodeInput" type="password" placeholder="Enter administrator password or passcode" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-sm font-medium focus:outline-none font-mono">
-                        <button type="button" onclick="const el=document.getElementById('adminPasscodeInput'); el.type = el.type==='password'?'text':'password';" class="pr-3.5 pl-2 text-sm text-slate-500 hover:text-slate-300 transition" title="Show/Hide Passcode">👁️</button>
-                    </div>
-                    
-                    <!-- Quick Autofill Helper -->
-                    <div class="flex items-center justify-between text-[11px] pt-1">
-                        <span class="text-slate-500">Default passcode:</span>
-                        <button type="button" onclick="autofillDefaultPasscode()" class="text-emerald-400 hover:text-emerald-300 font-mono text-[11px] font-bold hover:underline transition flex items-center gap-1">
-                            <code>yakthung2026</code>
-                            <span class="text-[9px] text-slate-500 font-sans">(click to fill)</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Error Notice -->
-                <div id="adminLoginError" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-2">
-                    <span>⚠️</span>
-                    <span id="adminLoginErrorText">Invalid administrator credentials. Please try again.</span>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 btn-shimmer hover:opacity-95 active:scale-[0.98] text-[#080c14] font-black text-sm tracking-wide shadow-[0_10px_25px_rgba(16,185,129,0.3)] transition-all cursor-pointer flex items-center justify-center gap-2">
-                    <span id="adminLoginSubmitBtnText">Unlock Enterprise Console</span>
-                    <span class="text-base">→</span>
-                </button>
-            </form>
-
-            <!-- Return link -->
-            <div class="pt-3 border-t border-white/[0.06]">
-                <a href="index.html" class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-emerald-400 font-semibold transition">
-                    <span>←</span>
-                    <span>Return to Yakthung Pan Learner App</span>
-                </a>
-            </div>
+  <!-- Admin Authentication Gate (Blocks access until role == 'admin' is verified in Firestore) -->
+  <div id="admin-auth-gate" class="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white font-extrabold text-lg">
+          <i class="fa-solid fa-shield-halved"></i>
         </div>
-    </div>
+        <div>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-1">Admin Access Required</span>
+          <h2 class="text-lg font-bold text-white leading-tight">Yakthung Pan Admin Console</h2>
+        </div>
+      </div>
 
-    <!-- ========================================================= -->
-    <!-- MAIN ADMIN DASHBOARD (SHOWN WHEN AUTHENTICATED)           -->
-    <!-- ========================================================= -->
-    <div id="adminMainDashboard" class="hidden flex-1 flex flex-col min-h-screen">
-        
-        <!-- TOP APP BAR -->
-        <header class="bg-[#080c14]/85 backdrop-blur-xl border-b border-white/[0.08] sticky top-0 z-30 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-            
-            <!-- Left: Brand lockup -->
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.35)] shrink-0">
-                    <span class="font-limbu text-xl text-[#080c14] font-black">ᤕ</span>
+      <p id="gate-subtitle" class="text-xs text-slate-400 leading-relaxed">
+        Sign in with your Firebase administrator account. Access is granted strictly to users with <code class="text-indigo-400">role == "admin"</code> in Cloud Firestore.
+      </p>
+
+      <form onsubmit="handleAdminGateLogin(event)" class="space-y-3.5">
+        <div>
+          <label for="gate-email-input" class="text-xs font-semibold text-slate-300 block mb-1">Admin Email</label>
+          <input type="email" id="gate-email-input" required placeholder="admin@yakthungpan.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label for="gate-password-input" class="text-xs font-semibold text-slate-300 block mb-1">Password</label>
+          <input type="password" id="gate-password-input" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div id="gate-error-box" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-medium flex items-start gap-2">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-400"></i>
+          <span id="gate-error-text">Authentication error</span>
+        </div>
+
+        <button type="submit" id="gate-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-lock-open"></i>
+          <span id="gate-submit-label">Sign In &amp; Verify Admin Role</span>
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+        <span>Project: <code class="text-slate-300">yakthung-pan</code></span>
+        <a href="index.html" class="text-indigo-400 hover:text-indigo-300 font-semibold transition">← Return to App</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand & Live Telemetry Status -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white font-extrabold text-lg">
+          YP
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Yakthung Pan — Admin Control Center</h1>
+            <span id="connection-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span id="connection-badge-text">CONNECTING...</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">Real-time telemetry, God-Mode level/label unlocks, XP &amp; widget grants, and timed passes</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Mode Switcher + App Integration Guide + Admin Sign Out -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- Signed-in Admin Badge -->
+        <div id="admin-session-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+          <span id="admin-session-email" class="text-slate-200 font-semibold max-w-[160px] truncate">admin</span>
+          <button onclick="adminSignOut()" class="ml-1 px-2 py-0.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold text-[11px] transition" title="Sign Out">
+            Sign Out
+          </button>
+        </div>
+
+        <!-- Mode Switcher Pill -->
+        <div class="bg-slate-900 p-1 rounded-xl border border-slate-800 flex items-center text-xs font-medium">
+          <button id="btn-demo-mode" onclick="switchToDemoMode()" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+            <i class="fa-solid fa-flask mr-1.5 text-indigo-400"></i>Demo Data
+          </button>
+          <button id="btn-live-mode" onclick="openFirebaseModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-fire text-orange-300"></i>
+            <span id="live-btn-label">Firebase Live</span>
+          </button>
+        </div>
+
+        <!-- App Sync Snippet Button -->
+        <button onclick="openSnippetModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center gap-2">
+          <i class="fa-solid fa-code"></i>
+          <span>App Sync &amp; Reader</span>
+        </button>
+
+        <!-- Simulate New Activity (Only visible in Demo Mode) -->
+        <button id="btn-simulate" onclick="simulateRealtimeEvent()" style="display:none" title="Simulate a user logging in or earning a widget" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+          <i class="fa-solid fa-bolt text-amber-400"></i>
+          <span class="hidden md:inline">Simulate Pulse</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 6 Real-Time KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <!-- KPI 1: Total Registered -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-sm hover:border-slate-700 transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-slate-400">Total Registered</span>
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-users"></i>
+          </div>
+        </div>
+        <div id="kpi-total-users" class="text-2xl font-extrabold text-white">0</div>
+        <p class="text-[11px] text-slate-400 mt-1">All-time accounts</p>
+      </div>
+
+      <!-- KPI 2: Currently Active (Online Now) -->
+      <div class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-emerald-400">Currently Active</span>
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-signal"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-online-now" class="text-2xl font-extrabold text-white">0</span>
+          <span class="text-[11px] font-medium text-emerald-400">online (&lt;5m)</span>
+        </div>
+        <p id="kpi-active-24h" class="text-[11px] text-slate-400 mt-1">0 active in last 24h</p>
+      </div>
+
+      <!-- KPI 3: New Users (Last 7 Days) -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-sm hover:border-slate-700 transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-slate-400">New Users (&lt;7d)</span>
+          <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+        </div>
+        <div id="kpi-new-users" class="text-2xl font-extrabold text-white">0</div>
+        <p class="text-[11px] text-sky-400 mt-1">Recent sign-ups</p>
+      </div>
+
+      <!-- KPI 4: Veteran / Old Users (30d+) -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-sm hover:border-slate-700 transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-slate-400">Veteran Users (30d+)</span>
+          <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-award"></i>
+          </div>
+        </div>
+        <div id="kpi-old-users" class="text-2xl font-extrabold text-white">0</div>
+        <p class="text-[11px] text-slate-400 mt-1">Long-term learners</p>
+      </div>
+
+      <!-- KPI 5: Total Widgets Given -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-sm hover:border-slate-700 transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-slate-400">Total Widgets Given</span>
+          <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+        </div>
+        <div id="kpi-total-widgets" class="text-2xl font-extrabold text-amber-400">0</div>
+        <p class="text-[11px] text-slate-400 mt-1">Across all learners</p>
+      </div>
+
+      <!-- KPI 6: Avg Level & Progress -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 shadow-sm hover:border-slate-700 transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-slate-400">Avg Level Progress</span>
+          <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+        </div>
+        <div id="kpi-avg-level" class="text-2xl font-extrabold text-white">Lvl 1.0</div>
+        <p id="kpi-avg-xp" class="text-[11px] text-slate-400 mt-1">Avg 0 XP earned</p>
+      </div>
+    </section>
+
+    <!-- Analytics Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Sign-Ups vs Active Logins Trend -->
+      <div class="lg:col-span-2 bg-slate-900/75 border border-slate-800/80 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-white">Registration &amp; Login Activity (14 Days)</h3>
+            <p class="text-xs text-slate-400">Daily new account creations vs. active learner sessions</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-medium text-slate-300">Live Telemetry</span>
+        </div>
+        <div class="h-60 w-full">
+          <canvas id="activityChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Current Levels Distribution -->
+      <div class="bg-slate-900/75 border border-slate-800/80 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-white">Current Levels Distribution</h3>
+            <p class="text-xs text-slate-400">Breakdown of learners by level tier</p>
+          </div>
+        </div>
+        <div class="h-60 w-full">
+          <canvas id="levelsChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registered Users & Live Telemetry Table Card -->
+    <section class="bg-slate-900/75 border border-slate-800/80 rounded-2xl overflow-hidden shadow-lg">
+      <!-- Table Header, Filter Pills & Search -->
+      <div class="p-5 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span>Registered Users &amp; Live Telemetry</span>
+            <span id="table-count-badge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300">0</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Click any user row or <span class="text-indigo-400 font-semibold">Open Toolbox</span> to unlock levels/labels, grant XP/widgets, or issue VIP passes</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Cohort Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+            <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition flex items-center gap-1.5">
+              All Users
+            </button>
+            <button onclick="setFilter('online')" data-filter="online" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online Now
+            </button>
+            <button onclick="setFilter('new')" data-filter="new" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+              New (&lt;7d)
+            </button>
+            <button onclick="setFilter('old')" data-filter="old" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+              Veteran (30d+)
+            </button>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative flex-1 sm:w-56">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <input
+              type="text"
+              id="user-search-input"
+              oninput="renderTable()"
+              placeholder="Search user, email, UID..."
+              class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          <!-- CSV Backup Export -->
+          <button onclick="exportUsersCSV()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download text-emerald-400"></i>
+            <span>CSV Backup</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800/80 bg-slate-950/50 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <th class="py-3.5 px-5 cursor-pointer hover:text-white transition" onclick="toggleSort('displayName')">
+                Learner <i class="fa-solid fa-sort ml-1 opacity-50"></i>
+              </th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-white transition" onclick="toggleSort('lastActiveAt')">
+                Activity &amp; Logins <i class="fa-solid fa-sort ml-1 opacity-50"></i>
+              </th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-white transition" onclick="toggleSort('createdAt')">
+                Cohort &amp; Joined <i class="fa-solid fa-sort ml-1 opacity-50"></i>
+              </th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-white transition" onclick="toggleSort('widgetsEarned')">
+                Widgets Given <i class="fa-solid fa-sort ml-1 opacity-50"></i>
+              </th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-white transition" onclick="toggleSort('currentLevel')">
+                Current Level &amp; Progress <i class="fa-solid fa-sort ml-1 opacity-50"></i>
+              </th>
+              <th class="py-3.5 px-5 text-right">Admin Toolbox</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body" class="divide-y divide-slate-800/60 text-sm">
+            <!-- Rows injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: Full-Power Admin Toolbox Slide-Over Drawer                   -->
+  <!-- ===================================================================== -->
+  <div id="user-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closeUserModal()"></div>
+    <div class="relative z-10 ml-auto h-full max-w-2xl w-full bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col">
+
+      <!-- Top Drawer Bar: User Switcher + Close -->
+      <div class="p-4 sm:p-5 border-b border-slate-800 bg-slate-950/70 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Admin God-Mode Toolbox</span>
+          </div>
+          <button onclick="closeUserModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Quick User Switcher Dropdown -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <label for="toolbox-user-switcher" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Active Target:</label>
+          <select id="toolbox-user-switcher" onchange="switchToolboxUser(this.value)" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:border-indigo-500">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- User Summary Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-3">
+            <div id="modal-user-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-white font-bold text-sm shadow">
+              YP
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="modal-user-name" class="text-sm font-bold text-white">User Name</h3>
+                <span id="modal-user-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">user</span>
+                <span id="modal-user-status-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">active</span>
+              </div>
+              <p id="modal-user-email" class="text-[11px] text-slate-400 font-mono">user@example.com • UID: ---</p>
+            </div>
+          </div>
+          <div id="modal-user-badges" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Compact 4-Stat Strip -->
+        <div class="grid grid-cols-4 gap-2 pt-1">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-[10px] text-slate-400 block">Level</span>
+            <span id="modal-user-level" class="text-sm font-extrabold text-white">Lvl 1</span>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-[10px] text-slate-400 block">Total XP</span>
+            <span id="modal-user-xp" class="text-sm font-extrabold text-indigo-400">0 XP</span>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-[10px] text-slate-400 block">Widgets</span>
+            <span id="modal-user-widgets" class="text-sm font-extrabold text-amber-400">0</span>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-[10px] text-slate-400 block">Logins</span>
+            <span id="modal-user-logins" class="text-sm font-extrabold text-cyan-400">1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Toolbox Sections -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+
+        <!-- SECTION 1: God-Mode One-Click Super Unlocks -->
+        <div class="rounded-2xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-emerald-950/40 border border-indigo-500/30 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+              <span>One-Click Super Unlocks</span>
+            </h4>
+            <span class="text-[11px] text-slate-400">Instant Firestore Write</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="adminUnlockAllLevels100()" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
+              <i class="fa-solid fa-unlock-keyhole"></i>
+              <span>Unlock Every Level (1–21) &amp; 100%</span>
+            </button>
+
+            <button onclick="adminSetCurrentLevel100()" class="py-2.5 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Set Current Level to 100%</span>
+            </button>
+          </div>
+
+          <!-- Confirmation-Protected Reset -->
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800/70">
+            <span class="text-[11px] text-slate-400">Testing reset (wipes levels, XP &amp; unlocks to starter):</span>
+            <button id="btn-reset-progress" onclick="adminResetUserProgress()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-semibold transition">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Reset User Progress
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION 2: XP, Level & Widgets Grant Controls -->
+        <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+            <i class="fa-solid fa-coins text-amber-400"></i>
+            <span>XP, Level &amp; Widgets Grant Controls</span>
+          </h4>
+
+          <!-- XP Grant Row -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-300">Experience Points (XP)</span>
+              <span id="toolbox-xp-display" class="font-mono text-indigo-400 font-bold">0 XP</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="adminModifyXP(100, 'add')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition">+100 XP</button>
+              <button onclick="adminModifyXP(500, 'add')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition">+500 XP</button>
+              <button onclick="adminModifyXP(2500, 'add')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition">+2,500 XP</button>
+              <button onclick="adminModifyXP(10000, 'add')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition">+10,000 XP</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="number" id="custom-xp-input" placeholder="Custom XP amount..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500" />
+              <button onclick="adminApplyCustomXP('add')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Add XP</button>
+              <button onclick="adminApplyCustomXP('set')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">Set Exact XP</button>
+            </div>
+          </div>
+
+          <!-- Widgets Grant Row -->
+          <div class="space-y-2 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-300">Widgets / Rewards Given</span>
+              <span id="toolbox-widgets-display" class="font-mono text-amber-400 font-bold">0 Widgets</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="adminModifyWidgets(1, 'add')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">+1 Widget</button>
+              <button onclick="adminModifyWidgets(5, 'add')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">+5 Widgets</button>
+              <button onclick="adminModifyWidgets(25, 'add')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">+25 Widgets</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="number" id="custom-widgets-input" placeholder="Custom widget count..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500" />
+              <button onclick="adminApplyCustomWidgets('add')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">Grant</button>
+              <button onclick="adminApplyCustomWidgets('set')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Set Exact</button>
+            </div>
+          </div>
+
+          <!-- Direct Level & Progress Override Row -->
+          <div class="space-y-2 pt-3 border-t border-slate-800/80">
+            <span class="text-xs font-semibold text-slate-300 block">Direct Current Level &amp; Bar Override</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Current Level (1–21)</label>
+                <select id="override-current-level" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500">
+                  <!-- Populated 1 to 21 -->
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Current Progress %</label>
+                <input type="number" id="override-level-progress" min="0" max="100" value="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div class="flex items-end">
+                <button onclick="adminApplyDirectLevelOverride()" class="w-full py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                  Apply Override
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Granular 15-Level & Label Progress Control -->
+        <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-emerald-400"></i>
+                <span>Granular Level &amp; Label Control (1–21)</span>
+              </h4>
+              <p class="text-[11px] text-slate-400">Toggle unlock status, drag 0–100% completion sliders, or click 100% per label</p>
+            </div>
+            <button onclick="adminSaveAllLevelLabels()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-lg shadow-emerald-600/20 flex items-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Save Level &amp; Label Overrides</span>
+            </button>
+          </div>
+
+          <div id="granular-levels-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <!-- 21 Level/Label rows rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- SECTION 4: Special Unlocks & Timed / Short-Term Passes -->
+        <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+              <i class="fa-solid fa-ticket text-purple-400"></i>
+              <span>Special Unlocks &amp; Timed / Short-Term Passes</span>
+            </h4>
+            <div class="flex items-center gap-1.5">
+              <label for="pass-duration-select" class="text-[11px] text-slate-400">Duration:</label>
+              <select id="pass-duration-select" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-purple-300 focus:outline-none focus:border-purple-500">
+                <option value="24h">24 Hours</option>
+                <option value="7d" selected>7 Days</option>
+                <option value="30d">30 Days</option>
+                <option value="permanent">Permanent / Lifetime</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Short-Term Pass Banner -->
+          <div id="short-term-pass-status" class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Short-Term VIP All-Access Pass: <strong class="text-slate-200">Inactive</strong></span>
+          </div>
+
+          <!-- Preset Feature Unlock Toggles -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="special-unlocks-grid">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Custom Special Unlock / Tag Grant -->
+          <div class="pt-3 border-t border-slate-800/80 space-y-2">
+            <label class="text-xs font-semibold text-slate-300 block">Grant Custom Special Unlock / Badge Key</label>
+            <div class="flex items-center gap-2">
+              <input type="text" id="custom-unlock-tag-input" placeholder="e.g., founder_badge, festival_event_2026, pro_script_keyboard" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 font-mono text-xs text-white focus:outline-none focus:border-purple-500" />
+              <button onclick="adminGrantCustomTag()" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition whitespace-nowrap">
+                Grant Special Unlock
+              </button>
+            </div>
+            <div id="active-custom-tags-list" class="flex flex-wrap gap-1.5 pt-1">
+              <!-- Active custom tags rendered with revoke X button -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: Role, Account Status & Timeline -->
+        <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+            <span>Role, Account Status &amp; Audit Timeline</span>
+          </h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">System Role</label>
+              <select id="admin-role-select" onchange="adminUpdateRoleAndStatus()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:border-cyan-500">
+                <option value="user">user (Standard Learner)</option>
+                <option value="moderator">moderator (Content Helper)</option>
+                <option value="admin">admin (Full Control)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Account Status</label>
+              <select id="admin-status-select" onchange="adminUpdateRoleAndStatus()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:border-cyan-500">
+                <option value="active">active (Allowed)</option>
+                <option value="suspended">suspended (Restricted)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-slate-300">
+            <div class="flex justify-between py-2 px-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <span class="text-slate-400">Registered:</span>
+              <span id="modal-user-created" class="font-mono text-[11px]">---</span>
+            </div>
+            <div class="flex justify-between py-2 px-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <span class="text-slate-400">Last Active:</span>
+              <span id="modal-user-last-login" class="font-mono text-[11px]">---</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: Connect Live Firebase Project                                -->
+  <!-- ===================================================================== -->
+  <div id="firebase-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeFirebaseModal()"></div>
+    <div class="relative z-10 max-w-lg w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Connect Live Firebase Project</h3>
+            <p class="text-xs text-slate-400">Stream your real <code class="text-indigo-400">users</code> collection from Cloud Firestore</p>
+          </div>
+        </div>
+        <button onclick="closeFirebaseModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">1. Paste Firebase Config JSON</label>
+          <textarea id="firebase-config-input" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "yakthung-pan", ...}' class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-300 block mb-1">2. Admin Email</label>
+            <input type="email" id="admin-login-email" placeholder="admin@yakthungpan.com" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-300 block mb-1">3. Admin Password</label>
+            <input type="password" id="admin-login-password" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <p id="firebase-error-msg" class="text-xs text-rose-400 hidden"></p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeFirebaseModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">Cancel</button>
+        <button onclick="connectLiveFirebase()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-orange-500/20">
+          Connect &amp; Stream Live Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: App Sync & Toolbox Reader Snippet                            -->
+  <!-- ===================================================================== -->
+  <div id="snippet-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeSnippetModal()"></div>
+    <div class="relative z-10 max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">App Sync &amp; Toolbox Reader Snippet</h3>
+          <p class="text-xs text-slate-400">Paste this into your Yakthung Pan app so user sessions, XP, widgets, and Admin Toolbox unlocks sync in real time</p>
+        </div>
+        <button onclick="closeSnippetModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="relative flex-1 overflow-y-auto">
+        <button onclick="copyClientSnippet()" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow">
+          <i class="fa-regular fa-copy"></i>
+          <span>Copy Code</span>
+        </button>
+        <pre id="client-sync-code" class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-200 overflow-x-auto leading-relaxed">import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const db = getFirestore();
+
+// 1. Call right after user sign-up or login &amp; listen for real-time Admin Toolbox overrides
+export async function syncUserSession(user, onOverridesUpdated = null) {
+  const userRef = doc(db, "users", user.uid);
+  const snap = await getDoc(userRef);
+
+  if (!snap.exists()) {
+    await setDoc(userRef, {
+      uid: user.uid,
+      email: user.email || "",
+      displayName: user.displayName || user.email.split("@")[0],
+      role: "user",
+      accountStatus: "active",
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp(),
+      lastActiveAt: serverTimestamp(),
+      loginCount: 1,
+      xp: 0,
+      widgetsEarned: 0,
+      currentLevel: 1,
+      levelProgress: 0,
+      unlockedLevels: [1],
+      levelCompletionMap: { level_1: 0 },
+      specialUnlocks: {},
+      activePasses: [],
+      shortTermUnlockExpiresAt: null
+    });
+  } else {
+    await updateDoc(userRef, {
+      lastLoginAt: serverTimestamp(),
+      lastActiveAt: serverTimestamp(),
+      loginCount: increment(1)
+    });
+  }
+
+  // Real-time listener so Admin Toolbox unlocks apply immediately in the user's app!
+  const unsubscribe = onSnapshot(userRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+
+      // Check if Short-Term VIP / All-Access Pass is currently active
+      const now = Date.now();
+      const hasActiveShortTermPass =
+        data.shortTermUnlockExpiresAt === "permanent" ||
+        (typeof data.shortTermUnlockExpiresAt === "number" &amp;&amp; data.shortTermUnlockExpiresAt &gt; now);
+
+      const effectiveUnlockedLevels = hasActiveShortTermPass
+        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+        : (data.unlockedLevels || [1]);
+
+      if (typeof onOverridesUpdated === "function") {
+        onOverridesUpdated({
+          ...data,
+          hasActiveShortTermPass,
+          effectiveUnlockedLevels,
+          levelCompletionMap: data.levelCompletionMap || {},
+          specialUnlocks: data.specialUnlocks || {},
+          activePasses: data.activePasses || []
+        });
+      }
+    }
+  });
+
+  // Heartbeat every 2 minutes so Admin Dashboard shows "Online Now"
+  const heartbeat = setInterval(() => {
+    updateDoc(userRef, { lastActiveAt: serverTimestamp() }).catch(() => {});
+  }, 120000);
+
+  const controls = {
+    stopAll: () => {
+      unsubscribe();
+      clearInterval(heartbeat);
+    }
+  };
+  return controls;
+}
+
+// 2. Call whenever a user earns XP, widgets, or advances a level/label
+export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, newLevel = null, progressPct = null, levelKey = null, levelPct = null }) {
+  const userRef = doc(db, "users", uid);
+  const payload = { lastActiveAt: serverTimestamp() };
+  if (xpToAdd &gt; 0) payload.xp = increment(xpToAdd);
+  if (widgetsToAdd &gt; 0) payload.widgetsEarned = increment(widgetsToAdd);
+  if (newLevel !== null) payload.currentLevel = newLevel;
+  if (progressPct !== null) payload.levelProgress = progressPct;
+  if (levelKey &amp;&amp; levelPct !== null) payload[`levelCompletionMap.${levelKey}`] = levelPct;
+
+  await updateDoc(userRef, payload);
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic + Modular Firebase v10 SDK -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, doc, getDoc, updateDoc, increment, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    window.FB_SDK = { initializeApp, getApps, getApp, getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, getFirestore, collection, onSnapshot, doc, getDoc, updateDoc, increment, arrayUnion, arrayRemove };
+    window.dispatchEvent(new Event('fb-sdk-ready'));
+  </script>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT, CURRICULUM LABELS & DEMO DATASET
+    // =========================================================================
+    const NOW = Date.now();
+    const MIN = 60 * 1000;
+    const HOUR = 60 * MIN;
+    const DAY = 24 * HOUR;
+
+    // =========================================================================
+    // FIREBASE CONFIGURATION (Auto-injected from Yakthung Pan project)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCTtRZBe_CGc0k0xZzQ8KDzJEAFoN9Huo8",
+      authDomain: "yakthung-pan.firebaseapp.com",
+      projectId: "yakthung-pan",
+      storageBucket: "yakthung-pan.firebasestorage.app",
+      messagingSenderId: "923150025349",
+      appId: "1:923150025349:web:5d46d111c3f8b1ca5edfec",
+      measurementId: "G-EJYGVV0LL1"
+    };
+
+    const YAKTHUNG_LEVEL_LABELS = [
+      { level: 1, key: 'level_1', title: 'Row 1: Ka – Nga' },
+      { level: 2, key: 'level_2', title: 'Row 2: Cha – Na' },
+      { level: 3, key: 'level_3', title: 'Row 3: Ta – Dha' },
+      { level: 4, key: 'level_4', title: 'Boss I: Rows 1–3' },
+      { level: 5, key: 'level_5', title: 'Row 4: Pa – Bha' },
+      { level: 6, key: 'level_6', title: 'Row 5: Ma – La' },
+      { level: 7, key: 'level_7', title: 'Rows 6–7: Wa – Gha' },
+      { level: 8, key: 'level_8', title: 'Boss II: Rows 4–7' },
+      { level: 9, key: 'level_9', title: 'Grand Boss I (All 25)' },
+      { level: 10, key: 'level_10', title: 'Grand Boss II (Reverse)' },
+      { level: 11, key: 'level_11', title: 'Vowels I: A – E' },
+      { level: 12, key: 'level_12', title: 'Vowels II: Ai – Ae' },
+      { level: 13, key: 'level_13', title: 'Boss Quiz: 9 Vowels' },
+      { level: 14, key: 'level_14', title: 'Saknam-sak: 8 Matras' },
+      { level: 15, key: 'level_15', title: 'Chuk-sak: 8 Half Letters' },
+      { level: 16, key: 'level_16', title: 'Ektum & Kusek Marks' },
+      { level: 17, key: 'level_17', title: 'Boss Quiz: Matras & Half Letters' },
+      { level: 18, key: 'level_18', title: 'Khanin: Numbers 0–5' },
+      { level: 19, key: 'level_19', title: 'Khanin: Numbers 6–10' },
+      { level: 20, key: 'level_20', title: 'Boss: Numbers 0–10' },
+      { level: 21, key: 'level_21', title: 'Phedape Conversations' }
+    ];
+    const TOTAL_CURRICULUM_LEVELS = YAKTHUNG_LEVEL_LABELS.length;
+
+    const PRESET_SPECIAL_UNLOCKS = [
+      { key: 'short_term_all_access', label: 'Short-Term VIP / All-Access Pass', icon: 'fa-crown', color: 'amber', isShortTermPass: true },
+      { key: 'double_xp_booster', label: '2x XP Booster', icon: 'fa-bolt', color: 'indigo' },
+      { key: 'offline_audio_pack', label: 'Offline Dictionary & Audio Pack', icon: 'fa-headphones', color: 'emerald' },
+      { key: 'beta_experimental_lessons', label: 'Beta / Experimental Lessons', icon: 'fa-flask-vial', color: 'purple' }
+    ];
+
+    let currentMode = 'live'; // 'demo' | 'live' (Defaults to Live Firebase on load)
+    let isVerifiedAdmin = false;
+    let activeFilter = 'all'; // 'all' | 'online' | 'new' | 'old'
+    let sortField = 'lastActiveAt';
+    let sortAsc = false;
+    let selectedUserId = null;
+    let resetConfirmPending = false;
+    let liveUnsubscribe = null;
+    let liveAuth = null;
+    let liveDb = null;
+    let authVerifySeq = 0;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildStarterCompletionMap(maxLevel = 1, currentPct = 0) {
+      const map = {};
+      const unlocked = [];
+      for (let i = 1; i <= TOTAL_CURRICULUM_LEVELS; i++) {
+        if (i < maxLevel) {
+          map[`level_${i}`] = 100;
+          unlocked.push(i);
+        } else if (i === maxLevel) {
+          map[`level_${i}`] = currentPct;
+          unlocked.push(i);
+        } else {
+          map[`level_${i}`] = 0;
+        }
+      }
+      return { map, unlocked };
+    }
+
+    // Realistic Sample Dataset for Yakthung Pan Learners
+    let demoUsers = [
+      {
+        uid: 'usr_98a1f01',
+        displayName: 'Sumnima Limbu',
+        email: 'sumnima.limbu@example.com',
+        role: 'admin',
+        accountStatus: 'active',
+        createdAt: NOW - (45 * DAY),
+        lastLoginAt: NOW - (2 * MIN),
+        lastActiveAt: NOW - (1 * MIN),
+        loginCount: 64,
+        xp: 4850,
+        widgetsEarned: 42,
+        currentLevel: 6,
+        levelProgress: 85,
+        specialUnlocks: { offline_audio_pack: { active: true, expiresAt: 'permanent' } },
+        activePasses: ['founder_badge'],
+        shortTermUnlockExpiresAt: null
+      },
+      {
+        uid: 'usr_98a1f02',
+        displayName: 'hangsem_subba',
+        email: 'hangsem.subba@example.com',
+        role: 'user',
+        accountStatus: 'active',
+        createdAt: NOW - (2 * DAY),
+        lastLoginAt: NOW - (3 * MIN),
+        lastActiveAt: NOW - (2 * MIN),
+        loginCount: 5,
+        xp: 920,
+        widgetsEarned: 9,
+        currentLevel: 2,
+        levelProgress: 60,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      },
+      {
+        uid: 'usr_98a1f03',
+        displayName: 'Menuka Tumbahangphe',
+        email: 'menuka.t@example.com',
+        role: 'moderator',
+        accountStatus: 'active',
+        createdAt: NOW - (62 * DAY),
+        lastLoginAt: NOW - (18 * MIN),
+        lastActiveAt: NOW - (4 * MIN),
+        loginCount: 91,
+        xp: 6400,
+        widgetsEarned: 58,
+        currentLevel: 7,
+        levelProgress: 40,
+        specialUnlocks: { double_xp_booster: { active: true, expiresAt: NOW + 5 * DAY } },
+        activePasses: ['pro_script_keyboard'],
+        shortTermUnlockExpiresAt: NOW + 5 * DAY
+      },
+      {
+        uid: 'usr_98a1f04',
+        displayName: 'Bikram Chemjong',
+        email: 'bikram.chemjong@example.com',
+        role: 'user',
+        accountStatus: 'active',
+        createdAt: NOW - (1 * DAY),
+        lastLoginAt: NOW - (35 * MIN),
+        lastActiveAt: NOW - (35 * MIN),
+        loginCount: 3,
+        xp: 380,
+        widgetsEarned: 4,
+        currentLevel: 1,
+        levelProgress: 75,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      },
+      {
+        uid: 'usr_98a1f05',
+        displayName: 'Asmita Yonghang',
+        email: 'asmita.y@example.com',
+        role: 'user',
+        accountStatus: 'active',
+        createdAt: NOW - (14 * DAY),
+        lastLoginAt: NOW - (2 * HOUR),
+        lastActiveAt: NOW - (2 * HOUR),
+        loginCount: 19,
+        xp: 2750,
+        widgetsEarned: 21,
+        currentLevel: 4,
+        levelProgress: 50,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      },
+      {
+        uid: 'usr_98a1f06',
+        displayName: 'Kiran Lawati',
+        email: 'kiran.lawati@example.com',
+        role: 'user',
+        accountStatus: 'active',
+        createdAt: NOW - (38 * DAY),
+        lastLoginAt: NOW - (5 * HOUR),
+        lastActiveAt: NOW - (5 * HOUR),
+        loginCount: 47,
+        xp: 3900,
+        widgetsEarned: 33,
+        currentLevel: 5,
+        levelProgress: 90,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      },
+      {
+        uid: 'usr_98a1f07',
+        displayName: 'Nabin Nembang',
+        email: 'nabin.nembang@example.com',
+        role: 'user',
+        accountStatus: 'active',
+        createdAt: NOW - (4 * DAY),
+        lastLoginAt: NOW - (1 * DAY),
+        lastActiveAt: NOW - (1 * DAY),
+        loginCount: 6,
+        xp: 740,
+        widgetsEarned: 11,
+        currentLevel: 2,
+        levelProgress: 30,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      },
+      {
+        uid: 'usr_98a1f08',
+        displayName: 'Pratima Angdembe',
+        email: 'pratima.a@example.com',
+        role: 'user',
+        accountStatus: 'active',
+        createdAt: NOW - (52 * DAY),
+        lastLoginAt: NOW - (3 * DAY),
+        lastActiveAt: NOW - (3 * DAY),
+        loginCount: 38,
+        xp: 3420,
+        widgetsEarned: 29,
+        currentLevel: 5,
+        levelProgress: 15,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      }
+    ];
+
+    function normalizeUser(raw) {
+      const lvl = Number(raw.currentLevel || raw.level) || 1;
+      const pct = Number(raw.levelProgress) || 0;
+      const fallback = buildStarterCompletionMap(lvl, pct);
+      return {
+        ...raw,
+        role: raw.role || 'user',
+        accountStatus: raw.accountStatus || 'active',
+        xp: Number(raw.xp) || 0,
+        widgetsEarned: Number(raw.widgetsEarned ?? raw.widgetsGiven) || 0,
+        currentLevel: lvl,
+        levelProgress: pct,
+        unlockedLevels: Array.isArray(raw.unlockedLevels) ? raw.unlockedLevels : fallback.unlocked,
+        levelCompletionMap: raw.levelCompletionMap && typeof raw.levelCompletionMap === 'object' ? raw.levelCompletionMap : fallback.map,
+        specialUnlocks: raw.specialUnlocks && typeof raw.specialUnlocks === 'object' ? raw.specialUnlocks : {},
+        activePasses: Array.isArray(raw.activePasses) ? raw.activePasses : [],
+        shortTermUnlockExpiresAt: raw.shortTermUnlockExpiresAt || null
+      };
+    }
+
+    let usersData = [];
+    let activityChartInstance = null;
+    let levelsChartInstance = null;
+
+    // =========================================================================
+    // HELPER UTILITIES
+    // =========================================================================
+    function toMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts === 'number') return ts;
+      if (typeof ts.toMillis === 'function') return ts.toMillis();
+      if (ts.seconds) return ts.seconds * 1000;
+      const parsed = Date.parse(ts);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function isUserOnline(user) {
+      const last = toMillis(user.lastActiveAt || user.lastLoginAt);
+      return (Date.now() - last) <= (5 * MIN);
+    }
+
+    function getUserCohort(user) {
+      const created = toMillis(user.createdAt);
+      const age = Date.now() - created;
+      if (age <= 7 * DAY) return 'new';
+      if (age >= 30 * DAY) return 'old';
+      return 'regular';
+    }
+
+    function formatRelativeTime(ms) {
+      if (!ms) return 'Never';
+      const diff = Date.now() - ms;
+      if (diff < MIN) return 'Just now';
+      if (diff < HOUR) return `${Math.floor(diff / MIN)}m ago`;
+      if (diff < DAY) return `${Math.floor(diff / HOUR)}h ago`;
+      return `${Math.floor(diff / DAY)}d ago`;
+    }
+
+    function formatDate(ms) {
+      if (!ms) return '---';
+      return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function getInitials(name, email) {
+      const src = (name || email || 'YP').trim();
+      const parts = src.split(/[\s._-]+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return src.slice(0, 2).toUpperCase();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'warn' ? 'border-rose-500/50 text-rose-200' : type === 'info' ? 'border-indigo-500/50 text-indigo-200' : 'border-emerald-500/50 text-emerald-200';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl bg-slate-900/95 backdrop-blur-md border ${borderClass} shadow-xl text-xs font-semibold flex items-center gap-2 transition-all`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'warn' ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-emerald-400'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // KPI & CHARTS RENDERING
+    // =========================================================================
+    function updateKPIs() {
+      const total = usersData.length;
+      const onlineNow = usersData.filter(isUserOnline).length;
+      const active24h = usersData.filter(u => (Date.now() - toMillis(u.lastActiveAt || u.lastLoginAt)) <= DAY).length;
+      const newUsers = usersData.filter(u => getUserCohort(u) === 'new').length;
+      const oldUsers = usersData.filter(u => getUserCohort(u) === 'old').length;
+      const totalWidgets = usersData.reduce((sum, u) => sum + (Number(u.widgetsEarned) || 0), 0);
+      const avgLevel = total ? (usersData.reduce((sum, u) => sum + (Number(u.currentLevel) || 1), 0) / total).toFixed(1) : '0.0';
+      const avgXP = total ? Math.round(usersData.reduce((sum, u) => sum + (Number(u.xp) || 0), 0) / total) : 0;
+
+      document.getElementById('kpi-total-users').textContent = total.toLocaleString();
+      document.getElementById('kpi-online-now').textContent = onlineNow.toLocaleString();
+      document.getElementById('kpi-active-24h').textContent = `${active24h} active in last 24h`;
+      document.getElementById('kpi-new-users').textContent = newUsers.toLocaleString();
+      document.getElementById('kpi-old-users').textContent = oldUsers.toLocaleString();
+      document.getElementById('kpi-total-widgets').textContent = totalWidgets.toLocaleString();
+      document.getElementById('kpi-avg-level').textContent = `Lvl ${avgLevel}`;
+      document.getElementById('kpi-avg-xp').textContent = `Avg ${avgXP.toLocaleString()} XP earned`;
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      // 1. 14-Day Activity Chart
+      const labels = [];
+      const signupsSeries = [];
+      const loginsSeries = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(Date.now() - i * DAY);
+        labels.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+        const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        const dayEnd = dayStart + DAY;
+
+        const signupsCount = usersData.filter(u => {
+          const c = toMillis(u.createdAt);
+          return c >= dayStart && c < dayEnd;
+        }).length;
+
+        const activeCount = usersData.filter(u => {
+          const a = toMillis(u.lastActiveAt || u.lastLoginAt);
+          return a >= dayStart && a < dayEnd;
+        }).length;
+
+        signupsSeries.push(signupsCount);
+        loginsSeries.push(activeCount);
+      }
+
+      const actCtx = document.getElementById('activityChart');
+      if (actCtx) {
+        if (activityChartInstance) activityChartInstance.destroy();
+        activityChartInstance = new Chart(actCtx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Active Logins',
+                data: loginsSeries,
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                tension: 0.35,
+                fill: true,
+                borderWidth: 2
+              },
+              {
+                label: 'New Registrations',
+                data: signupsSeries,
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99, 102, 241, 0.12)',
+                tension: 0.35,
+                fill: true,
+                borderWidth: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#94a3b8', font: { size: 11 } } }
+            },
+            scales: {
+              x: { grid: { color: 'rgba(51, 65, 85, 0.35)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(51, 65, 85, 0.35)' }, ticks: { color: '#64748b', stepSize: 1, font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // 2. Level Tiers Bar Chart
+      const tierCounts = [0, 0, 0, 0];
+      usersData.forEach(u => {
+        const lvl = Number(u.currentLevel) || 1;
+        if (lvl <= 5) tierCounts[0]++;
+        else if (lvl <= 10) tierCounts[1]++;
+        else if (lvl <= 16) tierCounts[2]++;
+        else tierCounts[3]++;
+      });
+
+      const lvlCtx = document.getElementById('levelsChart');
+      if (lvlCtx) {
+        if (levelsChartInstance) levelsChartInstance.destroy();
+        levelsChartInstance = new Chart(lvlCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Lvl 1–5 (Beginner)', 'Lvl 6–10 (Learner)', 'Lvl 11–16 (Fluent)', 'Lvl 17–21 (Master)'],
+            datasets: [{
+              label: 'Users',
+              data: tierCounts,
+              backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#a855f7'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(51, 65, 85, 0.35)' }, ticks: { color: '#64748b', stepSize: 1, font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // USER TABLE FILTERING, SORTING & RENDERING
+    // =========================================================================
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition flex items-center gap-1.5';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1.5';
+        }
+      });
+      renderTable();
+    }
+
+    function toggleSort(field) {
+      if (sortField === field) {
+        sortAsc = !sortAsc;
+      } else {
+        sortField = field;
+        sortAsc = false;
+      }
+      renderTable();
+    }
+
+    function renderTable() {
+      const searchVal = (document.getElementById('user-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = usersData.filter(u => {
+        if (activeFilter === 'online' && !isUserOnline(u)) return false;
+        if (activeFilter === 'new' && getUserCohort(u) !== 'new') return false;
+        if (activeFilter === 'old' && getUserCohort(u) !== 'old') return false;
+
+        if (searchVal) {
+          const hay = `${u.displayName || ''} ${u.email || ''} ${u.uid || ''}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[sortField];
+        let valB = b[sortField];
+        if (sortField === 'lastActiveAt' || sortField === 'createdAt') {
+          valA = toMillis(valA);
+          valB = toMillis(valB);
+        } else if (typeof valA === 'string') {
+          valA = valA.toLowerCase();
+          valB = (valB || '').toLowerCase();
+        } else {
+          valA = Number(valA) || 0;
+          valB = Number(valB) || 0;
+        }
+        if (valA < valB) return sortAsc ? -1 : 1;
+        if (valA > valB) return sortAsc ? 1 : -1;
+        return 0;
+      });
+
+      document.getElementById('table-count-badge').textContent = filtered.length;
+      const tbody = document.getElementById('users-table-body');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 text-center text-xs text-slate-400">
+              No learners match the selected filter or search query.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(user => {
+        const online = isUserOnline(user);
+        const cohort = getUserCohort(user);
+        const lastMs = toMillis(user.lastActiveAt || user.lastLoginAt);
+        const createdMs = toMillis(user.createdAt);
+        const widgets = Number(user.widgetsEarned) || 0;
+        const level = Number(user.currentLevel) || 1;
+        const progress = Math.min(100, Math.max(0, Number(user.levelProgress) || 0));
+
+        const statusBadge = online
+          ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Online Now</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-300">Active ${formatRelativeTime(lastMs)}</span>`;
+
+        const cohortBadge = cohort === 'new'
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-sky-500/15 text-sky-400 border border-sky-500/30">New User</span>`
+          : cohort === 'old'
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-purple-500/15 text-purple-400 border border-purple-500/30">Veteran</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-slate-800 text-slate-400">Regular</span>`;
+
+        return `
+          <tr onclick="openUserModal('${user.uid}')" class="hover:bg-slate-900/70 transition cursor-pointer group">
+            <!-- User Info -->
+            <td class="py-3.5 px-5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-indigo-400 group-hover:border-indigo-500/50 transition">
+                  ${getInitials(user.displayName, user.email)}
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm font-black text-white tracking-tight leading-none">Yakthung Pan</span>
-                        <span class="text-slate-600 text-xs">/</span>
-                        <span class="text-xs font-semibold text-slate-300">Admin Console</span>
-                        <span class="hidden sm:inline-flex text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
-                            Enterprise v2.4
-                        </span>
-                    </div>
-                    <p class="text-[10px] text-slate-400 mt-0.5 hidden sm:block">Real-time Learner Logins, Signups & Mountain Trail Progress</p>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-semibold text-white text-xs sm:text-sm group-hover:text-indigo-300 transition">${escapeHtml(user.displayName || 'Unnamed Learner')}</span>
+                    ${user.role === 'admin' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Admin</span>' : ''}
+                    ${user.accountStatus === 'suspended' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30">Suspended</span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(user.email || user.uid)}</div>
                 </div>
-            </div>
+              </div>
+            </td>
 
-            <!-- Right Actions -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                
-                <!-- Realtime Live Connection Pill -->
-                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 shadow-sm">
-                    <span class="relative flex h-2 w-2">
-                        <span id="adminRealtimePing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span id="adminRealtimeDot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                    </span>
-                    <span id="adminConnectionText" class="tracking-wide">Realtime Cloud Live</span>
-                </div>
+            <!-- Status & Last Login -->
+            <td class="py-3.5 px-4">
+              <div class="flex flex-col items-start gap-1">
+                ${statusBadge}
+                <span class="text-[11px] text-slate-500">${user.loginCount || 1} total logins • ${(user.xp || 0).toLocaleString()} XP</span>
+              </div>
+            </td>
 
-                <!-- Chime Audio Toggle Button -->
-                <button id="adminSoundToggleBtn" onclick="toggleAdminSound()" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#0d1524] hover:bg-[#131e33] text-emerald-400 border border-white/10 text-xs font-bold transition flex items-center gap-1.5 active:scale-95 cursor-pointer" title="Toggle audio chime on real-time logins">
-                    <span id="adminSoundIcon">🔔</span>
-                    <span id="adminSoundText" class="hidden md:inline">Chime On</span>
+            <!-- Cohort & Joined Date -->
+            <td class="py-3.5 px-4">
+              <div class="flex flex-col items-start gap-1">
+                ${cohortBadge}
+                <span class="text-[11px] text-slate-400">${formatDate(createdMs)}</span>
+              </div>
+            </td>
+
+            <!-- Widgets Given -->
+            <td class="py-3.5 px-4">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 font-bold text-xs">
+                <i class="fa-solid fa-cubes text-[11px]"></i>
+                <span>${widgets}</span>
+              </div>
+            </td>
+
+            <!-- Level & Progress -->
+            <td class="py-3.5 px-4 min-w-[160px]">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-white">Level ${level}</span>
+                <span class="font-mono text-[11px] text-slate-400">${progress}%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full rounded-full" style="width: ${progress}%"></div>
+              </div>
+            </td>
+
+            <!-- Quick Action & Open Toolbox -->
+            <td class="py-3.5 px-5 text-right" onclick="event.stopPropagation()">
+              <div class="inline-flex items-center gap-1.5">
+                <button 
+                  onclick="quickGiveWidget('${user.uid}')" 
+                  title="Give +1 Widget to ${user.displayName || 'User'}"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 text-xs font-semibold border border-slate-700 hover:border-amber-500 transition"
+                >
+                  +1 Widget
                 </button>
-
-                <!-- Quick Simulate Event Button -->
-                <button onclick="simulateRealtimeLoginEvent()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold transition flex items-center gap-1.5 active:scale-95 cursor-pointer" title="Inject a sample real-time login event">
-                    <span>⚡</span>
-                    <span class="hidden lg:inline">Test Event</span>
+                <button 
+                  onclick="openUserModal('${user.uid}')" 
+                  class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow shadow-indigo-600/20"
+                >
+                  <i class="fa-solid fa-toolbox text-[11px]"></i>
+                  <span>Open Toolbox</span>
                 </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
 
-                <!-- Return to App Button -->
-                <a href="index.html" class="px-3 py-1.5 rounded-xl bg-[#0d1524] hover:bg-[#131e33] text-slate-200 text-xs font-bold transition flex items-center gap-1.5 border border-white/10" title="Switch to Learner View">
-                    <span>🏔️</span>
-                    <span class="hidden md:inline">Learner App</span>
-                </a>
+    function refreshAllUI() {
+      updateKPIs();
+      renderCharts();
+      renderTable();
+      if (selectedUserId) populateUserModal(selectedUserId);
+    }
 
-                <!-- Lock Session -->
-                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-bold transition flex items-center gap-1.5 border border-rose-500/25 active:scale-95 cursor-pointer" title="Lock Admin Session">
-                    <span>🔒</span>
-                    <span class="hidden sm:inline">Lock</span>
-                </button>
-            </div>
-        </header>
+    // =========================================================================
+    // FULL-POWER ADMIN TOOLBOX DRAWER & OVERRIDES
+    // =========================================================================
+    function openUserModal(uid) {
+      selectedUserId = uid;
+      resetConfirmPending = false;
+      populateUserModal(uid);
+      document.getElementById('user-modal').classList.remove('hidden');
+    }
 
-        <!-- KPI METRICS BENTO GRID -->
-        <section class="px-4 sm:px-6 lg:px-8 py-5">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                
-                <!-- KPI 1: Registered Learners -->
-                <div class="glass-panel glass-panel-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="flex items-center justify-between text-slate-400">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Learners Roster</span>
-                        <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-xs">
-                            👥
-                        </div>
-                    </div>
-                    <div class="my-2">
-                        <div id="kpiTotalUsers" class="text-2xl sm:text-3xl font-black text-white tracking-tight">0</div>
-                    </div>
-                    <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1.5">
-                        <span id="kpiNewToday" class="font-bold">+0 Today</span>
-                        <span class="text-slate-500">•</span>
-                        <span>Registered Users</span>
-                    </div>
-                </div>
+    function closeUserModal() {
+      selectedUserId = null;
+      resetConfirmPending = false;
+      document.getElementById('user-modal').classList.add('hidden');
+    }
 
-                <!-- KPI 2: Currently Active Learners (Right Now) -->
-                <div class="glass-panel glass-panel-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="flex items-center justify-between text-slate-400">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Online Right Now</span>
-                        <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-xs">
-                            🟢
-                        </div>
-                    </div>
-                    <div class="my-2">
-                        <div id="kpiOnlineNow" class="text-2xl sm:text-3xl font-black text-emerald-300 tracking-tight">0</div>
-                    </div>
-                    <div class="text-[10px] text-emerald-400/80 font-medium flex items-center gap-1">
-                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Currently Using App</span>
-                    </div>
-                </div>
+    function switchToolboxUser(uid) {
+      if (!uid) return;
+      selectedUserId = uid;
+      resetConfirmPending = false;
+      populateUserModal(uid);
+    }
 
-                <!-- KPI 3: Daily Logins -->
-                <div class="glass-panel glass-panel-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="flex items-center justify-between text-slate-400">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-teal-400">Daily Logins</span>
-                        <div class="w-7 h-7 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-xs">
-                            🔑
-                        </div>
-                    </div>
-                    <div class="my-2">
-                        <div id="kpiDailyLogins" class="text-2xl sm:text-3xl font-black text-teal-300 tracking-tight">0</div>
-                    </div>
-                    <div class="text-[10px] text-slate-400 font-medium">
-                        <span id="kpiTotalLogins" class="font-bold text-teal-400">0</span> all-time sessions
-                    </div>
-                </div>
+    async function persistUserUpdates(uid, updates, toastMsg) {
+      if (!isVerifiedAdmin) {
+        showToast('Unauthorized: Only verified admins can modify user data.', 'warn');
+        return;
+      }
+      const idx = usersData.findIndex(u => u.uid === uid);
+      if (idx === -1) return;
 
-                <!-- KPI 4: Active Learners Today -->
-                <div class="glass-panel glass-panel-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="flex items-center justify-between text-slate-400">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Active Today (DAU)</span>
-                        <div class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-xs">
-                            ⚡
-                        </div>
-                    </div>
-                    <div class="my-2">
-                        <div id="kpiActiveToday" class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">0</div>
-                    </div>
-                    <div class="text-[10px] text-amber-400/80 font-medium">
-                        Within past 24 hours
-                    </div>
-                </div>
+      if (currentMode === 'live' && liveDb) {
+        try {
+          const { doc, updateDoc } = window.FB_SDK;
+          await updateDoc(doc(liveDb, 'users', uid), updates);
+          if (toastMsg) showToast(toastMsg);
+        } catch (err) {
+          showToast(`Firestore Write Error: ${err.message}`, 'warn');
+        }
+      } else {
+        const target = { ...usersData[idx] };
+        for (const [k, v] of Object.entries(updates)) {
+          if (k.startsWith('levelCompletionMap.')) {
+            const subKey = k.split('.')[1];
+            target.levelCompletionMap = { ...(target.levelCompletionMap || {}), [subKey]: v };
+          } else {
+            target[k] = v;
+          }
+        }
+        usersData[idx] = normalizeUser(target);
+        refreshAllUI();
+        if (toastMsg) showToast(toastMsg);
+      }
+    }
 
-                <!-- KPI 5: Mountain Progress & Total XP -->
-                <div class="glass-panel glass-panel-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden group col-span-2 sm:col-span-1">
-                    <div class="flex items-center justify-between text-slate-400">
-                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-purple-400">Mountain Progress</span>
-                        <div class="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-xs">
-                            🏔️
-                        </div>
-                    </div>
-                    <div class="my-2">
-                        <div id="kpiAvgLevel" class="text-2xl sm:text-3xl font-black text-blue-300 tracking-tight">Level 1.0</div>
-                    </div>
-                    <div class="text-[10px] text-purple-400/80 font-medium flex items-center gap-1">
-                        <span id="kpiTotalXp" class="font-bold text-purple-300">0 XP</span>
-                        <span class="text-slate-500">•</span>
-                        <span>Across 21 Stages</span>
-                    </div>
-                </div>
+    function populateUserModal(uid) {
+      const user = usersData.find(u => u.uid === uid);
+      if (!user) return;
 
-            </div>
-        </section>
+      // Populate Quick User Switcher
+      const switcher = document.getElementById('toolbox-user-switcher');
+      switcher.innerHTML = usersData.map(u => `
+        <option value="${u.uid}" ${u.uid === uid ? 'selected' : ''}>
+          ${escapeHtml(u.displayName || u.email)} — Lvl ${u.currentLevel || 1} (${u.levelProgress || 0}%) • ${(u.xp || 0).toLocaleString()} XP • ${u.widgetsEarned || 0} Widgets
+        </option>
+      `).join('');
 
-        <!-- TAB NAVIGATION BAR & GLOBAL ACTIONS -->
-        <div class="px-4 sm:px-6 lg:px-8 border-b border-white/[0.08] flex items-center justify-between flex-wrap gap-3 pb-3">
-            
-            <!-- Segmented Control Tabs -->
-            <div class="glass-panel p-1 rounded-2xl flex items-center gap-1 overflow-x-auto max-w-full">
-                <button id="tabBtn_logs" onclick="switchAdminTab('logs')" class="py-2 px-3.5 sm:px-4 rounded-xl font-black text-xs bg-emerald-500 text-[#080c14] shadow-md shadow-emerald-500/20 transition flex items-center gap-2 cursor-pointer shrink-0">
-                    <span>📋</span>
-                    <span>Activity & Logins</span>
-                </button>
-                <button id="tabBtn_learners" onclick="switchAdminTab('learners')" class="py-2 px-3.5 sm:px-4 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-white/[0.05] transition flex items-center gap-2 cursor-pointer shrink-0">
-                    <span>👥</span>
-                    <span>Learners Directory</span>
-                </button>
-                <button id="tabBtn_analytics" onclick="switchAdminTab('analytics')" class="py-2 px-3.5 sm:px-4 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-white/[0.05] transition flex items-center gap-2 cursor-pointer shrink-0">
-                    <span>📊</span>
-                    <span>Visual Analytics</span>
-                </button>
-                <button id="tabBtn_settings" onclick="switchAdminTab('settings')" class="py-2 px-3.5 sm:px-4 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-white/[0.05] transition flex items-center gap-2 cursor-pointer shrink-0">
-                    <span>⚙️</span>
-                    <span>Settings & Security</span>
-                </button>
-            </div>
+      // Populate Level Override Dropdown (1-15)
+      const lvlSelect = document.getElementById('override-current-level');
+      lvlSelect.innerHTML = YAKTHUNG_LEVEL_LABELS.map(item => `
+        <option value="${item.level}" ${Number(user.currentLevel) === item.level ? 'selected' : ''}>
+          Level ${item.level}: ${item.title}
+        </option>
+      `).join('');
+      document.getElementById('override-level-progress').value = Math.min(100, Math.max(0, Number(user.levelProgress) || 0));
 
-            <!-- Global Action Bar Right -->
-            <div class="flex items-center gap-2">
-                <button onclick="initRealtimeEngine()" class="px-3 py-2 rounded-xl bg-[#0d1524] hover:bg-[#131e33] text-slate-300 hover:text-white border border-white/10 transition active:scale-95 text-xs flex items-center gap-1.5 font-bold cursor-pointer" title="Reconnect / Refresh Stream">
-                    <span>🔄</span>
-                    <span class="hidden sm:inline">Refresh Data</span>
-                </button>
-            </div>
-        </div>
+      const online = isUserOnline(user);
+      const cohort = getUserCohort(user);
 
-        <!-- MAIN VIEW CONTAINER -->
-        <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 overflow-y-auto">
+      document.getElementById('modal-user-avatar').textContent = getInitials(user.displayName, user.email);
+      document.getElementById('modal-user-name').textContent = user.displayName || 'Unnamed Learner';
+      document.getElementById('modal-user-email').textContent = `${user.email || 'No email'} • UID: ${user.uid}`;
 
-            <!-- ===================================================== -->
-            <!-- VIEW 1: ACTIVITY & LOGINS AUDIT STREAM                -->
-            <!-- ===================================================== -->
-            <div id="tabView_logs" class="space-y-4">
-                
-                <!-- Filter & Search Toolbar -->
-                <div class="glass-panel p-3.5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2.5 flex-1">
-                        
-                        <!-- Search Input -->
-                        <div class="relative flex-1 min-w-[220px] max-w-sm">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 text-sm">🔍</span>
-                            <input oninput="handleLogSearchInput(this.value)" type="text" placeholder="Search learner, email, or device..." class="w-full bg-[#080c14] border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-medium">
-                        </div>
-                        
-                        <!-- Action filter -->
-                        <select onchange="handleLogActionFilterChange(this.value)" class="bg-[#080c14] border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 font-bold focus:outline-none focus:border-emerald-500 cursor-pointer">
-                            <option value="all">All Actions</option>
-                            <option value="login">Logins Only</option>
-                            <option value="signup">Sign Ups Only</option>
-                            <option value="level_complete">Level Completions</option>
-                            <option value="sync">Cloud Sync Only</option>
-                            <option value="reset_pwd">Password Resets</option>
-                        </select>
+      const roleBadge = document.getElementById('modal-user-role-badge');
+      roleBadge.textContent = user.role || 'user';
+      const statusBadge = document.getElementById('modal-user-status-badge');
+      statusBadge.textContent = user.accountStatus || 'active';
+      statusBadge.className = user.accountStatus === 'suspended'
+        ? 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30'
+        : 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
 
-                        <!-- Provider filter -->
-                        <select onchange="handleLogProviderFilterChange(this.value)" class="bg-[#080c14] border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 font-bold focus:outline-none focus:border-emerald-500 cursor-pointer">
-                            <option value="all">All Providers</option>
-                            <option value="google">Google GIS</option>
-                            <option value="email">Email</option>
-                            <option value="local">Local Guest</option>
-                        </select>
-                    </div>
+      document.getElementById('modal-user-level').textContent = `Lvl ${user.currentLevel || 1}`;
+      document.getElementById('modal-user-xp').textContent = `${(user.xp || 0).toLocaleString()} XP`;
+      document.getElementById('modal-user-widgets').textContent = user.widgetsEarned || 0;
+      document.getElementById('modal-user-logins').textContent = user.loginCount || 1;
 
-                    <!-- Actions Right -->
-                    <div class="flex items-center gap-3">
-                        <span id="adminLogsCount" class="text-xs font-mono text-slate-400 bg-white/[0.03] px-2.5 py-1 rounded-lg border border-white/[0.06]">0 entries</span>
-                        <button onclick="exportLogsToCSV()" class="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95">
-                            <span>📥</span>
-                            <span>Export CSV</span>
-                        </button>
-                    </div>
-                </div>
+      document.getElementById('toolbox-xp-display').textContent = `${(user.xp || 0).toLocaleString()} XP`;
+      document.getElementById('toolbox-widgets-display').textContent = `${user.widgetsEarned || 0} Widgets`;
 
-                <!-- Logs Table Card -->
-                <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="border-b border-white/[0.08] text-[10px] font-extrabold text-slate-400 uppercase tracking-widest bg-[#080c14]/60">
-                                    <th class="py-3.5 px-4">Learner Profile</th>
-                                    <th class="py-3.5 px-4">Action</th>
-                                    <th class="py-3.5 px-4">Auth Method</th>
-                                    <th class="py-3.5 px-4">Mountain Trail Progress</th>
-                                    <th class="py-3.5 px-4">Platform / Client</th>
-                                    <th class="py-3.5 px-4 text-right">Timestamp</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminLogsTbody" class="divide-y divide-white/[0.04]">
-                                <tr>
-                                    <td colspan="6" class="py-14 text-center text-slate-500 text-xs">
-                                        <div class="inline-block w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-                                        <div>Connecting to real-time telemetry stream...</div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+      document.getElementById('modal-user-created').textContent = formatDate(toMillis(user.createdAt));
+      document.getElementById('modal-user-last-login').textContent = formatRelativeTime(toMillis(user.lastActiveAt || user.lastLoginAt));
 
+      document.getElementById('admin-role-select').value = user.role || 'user';
+      document.getElementById('admin-status-select').value = user.accountStatus || 'active';
+
+      const resetBtn = document.getElementById('btn-reset-progress');
+      resetBtn.innerHTML = resetConfirmPending
+        ? '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Click Again to Confirm Reset!'
+        : '<i class="fa-solid fa-rotate-left mr-1"></i> Reset User Progress';
+
+      const badgesEl = document.getElementById('modal-user-badges');
+      badgesEl.innerHTML = `
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${online ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+          ${online ? '● Online' : '○ Offline'}
+        </span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 uppercase">
+          ${cohort}
+        </span>
+      `;
+
+      // Render Granular 15-Level & Label List
+      const unlockedSet = new Set(user.unlockedLevels || [1]);
+      const compMap = user.levelCompletionMap || {};
+      const levelsListEl = document.getElementById('granular-levels-list');
+      levelsListEl.innerHTML = YAKTHUNG_LEVEL_LABELS.map(item => {
+        const isUnlocked = unlockedSet.has(item.level);
+        const pct = Math.min(100, Math.max(0, Number(compMap[item.key]) || 0));
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-900/90 border ${isUnlocked ? 'border-slate-700/80' : 'border-slate-800/50 opacity-75'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-[200px]">
+              <button 
+                type="button"
+                onclick="toggleLevelUnlockRow(${item.level})"
+                id="lvl-unlock-btn-${item.level}"
+                data-unlocked="${isUnlocked ? '1' : '0'}"
+                class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition ${isUnlocked ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-500 border border-slate-700'}"
+                title="Toggle Unlocked / Locked"
+              >
+                <i class="fa-solid ${isUnlocked ? 'fa-lock-open' : 'fa-lock'}"></i>
+              </button>
+              <div>
+                <div class="text-xs font-bold text-white">Level ${item.level}: <span class="font-medium text-slate-300">${item.title}</span></div>
+                <div class="text-[10px] font-mono text-slate-500">${item.key}</div>
+              </div>
             </div>
 
-            <!-- ===================================================== -->
-            <!-- VIEW 2: LEARNERS DIRECTORY (ROSTER)                   -->
-            <!-- ===================================================== -->
-            <div id="tabView_learners" class="hidden space-y-4">
-                
-                <div class="glass-panel p-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="relative flex-1 max-w-sm">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 text-sm">🔍</span>
-                        <input oninput="handleLearnerSearchInput(this.value)" type="text" placeholder="Search learner by username or email..." class="w-full bg-[#080c14] border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-medium">
-                    </div>
-
-                    <div class="flex items-center gap-3">
-                        <span id="adminLearnersCount" class="text-xs font-mono text-slate-400 bg-white/[0.03] px-2.5 py-1 rounded-lg border border-white/[0.06]">0 learners</span>
-                        <button onclick="exportLearnersToCSV()" class="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer active:scale-95">
-                            <span>📥</span>
-                            <span>Export Roster CSV</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Learners Table Card -->
-                <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="border-b border-white/[0.08] text-[10px] font-extrabold text-slate-400 uppercase tracking-widest bg-[#080c14]/60">
-                                    <th class="py-3.5 px-4">Learner</th>
-                                    <th class="py-3.5 px-4">Auth Method</th>
-                                    <th class="py-3.5 px-4">Mountain Trail Level</th>
-                                    <th class="py-3.5 px-4">Total XP</th>
-                                    <th class="py-3.5 px-4">Last Active</th>
-                                    <th class="py-3.5 px-4 text-right">Details</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminLearnersTbody" class="divide-y divide-white/[0.04]">
-                                <tr>
-                                    <td colspan="6" class="py-14 text-center text-slate-500 text-xs">
-                                        <div class="inline-block w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-                                        <div>Loading learners directory...</div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
+            <div class="flex items-center gap-2 flex-1 sm:max-w-[260px]">
+              <input 
+                type="range" 
+                min="0" 
+                max="100" 
+                value="${pct}" 
+                id="lvl-slider-${item.level}"
+                oninput="document.getElementById('lvl-pct-label-${item.level}').textContent = this.value + '%'"
+                class="flex-1 accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
+              />
+              <span id="lvl-pct-label-${item.level}" class="w-9 text-right font-mono text-[11px] font-bold text-emerald-400">${pct}%</span>
+              <button 
+                type="button"
+                onclick="setSingleLevel100(${item.level})"
+                class="px-2 py-1 rounded-md bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 text-[10px] font-bold transition"
+              >
+                100%
+              </button>
             </div>
+          </div>
+        `;
+      }).join('');
 
-            <!-- ===================================================== -->
-            <!-- VIEW 3: VISUAL ANALYTICS                              -->
-            <!-- ===================================================== -->
-            <div id="tabView_analytics" class="hidden space-y-4">
-                <div id="analyticsChartsContainer">
-                    <div class="py-14 text-center text-slate-500 text-xs">
-                        <div class="inline-block w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-                        <div>Computing visual analytics...</div>
-                    </div>
-                </div>
+      // Render Short-Term Pass Banner & Special Unlocks
+      const passBanner = document.getElementById('short-term-pass-status');
+      const exp = user.shortTermUnlockExpiresAt;
+      if (exp === 'permanent') {
+        passBanner.innerHTML = `
+          <span class="text-amber-300 font-semibold"><i class="fa-solid fa-crown mr-1.5"></i>Short-Term VIP All-Access: <strong>PERMANENT / LIFETIME</strong></span>
+          <button onclick="revokeShortTermPass()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[11px] font-semibold hover:bg-rose-500/30">Revoke</button>
+        `;
+      } else if (typeof exp === 'number' && exp > Date.now()) {
+        const hrsLeft = Math.max(1, Math.round((exp - Date.now()) / HOUR));
+        passBanner.innerHTML = `
+          <span class="text-emerald-300 font-semibold"><i class="fa-solid fa-clock mr-1.5"></i>Short-Term VIP Pass Active (~${hrsLeft}h remaining)</span>
+          <button onclick="revokeShortTermPass()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[11px] font-semibold hover:bg-rose-500/30">Revoke</button>
+        `;
+      } else {
+        passBanner.innerHTML = `<span class="text-slate-400">Short-Term VIP / All-Access Pass: <strong class="text-slate-200">Inactive</strong></span>`;
+      }
+
+      const unlocksObj = user.specialUnlocks || {};
+      const specialGrid = document.getElementById('special-unlocks-grid');
+      specialGrid.innerHTML = PRESET_SPECIAL_UNLOCKS.map(feat => {
+        const entry = unlocksObj[feat.key];
+        const isActive = feat.isShortTermPass
+          ? (exp === 'permanent' || (typeof exp === 'number' && exp > Date.now()))
+          : Boolean(entry && entry.active);
+        return `
+          <div class="p-3 rounded-xl bg-slate-900 border ${isActive ? 'border-purple-500/50 bg-purple-950/20' : 'border-slate-800'} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-${feat.color}-400 text-xs">
+                <i class="fa-solid ${feat.icon}"></i>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-white">${feat.label}</div>
+                <div class="text-[10px] text-slate-400">${isActive ? 'Unlocked & Active' : 'Locked'}</div>
+              </div>
             </div>
-
-            <!-- ===================================================== -->
-            <!-- VIEW 4: ADMIN SETTINGS & SECURITY                     -->
-            <!-- ===================================================== -->
-            <div id="tabView_settings" class="hidden space-y-6 max-w-3xl">
-                
-                <!-- Card 1: Passcode -->
-                <div class="glass-panel rounded-2xl p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="space-y-1">
-                            <h3 class="font-black text-sm text-white">Administrator Passcode</h3>
-                            <p class="text-xs text-slate-400">Controls lockscreen access to this Admin Console</p>
-                        </div>
-                        <button onclick="changeAdminPasscode()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#080c14] font-black text-xs transition active:scale-95 cursor-pointer">
-                            🔑 Change Passcode
-                        </button>
-                    </div>
-                    <div class="p-3 rounded-xl bg-[#080c14] border border-white/5 flex items-center justify-between text-xs font-mono">
-                        <span class="text-slate-400">Current Status:</span>
-                        <span class="text-emerald-400 font-bold">Active & Protected</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: Authorized Admin Emails -->
-                <div class="glass-panel rounded-2xl p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="space-y-1">
-                            <h3 class="font-black text-sm text-white">Authorized Admin Emails</h3>
-                            <p class="text-xs text-slate-400">Users logged in with these emails auto-unlock administrator privileges</p>
-                        </div>
-                        <button onclick="addAdminEmail()" class="px-3 py-1.5 rounded-xl bg-[#080c14] hover:bg-white/[0.05] text-white font-bold text-xs border border-white/10 transition cursor-pointer">
-                            + Add Email
-                        </button>
-                    </div>
-
-                    <div id="adminEmailsList" class="space-y-2"></div>
-                </div>
-
-                <!-- Card 3: Cloud Telemetry Hub Status -->
-                <div class="glass-panel rounded-2xl p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="space-y-1">
-                            <h3 class="font-black text-sm text-white">Universal Cloud Telemetry Hub</h3>
-                            <p class="text-xs text-slate-400">Provides live cross-device sync between Android APK, Mobile Web, and Dashboard</p>
-                        </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                            Active
-                        </span>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-[#080c14] border border-white/5 space-y-2 text-xs font-mono">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Hub Object ID:</span>
-                            <span class="text-slate-200">ff808181a09d98f701a1ea6ca68a0940</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-400">Sync Interval:</span>
-                            <span class="text-emerald-400">3 seconds (Realtime)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Danger Zone -->
-                <div class="rounded-2xl p-6 space-y-4 bg-rose-950/20 border border-rose-900/30">
-                    <div class="space-y-1">
-                        <h3 class="font-black text-sm text-rose-300">Telemetry Data Maintenance</h3>
-                        <p class="text-xs text-slate-400">Reset or purge locally cached telemetry stream entries</p>
-                    </div>
-                    <div>
-                        <button onclick="clearAllAdminLogs()" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-200 border border-rose-500/40 font-bold text-xs transition active:scale-95 cursor-pointer">
-                            🧹 Clear Local Activity Logs
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-
-        </main>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- LEARNER DETAIL MODAL                                      -->
-    <!-- ========================================================= -->
-    <div id="adminDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080c14]/80 backdrop-blur-xl">
-        <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-panel rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4 relative border border-white/10">
-            <button onclick="closeAdminDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#080c14] hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center text-sm font-bold transition cursor-pointer">
-                ✕
+            <button 
+              onclick="togglePresetSpecialUnlock('${feat.key}', ${feat.isShortTermPass ? 'true' : 'false'})"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isActive ? 'bg-rose-500/20 text-rose-300 hover:bg-rose-500/30' : 'bg-purple-600 hover:bg-purple-500 text-white'}"
+            >
+              ${isActive ? 'Revoke' : 'Grant'}
             </button>
-            <div id="adminDetailModalContent"></div>
-        </div>
-    </div>
+          </div>
+        `;
+      }).join('');
 
-    <!-- Admin Logic Script -->
-    <script src="js/admin.js"></script>
+      // Render Custom Active Tags
+      const tagsList = document.getElementById('active-custom-tags-list');
+      const tags = user.activePasses || [];
+      tagsList.innerHTML = tags.length > 0
+        ? tags.map(tag => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono text-[11px]">
+              <span>${escapeHtml(tag)}</span>
+              <button onclick="adminRevokeCustomTag('${escapeHtml(tag)}')" class="hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </span>
+          `).join('')
+        : '<span class="text-[11px] text-slate-500">No custom special tags granted yet.</span>';
+    }
+
+    // --- God-Mode Super Unlocks ---
+    async function adminUnlockAllLevels100() {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      const allLevels = [];
+      const fullMap = {};
+      for (let i = 1; i <= TOTAL_CURRICULUM_LEVELS; i++) {
+        allLevels.push(i);
+        fullMap[`level_${i}`] = 100;
+      }
+      await persistUserUpdates(selectedUserId, {
+        currentLevel: TOTAL_CURRICULUM_LEVELS,
+        levelProgress: 100,
+        unlockedLevels: allLevels,
+        levelCompletionMap: fullMap
+      }, `God-Mode: Unlocked ALL ${TOTAL_CURRICULUM_LEVELS} levels/labels at 100% for ${user?.displayName || selectedUserId}!`);
+    }
+
+    async function adminSetCurrentLevel100() {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      if (!user) return;
+      const lvl = Number(user.currentLevel) || 1;
+      const key = `level_${lvl}`;
+      const unlocked = Array.from(new Set([...(user.unlockedLevels || [1]), lvl]));
+      const updatedMap = { ...(user.levelCompletionMap || {}), [key]: 100 };
+
+      await persistUserUpdates(selectedUserId, {
+        levelProgress: 100,
+        unlockedLevels: unlocked,
+        levelCompletionMap: updatedMap
+      }, `Set Level ${lvl} to 100% completion for ${user.displayName}!`);
+    }
+
+    async function adminResetUserProgress() {
+      if (!selectedUserId) return;
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        populateUserModal(selectedUserId);
+        return;
+      }
+      resetConfirmPending = false;
+      const starter = buildStarterCompletionMap(1, 0);
+      await persistUserUpdates(selectedUserId, {
+        currentLevel: 1,
+        levelProgress: 0,
+        xp: 0,
+        widgetsEarned: 0,
+        unlockedLevels: starter.unlocked,
+        levelCompletionMap: starter.map,
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null
+      }, 'User progress has been reset to starter state.');
+    }
+
+    // --- Granular Level & Label Sliders ---
+    function toggleLevelUnlockRow(levelNum) {
+      const btn = document.getElementById(`lvl-unlock-btn-${levelNum}`);
+      const isNowUnlocked = btn.dataset.unlocked !== '1';
+      btn.dataset.unlocked = isNowUnlocked ? '1' : '0';
+      btn.className = `w-7 h-7 rounded-lg flex items-center justify-center text-xs transition ${isNowUnlocked ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-500 border border-slate-700'}`;
+      btn.innerHTML = `<i class="fa-solid ${isNowUnlocked ? 'fa-lock-open' : 'fa-lock'}"></i>`;
+    }
+
+    function setSingleLevel100(levelNum) {
+      const btn = document.getElementById(`lvl-unlock-btn-${levelNum}`);
+      btn.dataset.unlocked = '1';
+      btn.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs transition bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+      btn.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
+
+      const slider = document.getElementById(`lvl-slider-${levelNum}`);
+      slider.value = 100;
+      document.getElementById(`lvl-pct-label-${levelNum}`).textContent = '100%';
+    }
+
+    async function adminSaveAllLevelLabels() {
+      if (!selectedUserId) return;
+      const unlockedLevels = [];
+      const levelCompletionMap = {};
+      let highestUnlocked = 1;
+
+      for (let i = 1; i <= TOTAL_CURRICULUM_LEVELS; i++) {
+        const btn = document.getElementById(`lvl-unlock-btn-${i}`);
+        const slider = document.getElementById(`lvl-slider-${i}`);
+        const unlocked = btn && btn.dataset.unlocked === '1';
+        const pct = slider ? Number(slider.value) : 0;
+
+        if (unlocked) {
+          unlockedLevels.push(i);
+          highestUnlocked = i;
+        }
+        levelCompletionMap[`level_${i}`] = pct;
+      }
+
+      if (unlockedLevels.length === 0) unlockedLevels.push(1);
+      const highestPct = levelCompletionMap[`level_${highestUnlocked}`] || 0;
+
+      await persistUserUpdates(selectedUserId, {
+        unlockedLevels,
+        levelCompletionMap,
+        currentLevel: highestUnlocked,
+        levelProgress: highestPct
+      }, 'Saved all 21 level & label overrides to Firestore!');
+    }
+
+    // --- XP, Widgets & Direct Level Override ---
+    async function adminModifyXP(amount, mode = 'add') {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      if (!user) return;
+      const newXP = mode === 'set' ? Math.max(0, amount) : Math.max(0, (Number(user.xp) || 0) + amount);
+      await persistUserUpdates(selectedUserId, { xp: newXP }, `Updated XP to ${newXP.toLocaleString()} XP`);
+    }
+
+    function adminApplyCustomXP(mode) {
+      const val = Number(document.getElementById('custom-xp-input').value);
+      if (isNaN(val)) return;
+      adminModifyXP(val, mode);
+      document.getElementById('custom-xp-input').value = '';
+    }
+
+    async function adminModifyWidgets(amount, mode = 'add') {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      if (!user) return;
+      const newWidgets = mode === 'set' ? Math.max(0, amount) : Math.max(0, (Number(user.widgetsEarned) || 0) + amount);
+      await persistUserUpdates(selectedUserId, { widgetsEarned: newWidgets }, `Updated widgets to ${newWidgets}`);
+    }
+
+    function adminApplyCustomWidgets(mode) {
+      const val = Number(document.getElementById('custom-widgets-input').value);
+      if (isNaN(val)) return;
+      adminModifyWidgets(val, mode);
+      document.getElementById('custom-widgets-input').value = '';
+    }
+
+    async function adminApplyDirectLevelOverride() {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      if (!user) return;
+      const lvl = Math.min(TOTAL_CURRICULUM_LEVELS, Math.max(1, Number(document.getElementById('override-current-level').value) || 1));
+      const pct = Math.min(100, Math.max(0, Number(document.getElementById('override-level-progress').value) || 0));
+
+      const unlocked = Array.from(new Set([...(user.unlockedLevels || [1]), lvl]));
+      const updatedMap = { ...(user.levelCompletionMap || {}), [`level_${lvl}`]: pct };
+
+      await persistUserUpdates(selectedUserId, {
+        currentLevel: lvl,
+        levelProgress: pct,
+        unlockedLevels: unlocked,
+        levelCompletionMap: updatedMap
+      }, `Set user to Level ${lvl} (${pct}%)`);
+    }
+
+    // --- Special Unlocks & Short-Term Timed Passes ---
+    function computeDurationExpiry(code) {
+      if (code === '24h') return Date.now() + 24 * HOUR;
+      if (code === '7d') return Date.now() + 7 * DAY;
+      if (code === '30d') return Date.now() + 30 * DAY;
+      return 'permanent';
+    }
+
+    async function togglePresetSpecialUnlock(key, isShortTermPass) {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      if (!user) return;
+
+      const durationCode = document.getElementById('pass-duration-select').value;
+      const expiry = computeDurationExpiry(durationCode);
+      const currentUnlocks = { ...(user.specialUnlocks || {}) };
+
+      if (isShortTermPass) {
+        const exp = user.shortTermUnlockExpiresAt;
+        const currentlyActive = exp === 'permanent' || (typeof exp === 'number' && exp > Date.now());
+        if (currentlyActive) {
+          await revokeShortTermPass();
+        } else {
+          currentUnlocks[key] = { active: true, expiresAt: expiry };
+          await persistUserUpdates(selectedUserId, {
+            shortTermUnlockExpiresAt: expiry,
+            specialUnlocks: currentUnlocks
+          }, `Granted Short-Term VIP All-Access Pass (${durationCode})!`);
+        }
+        return;
+      }
+
+      const wasActive = Boolean(currentUnlocks[key]?.active);
+      if (wasActive) {
+        delete currentUnlocks[key];
+        await persistUserUpdates(selectedUserId, { specialUnlocks: currentUnlocks }, `Revoked ${key}`);
+      } else {
+        currentUnlocks[key] = { active: true, expiresAt: expiry };
+        await persistUserUpdates(selectedUserId, { specialUnlocks: currentUnlocks }, `Granted ${key} (${durationCode})!`);
+      }
+    }
+
+    async function revokeShortTermPass() {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      const currentUnlocks = { ...(user?.specialUnlocks || {}) };
+      delete currentUnlocks.short_term_all_access;
+      await persistUserUpdates(selectedUserId, {
+        shortTermUnlockExpiresAt: null,
+        specialUnlocks: currentUnlocks
+      }, 'Revoked Short-Term VIP All-Access Pass');
+    }
+
+    async function adminGrantCustomTag() {
+      if (!selectedUserId) return;
+      const input = document.getElementById('custom-unlock-tag-input');
+      const tag = input.value.trim().replace(/\s+/g, '_').toLowerCase();
+      if (!tag) return;
+
+      const user = usersData.find(u => u.uid === selectedUserId);
+      const nextPasses = Array.from(new Set([...(user?.activePasses || []), tag]));
+      input.value = '';
+
+      await persistUserUpdates(selectedUserId, { activePasses: nextPasses }, `Granted special unlock tag: ${tag}`);
+    }
+
+    async function adminRevokeCustomTag(tag) {
+      if (!selectedUserId) return;
+      const user = usersData.find(u => u.uid === selectedUserId);
+      const nextPasses = (user?.activePasses || []).filter(t => t !== tag);
+      await persistUserUpdates(selectedUserId, { activePasses: nextPasses }, `Revoked tag: ${tag}`);
+    }
+
+    // --- Role & Status ---
+    async function adminUpdateRoleAndStatus() {
+      if (!selectedUserId) return;
+      const role = document.getElementById('admin-role-select').value;
+      const accountStatus = document.getElementById('admin-status-select').value;
+      await persistUserUpdates(selectedUserId, { role, accountStatus }, `Updated Role to "${role}" & Status to "${accountStatus}"`);
+    }
+
+    async function quickGiveWidget(uid) {
+      const user = usersData.find(u => u.uid === uid);
+      if (!user) return;
+      const nextWidgets = (Number(user.widgetsEarned) || 0) + 1;
+      await persistUserUpdates(uid, { widgetsEarned: nextWidgets }, `Granted +1 widget to ${user.displayName || user.email}`);
+    }
+
+    // =========================================================================
+    // DEMO REAL-TIME SIMULATION & CSV BACKUP
+    // =========================================================================
+    function simulateRealtimeEvent() {
+      if (currentMode !== 'demo') return;
+      const randomUser = usersData[Math.floor(Math.random() * usersData.length)];
+      randomUser.lastActiveAt = Date.now();
+      randomUser.lastLoginAt = Date.now();
+      randomUser.loginCount = (randomUser.loginCount || 1) + 1;
+      randomUser.xp = (randomUser.xp || 0) + 120;
+      randomUser.widgetsEarned = (randomUser.widgetsEarned || 0) + 1;
+      randomUser.levelProgress = Math.min(100, (randomUser.levelProgress || 0) + 15);
+      if (randomUser.levelProgress >= 100 && randomUser.currentLevel < TOTAL_CURRICULUM_LEVELS) {
+        randomUser.currentLevel += 1;
+        randomUser.levelProgress = 10;
+      }
+      refreshAllUI();
+      showToast(`${randomUser.displayName} logged in, earned +120 XP & +1 widget!`, 'info');
+    }
+
+    function exportUsersCSV() {
+      const headers = ['UID', 'DisplayName', 'Email', 'Role', 'Status', 'CurrentLevel', 'LevelProgress%', 'XP', 'WidgetsEarned', 'LoginCount', 'Joined', 'LastActive'];
+      const rows = usersData.map(u => [
+        u.uid,
+        `"${(u.displayName || '').replace(/"/g, '""')}"`,
+        `"${(u.email || '').replace(/"/g, '""')}"`,
+        u.role || 'user',
+        u.accountStatus || 'active',
+        u.currentLevel || 1,
+        u.levelProgress || 0,
+        u.xp || 0,
+        u.widgetsEarned || 0,
+        u.loginCount || 1,
+        formatDate(toMillis(u.createdAt)),
+        formatDate(toMillis(u.lastActiveAt || u.lastLoginAt))
+      ]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `yakthung-pan-users-backup-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported CSV backup of all registered users!');
+    }
+
+    // =========================================================================
+    // FIREBASE LIVE CONNECTION & MODALS
+    // =========================================================================
+    function openFirebaseModal() {
+      document.getElementById('firebase-modal').classList.remove('hidden');
+    }
+
+    function closeFirebaseModal() {
+      document.getElementById('firebase-modal').classList.add('hidden');
+    }
+
+    function openSnippetModal() {
+      document.getElementById('snippet-modal').classList.remove('hidden');
+    }
+
+    function closeSnippetModal() {
+      document.getElementById('snippet-modal').classList.add('hidden');
+    }
+
+    function copyClientSnippet() {
+      const codeEl = document.getElementById('client-sync-code');
+      const textarea = document.createElement('textarea');
+      textarea.value = codeEl.textContent;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Copied App Sync & Toolbox Reader code to clipboard!');
+    }
+
+    function showAdminGate(errorMsg = '') {
+      const gate = document.getElementById('admin-auth-gate');
+      const errBox = document.getElementById('gate-error-box');
+      const errText = document.getElementById('gate-error-text');
+      const pill = document.getElementById('admin-session-pill');
+      if (gate) gate.classList.remove('hidden');
+      if (pill) {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+      }
+      if (errorMsg && errBox && errText) {
+        errText.textContent = errorMsg;
+        errBox.classList.remove('hidden');
+      } else if (errBox) {
+        errBox.classList.add('hidden');
+      }
+      document.getElementById('connection-badge-text').textContent = 'AUTH REQUIRED';
+    }
+
+    function hideAdminGate(adminEmail) {
+      const gate = document.getElementById('admin-auth-gate');
+      const errBox = document.getElementById('gate-error-box');
+      const pill = document.getElementById('admin-session-pill');
+      const emailEl = document.getElementById('admin-session-email');
+      if (gate) gate.classList.add('hidden');
+      if (errBox) errBox.classList.add('hidden');
+      if (pill) {
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+      }
+      if (emailEl) emailEl.textContent = adminEmail || 'Admin';
+    }
+
+    function setLiveHeaderUI() {
+      document.getElementById('btn-live-mode').className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow transition flex items-center gap-1.5';
+      document.getElementById('btn-demo-mode').className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
+      document.getElementById('live-btn-label').textContent = 'Firebase Live';
+      document.getElementById('connection-badge-text').textContent = 'FIRESTORE LIVE';
+      const simBtn = document.getElementById('btn-simulate');
+      if (simBtn) simBtn.style.display = 'none';
+    }
+
+    function attachUsersSnapshot(db) {
+      const { collection, onSnapshot } = window.FB_SDK;
+      if (liveUnsubscribe) liveUnsubscribe();
+      liveUnsubscribe = onSnapshot(collection(db, 'users'), (snapshot) => {
+        currentMode = 'live';
+        usersData = snapshot.docs.map(d => normalizeUser({ uid: d.id, ...d.data() }));
+        setLiveHeaderUI();
+        refreshAllUI();
+      }, (err) => {
+        showToast(`Firestore Stream Error: ${err.message}`, 'warn');
+      });
+    }
+
+    async function verifyAdminAndStartStream(user, authInstance, dbInstance) {
+      const seq = ++authVerifySeq;
+      if (!user) {
+        isVerifiedAdmin = false;
+        if (liveUnsubscribe) {
+          liveUnsubscribe();
+          liveUnsubscribe = null;
+        }
+        usersData = [];
+        closeUserModal();
+        refreshAllUI();
+        showAdminGate('');
+        return false;
+      }
+
+      try {
+        const { doc, getDoc, signOut } = window.FB_SDK;
+        const userSnap = await getDoc(doc(dbInstance, 'users', user.uid));
+        if (seq !== authVerifySeq) return false;
+        const role = userSnap.exists() ? userSnap.data().role : null;
+
+        if (role !== 'admin') {
+          await signOut(authInstance);
+          isVerifiedAdmin = false;
+          usersData = [];
+          refreshAllUI();
+          showAdminGate(`Access Denied: Account "${user.email || user.uid}" does not have role == "admin" in Firestore.`);
+          return false;
+        }
+
+        isVerifiedAdmin = true;
+        liveAuth = authInstance;
+        liveDb = dbInstance;
+        hideAdminGate(user.email || user.displayName || 'Admin');
+        setLiveHeaderUI();
+        attachUsersSnapshot(dbInstance);
+        return true;
+      } catch (err) {
+        console.warn('[Admin Auth] Role verification error:', err);
+        isVerifiedAdmin = false;
+        usersData = [];
+        refreshAllUI();
+        showAdminGate(`Verification error: ${err.message || 'Could not verify admin role in Firestore.'}`);
+        return false;
+      }
+    }
+
+    async function handleAdminGateLogin(event) {
+      if (event) event.preventDefault();
+      const email = document.getElementById('gate-email-input').value.trim();
+      const password = document.getElementById('gate-password-input').value;
+      const errBox = document.getElementById('gate-error-box');
+      const errText = document.getElementById('gate-error-text');
+      const submitBtn = document.getElementById('gate-submit-btn');
+      const submitLabel = document.getElementById('gate-submit-label');
+
+      if (errBox) errBox.classList.add('hidden');
+      if (!window.FB_SDK || !liveAuth || !liveDb) {
+        if (errText && errBox) {
+          errText.textContent = 'Firebase SDK is still initializing. Please try again in a moment.';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      try {
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Verifying Admin Role...';
+
+        const { signInWithEmailAndPassword } = window.FB_SDK;
+        const cred = await signInWithEmailAndPassword(liveAuth, email, password);
+        const ok = await verifyAdminAndStartStream(cred.user, liveAuth, liveDb);
+        if (ok) {
+          document.getElementById('gate-password-input').value = '';
+          showToast(`Welcome, Admin (${cred.user.email})!`);
+        }
+      } catch (err) {
+        if (errText && errBox) {
+          errText.textContent = err.message || 'Invalid admin email or password.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Sign In & Verify Admin Role';
+      }
+    }
+
+    async function adminSignOut() {
+      try {
+        if (liveUnsubscribe) {
+          liveUnsubscribe();
+          liveUnsubscribe = null;
+        }
+        if (liveAuth && window.FB_SDK) {
+          await window.FB_SDK.signOut(liveAuth);
+        }
+      } catch (e) {}
+      isVerifiedAdmin = false;
+      usersData = [];
+      closeUserModal();
+      refreshAllUI();
+      showAdminGate('');
+      showToast('Signed out from Admin Console.', 'info');
+    }
+
+    function switchToDemoMode() {
+      if (!isVerifiedAdmin) {
+        showToast('Sign in as an Admin first before switching modes.', 'warn');
+        return;
+      }
+      if (liveUnsubscribe) {
+        liveUnsubscribe();
+        liveUnsubscribe = null;
+      }
+      currentMode = 'demo';
+      usersData = demoUsers.map(normalizeUser);
+      document.getElementById('btn-demo-mode').className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-white shadow transition';
+      document.getElementById('btn-live-mode').className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5';
+      document.getElementById('live-btn-label').textContent = 'Connect Firebase';
+      document.getElementById('connection-badge-text').textContent = 'DEMO LIVE';
+      const simBtn = document.getElementById('btn-simulate');
+      if (simBtn) simBtn.style.display = '';
+      refreshAllUI();
+      showToast('Switched to Demo Data mode.', 'info');
+    }
+
+    async function connectLiveFirebase() {
+      const errEl = document.getElementById('firebase-error-msg');
+      errEl.classList.add('hidden');
+
+      try {
+        const rawConfig = document.getElementById('firebase-config-input').value.trim();
+        const email = document.getElementById('admin-login-email').value.trim();
+        const password = document.getElementById('admin-login-password').value;
+
+        if (!rawConfig) {
+          throw new Error('Please paste your Firebase config JSON.');
+        }
+
+        const config = JSON.parse(rawConfig);
+        const { initializeApp, getAuth, signInWithEmailAndPassword, getFirestore } = window.FB_SDK;
+
+        const isSameProject = config.projectId === FIREBASE_CONFIG.projectId && liveAuth && liveDb;
+        const targetApp = isSameProject ? liveAuth.app : initializeApp(config, 'YakthungAdmin_' + Date.now());
+        const auth = isSameProject ? liveAuth : getAuth(targetApp);
+        const db = isSameProject ? liveDb : getFirestore(targetApp);
+
+        if (email && password) {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const ok = await verifyAdminAndStartStream(cred.user, auth, db);
+          if (!ok) {
+            throw new Error('Access Denied: Account does not have role == "admin" in Firestore.');
+          }
+        } else if (auth.currentUser) {
+          const ok = await verifyAdminAndStartStream(auth.currentUser, auth, db);
+          if (!ok) {
+            throw new Error('Access Denied: Current session does not have role == "admin" in Firestore.');
+          }
+        } else {
+          throw new Error('Please enter your admin email & password.');
+        }
+
+        closeFirebaseModal();
+        showToast('Connected to live Cloud Firestore!');
+      } catch (err) {
+        errEl.textContent = err.message || 'Failed to connect to Firebase.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    let firebaseBootStarted = false;
+    function bootLiveFirebaseAdmin() {
+      if (firebaseBootStarted || !window.FB_SDK) return;
+      firebaseBootStarted = true;
+
+      const cfgInput = document.getElementById('firebase-config-input');
+      if (cfgInput && !cfgInput.value.trim()) {
+        cfgInput.value = JSON.stringify(FIREBASE_CONFIG, null, 2);
+      }
+
+      try {
+        const { initializeApp, getApps, getApp, getAuth, onAuthStateChanged, getFirestore } = window.FB_SDK;
+        const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG);
+        liveAuth = getAuth(app);
+        liveDb = getFirestore(app);
+
+        onAuthStateChanged(liveAuth, (user) => {
+          verifyAdminAndStartStream(user, liveAuth, liveDb);
+        });
+      } catch (err) {
+        console.error('[Admin Firebase Boot Error]:', err);
+        showAdminGate(`Firebase Initialization Error: ${err.message}`);
+      }
+    }
+
+    // Initialize Live Firebase Admin Console on Page Load
+    window.addEventListener('fb-sdk-ready', bootLiveFirebaseAdmin);
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshAllUI();
+      if (window.FB_SDK) bootLiveFirebaseAdmin();
+    });
+  </script>
 </body>
 </html>

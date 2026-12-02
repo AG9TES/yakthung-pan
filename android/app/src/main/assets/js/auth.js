@@ -25,6 +25,10 @@ var firebaseApp = null;
 var firebaseAuth = null;
 var firestoreDb = null;
 var isAuthListenerAttached = false;
+var activeUserSessionControls = null;
+var activeUserSessionUid = null;
+var pendingSignupUsername = null;
+var justSignedUpUid = null;
 
 function getCurrentUser() {
     return currentUser;
@@ -178,49 +182,14 @@ async function handleFirebaseAuthStateChanged(user) {
             switchUserProgress(profile);
         }
 
-        // Firestore users/{uid} sync: Update lastLoginAt or initialize user document
+        // Real-time Firestore users/{uid} sync + Admin Toolbox onSnapshot overrides + Heartbeat
         const dbInstance = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
         if (dbInstance && !user.isAnonymous) {
-            try {
-                const userDocRef = dbInstance.collection('users').doc(user.uid);
-                userDocRef.get().then(snap => {
-                    if (snap.exists) {
-                        userDocRef.update({
-                            lastLoginAt: window.firebase.firestore.FieldValue.serverTimestamp()
-                        }).catch(e => console.warn('[Firestore] lastLoginAt update notice:', e));
-
-                        const uData = snap.data();
-                        if (uData && typeof progress !== 'undefined') {
-                            const rLvl = Number(uData.currentLevel) || 1;
-                            const rXp = Number(uData.xp) || 0;
-                            if (rLvl > (progress.unlockedLevel || 1) || rXp > (progress.xp || 0)) {
-                                progress.unlockedLevel = Math.max(progress.unlockedLevel || 1, rLvl);
-                                progress.xp = Math.max(progress.xp || 0, rXp);
-                                for (let i = 1; i < progress.unlockedLevel; i++) {
-                                    if (!progress.levelStars[i]) progress.levelStars[i] = 3;
-                                }
-                                if (typeof saveProgress === 'function') saveProgress();
-                                if (typeof updateHudDisplay === 'function') updateHudDisplay();
-                                if (typeof renderWindingMap === 'function') renderWindingMap();
-                            }
-                        }
-                    } else {
-                        userDocRef.set({
-                            uid: user.uid,
-                            email: user.email || '',
-                            displayName: user.displayName || profile.name || 'Learner',
-                            role: 'user',
-                            createdAt: window.firebase.firestore.FieldValue.serverTimestamp(),
-                            lastLoginAt: window.firebase.firestore.FieldValue.serverTimestamp(),
-                            currentLevel: (typeof progress !== 'undefined' && progress.unlockedLevel) ? progress.unlockedLevel : 1,
-                            xp: (typeof progress !== 'undefined' && progress.xp) ? progress.xp : 0,
-                            score: (typeof progress !== 'undefined' && progress.xp) ? progress.xp : 0
-                        }).catch(e => console.warn('[Firestore] Initial user doc notice:', e));
-                    }
-                }).catch(e => console.warn('[Firestore] User doc lookup notice:', e));
-            } catch (err) {
-                console.warn('[Firestore] User document sync warning:', err);
-            }
+            syncUserSession(user, applyAdminOverridesToLocalApp).catch(err => {
+                console.warn('[Firestore] syncUserSession notice:', err);
+            });
+        } else {
+            restoreCloudProgress(user.email || user.uid);
         }
 
         // Dismiss auth modal and welcome screen immediately on successful login
@@ -233,9 +202,6 @@ async function handleFirebaseAuthStateChanged(user) {
         updateAuthHUD();
         updateAuthUI();
 
-        // Restore cloud progress asynchronously in background
-        restoreCloudProgress(user.email || user.uid);
-
         // Record telemetry for Admin Dashboard
         if (typeof recordAdminActivity === 'function') {
             recordAdminActivity('login', {
@@ -246,6 +212,9 @@ async function handleFirebaseAuthStateChanged(user) {
             });
         }
     } else {
+        if (activeUserSessionControls && typeof activeUserSessionControls.stopAll === 'function') {
+            activeUserSessionControls.stopAll();
+        }
         if (currentUser && !currentUser.isLocalAccount) {
             currentUser = null;
             if (typeof window !== 'undefined') window.currentUser = null;
@@ -257,6 +226,244 @@ async function handleFirebaseAuthStateChanged(user) {
             updateAuthUI();
         }
     }
+}
+
+// =====================================================================
+// App Sync & Admin Toolbox Reader (Real-time users/{uid} integration)
+// =====================================================================
+
+async function syncUserSession(user, onOverridesUpdated = null) {
+    const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
+    if (!db || !user || !user.uid || user.isAnonymous) return null;
+
+    if (activeUserSessionUid === user.uid && activeUserSessionControls) {
+        return activeUserSessionControls;
+    }
+
+    if (activeUserSessionControls && typeof activeUserSessionControls.stopAll === 'function') {
+        activeUserSessionControls.stopAll();
+    }
+
+    const FieldValue = window.firebase.firestore.FieldValue;
+    const userRef = db.collection('users').doc(user.uid);
+    activeUserSessionUid = user.uid;
+
+    try {
+        const snap = await userRef.get();
+        if (!snap.exists) {
+            const initialDisplayName = user.displayName || pendingSignupUsername || (user.email ? user.email.split('@')[0] : 'Learner');
+            await userRef.set({
+                uid: user.uid,
+                email: user.email || '',
+                displayName: initialDisplayName,
+                role: 'user',
+                accountStatus: 'active',
+                createdAt: FieldValue.serverTimestamp(),
+                lastLoginAt: FieldValue.serverTimestamp(),
+                lastActiveAt: FieldValue.serverTimestamp(),
+                loginCount: 1,
+                xp: 0,
+                widgetsEarned: 0,
+                currentLevel: 1,
+                levelProgress: 0,
+                unlockedLevels: [1],
+                levelCompletionMap: { level_1: 0 },
+                specialUnlocks: {},
+                activePasses: [],
+                shortTermUnlockExpiresAt: null
+            });
+            pendingSignupUsername = null;
+        } else if (justSignedUpUid === user.uid) {
+            justSignedUpUid = null;
+            await userRef.update({
+                lastActiveAt: FieldValue.serverTimestamp()
+            }).catch(() => {});
+        } else {
+            await userRef.update({
+                lastLoginAt: FieldValue.serverTimestamp(),
+                lastActiveAt: FieldValue.serverTimestamp(),
+                loginCount: FieldValue.increment(1)
+            }).catch(e => console.warn('[Firestore] Session update notice:', e));
+        }
+    } catch (err) {
+        console.warn('[Firestore] syncUserSession initial sync warning:', err);
+    }
+
+    let isFirstSnapshot = true;
+    let prevSnapState = null;
+
+    // Real-time listener so Admin Toolbox unlocks apply immediately in the user's app
+    const unsubscribe = userRef.onSnapshot((docSnap) => {
+        if (!docSnap.exists) return;
+        const data = docSnap.data() || {};
+
+        const now = Date.now();
+        const hasActiveShortTermPass =
+            data.shortTermUnlockExpiresAt === 'permanent' ||
+            (typeof data.shortTermUnlockExpiresAt === 'number' && data.shortTermUnlockExpiresAt > now);
+
+        const totalLevels = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length)
+            ? ADVENTURE_LEVELS.length
+            : 21;
+        const allLevels = Array.from({ length: totalLevels }, (_, idx) => idx + 1);
+        const effectiveUnlockedLevels = hasActiveShortTermPass
+            ? allLevels
+            : (Array.isArray(data.unlockedLevels) && data.unlockedLevels.length
+                ? data.unlockedLevels.map(Number)
+                : [Number(data.currentLevel) || 1]);
+
+        const enriched = {
+            ...data,
+            hasActiveShortTermPass,
+            effectiveUnlockedLevels,
+            levelCompletionMap: data.levelCompletionMap || {},
+            specialUnlocks: data.specialUnlocks || {},
+            activePasses: Array.isArray(data.activePasses) ? data.activePasses : []
+        };
+
+        if (typeof onOverridesUpdated === 'function') {
+            onOverridesUpdated(enriched, { isFirstSnapshot, prevSnapState });
+        }
+
+        prevSnapState = enriched;
+        isFirstSnapshot = false;
+    }, (err) => {
+        console.warn('[Firestore] Real-time user listener notice:', err);
+    });
+
+    // Heartbeat every 2 minutes so Admin Dashboard shows "Online Now"
+    const heartbeat = setInterval(() => {
+        userRef.update({ lastActiveAt: FieldValue.serverTimestamp() }).catch(() => {});
+    }, 120000);
+
+    const controls = {
+        stopAll: () => {
+            try { unsubscribe(); } catch (e) {}
+            try { clearInterval(heartbeat); } catch (e) {}
+            if (activeUserSessionControls === controls) {
+                activeUserSessionControls = null;
+                activeUserSessionUid = null;
+            }
+        }
+    };
+
+    activeUserSessionControls = controls;
+    return controls;
+}
+
+async function recordUserProgress(uid, {
+    xpToAdd = 0,
+    widgetsToAdd = 0,
+    newLevel = null,
+    progressPct = null,
+    levelKey = null,
+    levelPct = null,
+    unlockedLevels = null
+} = {}) {
+    const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
+    if (!db || !uid) return;
+
+    const FieldValue = window.firebase.firestore.FieldValue;
+    const userRef = db.collection('users').doc(uid);
+    const payload = { lastActiveAt: FieldValue.serverTimestamp() };
+
+    if (xpToAdd > 0) {
+        payload.xp = FieldValue.increment(xpToAdd);
+        payload.score = FieldValue.increment(xpToAdd);
+    }
+    if (widgetsToAdd > 0) {
+        payload.widgetsEarned = FieldValue.increment(widgetsToAdd);
+    }
+    if (newLevel !== null) payload.currentLevel = Number(newLevel) || 1;
+    if (progressPct !== null) payload.levelProgress = Number(progressPct) || 0;
+    if (levelKey && levelPct !== null) payload[`levelCompletionMap.${levelKey}`] = Number(levelPct) || 0;
+    if (Array.isArray(unlockedLevels) && unlockedLevels.length > 0) {
+        payload.unlockedLevels = FieldValue.arrayUnion(...unlockedLevels.map(Number));
+    }
+
+    try {
+        await userRef.update(payload);
+    } catch (err) {
+        console.warn('[Firestore] recordUserProgress notice:', err);
+    }
+}
+
+function applyAdminOverridesToLocalApp(overrides, meta = {}) {
+    if (!overrides || typeof progress === 'undefined') return;
+
+    const prev = meta.prevSnapState;
+    if (!meta.isFirstSnapshot && prev && typeof showToast === 'function') {
+        if (!prev.hasActiveShortTermPass && overrides.hasActiveShortTermPass) {
+            showToast('VIP All-Access Pass activated! All 21 levels unlocked!', '👑');
+        } else if ((Number(overrides.widgetsEarned) || 0) > (Number(prev.widgetsEarned) || 0)) {
+            const diffW = (Number(overrides.widgetsEarned) || 0) - (Number(prev.widgetsEarned) || 0);
+            showToast(`Received +${diffW} Widget reward from Admin!`, '🎁');
+        } else if ((Number(overrides.xp) || 0) > (Number(prev.xp) || 0) + 200 || (overrides.effectiveUnlockedLevels || []).length > (prev.effectiveUnlockedLevels || []).length) {
+            showToast('Admin updated your unlocked levels & rewards!', '✨');
+        }
+        if (prev.accountStatus !== 'suspended' && overrides.accountStatus === 'suspended') {
+            showToast('Notice: Your account status is currently suspended.', '⚠️');
+        }
+    }
+
+    const nextLevel = Number(overrides.currentLevel) || 1;
+    progress.xp = Number(overrides.xp) || 0;
+    progress.widgetsEarned = Number(overrides.widgetsEarned) || 0;
+    progress.unlockedLevel = nextLevel;
+    progress.levelProgress = Number(overrides.levelProgress) || 0;
+    progress.unlockedLevels = Array.isArray(overrides.effectiveUnlockedLevels) ? overrides.effectiveUnlockedLevels : [1];
+    progress.levelCompletionMap = overrides.levelCompletionMap || {};
+    progress.specialUnlocks = overrides.specialUnlocks || {};
+    progress.activePasses = Array.isArray(overrides.activePasses) ? overrides.activePasses : [];
+    progress.shortTermUnlockExpiresAt = overrides.shortTermUnlockExpiresAt || null;
+    progress.hasActiveShortTermPass = Boolean(overrides.hasActiveShortTermPass);
+    progress.accountStatus = overrides.accountStatus || 'active';
+
+    // Reconcile levelStars cleanly with Firestore levelCompletionMap so both 100% unlocks AND Admin Resets apply immediately
+    const totalLevels = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length)
+        ? ADVENTURE_LEVELS.length
+        : 21;
+    const compMap = progress.levelCompletionMap || {};
+    const nextStars = {};
+    for (let i = 1; i <= totalLevels; i++) {
+        const key = 'level_' + i;
+        if (Object.prototype.hasOwnProperty.call(compMap, key)) {
+            const pct = Number(compMap[key]) || 0;
+            if (pct >= 100) {
+                nextStars[i] = 3;
+                nextStars[String(i)] = 3;
+            } else if (pct >= 70) {
+                nextStars[i] = 2;
+                nextStars[String(i)] = 2;
+            } else if (pct >= 50) {
+                nextStars[i] = 1;
+                nextStars[String(i)] = 1;
+            }
+        } else if (i < nextLevel) {
+            const existingStar = (progress.levelStars && (progress.levelStars[i] || progress.levelStars[String(i)])) || 3;
+            nextStars[i] = existingStar;
+            nextStars[String(i)] = existingStar;
+        }
+    }
+    progress.levelStars = nextStars;
+
+    // Persist locally without bouncing writes back to Firestore
+    if (typeof saveLocalProgressOnly === 'function') {
+        saveLocalProgressOnly();
+    } else if (typeof updateHudDisplay === 'function') {
+        updateHudDisplay();
+    }
+
+    updateAuthHUD();
+    updateAuthUI();
+    if (typeof updateWelcomeScreenUI === 'function') updateWelcomeScreenUI();
+    if (typeof renderWindingMap === 'function') renderWindingMap();
+}
+
+if (typeof window !== 'undefined') {
+    window.syncUserSession = syncUserSession;
+    window.recordUserProgress = recordUserProgress;
+    window.applyAdminOverridesToLocalApp = applyAdminOverridesToLocalApp;
 }
 
 var GOOGLE_WEB_CLIENT_ID = "847227028746-jesk67phleei8vgdaveiekluddu66al2.apps.googleusercontent.com";
@@ -619,48 +826,7 @@ async function signInWithEmailPassword(email = null, password = null) {
         try {
             const res = await firebaseAuth.signInWithEmailAndPassword(emailInput, passInput);
             if (res && res.user) {
-                // Update lastLoginAt in Cloud Firestore users collection
-                const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
-                if (db) {
-                    try {
-                        const userRef = db.collection('users').doc(res.user.uid);
-                        const snap = await userRef.get();
-                        if (snap.exists) {
-                            await userRef.update({
-                                lastLoginAt: window.firebase.firestore.FieldValue.serverTimestamp()
-                            });
-                            const uData = snap.data();
-                            if (uData && typeof progress !== 'undefined') {
-                                const remoteLvl = Number(uData.currentLevel) || 1;
-                                const remoteXp = Number(uData.xp) || 0;
-                                if (remoteLvl > (progress.unlockedLevel || 1) || remoteXp > (progress.xp || 0)) {
-                                    progress.unlockedLevel = Math.max(progress.unlockedLevel || 1, remoteLvl);
-                                    progress.xp = Math.max(progress.xp || 0, remoteXp);
-                                    for (let i = 1; i < progress.unlockedLevel; i++) {
-                                        if (!progress.levelStars[i]) progress.levelStars[i] = 3;
-                                    }
-                                    if (typeof saveProgress === 'function') saveProgress();
-                                    if (typeof updateHudDisplay === 'function') updateHudDisplay();
-                                    if (typeof renderWindingMap === 'function') renderWindingMap();
-                                }
-                            }
-                        } else {
-                            await userRef.set({
-                                uid: res.user.uid,
-                                email: emailInput,
-                                displayName: res.user.displayName || emailInput.split('@')[0],
-                                role: 'user',
-                                createdAt: window.firebase.firestore.FieldValue.serverTimestamp(),
-                                lastLoginAt: window.firebase.firestore.FieldValue.serverTimestamp(),
-                                currentLevel: 1,
-                                xp: 0,
-                                score: 0
-                            });
-                        }
-                    } catch (fsErr) {
-                        console.warn('[Firestore] Error syncing lastLoginAt on login:', fsErr);
-                    }
-                }
+                syncUserSession(res.user, applyAdminOverridesToLocalApp).catch(() => {});
 
                 if (typeof showToast === 'function') {
                     showToast(`Welcome back, ${res.user.displayName || emailInput}!`, '✅');
@@ -761,32 +927,46 @@ async function signUpWithEmailPassword(username = null, email = null, password =
     // 1. Create in Firebase Auth
     if (isFirebaseAvailable() && firebaseAuth) {
         try {
+            pendingSignupUsername = chosenUsername;
             const res = await firebaseAuth.createUserWithEmailAndPassword(emailInput, passInput);
             if (res && res.user) {
+                justSignedUpUid = res.user.uid;
                 if (res.user.updateProfile) {
                     await res.user.updateProfile({ displayName: chosenUsername });
                 }
 
-                // Cloud Firestore Database: Create users/{uid} document with required schema
+                // Cloud Firestore Database: Create users/{uid} document with full telemetry schema
                 const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
                 if (db) {
                     try {
+                        const FieldValue = window.firebase.firestore.FieldValue;
                         await db.collection('users').doc(res.user.uid).set({
                             uid: res.user.uid,
                             email: emailInput,
                             displayName: chosenUsername,
                             role: 'user',
-                            createdAt: window.firebase.firestore.FieldValue.serverTimestamp(),
-                            lastLoginAt: window.firebase.firestore.FieldValue.serverTimestamp(),
-                            currentLevel: 1,
+                            accountStatus: 'active',
+                            createdAt: FieldValue.serverTimestamp(),
+                            lastLoginAt: FieldValue.serverTimestamp(),
+                            lastActiveAt: FieldValue.serverTimestamp(),
+                            loginCount: 1,
                             xp: 0,
-                            score: 0
+                            widgetsEarned: 0,
+                            currentLevel: 1,
+                            levelProgress: 0,
+                            unlockedLevels: [1],
+                            levelCompletionMap: { level_1: 0 },
+                            specialUnlocks: {},
+                            activePasses: [],
+                            shortTermUnlockExpiresAt: null
                         });
                         console.log('[Firestore] User document created in users/' + res.user.uid);
                     } catch (fsErr) {
                         console.warn('[Firestore] Error creating user doc in users collection:', fsErr);
                     }
                 }
+
+                syncUserSession(res.user, applyAdminOverridesToLocalApp).catch(() => {});
 
                 saveLocalAccountRecord(chosenUsername, emailInput, passInput, res.user.uid);
                 if (typeof recordAdminActivity === 'function') {
@@ -1216,18 +1396,12 @@ async function syncCloudProgress(notify = true) {
                 console.warn('[Cloud Progress] Firestore set note:', err);
             });
 
-            // Update users/{uid} document schema
-            if (currentUser && currentUser.id && (!currentUser.isLocalAccount || (window.firebase && window.firebase.auth && window.firebase.auth().currentUser))) {
-                const targetUid = (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) ? window.firebase.auth().currentUser.uid : currentUser.id;
-                firestoreDb.collection('users').doc(targetUid).set({
-                    uid: targetUid,
-                    email: currentUser.email || '',
-                    displayName: currentUser.name || currentUser.username || 'Learner',
-                    currentLevel: currentUnlocked,
-                    xp: Number(progress.xp) || 0,
-                    score: Number(progress.xp) || 0,
-                    lastLoginAt: window.firebase && window.firebase.firestore ? window.firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
-                }, { merge: true }).catch(err => console.warn('[Cloud Progress] users collection sync note:', err));
+            // Refresh lastActiveAt heartbeat in users/{uid} without overwriting Admin Toolbox fields
+            if (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) {
+                const targetUid = window.firebase.auth().currentUser.uid;
+                firestoreDb.collection('users').doc(targetUid).update({
+                    lastActiveAt: window.firebase.firestore.FieldValue.serverTimestamp()
+                }).catch(err => console.warn('[Cloud Progress] users heartbeat note:', err));
             }
         } catch (e) {}
     }
@@ -1293,6 +1467,9 @@ async function saveProgressToCloudHub(cloudKey, payload) {
 }
 
 async function signOutUser() {
+    if (activeUserSessionControls && typeof activeUserSessionControls.stopAll === 'function') {
+        activeUserSessionControls.stopAll();
+    }
     if (firebaseAuth && typeof firebaseAuth.signOut === 'function') {
         try { await firebaseAuth.signOut(); } catch (e) {}
     }
@@ -1481,6 +1658,26 @@ function updateAuthUI() {
             starsEl.textContent = totalStars + ' ★';
         }
         if (xpEl && typeof progress !== 'undefined') xpEl.textContent = (progress.xp || 0) + ' ⚡';
+        const widEl = document.getElementById('authProfileWidgets');
+        if (widEl && typeof progress !== 'undefined') widEl.textContent = (Number(progress.widgetsEarned) || 0) + ' 🎁';
+        const passBannerEl = document.getElementById('authProfilePassBanner');
+        if (passBannerEl && typeof progress !== 'undefined') {
+            const hasVip = typeof isShortTermVipActive === 'function' && isShortTermVipActive();
+            const has2x = typeof hasActiveDoubleXpBooster === 'function' && hasActiveDoubleXpBooster();
+            const badges = [];
+            if (hasVip) badges.push('👑 VIP All-Access Active');
+            if (has2x) badges.push('⚡ 2x XP Booster');
+            if (progress.specialUnlocks && progress.specialUnlocks.offline_audio_pack && progress.specialUnlocks.offline_audio_pack.active) badges.push('🎧 Offline Pack');
+            if (Array.isArray(progress.activePasses)) {
+                progress.activePasses.forEach(t => badges.push('🏅 ' + t));
+            }
+            if (badges.length > 0) {
+                passBannerEl.textContent = badges.join(' • ');
+                passBannerEl.classList.remove('hidden');
+            } else {
+                passBannerEl.classList.add('hidden');
+            }
+        }
         if (syncTimeEl) {
             syncTimeEl.textContent = currentUser.lastSynced 
                 ? new Date(currentUser.lastSynced).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -1695,17 +1892,6 @@ function recordAdminActivity(action, details = {}) {
                     ...entry,
                     serverTimestamp: window.firebase && window.firebase.firestore ? window.firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
                 }).catch(() => {});
-
-                db.collection('users').doc(entry.userId).set({
-                    id: entry.userId,
-                    name: entry.userName,
-                    email: entry.email,
-                    provider: entry.provider,
-                    lastLogin: window.firebase && window.firebase.firestore ? window.firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString(),
-                    lastLevel: entry.level,
-                    lastXp: entry.xp,
-                    lastDevice: entry.device
-                }, { merge: true }).catch(() => {});
             } catch (e) {}
         }
 

@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
+
     // Helper function to check if the requesting user has the 'admin' role
     function isAdmin() {
       return request.auth != null &&
@@ -18,21 +18,44 @@ service cloud.firestore {
     // USERS COLLECTION (Document ID == Firebase Auth UID)
     // =========================================================================
     match /users/{userId} {
-      // 1. Regular users can read their own document; Admins can read any user document
+      // 1. Admins can read any document and list/query the full collection;
+      //    regular users can read only their own document.
       allow get: if isOwner(userId) || isAdmin();
-
-      // 2. ONLY Admins can list/query the entire users collection (for dashboard)
       allow list: if isAdmin();
 
-      // 3. On initial sign-up: Authenticated user can create their own doc with role == 'user'
-      allow create: if isOwner(userId) &&
+      // 2. On initial sign-up: Authenticated user can create their own doc
+      //    with role == 'user' and accountStatus == 'active' (if provided).
+      allow create: if isAdmin() || (
+        isOwner(userId) &&
+        request.resource.data.uid == userId &&
         request.resource.data.role == 'user' &&
-        request.resource.data.uid == userId;
+        (!('accountStatus' in request.resource.data) || request.resource.data.accountStatus == 'active')
+      );
 
-      // 4. On update: User can update progress, XP, score, and timestamps, but CANNOT change role
-      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role) || isAdmin();
+      // 3. On update:
+      //    - Admins have full write access to all user documents and fields.
+      //    - Regular users can update their own progress/session fields
+      //      (xp, widgetsEarned, currentLevel, levelProgress, levelCompletionMap,
+      //       unlockedLevels, lastActiveAt, lastLoginAt, loginCount, score, etc.),
+      //      but CANNOT modify role, accountStatus, or Admin Toolbox privilege fields.
+      allow update: if isAdmin() || (
+        isOwner(userId) &&
+        request.resource.data.role == resource.data.role &&
+        (!('accountStatus' in resource.data)
+          ? !('accountStatus' in request.resource.data)
+          : request.resource.data.accountStatus == resource.data.accountStatus) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role',
+          'accountStatus',
+          'uid',
+          'createdAt',
+          'specialUnlocks',
+          'activePasses',
+          'shortTermUnlockExpiresAt'
+        ])
+      );
 
-      // 5. Only Admins can delete user documents
+      // 4. Only Admins can delete user documents
       allow delete: if isAdmin();
     }
 

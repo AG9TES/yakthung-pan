@@ -18,12 +18,34 @@ try {
 function getDefaultProgress() {
     return {
         unlockedLevel: 1,
+        unlockedLevels: [1],
         levelStars: {},         // { 1: 3, 2: 2, ... }
+        levelCompletionMap: { level_1: 0 },
         masteredChars: [],      // up to 45 traceable items
         xp: 0,
+        widgetsEarned: 0,
+        levelProgress: 0,
         streak: 1,
-        lastActiveDate: new Date().toDateString()
+        lastActiveDate: new Date().toDateString(),
+        specialUnlocks: {},
+        activePasses: [],
+        shortTermUnlockExpiresAt: null,
+        hasActiveShortTermPass: false,
+        accountStatus: 'active'
     };
+}
+
+function isShortTermVipActive() {
+    if (typeof progress === 'undefined' || !progress) return false;
+    const exp = progress.shortTermUnlockExpiresAt;
+    return exp === 'permanent' || (typeof exp === 'number' && exp > Date.now());
+}
+
+function hasActiveDoubleXpBooster() {
+    if (typeof progress === 'undefined' || !progress || !progress.specialUnlocks) return false;
+    const booster = progress.specialUnlocks.double_xp_booster;
+    if (!booster || !booster.active) return false;
+    return booster.expiresAt === 'permanent' || (typeof booster.expiresAt === 'number' && booster.expiresAt > Date.now());
 }
 
 function getProgressStorageKey() {
@@ -119,7 +141,7 @@ function loadProgress() {
     updateHudDisplay();
 }
 
-function saveProgress() {
+function saveLocalProgressOnly() {
     try {
         const key = getProgressStorageKey();
         progress.lastActiveDate = new Date().toDateString();
@@ -128,6 +150,10 @@ function saveProgress() {
         console.warn('Could not save localStorage:', e);
     }
     updateHudDisplay();
+}
+
+function saveProgress() {
+    saveLocalProgressOnly();
 
     // Automatically sync cloud & notify Admin Dashboard of real-time progress
     if (typeof syncCloudProgress === 'function') {
@@ -155,7 +181,10 @@ if (typeof window !== 'undefined') {
     window.getProgressStorageKey = getProgressStorageKey;
     window.loadProgress = loadProgress;
     window.saveProgress = saveProgress;
+    window.saveLocalProgressOnly = saveLocalProgressOnly;
     window.switchUserProgress = switchUserProgress;
+    window.isShortTermVipActive = isShortTermVipActive;
+    window.hasActiveDoubleXpBooster = hasActiveDoubleXpBooster;
 }
 
 function updateHudDisplay() {
@@ -163,9 +192,11 @@ function updateHudDisplay() {
     const xpEl = document.getElementById('hudXp');
     const masteredEl = document.getElementById('hudMastered');
     const summaryEl = document.getElementById('modalStatsSummary');
+    const widgetsEl = document.getElementById('authProfileWidgets');
 
     if (streakEl) streakEl.textContent = progress.streak;
     if (xpEl) xpEl.textContent = progress.xp;
+    if (widgetsEl) widgetsEl.textContent = `${Number(progress.widgetsEarned) || 0} 🎁`;
     const totalChars = (typeof ALL_TRACEABLE_ITEMS !== 'undefined' && ALL_TRACEABLE_ITEMS.length) ? ALL_TRACEABLE_ITEMS.length : 45;
     if (masteredEl) masteredEl.textContent = `${progress.masteredChars.length}/${totalChars}`;
     if (summaryEl) {
