@@ -432,6 +432,7 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
     progress.shortTermUnlockExpiresAt = overrides.shortTermUnlockExpiresAt || null;
     progress.hasActiveShortTermPass = Boolean(overrides.hasActiveShortTermPass);
     progress.accountStatus = overrides.accountStatus || 'active';
+    progress.role = overrides.role || 'user';
 
     // Reconcile levelStars cleanly with Firestore levelCompletionMap so both 100% unlocks AND Admin Resets apply immediately
     const totalLevels = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length)
@@ -470,6 +471,7 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
 
     updateAuthHUD();
     updateAuthUI();
+    if (typeof updateDevModeUI === 'function') updateDevModeUI();
     if (typeof updateWelcomeScreenUI === 'function') updateWelcomeScreenUI();
     if (typeof renderWindingMap === 'function') renderWindingMap();
 }
@@ -1566,6 +1568,9 @@ async function saveChosenUsername() {
 }
 
 function openAuthModalWithTab(tabId) {
+    if (typeof dismissWelcomeScreen === 'function') {
+        dismissWelcomeScreen(true);
+    }
     openAuthModal();
     if (typeof switchAuthTab === 'function') {
         switchAuthTab(tabId);
@@ -1629,20 +1634,23 @@ function updateAuthHUD() {
 }
 
 function openAuthModal(isMandatory = false) {
-    const modal = document.getElementById('authModal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-
-    const closeBtn = document.getElementById('authModalCloseBtn');
-    if (closeBtn) closeBtn.classList.remove('hidden');
-
+    if (typeof dismissWelcomeScreen === 'function') {
+        const welcome = document.getElementById('welcomeScreen');
+        if (welcome && !welcome.classList.contains('hidden')) {
+            dismissWelcomeScreen(true);
+        }
+    }
+    if (typeof goToMainPage === 'function') {
+        goToMainPage('profile');
+    }
     updateAuthUI();
+    if (typeof updateDevModeUI === 'function') updateDevModeUI();
 }
 
 function closeAuthModal(silent = false) {
-    const modal = document.getElementById('authModal');
-    if (modal) modal.classList.add('hidden');
-    if (!silent && typeof setNavTabActive === 'function') setNavTabActive('trail');
+    if (!silent && typeof goToMainPage === 'function') {
+        goToMainPage('trail');
+    }
 }
 
 function updateAuthUI() {

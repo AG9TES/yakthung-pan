@@ -55,7 +55,7 @@ function renderWindingMap(targetLvlOverride) {
     const totalHeight = topPad + (reversedLevels.length - 1) * stepHeight + bottomPad;
 
     container.style.height = `${totalHeight}px`;
-    container.className = 'relative w-full bg-gradient-to-b from-[#e0f2fe] via-[#f1f5f9] to-[#ecfdf5] overflow-hidden';
+    container.className = 'relative w-full bg-gradient-to-b from-[#081322] via-[#0a2324] to-[#052e22] overflow-hidden';
 
     // Explicit X-coordinates for serpentine mountain trail (Levels 1-21)
     const levelXMap = {
@@ -109,32 +109,32 @@ function renderWindingMap(targetLvlOverride) {
         }
     });
 
-    // 1. Lush emerald outer grassy border
+    // 1. Glowing emerald outer path aura
     const trailBorder = document.createElementNS(svgNS, 'path');
     trailBorder.setAttribute('d', d);
     trailBorder.setAttribute('fill', 'none');
-    trailBorder.setAttribute('stroke', '#059669');
+    trailBorder.setAttribute('stroke', 'rgba(16, 185, 129, 0.35)');
     trailBorder.setAttribute('stroke-width', '22');
     trailBorder.setAttribute('stroke-linecap', 'round');
     trailBorder.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(trailBorder);
 
-    // 2. Warm cream mountain path surface
+    // 2. Deep pine slate mountain track
     const trailBody = document.createElementNS(svgNS, 'path');
     trailBody.setAttribute('d', d);
     trailBody.setAttribute('fill', 'none');
-    trailBody.setAttribute('stroke', '#fef3c7');
+    trailBody.setAttribute('stroke', '#0f292b');
     trailBody.setAttribute('stroke-width', '16');
     trailBody.setAttribute('stroke-linecap', 'round');
     trailBody.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(trailBody);
 
-    // 3. Delicate emerald dashed guideline
+    // 3. Bright emerald dashed guideline
     const trailDash = document.createElementNS(svgNS, 'path');
     trailDash.setAttribute('d', d);
     trailDash.setAttribute('fill', 'none');
-    trailDash.setAttribute('stroke', '#10b981');
-    trailDash.setAttribute('stroke-opacity', '0.45');
+    trailDash.setAttribute('stroke', '#34d399');
+    trailDash.setAttribute('stroke-opacity', '0.6');
     trailDash.setAttribute('stroke-width', '1.6');
     trailDash.setAttribute('stroke-dasharray', '3 4');
     trailDash.setAttribute('stroke-linecap', 'round');
@@ -187,10 +187,10 @@ function renderWindingMap(targetLvlOverride) {
             banner.className = 'absolute left-1/2 -translate-x-1/2 z-20 w-[88%] max-w-[380px] pointer-events-none';
             banner.style.top = `${Math.max(12, nodeCoord.yPx - 78)}px`;
             banner.innerHTML = `
-                <div class="bg-white/95 backdrop-blur-xs border border-parchment-300 rounded-2xl px-3.5 py-1.5 shadow-sm flex items-center justify-between gap-2">
+                <div class="bg-slate-900/90 backdrop-blur-md border border-emerald-500/30 rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between gap-2">
                     <div>
-                        <div class="text-[11px] font-extrabold text-slatebrand-900 leading-tight">${chap.title}</div>
-                        <div class="text-[10px] font-semibold text-slate-500">${chap.subtitle}</div>
+                        <div class="text-[11px] font-extrabold text-white leading-tight">${chap.title}</div>
+                        <div class="text-[10px] font-semibold text-emerald-300/80">${chap.subtitle}</div>
                     </div>
                     <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${chap.badgeColor}">
                         Unit ${chap.id}
@@ -237,17 +237,17 @@ function renderWindingMap(targetLvlOverride) {
         const btn = document.createElement('button');
         let btnColors = '';
         if (isLocked) {
-            btnColors = 'bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 border-[3.5px] border-slate-100 text-slate-500 shadow-[0_6px_0_#94a3b8]';
+            btnColors = 'bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 border-[3px] border-slate-600/80 text-slate-400 shadow-[0_6px_0_#0f172a]';
         } else if (lvl.isBoss) {
             // Boss levels ALWAYS retain their majestic purple / indigo Boss styling!
-            btnColors = 'bg-gradient-to-b from-purple-500 via-indigo-600 to-purple-800 border-[3.5px] border-amber-300 text-white shadow-[0_6px_0_#312e81] hover:brightness-105';
+            btnColors = 'bg-gradient-to-b from-purple-500 via-indigo-600 to-purple-800 border-[3.5px] border-amber-300 text-white shadow-[0_6px_0_#312e81] hover:brightness-110';
         } else if (isDone) {
-            btnColors = 'bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-600 border-[3.5px] border-white text-white shadow-[0_6px_0_#065f46] hover:brightness-105';
+            btnColors = 'bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-600 border-[3.5px] border-emerald-200 text-slate-950 shadow-[0_6px_0_#064e3b] hover:brightness-110';
         } else if (isCurrent) {
-            btnColors = 'bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 border-[3.5px] border-white text-slatebrand-900 shadow-[0_6px_0_#b45309] hover:brightness-105';
+            btnColors = 'bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 border-[3.5px] border-amber-100 text-slate-950 shadow-[0_6px_0_#92400e] hover:brightness-110';
         } else {
             // Granular unlock, Short-Term VIP Pass, or Dev Mode open node
-            btnColors = 'bg-gradient-to-b from-emerald-500 to-teal-700 border-[3.5px] border-white text-white shadow-[0_6px_0_#064e3b] hover:brightness-105';
+            btnColors = 'bg-gradient-to-b from-emerald-500 to-teal-700 border-[3.5px] border-emerald-300 text-white shadow-[0_6px_0_#064e3b] hover:brightness-110';
         }
 
         const sizeClass = lvl.isBoss ? 'w-[74px] h-[74px]' : 'w-[68px] h-[68px]';
@@ -262,18 +262,20 @@ function renderWindingMap(targetLvlOverride) {
                 btn.classList.remove('shake-locked');
                 void btn.offsetWidth;
                 btn.classList.add('shake-locked');
+                if (typeof triggerHaptic === 'function') triggerHaptic('error');
                 playTone(150, 'error');
-                showToast(`Level ${lvl.levelNum} locked. Clear previous levels or tap "🔓 Dev Mode" to unlock all!`, '🔒');
+                showToast(`Level ${lvl.levelNum} locked. Complete previous levels to unlock!`, '🔒');
             };
         } else {
             // Open Level: Display character glyph
             const iconStyle = (lvl.type === 'trace' || lvl.type === 'saknam') ? 'font-limbu text-2xl' : 'text-2xl';
             btn.innerHTML = `
-                ${isDone ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-900 border-2 border-white text-[10px] font-black flex items-center justify-center shadow">✓</span>' : ''}
+                ${isDone ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-900 border-2 border-slate-950 text-[10px] font-black flex items-center justify-center shadow">✓</span>' : ''}
                 <span class="${iconStyle} leading-none font-bold drop-shadow-xs">${lvl.icon}</span>
                 <span class="text-[9px] font-black uppercase mt-0.5 tracking-tight">Lvl ${lvl.levelNum}</span>
             `;
             btn.onclick = () => {
+                if (typeof triggerHaptic === 'function') triggerHaptic('medium');
                 playTone(440, 'note');
                 startAdventureLevel(lvl);
             };
@@ -283,19 +285,19 @@ function renderWindingMap(targetLvlOverride) {
 
         // 3-Star Pill underneath node
         const starRow = document.createElement('div');
-        starRow.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-200/80 shadow-xs flex items-center gap-0.5 text-xs select-none';
+        starRow.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-white/15 shadow-md flex items-center gap-0.5 text-xs select-none';
         for (let s = 1; s <= 3; s++) {
             const st = document.createElement('span');
             st.textContent = '★';
-            st.className = s <= stars ? 'text-amber-400 drop-shadow-2xs' : 'text-slate-300';
+            st.className = s <= stars ? 'text-amber-400 drop-shadow-2xs' : 'text-slate-600';
             starRow.appendChild(st);
         }
         wrapper.appendChild(starRow);
 
         // Level Title Tag
         const lbl = document.createElement('span');
-        lbl.className = `mt-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-md whitespace-nowrap shadow-xs select-none ${
-            isLocked ? 'text-slate-400 bg-white/70' : 'text-slate-800 bg-white/95 border border-slate-100'
+        lbl.className = `mt-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg whitespace-nowrap shadow-md select-none ${
+            isLocked ? 'text-slate-400 bg-slate-900/75 border border-white/5' : 'text-emerald-100 bg-slate-900/90 border border-emerald-500/30'
         }`;
         lbl.textContent = lvl.title;
         wrapper.appendChild(lbl);

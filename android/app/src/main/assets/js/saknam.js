@@ -65,12 +65,12 @@ function renderChukSakPills(activeIdx) {
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = isActive
-            ? 'p-1.5 rounded-xl bg-emerald-600 text-white font-black text-center shadow-sm border border-emerald-500 ring-2 ring-emerald-400 active:scale-95 transition cursor-pointer'
-            : 'p-1.5 rounded-xl bg-white hover:bg-parchment-100 text-slate-800 font-bold text-center border border-parchment-300 shadow-2xs active:scale-95 transition cursor-pointer';
+            ? 'tactile-btn p-1.5 rounded-xl bg-emerald-500/25 text-white font-black text-center shadow-lg border border-emerald-400/60 ring-2 ring-emerald-400/50 active:scale-95 transition cursor-pointer'
+            : 'tactile-btn p-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold text-center border border-white/15 shadow-sm active:scale-95 transition cursor-pointer';
 
         const svgDef = (typeof CHUK_SVG_PATHS !== 'undefined' && CHUK_SVG_PATHS[pair.id]);
         const halfVisual = svgDef 
-            ? `<svg viewBox="0 0 ${svgDef.width} ${svgDef.height}" class="w-4 h-4 ${isActive ? 'fill-white' : 'fill-slate-800'} inline-block align-middle"><path d="${svgDef.d}" /></svg>`
+            ? `<svg viewBox="0 0 ${svgDef.width} ${svgDef.height}" class="w-4 h-4 ${isActive ? 'fill-amber-300' : 'fill-emerald-300'} inline-block align-middle"><path d="${svgDef.d}" /></svg>`
             : `<span class="font-limbu">${pair.half}</span>`;
 
         pill.innerHTML = `
@@ -79,10 +79,11 @@ function renderChukSakPills(activeIdx) {
                 <span class="text-[10px] opacity-70">➔</span>
                 ${halfVisual}
             </div>
-            <div class="text-[9px] font-bold ${isActive ? 'text-emerald-100' : 'text-slate-500'}">चुक् (${pair.deva})</div>
+            <div class="text-[9px] font-bold ${isActive ? 'text-emerald-200' : 'text-slate-400'}">चुक् (${pair.deva})</div>
         `;
         pill.title = `Full letter ${pair.full} (${pair.fullDeva}) = Half letter ${pair.half} (${pair.deva}) [${pair.fontKey}]`;
         pill.onclick = () => {
+            if (typeof triggerHaptic === 'function') triggerHaptic('light');
             if (typeof AudioSystem !== 'undefined' && AudioSystem.playTone) {
                 AudioSystem.playTone(330 + idx * 40, 'triangle', 0.2);
             }
@@ -155,8 +156,8 @@ function renderSaknamStep() {
             const marksBtn = document.getElementById('extraFilterMarksBtn');
 
             if (allBtn && finalsBtn && marksBtn) {
-                const activeCls = 'flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-emerald-700 text-white shadow-2xs';
-                const inactiveCls = 'flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-parchment-100 text-slate-700 hover:bg-parchment-200';
+                const activeCls = 'tactile-btn flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-emerald-500 text-slate-950 shadow-sm';
+                const inactiveCls = 'tactile-btn flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-white/10 text-slate-300 hover:bg-white/15';
 
                 allBtn.className = (curFilter === 'all') ? activeCls : inactiveCls;
                 finalsBtn.className = (curFilter === 'finals') ? activeCls : inactiveCls;
@@ -169,7 +170,7 @@ function renderSaknamStep() {
 
     const nextBtn = document.getElementById('saknamNextBtn');
     nextBtn.disabled = true;
-    nextBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition';
+    nextBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition';
     nextBtn.textContent = 'Select the Matching Form';
 
     const grid = document.getElementById('saknamOptionsGrid');
@@ -177,10 +178,10 @@ function renderSaknamStep() {
 
     item.options.forEach(opt => {
         const btn = document.createElement('button');
-        btn.className = 'p-3.5 rounded-2xl bg-white hover:bg-parchment-50 border-2 border-parchment-300 text-center shadow-xs active:scale-95 transition flex flex-col items-center justify-center gap-1';
+        btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-center shadow-lg active:scale-95 transition flex flex-col items-center justify-center gap-1 text-white';
         btn.innerHTML = `
-            <span class="font-limbu text-3xl text-slatebrand-900 leading-tight">${opt.limbu}</span>
-            <span class="text-xs font-extrabold text-slate-700">${opt.label}</span>
+            <span class="font-limbu text-3xl text-amber-300 leading-tight">${opt.limbu}</span>
+            <span class="text-xs font-extrabold text-emerald-200">${opt.label}</span>
         `;
         btn.onclick = () => selectSaknamOption(btn, opt.limbu === item.answer, item);
         grid.appendChild(btn);
@@ -201,34 +202,36 @@ function selectSaknamOption(clickedBtn, isCorrect, item) {
     const allBtns = document.querySelectorAll('#saknamOptionsGrid button');
     allBtns.forEach(b => {
         b.disabled = true;
-        b.classList.remove('active:scale-95', 'hover:bg-parchment-50');
+        b.classList.remove('active:scale-95', 'hover:bg-white/15');
     });
 
     const fb = document.getElementById('saknamFeedbackBox');
     fb.classList.remove('hidden');
 
     if (isCorrect) {
+        if (typeof triggerHaptic === 'function') triggerHaptic('success');
         playTone(523.25, 'success');
         session.saknamCorrectCount++;
-        clickedBtn.className = 'p-3.5 rounded-2xl bg-emerald-600 border-2 border-emerald-600 text-white font-bold shadow-md';
-        fb.className = 'p-3 rounded-2xl text-xs font-bold text-center bg-emerald-100 text-emerald-900 border border-emerald-300';
+        clickedBtn.className = 'p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 border-2 border-emerald-300 text-slate-950 font-black shadow-lg';
+        fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
         fb.textContent = `✓ Perfect! ${item.ruleTitle} creates ${item.answer}.`;
     } else {
+        if (typeof triggerHaptic === 'function') triggerHaptic('error');
         playTone(165, 'error');
-        clickedBtn.className = 'p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold';
+        clickedBtn.className = 'p-3.5 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-rose-200 font-bold';
         allBtns.forEach(b => {
             const limbuText = b.querySelector('.font-limbu');
             if (limbuText && limbuText.textContent === item.answer) {
-                b.className = 'p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-bold';
+                b.className = 'p-3.5 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 font-bold shadow-lg';
             }
         });
-        fb.className = 'p-3 rounded-2xl text-xs font-bold text-center bg-rose-100 text-rose-900 border border-rose-300';
+        fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-rose-500/20 text-rose-200 border border-rose-400/40';
         fb.textContent = `✗ Not quite! Correct combination: ${item.ruleTitle} → ${item.answer}.`;
     }
 
     const nextBtn = document.getElementById('saknamNextBtn');
     nextBtn.disabled = false;
-    nextBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow transition active:scale-95';
+    nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
     nextBtn.textContent = (session.stepIdx < session.saknamItems.length - 1) ? 'Next Challenge →' : 'Complete Challenge →';
 }
 

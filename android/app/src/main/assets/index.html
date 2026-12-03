@@ -6,7 +6,7 @@
     <title>Yakthung Pan • ᤕᤰᤌᤢᤱ ᤐᤠᤴ</title>
     <!-- PWA Web App Manifest and Theme Configuration -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#047857">
+    <meta name="theme-color" content="#0b1329">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -68,10 +68,10 @@
     <!-- Custom App Styles -->
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-900 text-slatebrand-900 font-sans min-h-screen flex justify-center selection:bg-emerald-600 selection:text-white">
+<body class="bg-[#040911] text-white font-sans h-screen overflow-hidden flex justify-center selection:bg-emerald-500 selection:text-slate-950">
 
     <!-- MOBILE-FIRST APP SHELL (max-w-[460px]) -->
-    <div class="w-full max-w-[460px] bg-parchment-50 min-h-screen flex flex-col shadow-2xl relative overflow-x-hidden border-x border-slate-800">
+    <div class="w-full max-w-[460px] bg-gradient-to-b from-[#0b1329] via-[#0d1829] to-[#04261d] text-white h-screen flex flex-col shadow-2xl relative overflow-hidden border-x border-emerald-500/20">
 
         <!-- ========================================================= -->
         <!-- SCREEN 0: 4-STEP ONBOARDING & SIGN-IN FLOW               -->
@@ -346,66 +346,412 @@
         <!-- ========================================================= -->
         <!-- MODERN TOP STATUS HUD: STREAK, XP, LANGUAGE & AVATAR      -->
         <!-- ========================================================= -->
-        <header class="sticky top-0 z-30 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/70 px-4 py-2.5 flex items-center justify-between shadow-2xs shrink-0 select-none">
+        <header class="sticky top-0 z-30 w-full bg-[#0b1329]/90 backdrop-blur-xl border-b border-white/10 px-4 py-2.5 flex items-center justify-between shadow-lg shrink-0 select-none">
             <!-- Left Pill: Streak -->
-            <div class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer" onclick="showToast('Daily Streak: Keep practicing daily!', '🔥')" title="Daily Streak">
+            <div class="tactile-btn px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 shadow-inner flex items-center gap-1.5 transition active:scale-95 cursor-pointer" onclick="triggerHaptic('light'); showToast('Daily Streak: Keep practicing daily!', '🔥')" title="Daily Streak">
                 <span class="text-base leading-none">🔥</span>
-                <span id="hudStreak" class="text-xs font-black text-slate-800">1</span>
+                <span id="hudStreak" class="text-xs font-black text-amber-300">1</span>
             </div>
 
             <!-- Center Pill: XP -->
-            <div class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer" onclick="showToast('Total Experience Points earned', '⚡')" title="Total XP">
-                <span class="text-amber-500 text-base leading-none font-bold">⚡</span>
-                <span id="hudXp" class="text-xs font-black text-slate-800">0</span>
+            <div class="tactile-btn px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 shadow-inner flex items-center gap-1.5 transition active:scale-95 cursor-pointer" onclick="triggerHaptic('light'); showToast('Total Experience Points earned', '⚡')" title="Total XP">
+                <span class="text-amber-400 text-base leading-none font-bold">⚡</span>
+                <span id="hudXp" class="text-xs font-black text-emerald-300">0</span>
             </div>
 
             <!-- Right Controls: Language Switch + Profile Circle -->
             <div class="flex items-center gap-2">
                 <!-- Bilingual Language Switch Pill -->
-                <button id="hudLangBtn" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200/80 text-slate-700 font-black text-[11px] flex items-center gap-1 shadow-xs active:scale-95 transition cursor-pointer" title="Switch Language: English / नेपाली">
+                <button id="hudLangBtn" onclick="triggerHaptic('light'); toggleLanguage()" class="tactile-btn px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-black text-[11px] flex items-center gap-1 shadow-xs active:scale-95 transition cursor-pointer" title="Switch Language: English / नेपाली">
                     <span id="hudLangFlag">🇬🇧</span>
                     <span id="hudLangText">EN</span>
                 </button>
 
                 <!-- Profile Avatar Circle Button -->
-                <button onclick="switchNavTab('profile')" class="relative w-8 h-8 rounded-full bg-white border-2 border-emerald-500 shadow-xs flex items-center justify-center active:scale-95 transition cursor-pointer overflow-hidden" title="Profile & Settings">
-                    <span id="hudUserAvatar" class="w-full h-full flex items-center justify-center text-xs font-extrabold text-slate-700">👤</span>
-                    <span id="hudUserStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-400 absolute top-0 right-0 ring-2 ring-white"></span>
+                <button onclick="switchNavTab('profile')" class="tactile-btn relative w-8 h-8 rounded-full bg-emerald-950 border-2 border-emerald-400 shadow-md flex items-center justify-center active:scale-95 transition cursor-pointer overflow-hidden" title="Profile & Settings">
+                    <span id="hudUserAvatar" class="w-full h-full flex items-center justify-center text-xs font-extrabold text-white">👤</span>
+                    <span id="hudUserStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-400 absolute top-0 right-0 ring-2 ring-[#0b1329]"></span>
                     <span id="hudUserLoginBtnText" class="hidden">Sign In</span>
                 </button>
             </div>
         </header>
 
+        <!-- STICKY QUICK-SWIPE PILL STRIP -->
+        <div id="scriptSubNav" class="bg-[#0b1329]/85 backdrop-blur-md border-b border-white/10 px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 z-20 select-none">
+            <button type="button" data-pager-pill="trail" onclick="goToMainPage('trail')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-black bg-emerald-500 text-slate-950 shadow-md transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span>🏔️</span><span>Trail</span>
+            </button>
+            <button type="button" data-pager-pill="consonants" onclick="goToMainPage('consonants')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span class="font-limbu text-amber-300">ᤁ</span><span>Consonants</span>
+            </button>
+            <button type="button" data-pager-pill="vowels" onclick="goToMainPage('vowels')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span class="font-limbu text-amber-300">ᤀ</span><span>Vowels</span>
+            </button>
+            <button type="button" data-pager-pill="naukhari" onclick="goToMainPage('naukhari')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span class="font-limbu text-amber-300">ᤁᤠ</span><span>Naukhari</span>
+            </button>
+            <button type="button" data-pager-pill="marks" onclick="goToMainPage('marks')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span class="font-limbu text-amber-300">ᤰ</span><span>Matras</span>
+            </button>
+            <button type="button" data-pager-pill="numbers" onclick="goToMainPage('numbers')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span class="font-limbu text-amber-300">᥆</span><span>Numbers</span>
+            </button>
+            <button type="button" data-pager-pill="profile" onclick="goToMainPage('profile')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span>👤</span><span>Profile</span>
+            </button>
+        </div>
+
         <!-- ========================================================= -->
-        <!-- MAIN SCREEN: WINDING MOUNTAIN ADVENTURE TRAIL             -->
+        <!-- MAIN SWIPEABLE PAGER: TRAIL -> SCRIPT PAGES -> PROFILE    -->
         <!-- ========================================================= -->
-        <main id="mapView" class="flex-1 overflow-y-auto relative pb-24">
-            <div id="windingMapContainer" class="relative w-full">
-                <!-- Dynamically populated by renderWindingMap() -->
-            </div>
+        <main id="mainSwipePager" class="flex-1 min-h-0 no-scrollbar">
+
+            <!-- PAGE 0: WINDING MOUNTAIN ADVENTURE TRAIL -->
+            <section id="pageTrail" data-page="trail" class="swipe-page relative pb-28 no-scrollbar">
+                <div id="mapView" class="relative w-full">
+                    <div id="windingMapContainer" class="relative w-full">
+                        <!-- Dynamically populated by renderWindingMap() -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 1: CONSONANTS (25) -->
+            <section id="pageConsonants" data-page="consonants" class="swipe-page p-3.5 pb-28 space-y-3 no-scrollbar">
+                <div id="chartPage_consonants" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE 2: VOWELS (9) -->
+            <section id="pageVowels" data-page="vowels" class="swipe-page p-3.5 pb-28 space-y-3 no-scrollbar">
+                <div id="chartPage_vowels" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE 3: NAUKHARI (9-FORM) -->
+            <section id="pageNaukhari" data-page="naukhari" class="swipe-page p-3.5 pb-28 space-y-3 no-scrollbar">
+                <div id="chartPage_naukhari" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE 4: MATRAS & MARKS -->
+            <section id="pageMarks" data-page="marks" class="swipe-page p-3.5 pb-28 space-y-3 no-scrollbar">
+                <div id="chartPage_marks" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE 5: NUMBERS (0-10) -->
+            <section id="pageNumbers" data-page="numbers" class="swipe-page p-3.5 pb-28 space-y-3 no-scrollbar">
+                <div id="chartPage_numbers" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE 6: FULL-SCREEN PROFILE, SYNC & SETTINGS PAGE -->
+            <section id="pageProfile" data-page="profile" class="swipe-page p-4 pb-28 space-y-4 no-scrollbar">
+                <!-- Profile Header Card -->
+                <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3.5 flex items-center justify-between shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border border-emerald-400/40 flex items-center justify-center shadow-md shrink-0">
+                            <span class="font-limbu text-xl text-white font-bold">ᤕ</span>
+                        </div>
+                        <div>
+                            <h2 id="authModalDynamicTitle" class="text-sm font-black tracking-tight text-white leading-none">Account &amp; Progress Sync</h2>
+                            <p id="authModalDynamicSub" class="text-[11px] text-emerald-300/85 font-medium mt-1">Keep your trail, stars &amp; XP synced across devices</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="goToMainPage('trail')" class="tactile-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-extrabold text-emerald-200 border border-white/15 cursor-pointer">
+                        🏔️ Trail
+                    </button>
+                </div>
+
+                <!-- Guest Card (Shown when not signed in) -->
+                <div id="authGuestCard" class="space-y-4 animate-card-in">
+                    <div class="bg-white/10 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-white/15 shadow-lg text-center space-y-4">
+                        <!-- Sleek Segmented Tab Switcher (Google, Email, Sign Up) -->
+                        <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-950/70 rounded-2xl border border-white/10 text-xs font-bold shadow-inner">
+                            <button id="tabBtnGoogle" onclick="switchAuthTab('google')" class="tactile-btn py-2.5 px-2 rounded-xl text-center transition bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-md font-black cursor-pointer">
+                                <span>🌐 Google</span>
+                            </button>
+                            <button id="tabBtnEmail" onclick="switchAuthTab('email')" class="tactile-btn py-2.5 px-2 rounded-xl text-center transition text-slate-300 hover:text-white font-bold cursor-pointer">
+                                <span>✉️ Log In</span>
+                            </button>
+                            <button id="tabBtnRegister" onclick="switchAuthTab('register')" class="tactile-btn py-2.5 px-2 rounded-xl text-center transition text-slate-300 hover:text-white font-bold cursor-pointer">
+                                <span>✨ Sign Up</span>
+                            </button>
+                        </div>
+
+                        <!-- Tab 1: Official Google Sign-In -->
+                        <div id="tabContentGoogle" class="pt-2 space-y-4">
+                            <button id="btnContinueGoogle" onclick="handleGoogleSignInBtnClick()" class="tactile-btn w-full py-4 px-6 rounded-2xl bg-white hover:bg-slate-50 active:translate-y-0.5 text-slate-800 font-black text-sm shadow-[0_5px_0_#cbd5e1] active:shadow-[0_1px_0_#cbd5e1] flex items-center justify-center gap-3 transition cursor-pointer relative">
+                                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                </svg>
+                                <span>Continue with Google</span>
+                                <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">Official</span>
+                            </button>
+                            <p class="text-[11px] text-slate-300 text-center">Fast, official sign-in with your Google account</p>
+
+                            <div class="p-4 rounded-2xl bg-slate-950/60 border border-emerald-500/20 text-left space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xs">🔒</div>
+                                    <div class="text-xs font-bold text-emerald-300">Official Google OAuth Verification</div>
+                                </div>
+                                <div class="text-[11px] text-slate-300/90 leading-relaxed">
+                                    Authenticates securely and automatically synchronizes your 21 mountain trail levels, stars, and XP across Android &amp; Web.
+                                </div>
+                            </div>
+
+                            <div class="pt-1 text-center text-xs text-slate-300">
+                                <div>Prefer email? <button onclick="switchAuthTab('email')" type="button" class="text-emerald-300 font-extrabold hover:underline cursor-pointer">Log In with Email</button></div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Modern Email & Password Sign-In -->
+                        <div id="tabContentEmail" class="hidden pt-1 space-y-4 text-left">
+                            <div>
+                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-widest mb-1.5">Email Address</label>
+                                <div class="relative flex items-center bg-slate-950/80 border border-white/15 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
+                                    <span class="pl-3.5 text-base text-slate-400 select-none">✉️</span>
+                                    <input id="firebaseEmailInput" onkeydown="if(event.key==='Enter') signInWithEmailPassword()" type="email" autocomplete="email" placeholder="learner@example.com" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="text-[10px] font-extrabold text-slate-300 uppercase tracking-widest">Password</label>
+                                    <button onclick="resetPasswordWithFirebase()" type="button" class="text-[10px] font-bold text-emerald-300 hover:underline cursor-pointer">Forgot password?</button>
+                                </div>
+                                <div class="relative flex items-center bg-slate-950/80 border border-white/15 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
+                                    <span class="pl-3.5 text-base text-slate-400 select-none">🔒</span>
+                                    <input id="firebasePasswordInput" onkeydown="if(event.key==='Enter') signInWithEmailPassword()" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
+                                    <button type="button" onclick="togglePasswordVisibility('firebasePasswordInput', this)" class="pr-3.5 pl-2 text-sm text-slate-400 hover:text-white transition cursor-pointer select-none" title="Show / Hide Password">👁️</button>
+                                </div>
+                            </div>
+
+                            <button onclick="signInWithEmailPassword()" class="tactile-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-400 hover:to-emerald-600 active:translate-y-0.5 text-white font-black text-sm shadow-[0_5px_0_#064e3b] flex items-center justify-center gap-2 transition cursor-pointer">
+                                <span>🔐</span>
+                                <span>Log In with Email</span>
+                                <span class="text-emerald-200">→</span>
+                            </button>
+
+                            <p class="text-center text-xs text-slate-300 pt-1">
+                                Don't have an account? <button onclick="switchAuthTab('register')" type="button" class="text-emerald-300 font-extrabold hover:underline cursor-pointer">Create Account</button>
+                            </p>
+                        </div>
+
+                        <!-- Tab 3: Sign Up -->
+                        <div id="tabContentRegister" class="hidden pt-1 space-y-3.5 text-left">
+                            <div class="flex items-center justify-center pb-1">
+                                <div class="relative">
+                                    <div id="regAvatarPreview" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border-2 border-emerald-400/50 flex items-center justify-center shadow-lg overflow-hidden text-2xl">
+                                        👤
+                                    </div>
+                                    <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 text-[8px] font-black uppercase border border-emerald-500/40">Avatar</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-widest mb-1.5">Choose Username</label>
+                                <div class="relative flex items-center bg-slate-950/80 border border-white/15 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
+                                    <span class="pl-3.5 text-base text-slate-400 select-none">👤</span>
+                                    <input id="firebaseRegUsernameInput" oninput="if(typeof updateRegAvatarPreview==='function') updateRegAvatarPreview(this.value)" onkeydown="if(event.key==='Enter') signUpWithEmailPassword()" type="text" autocomplete="username" placeholder="e.g. Suman Limbu" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-widest mb-1.5">Email Address</label>
+                                <div class="relative flex items-center bg-slate-950/80 border border-white/15 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
+                                    <span class="pl-3.5 text-base text-slate-400 select-none">✉️</span>
+                                    <input id="firebaseRegEmailInput" onkeydown="if(event.key==='Enter') signUpWithEmailPassword()" type="email" autocomplete="email" placeholder="learner@example.com" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-extrabold text-slate-300 uppercase tracking-widest mb-1.5">Create Password (6+ chars)</label>
+                                <div class="relative flex items-center bg-slate-950/80 border border-white/15 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
+                                    <span class="pl-3.5 text-base text-slate-400 select-none">🔒</span>
+                                    <input id="firebaseRegPasswordInput" onkeydown="if(event.key==='Enter') signUpWithEmailPassword()" type="password" autocomplete="new-password" placeholder="At least 6 characters" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
+                                    <button type="button" onclick="togglePasswordVisibility('firebaseRegPasswordInput', this)" class="pr-3.5 pl-2 text-sm text-slate-400 hover:text-white transition cursor-pointer select-none" title="Show / Hide Password">👁️</button>
+                                </div>
+                            </div>
+
+                            <button onclick="signUpWithEmailPassword()" class="tactile-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:opacity-95 active:translate-y-0.5 text-white font-black text-sm shadow-[0_5px_0_#064e3b] flex items-center justify-center gap-2 transition cursor-pointer">
+                                <span>✨</span>
+                                <span>Create Account &amp; Start Learning</span>
+                                <span class="text-teal-200">→</span>
+                            </button>
+
+                            <p class="text-center text-xs text-slate-300 pt-1">
+                                Already have an account? <button onclick="switchAuthTab('email')" type="button" class="text-emerald-300 font-extrabold hover:underline cursor-pointer">Log In</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signed-In Profile Card (Shown when authenticated) -->
+                <div id="authProfileCard" class="hidden space-y-4 animate-card-in">
+                    <div class="bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/15 shadow-lg text-center space-y-4">
+                        <div class="relative w-20 h-20 mx-auto">
+                            <img id="authProfileImage" src="" alt="Profile" class="w-full h-full object-cover rounded-full border-2 border-emerald-400 shadow-lg">
+                            <span class="w-4 h-4 rounded-full bg-emerald-400 absolute bottom-0 right-0 ring-2 ring-[#0b1329]"></span>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-center gap-2">
+                                <h3 id="authProfileName" class="font-black text-lg text-white">Yakthung Learner</h3>
+                                <button onclick="toggleEditUsername(true)" class="tactile-btn p-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition cursor-pointer" title="Change Username">
+                                    ✏️
+                                </button>
+                            </div>
+                            <div id="usernameEditRow" class="hidden mt-2 p-2.5 rounded-2xl bg-slate-950/80 border border-white/15 text-left space-y-1.5">
+                                <label class="block text-[10px] font-bold text-slate-400">Change Username</label>
+                                <div class="flex items-center gap-2">
+                                    <input id="editUsernameInput" type="text" placeholder="Enter new username" class="flex-1 px-3 py-2 text-xs bg-slate-900 text-white border border-white/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+                                    <button onclick="saveChosenUsername()" class="tactile-btn px-3.5 py-2 text-xs font-bold bg-emerald-500 text-slate-950 rounded-xl hover:bg-emerald-400 transition">Save</button>
+                                    <button onclick="toggleEditUsername(false)" class="px-2.5 py-2 text-xs font-bold bg-white/10 text-white rounded-xl hover:bg-white/20">✕</button>
+                                </div>
+                            </div>
+                            <p id="authProfileEmail" class="text-xs text-slate-300 mt-1">learner@yakthungpan.org</p>
+                            <span id="authProviderBadge" class="inline-block mt-2 text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" data-i18n="signed_in_badge">
+                                ● Account Connected &amp; Synced
+                            </span>
+                            <span id="authProfileWidgets" class="inline-block mt-2 ml-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                0 🎁
+                            </span>
+                            <p id="authProfilePassBanner" class="hidden mt-2 text-[10px] font-extrabold px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30"></p>
+                        </div>
+
+                        <!-- Progress Summary Strip -->
+                        <div class="grid grid-cols-3 gap-2 p-2.5 bg-slate-950/50 rounded-2xl border border-white/10 text-center">
+                            <div class="p-1.5">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase">Trail</div>
+                                <div id="authProfileLevel" class="text-sm font-black text-emerald-300">Level 1</div>
+                            </div>
+                            <div class="p-1.5 border-x border-white/10">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase">Stars</div>
+                                <div id="authProfileStars" class="text-sm font-black text-amber-300">0 ★</div>
+                            </div>
+                            <div class="p-1.5">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase">Total XP</div>
+                                <div id="authProfileXp" class="text-sm font-black text-cyan-300">0 ⚡</div>
+                            </div>
+                        </div>
+
+                        <!-- Cloud Sync Status Bar -->
+                        <div class="bg-slate-950/60 rounded-2xl p-3.5 border border-emerald-400/30 flex items-center justify-between gap-2 text-left">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xl">☁️</span>
+                                <div>
+                                    <div class="font-extrabold text-xs text-emerald-300" data-i18n="cloud_synced_badge">Cloud Sync Active ✓</div>
+                                    <div class="text-[10px] text-slate-400">Last synced: <span id="authSyncTimestamp" class="text-white">Just now</span></div>
+                                </div>
+                            </div>
+                            <button onclick="triggerHaptic('light'); syncCloudProgress(true)" class="tactile-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[10px] shadow-sm transition cursor-pointer" data-i18n="sync_now_btn">
+                                Sync Now
+                            </button>
+                        </div>
+
+                        <div class="pt-2 border-t border-white/10">
+                            <button onclick="signOutUser()" class="tactile-btn w-full py-3 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-extrabold text-xs transition border border-rose-500/30 cursor-pointer" data-i18n="signout_btn">
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cloud Features Explainer -->
+                <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2 text-xs text-slate-300">
+                    <h4 class="font-extrabold text-white flex items-center gap-1.5">
+                        <span>✨</span> What gets synchronized?
+                    </h4>
+                    <ul class="space-y-1.5 text-[11px] text-slate-300/90">
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>All 21 Mountain Trail levels &amp; star ratings</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>Mastered characters, daily streak &amp; earned XP</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>Admin pass boosts &amp; cloud progress recovery</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Controls & Learning Tools Card -->
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-4 border border-white/15 space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                        <span class="text-xs font-black text-white flex items-center gap-1.5">
+                            <span>⚙️</span> Learning Tools &amp; Settings
+                        </span>
+                        <span class="text-[10px] font-bold text-slate-300">
+                            Mastered: <span id="hudMastered" class="text-amber-300 font-extrabold">0/45</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="devModeToggleBtn" onclick="triggerHaptic('light'); toggleDevMode()" class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer" title="Unlock all 21 levels for testing">
+                            <div class="text-sm"><span id="devModeIcon">🔓</span></div>
+                            <div id="devModeText" class="text-[11px] font-extrabold text-white mt-0.5">Developer Mode</div>
+                            <div class="text-[9px] text-slate-400">Unlock 21 levels</div>
+                        </button>
+
+                        <button onclick="triggerHaptic('light'); openCreditsModal()" class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer">
+                            <div class="text-sm">👥</div>
+                            <div class="text-[11px] font-extrabold text-white mt-0.5" data-i18n="credits_btn">Credits</div>
+                            <div class="text-[9px] text-slate-400">Scholars &amp; Sources</div>
+                        </button>
+
+                        <button onclick="triggerHaptic('light'); openSupporterModal()" class="tactile-btn p-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/25 text-left transition cursor-pointer">
+                            <div class="text-sm text-rose-400">♥</div>
+                            <div class="text-[11px] font-extrabold text-rose-200 mt-0.5">Support Project</div>
+                            <div class="text-[9px] text-rose-300/80">Language preservation</div>
+                        </button>
+
+                        <button onclick="triggerHaptic('light'); showWelcomeScreen();" class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer">
+                            <div class="text-sm">🏠</div>
+                            <div class="text-[11px] font-extrabold text-white mt-0.5">Welcome Screen</div>
+                            <div class="text-[9px] text-slate-400">Landing &amp; Tour</div>
+                        </button>
+
+                        <!-- Developer / Admin Only Voice Studio Launcher -->
+                        <button id="devVoiceStudioBtn" onclick="triggerHaptic('light'); openVoiceStudio()" class="hidden col-span-2 p-3 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-left transition active:scale-95 cursor-pointer flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] font-black text-emerald-200 flex items-center gap-1.5">
+                                    <span>🎙️</span> <span>Developer Voice Studio</span>
+                                </div>
+                                <div class="text-[9px] text-emerald-300/80 mt-0.5">Admin &amp; Developer audio tool</div>
+                            </div>
+                            <span class="text-emerald-300 font-bold text-xs">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Portal Discrete Link -->
+                <div class="text-center pt-1 pb-2">
+                    <a href="admin.html" class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-emerald-300 transition font-bold py-1.5 px-3.5 rounded-full hover:bg-white/5 border border-white/10">
+                        <span>🛡️</span>
+                        <span>Admin Portal</span>
+                    </a>
+                </div>
+            </section>
+
         </main>
 
         <!-- ========================================================= -->
-        <!-- FLOATING BOTTOM NAVIGATION DOCK (TRAIL, LETTERS, STUDIO, PROFILE) -->
+        <!-- FLOATING BOTTOM NAVIGATION DOCK (3 TABS: TRAIL, LETTERS, PROFILE) -->
         <!-- ========================================================= -->
-        <nav id="bottomNavDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-[0_12px_32px_rgba(15,23,42,0.14)] px-3 py-2 flex items-center justify-around z-30">
+        <nav id="bottomNavDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] bg-[#0b1329]/90 backdrop-blur-xl border border-white/15 rounded-3xl shadow-[0_14px_36px_rgba(0,0,0,0.55)] px-4 py-2.5 flex items-center justify-around z-30">
             <!-- Tab 1: Trail -->
-            <button id="navTab_trail" onclick="switchNavTab('trail')" class="flex flex-col items-center gap-0.5 text-emerald-600 font-black transition active:scale-95 cursor-pointer select-none">
+            <button id="navTab_trail" onclick="switchNavTab('trail')" class="tactile-btn flex flex-col items-center gap-0.5 text-emerald-400 font-black transition active:scale-95 cursor-pointer select-none">
                 <span class="text-xl leading-none">🏔️</span>
                 <span class="text-[10px] tracking-tight">Trail</span>
             </button>
             <!-- Tab 2: Letters -->
-            <button id="navTab_letters" onclick="switchNavTab('letters')" class="flex flex-col items-center gap-0.5 text-slate-400 font-semibold hover:text-slate-700 transition active:scale-95 cursor-pointer select-none">
+            <button id="navTab_letters" onclick="switchNavTab('letters')" class="tactile-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold hover:text-white transition active:scale-95 cursor-pointer select-none">
                 <span class="font-limbu text-xl leading-none font-bold">ᤁ</span>
                 <span class="text-[10px] tracking-tight">Letters</span>
             </button>
-            <!-- Tab 3: Studio -->
-            <button id="navTab_studio" onclick="switchNavTab('studio')" class="flex flex-col items-center gap-0.5 text-slate-400 font-semibold hover:text-slate-700 transition active:scale-95 cursor-pointer select-none">
-                <span class="text-xl leading-none">🎙️</span>
-                <span class="text-[10px] tracking-tight">Studio</span>
-            </button>
-            <!-- Tab 4: Profile -->
-            <button id="navTab_profile" onclick="switchNavTab('profile')" class="flex flex-col items-center gap-0.5 text-slate-400 font-semibold hover:text-slate-700 transition active:scale-95 cursor-pointer select-none">
+            <!-- Tab 3: Profile -->
+            <button id="navTab_profile" onclick="switchNavTab('profile')" class="tactile-btn flex flex-col items-center gap-0.5 text-slate-400 font-semibold hover:text-white transition active:scale-95 cursor-pointer select-none">
                 <span class="text-xl leading-none">👤</span>
                 <span class="text-[10px] tracking-tight">Profile</span>
             </button>
@@ -413,76 +759,31 @@
 
         <!-- NON-BLOCKING TOAST NOTIFICATION BANNER -->
         <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2 w-[90%] max-w-[400px]">
-            <div class="bg-slatebrand-900/95 backdrop-blur text-parchment-50 px-4 py-2.5 rounded-2xl shadow-xl border border-goldaccent-400/50 flex items-center justify-center gap-2 text-xs font-semibold text-center">
-                <span id="toastIcon" class="text-goldaccent-400 text-base shrink-0">✦</span>
+            <div class="bg-[#0b1329]/95 backdrop-blur-xl text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-400/40 flex items-center justify-center gap-2 text-xs font-semibold text-center">
+                <span id="toastIcon" class="text-amber-300 text-base shrink-0">✦</span>
                 <span id="toastMessage">Welcome!</span>
-            </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- MODAL 1: 5-TAB SIRIJONGA SAK-SAK COMPLETE CHART           -->
-        <!-- ========================================================= -->
-        <div id="chartModal" class="hidden fixed inset-0 z-40 flex justify-center bg-slate-950/80 backdrop-blur-sm">
-            <div class="w-full max-w-[460px] bg-parchment-50 h-full flex flex-col shadow-2xl overflow-hidden">
-                <div class="bg-slatebrand-900 text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
-                    <div class="flex items-center gap-2">
-                        <span class="font-limbu text-xl text-goldaccent-400">ᤁ</span>
-                        <div>
-                            <h2 class="text-sm font-extrabold leading-none">Yakthung Sirijonga Sak-sak</h2>
-                            <p class="text-[10px] text-parchment-200 mt-0.5">Tap any character, syllable, or numeral to explore</p>
-                        </div>
-                    </div>
-                    <button onclick="closeChartModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition" aria-label="Close Chart">
-                        ✕
-                    </button>
-                </div>
-
-                <!-- 5-Tab Bar: Consonants (25), Vowels (9), Naukhari (9-Form), Matras & Marks, Numbers (0-10) -->
-                <div class="bg-parchment-200/80 px-2.5 py-2 border-b border-parchment-300 grid grid-cols-5 gap-1 shrink-0">
-                    <button id="chartTab_consonants" onclick="switchChartTab('consonants')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold bg-slatebrand-900 text-goldaccent-400 shadow-xs transition leading-tight">
-                        Consonants<br><span class="text-[9px] opacity-85">(25)</span>
-                    </button>
-                    <button id="chartTab_vowels" onclick="switchChartTab('vowels')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold bg-white text-slate-700 border border-parchment-300 transition leading-tight">
-                        Vowels<br><span class="text-[9px] opacity-85">(9)</span>
-                    </button>
-                    <button id="chartTab_naukhari" onclick="switchChartTab('naukhari')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold bg-white text-slate-700 border border-parchment-300 transition leading-tight">
-                        Naukhari<br><span class="text-[9px] opacity-85">(9-Form)</span>
-                    </button>
-                    <button id="chartTab_marks" onclick="switchChartTab('marks')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold bg-white text-slate-700 border border-parchment-300 transition leading-tight">
-                        Matras<br><span class="text-[9px] opacity-85">& Marks</span>
-                    </button>
-                    <button id="chartTab_numbers" onclick="switchChartTab('numbers')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold bg-white text-slate-700 border border-parchment-300 transition leading-tight">
-                        Numbers<br><span class="text-[9px] opacity-85">(0–10)</span>
-                    </button>
-                </div>
-
-                <div class="flex-1 overflow-y-auto p-3.5 space-y-3">
-                    <div id="chartTabBody" class="space-y-3">
-                        <!-- Dynamically populated by switchChartTab() -->
-                    </div>
-                </div>
             </div>
         </div>
 
         <!-- ========================================================= -->
         <!-- MODAL 2: ACTIVE LESSON WORKSPACE (TRACE / QUIZ / TILES)   -->
         <!-- ========================================================= -->
-        <div id="lessonModal" class="hidden fixed inset-0 z-40 flex justify-center bg-slate-950/80 backdrop-blur-sm">
-            <div class="w-full max-w-[460px] bg-parchment-50 h-full flex flex-col shadow-2xl overflow-hidden">
+        <div id="lessonModal" class="hidden fixed inset-0 z-40 flex justify-center bg-[#040911]/90 backdrop-blur-md">
+            <div class="animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b1329] via-[#0d1829] to-[#04261d] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-emerald-500/20">
                 
                 <!-- Top Lesson Progress Header -->
-                <div class="bg-slatebrand-900 text-white px-4 py-3 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
-                    <button onclick="closeLessonModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition" aria-label="Exit Lesson">
+                <div class="bg-[#0b1329]/95 text-white px-4 py-3 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
+                    <button onclick="closeLessonModal()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition cursor-pointer" aria-label="Exit Lesson">
                         ✕
                     </button>
 
                     <div class="flex-1 flex flex-col gap-1">
                         <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span id="lessonHeaderTitle" class="text-goldaccent-400 truncate">Level 1 • Row 1</span>
-                            <span id="lessonStepCounter" class="text-parchment-200 shrink-0">1 / 4</span>
+                            <span id="lessonHeaderTitle" class="text-amber-300 truncate">Level 1 • Row 1</span>
+                            <span id="lessonStepCounter" class="text-emerald-300 shrink-0">1 / 4</span>
                         </div>
-                        <div class="w-full h-2 bg-slatebrand-800 rounded-full overflow-hidden">
-                            <div id="lessonProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-goldaccent-400 transition-all duration-300" style="width: 25%"></div>
+                        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="lessonProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-300 transition-all duration-300" style="width: 25%"></div>
                         </div>
                     </div>
                 </div>
@@ -493,91 +794,90 @@
                 <div id="tracingWorkspace" class="hidden flex-1 overflow-hidden p-2.5 sm:p-3.5 flex flex-col justify-between gap-2">
                     
                     <!-- Compact Horizontal Reference Header -->
-                    <div class="bg-white rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 border border-parchment-300 shadow-xs flex items-center justify-between gap-2 shrink-0">
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 border border-white/15 shadow-lg flex items-center justify-between gap-2 shrink-0">
                         <!-- Left: Glyph + Phonetics -->
                         <div class="flex items-center gap-2 min-w-0">
-                            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-parchment-50 border border-parchment-300 flex items-center justify-center shrink-0 shadow-inner">
-                                <span id="cardLimbuGlyph" class="font-limbu text-3xl sm:text-4xl text-slatebrand-900 leading-none">ᤁ</span>
+                            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-950/70 border border-emerald-400/30 flex items-center justify-center shrink-0 shadow-inner">
+                                <span id="cardLimbuGlyph" class="font-limbu text-3xl sm:text-4xl text-amber-300 leading-none">ᤁ</span>
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5">
-                                    <span id="cardLatinSound" class="text-base sm:text-lg font-extrabold text-slatebrand-900 leading-none">Ka</span>
-                                    <span id="cardDevaSound" class="font-deva text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800">क</span>
+                                    <span id="cardLatinSound" class="text-base sm:text-lg font-extrabold text-white leading-none">Ka</span>
+                                    <span id="cardDevaSound" class="font-deva text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">क</span>
                                 </div>
-                                <p id="cardPhoneticHint" class="text-[10px] font-semibold text-slate-500 mt-0.5 truncate">Row 1 • Consonant</p>
+                                <p id="cardPhoneticHint" class="text-[10px] font-semibold text-slate-300 mt-0.5 truncate">Row 1 • Consonant</p>
                             </div>
                         </div>
 
                         <!-- Center: Picture + Limbu Word Anchor -->
-                        <div class="flex items-center gap-1.5 sm:gap-2 bg-parchment-50/90 px-2 py-1 rounded-2xl border border-parchment-200 min-w-0">
+                        <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-950/50 px-2 py-1 rounded-2xl border border-white/10 min-w-0">
                             <span id="cardPictureEmoji" class="text-xl sm:text-2xl shrink-0">🤝</span>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1">
-                                    <span id="cardAnchorLimbu" class="font-limbu text-xs sm:text-sm font-bold text-slatebrand-900">ᤁᤠᤶ</span>
-                                    <span id="cardAnchorLatin" class="text-[11px] font-extrabold text-terracotta-600 truncate">Kam</span>
+                                    <span id="cardAnchorLimbu" class="font-limbu text-xs sm:text-sm font-bold text-amber-200">ᤁᤠᤶ</span>
+                                    <span id="cardAnchorLatin" class="text-[11px] font-extrabold text-emerald-300 truncate">Kam</span>
                                 </div>
-                                <p id="cardAnchorMeaning" class="text-[10px] font-semibold text-slate-500 truncate">Friend</p>
+                                <p id="cardAnchorMeaning" class="text-[10px] font-semibold text-slate-300 truncate">Friend</p>
                             </div>
                         </div>
 
                         <!-- Right: Listen Audio Button -->
-                        <button onclick="speakCurrentCharacter()" class="px-2.5 py-1.5 sm:py-2 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 active:scale-95 text-white shadow-xs flex flex-col items-center justify-center shrink-0 transition cursor-pointer" aria-label="Listen">
+                        <button onclick="triggerHaptic('light'); speakCurrentCharacter()" class="tactile-btn px-2.5 py-1.5 sm:py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 shadow-md flex flex-col items-center justify-center shrink-0 transition cursor-pointer" aria-label="Listen">
                             <span class="text-xs sm:text-sm leading-none">🔊</span>
                             <span class="text-[9px] font-extrabold mt-0.5">Listen</span>
                         </button>
                     </div>
 
                     <!-- Responsive Tracing Canvas Card (Flexibly fills screen without scroll) -->
-                    <div class="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border border-parchment-300 shadow-sm flex-1 min-h-0 flex flex-col justify-between gap-1.5 sm:gap-2">
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 border border-white/15 shadow-lg flex-1 min-h-0 flex flex-col justify-between gap-1.5 sm:gap-2">
                         <div class="flex items-center justify-between gap-2 shrink-0">
-                            <span id="accuracyBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                            <span id="accuracyBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
                                 Accuracy: 0% (Goal: 60%)
                             </span>
-                            <button id="ghostToggleBtn" onclick="toggleGhostMode()" class="text-[11px] font-bold px-2.5 py-1 rounded-xl border bg-parchment-50 border-parchment-300 text-slatebrand-800 flex items-center gap-1 transition">
+                            <button id="ghostToggleBtn" onclick="toggleGhostMode()" class="tactile-btn text-[11px] font-bold px-2.5 py-1 rounded-xl border bg-white/10 border-white/15 text-slate-200 flex items-center gap-1 transition cursor-pointer">
                                 <span id="ghostIcon">👁️</span>
                                 <span id="ghostText">Ghost: Off</span>
                             </button>
                         </div>
 
-                        <!-- Matra & Chuk-sak Equivalence Display (Positioned cleanly directly above canvas) -->
-                        <div id="traceMatraRelationBar" class="hidden bg-amber-50/90 rounded-2xl px-3 py-1 border border-amber-200/90 shadow-2xs flex items-center justify-center gap-2 sm:gap-3 shrink-0">
-                            <span id="matraNepaliText" class="font-deva text-xs sm:text-sm font-extrabold text-amber-900 bg-amber-100/90 px-3 py-0.5 rounded-xl border border-amber-300 shadow-2xs whitespace-nowrap">ा-आकार (आ)</span>
-                            <span class="text-terracotta-600 font-extrabold text-base">➔</span>
-                            <span id="matraLimbuText" class="font-limbu text-xs sm:text-sm font-extrabold text-emerald-900 bg-emerald-100/90 px-3 py-0.5 rounded-xl border border-emerald-300 shadow-2xs flex items-center gap-1.5 whitespace-nowrap">ᤠ आम्मा</span>
-                            <button id="traceChukChartToggleBtn" onclick="toggleTraceChukChart()" type="button" class="hidden ml-1 sm:ml-2 px-2 py-0.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-extrabold text-[10px] shadow-2xs active:scale-95 transition cursor-pointer">📖 Chart</button>
+                        <!-- Matra & Chuk-sak Equivalence Display -->
+                        <div id="traceMatraRelationBar" class="hidden bg-slate-950/60 rounded-2xl px-3 py-1 border border-amber-400/30 shadow-2xs flex items-center justify-center gap-2 sm:gap-3 shrink-0">
+                            <span id="matraNepaliText" class="font-deva text-xs sm:text-sm font-extrabold text-amber-200 bg-amber-500/20 px-3 py-0.5 rounded-xl border border-amber-400/30 whitespace-nowrap">ा-आकार (आ)</span>
+                            <span class="text-amber-300 font-extrabold text-base">➔</span>
+                            <span id="matraLimbuText" class="font-limbu text-xs sm:text-sm font-extrabold text-emerald-200 bg-emerald-500/20 px-3 py-0.5 rounded-xl border border-emerald-400/30 flex items-center gap-1.5 whitespace-nowrap">ᤠ आम्मा</span>
+                            <button id="traceChukChartToggleBtn" onclick="toggleTraceChukChart()" type="button" class="hidden ml-1 sm:ml-2 px-2 py-0.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-extrabold text-[10px] active:scale-95 transition cursor-pointer">📖 Chart</button>
                         </div>
 
-                        <!-- Optional Chuk-sak Textbook Reference Viewer for Level 15 Tracing -->
-                        <div id="traceChukChartBox" class="hidden p-1.5 bg-white rounded-2xl border border-amber-200 shadow-inner shrink-0">
-                            <div class="flex items-center justify-between px-1 pb-1 text-[10px] text-slate-500 font-bold">
+                        <!-- Optional Chuk-sak Textbook Reference Viewer -->
+                        <div id="traceChukChartBox" class="hidden p-1.5 bg-slate-950/80 rounded-2xl border border-amber-400/30 shadow-inner shrink-0">
+                            <div class="flex items-center justify-between px-1 pb-1 text-[10px] text-slate-300 font-bold">
                                 <span>📖 Original Sirijonga Textbook Reference:</span>
-                                <button onclick="toggleTraceChukChart()" type="button" class="text-rose-600 hover:underline cursor-pointer">✕ Close</button>
+                                <button onclick="toggleTraceChukChart()" type="button" class="text-rose-400 hover:underline cursor-pointer">✕ Close</button>
                             </div>
-                            <img src="img/chuk_sak_book_upright.jpg" alt="Chuk-sak Half Letters Textbook Chart" class="w-full h-auto max-h-36 object-contain rounded-lg border border-amber-100 bg-amber-50/50" />
+                            <img src="img/chuk_sak_book_upright.jpg" alt="Chuk-sak Half Letters Textbook Chart" class="w-full h-auto max-h-36 object-contain rounded-lg border border-white/10 bg-white/95" />
                         </div>
 
-                        <!-- Interactive Canvas Wrapper (Flexible min-height) -->
-                        <div id="canvasBox" class="relative w-full flex-1 min-h-[180px] sm:min-h-[240px] rounded-2xl border-2 border-dashed border-parchment-300 bg-parchment-50/40 overflow-hidden">
-                            <!-- Top overlay: Instruction bar + Live meter -->
+                        <!-- Interactive Canvas Wrapper (Emerald-Night Slate) -->
+                        <div id="canvasBox" class="relative w-full flex-1 min-h-[180px] sm:min-h-[240px] rounded-2xl border-2 border-dashed border-emerald-400/30 bg-[#08121f]/90 overflow-hidden shadow-inner">
                             <div class="absolute top-2 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-10">
-                                <span class="text-[10px] font-bold text-slate-500 truncate">✍️ Trace over the dashed outline</span>
-                                <div class="px-2.5 py-0.5 rounded-full bg-white/95 border border-parchment-300 shadow-2xs flex items-center gap-1.5 shrink-0">
-                                    <div class="w-12 sm:w-14 h-2 bg-slate-200 rounded-full overflow-hidden">
-                                        <div id="matchMeterBar" class="h-full bg-goldaccent-400 transition-all duration-150" style="width: 0%"></div>
+                                <span class="text-[10px] font-bold text-slate-400 truncate">✍️ Trace over the dashed outline</span>
+                                <div class="px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-white/15 shadow-sm flex items-center gap-1.5 shrink-0">
+                                    <div class="w-12 sm:w-14 h-2 bg-white/15 rounded-full overflow-hidden">
+                                        <div id="matchMeterBar" class="h-full bg-amber-400 transition-all duration-150" style="width: 0%"></div>
                                     </div>
-                                    <span id="matchMeterText" class="text-[10px] font-extrabold text-slatebrand-900">0%</span>
+                                    <span id="matchMeterText" class="text-[10px] font-extrabold text-white">0%</span>
                                 </div>
                             </div>
 
                             <canvas id="tracingCanvas" class="w-full h-full block"></canvas>
                         </div>
 
-                        <!-- Bottom Canvas Action Controls (Always in view without scrolling) -->
+                        <!-- Bottom Canvas Action Controls -->
                         <div class="flex items-center gap-2 pt-1 shrink-0">
-                            <button onclick="resetTracingCanvas()" class="px-4 py-3 rounded-xl font-bold text-xs bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-slatebrand-800 active:scale-95 transition cursor-pointer">
+                            <button onclick="triggerHaptic('light'); resetTracingCanvas()" class="tactile-btn px-4 py-3 rounded-xl font-bold text-xs bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 active:scale-95 transition cursor-pointer">
                                 ↺ Clear
                             </button>
-                            <button id="nextLetterBtn" onclick="advanceTraceStep()" disabled class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <button id="nextLetterBtn" onclick="advanceTraceStep()" disabled class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition-all flex items-center justify-center gap-1.5">
                                 <span id="nextLetterLabel">Trace 60% to Unlock</span>
                                 <span>→</span>
                             </button>
@@ -589,48 +889,46 @@
                 <!-- MODE B: BOSS RECOGNITION QUIZ (70% PASS GATE)     -->
                 <!-- ================================================= -->
                 <div id="quizWorkspace" class="hidden flex-1 overflow-hidden p-3 sm:p-4 flex flex-col justify-between gap-2.5">
-                    <div class="flex-1 overflow-y-auto min-h-0 space-y-2.5 pr-0.5">
+                    <div class="flex-1 overflow-y-auto min-h-0 space-y-2.5 pr-0.5 no-scrollbar">
                         <div class="flex items-center justify-between gap-2">
-                            <span id="quizBossBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                            <span id="quizBossBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
                                 👑 Boss Script Quiz • 70% Goal
                             </span>
-                            <span id="quizScoreTag" class="text-xs font-extrabold text-emerald-700">0/8 (0%)</span>
+                            <span id="quizScoreTag" class="text-xs font-extrabold text-emerald-300">0/8 (0%)</span>
                         </div>
 
                         <!-- Live 70% Pass Threshold Progress Bar -->
-                        <div class="bg-white rounded-2xl px-3 py-2 border border-parchment-300 shadow-2xs space-y-1">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl px-3 py-2 border border-white/15 shadow-sm space-y-1">
                             <div class="flex items-center justify-between text-[10px] font-bold">
-                                <span id="quizAccuracyLabel" class="text-slate-600">Current Score: 0%</span>
-                                <span class="text-amber-700 font-extrabold">Pass Threshold: 70%</span>
+                                <span id="quizAccuracyLabel" class="text-slate-300">Current Score: 0%</span>
+                                <span class="text-amber-300 font-extrabold">Pass Threshold: 70%</span>
                             </div>
-                            <div class="relative w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="relative w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
                                 <div id="quizPassFillBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
-                                <div class="absolute top-0 bottom-0 w-0.5 bg-slatebrand-900 z-10" style="left: 70%" title="70% Pass Goal"></div>
+                                <div class="absolute top-0 bottom-0 w-0.5 bg-white z-10" style="left: 70%" title="70% Pass Goal"></div>
                             </div>
                         </div>
 
-                        <!-- Prompt Card (Supports Forward Script->Sound & Reverse Sound->Script) -->
-                        <div class="bg-white rounded-3xl p-3 sm:p-4 border border-parchment-300 shadow-sm text-center space-y-1.5">
-                            <p id="quizPromptSub" class="text-xs font-bold text-slate-500">Identify this Sirijonga character:</p>
-                            <div id="quizBigGlyph" class="font-limbu text-6xl sm:text-7xl text-slatebrand-900 py-1 select-none">ᤁ</div>
-                            <div id="quizReverseDeva" class="hidden font-deva text-4xl font-extrabold text-emerald-700 py-1 select-none">क</div>
-                            <div id="quizReverseHint" class="hidden text-xs font-semibold text-slate-500">Meaning: Friend (Kam)</div>
-                            <button onclick="playQuizPromptAudio()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 active:scale-95 transition">
+                        <!-- Prompt Card -->
+                        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-3 sm:p-4 border border-white/15 shadow-lg text-center space-y-1.5">
+                            <p id="quizPromptSub" class="text-xs font-bold text-slate-300">Identify this Sirijonga character:</p>
+                            <div id="quizBigGlyph" class="font-limbu text-6xl sm:text-7xl text-amber-300 py-1 select-none">ᤁ</div>
+                            <div id="quizReverseDeva" class="hidden font-deva text-4xl font-extrabold text-emerald-300 py-1 select-none">क</div>
+                            <div id="quizReverseHint" class="hidden text-xs font-semibold text-slate-300">Meaning: Friend (Kam)</div>
+                            <button onclick="triggerHaptic('light'); playQuizPromptAudio()" class="tactile-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-bold hover:bg-emerald-500/30 active:scale-95 transition cursor-pointer">
                                 <span>🔊</span>
                                 <span>Hear Sound</span>
                             </button>
                         </div>
 
                         <!-- 4 Multiple Choice Options -->
-                        <div id="quizOptionsGrid" class="grid grid-cols-2 gap-2 pt-0.5">
-                            <!-- Injected via JS -->
-                        </div>
+                        <div id="quizOptionsGrid" class="grid grid-cols-2 gap-2 pt-0.5"></div>
                     </div>
 
                     <!-- Feedback & Pinned Next Button -->
                     <div class="shrink-0 space-y-1.5 pt-1">
                         <div id="quizFeedbackBox" class="hidden p-2.5 rounded-2xl text-xs font-bold text-center"></div>
-                        <button id="quizNextBtn" onclick="advanceQuizStep()" disabled class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition cursor-pointer">
+                        <button id="quizNextBtn" onclick="triggerHaptic('light'); advanceQuizStep()" disabled class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition">
                             Select an Answer
                         </button>
                     </div>
@@ -640,33 +938,33 @@
                 <!-- MODE F: BOSS QUIZ RETRY GATE (< 70% SCORE)        -->
                 <!-- ================================================= -->
                 <div id="retryWorkspace" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6 space-y-5">
-                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-500 to-amber-600 p-1 shadow-xl">
-                        <div class="w-full h-full bg-slatebrand-900 rounded-[20px] flex flex-col items-center justify-center text-white">
+                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-500 to-amber-500 p-1 shadow-xl">
+                        <div class="w-full h-full bg-[#0b1329] rounded-[20px] flex flex-col items-center justify-center text-white">
                             <span id="retryScorePct" class="text-2xl font-extrabold text-rose-400">60%</span>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-parchment-200 mt-0.5">Goal: 70%</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 mt-0.5">Goal: 70%</span>
                         </div>
                     </div>
 
                     <div class="space-y-1.5">
-                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-rose-100 text-rose-800">
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">
                             70% Mastery Required
                         </span>
-                        <h2 class="text-2xl font-extrabold text-slatebrand-900">Almost There!</h2>
-                        <p id="retrySubText" class="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
+                        <h2 class="text-2xl font-extrabold text-white">Almost There!</h2>
+                        <p id="retrySubText" class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
                             You scored 60%. Score at least 70% on this Boss Script Quiz to unlock the next level!
                         </p>
                     </div>
 
-                    <div id="retryMissedBox" class="hidden w-full max-w-xs bg-white rounded-2xl p-3 border border-parchment-300 shadow-xs space-y-1.5">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Review These Characters (Tap to Hear):</div>
+                    <div id="retryMissedBox" class="hidden w-full max-w-xs bg-white/10 rounded-2xl p-3 border border-white/15 shadow-xs space-y-1.5">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Review These Characters (Tap to Hear):</div>
                         <div id="retryMissedChips" class="flex flex-wrap items-center justify-center gap-1.5"></div>
                     </div>
 
                     <div class="w-full max-w-xs space-y-2.5 pt-1">
-                        <button onclick="retryCurrentBossQuiz()" class="w-full py-3.5 px-6 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slatebrand-900 shadow-lg transition active:scale-95">
+                        <button onclick="triggerHaptic('medium'); retryCurrentBossQuiz()" class="tactile-btn w-full py-3.5 px-6 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 shadow-lg transition cursor-pointer">
                             ↺ Try Boss Quiz Again
                         </button>
-                        <button onclick="closeLessonModal()" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-parchment-200 hover:bg-parchment-300 text-slate-700 transition">
+                        <button onclick="closeLessonModal()" class="tactile-btn w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 transition cursor-pointer">
                             Back to Adventure Map
                         </button>
                     </div>
@@ -675,44 +973,42 @@
                 <!-- ================================================= -->
                 <!-- MODE C: LEVEL 17 VILLAGE GREETINGS TILE-BUILDER   -->
                 <!-- ================================================= -->
-                <div id="tileWorkspace" class="hidden flex-1 overflow-y-auto p-4 flex flex-col justify-between gap-4">
+                <div id="tileWorkspace" class="hidden flex-1 overflow-y-auto p-4 flex flex-col justify-between gap-4 no-scrollbar">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                 🏔️ Village Phrase Builder
                             </span>
-                            <button onclick="playCurrentTileAudio()" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-600 text-white shadow-xs active:scale-95 flex items-center gap-1">
+                            <button onclick="triggerHaptic('light'); playCurrentTileAudio()" class="tactile-btn text-xs font-bold px-3 py-1 rounded-full bg-emerald-500 text-slate-950 shadow-xs active:scale-95 flex items-center gap-1 cursor-pointer">
                                 <span>🔊</span>
                                 <span>Listen</span>
                             </button>
                         </div>
 
                         <!-- Meaning Prompt Card -->
-                        <div class="bg-white rounded-3xl p-4 border border-parchment-300 shadow-sm space-y-1.5">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Translate into Limbu (Yakthung Pan)</span>
+                        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-4 border border-white/15 shadow-lg space-y-1.5">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Translate into Limbu (Yakthung Pan)</span>
                             <div class="flex items-center gap-3">
                                 <span id="tilePromptEmoji" class="text-3xl">🙏</span>
                                 <div>
-                                    <h3 id="tilePromptEnglish" class="text-base font-extrabold text-slatebrand-900">Respectful Greeting / Namaste</h3>
-                                    <p id="tilePromptNepali" class="font-deva text-xs font-semibold text-slate-600">नेपाली: नमस्कार / सेवारो</p>
+                                    <h3 id="tilePromptEnglish" class="text-base font-extrabold text-white">Respectful Greeting / Namaste</h3>
+                                    <p id="tilePromptNepali" class="font-deva text-xs font-semibold text-slate-300">नेपाली: नमस्कार / सेवारो</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Answer Assembly Slots -->
                         <div class="space-y-1">
-                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Your Limbu Phrase:</span>
-                            <div id="tileAnswerTray" class="min-h-[68px] bg-white rounded-2xl p-2.5 border-2 border-dashed border-emerald-400 flex flex-wrap items-center gap-2">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Your Limbu Phrase:</span>
+                            <div id="tileAnswerTray" class="min-h-[68px] bg-slate-950/60 rounded-2xl p-2.5 border-2 border-dashed border-emerald-400/50 flex flex-wrap items-center gap-2">
                                 <span class="text-xs text-slate-400 italic">Tap tiles below to build the phrase...</span>
                             </div>
                         </div>
 
                         <!-- Scrambled Word Bank -->
                         <div class="space-y-1">
-                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Word Bank:</span>
-                            <div id="tileBankTray" class="min-h-[76px] bg-parchment-200/60 rounded-2xl p-2.5 border border-parchment-300 flex flex-wrap items-center justify-center gap-2">
-                                <!-- Scrambled tiles injected via JS -->
-                            </div>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Word Bank:</span>
+                            <div id="tileBankTray" class="min-h-[76px] bg-white/5 rounded-2xl p-2.5 border border-white/15 flex flex-wrap items-center justify-center gap-2"></div>
                         </div>
                     </div>
 
@@ -720,10 +1016,10 @@
                     <div class="space-y-2">
                         <div id="tileFeedbackBox" class="hidden p-3 rounded-2xl text-xs font-bold text-center"></div>
                         <div class="flex items-center gap-2">
-                            <button onclick="clearCurrentTileSelection()" class="px-4 py-3.5 rounded-2xl font-bold text-xs bg-white border border-parchment-300 text-slate-700 shadow-xs active:scale-95">
+                            <button onclick="clearCurrentTileSelection()" class="tactile-btn px-4 py-3.5 rounded-2xl font-bold text-xs bg-white/10 border border-white/15 text-slate-200 shadow-xs active:scale-95 cursor-pointer">
                                 ↺ Reset
                             </button>
-                            <button id="tileActionBtn" onclick="handleTileAction()" disabled class="flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition">
+                            <button id="tileActionBtn" onclick="handleTileAction()" disabled class="flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition">
                                 Check Answer
                             </button>
                         </div>
@@ -734,107 +1030,97 @@
                 <!-- MODE D: SAKNAM-BHAN (NAUKHARI) & MARKS BUILDER    -->
                 <!-- ================================================= -->
                 <div id="saknamWorkspace" class="hidden flex-1 overflow-hidden p-3 sm:p-4 flex flex-col justify-between gap-2.5">
-                    <div class="flex-1 overflow-y-auto min-h-0 space-y-2.5 pr-0.5">
+                    <div class="flex-1 overflow-y-auto min-h-0 space-y-2.5 pr-0.5 no-scrollbar">
                         <div class="flex items-center justify-between">
-                            <span id="saknamBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-300">
+                            <span id="saknamBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">
                                 🔤 Saknam-bhan (Naukhari)
                             </span>
-                            <button onclick="playCurrentSaknamAudio()" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-600 text-white shadow-xs active:scale-95 flex items-center gap-1 cursor-pointer">
+                            <button onclick="triggerHaptic('light'); playCurrentSaknamAudio()" class="tactile-btn text-xs font-bold px-3 py-1 rounded-full bg-emerald-500 text-slate-950 shadow-xs active:scale-95 flex items-center gap-1 cursor-pointer">
                                 <span>🔊</span>
                                 <span>Listen</span>
                             </button>
                         </div>
 
-                        <!-- Level 15 Half Letters (Chuk-sak आधा अक्षर) Reference Banner -->
-                        <div id="saknamChukSakBanner" class="hidden w-full bg-gradient-to-r from-amber-50/90 via-parchment-100 to-emerald-50/90 rounded-2xl p-2.5 border border-amber-300/80 shadow-2xs space-y-2">
+                        <!-- Level 15 Half Letters Reference Banner -->
+                        <div id="saknamChukSakBanner" class="hidden w-full bg-white/10 rounded-2xl p-2.5 border border-amber-400/30 shadow-2xs space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-amber-700 font-extrabold text-sm">✨</span>
+                                    <span class="text-amber-300 font-extrabold text-sm">✨</span>
                                     <div>
-                                        <div class="text-[11px] font-extrabold text-amber-950 leading-tight">ᤆᤢᤰ-ᤛᤠᤰ • आधा अक्षर (8 Half Letters)</div>
-                                        <p class="text-[9px] text-amber-800 font-medium">Full Consonant ➔ Half-Letter Final Mark</p>
+                                        <div class="text-[11px] font-extrabold text-amber-200 leading-tight">ᤆᤢᤰ-ᤛᤠᤰ • आधा अक्षर (8 Half Letters)</div>
+                                        <p class="text-[9px] text-emerald-200/80 font-medium">Full Consonant ➔ Half-Letter Final Mark</p>
                                     </div>
                                 </div>
-                                <button type="button" onclick="toggleChukBookChart()" class="text-[10px] font-extrabold px-2 py-1 rounded-xl bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 active:scale-95 transition shadow-2xs cursor-pointer flex items-center gap-1">
+                                <button type="button" onclick="toggleChukBookChart()" class="tactile-btn text-[10px] font-extrabold px-2 py-1 rounded-xl bg-white/10 border border-amber-400/30 text-amber-200 hover:bg-white/15 active:scale-95 transition shadow-2xs cursor-pointer flex items-center gap-1">
                                     <span>📖</span>
                                     <span id="chukBookChartToggleText">Book Chart</span>
                                 </button>
                             </div>
 
-                            <!-- Interactive 8 Half-Letter Pills -->
-                            <div id="chukSakPillsContainer" class="grid grid-cols-4 sm:grid-cols-8 gap-1">
-                                <!-- Injected via JS -->
-                            </div>
+                            <div id="chukSakPillsContainer" class="grid grid-cols-4 sm:grid-cols-8 gap-1"></div>
 
-                            <!-- Collapsible Authentic Textbook Chart -->
-                            <div id="chukBookChartBox" class="hidden p-1.5 bg-white rounded-xl border border-amber-200 shadow-inner">
-                                <div class="flex items-center justify-between px-1 pb-1 text-[10px] text-slate-500 font-bold">
+                            <div id="chukBookChartBox" class="hidden p-1.5 bg-slate-950/80 rounded-xl border border-amber-400/30 shadow-inner">
+                                <div class="flex items-center justify-between px-1 pb-1 text-[10px] text-slate-300 font-bold">
                                     <span>Original Sirijonga Textbook Reference:</span>
-                                    <button onclick="toggleChukBookChart()" class="text-rose-600 hover:underline">✕ Close</button>
+                                    <button onclick="toggleChukBookChart()" class="text-rose-400 hover:underline">✕ Close</button>
                                 </div>
-                                <img src="img/chuk_sak_book_upright.jpg" alt="Chuk-sak Half Letters Textbook Chart" class="w-full h-auto rounded-lg object-contain border border-slate-200">
+                                <img src="img/chuk_sak_book_upright.jpg" alt="Chuk-sak Half Letters Textbook Chart" class="w-full h-auto rounded-lg object-contain border border-white/10 bg-white/95">
                             </div>
                         </div>
 
                         <!-- Optional Reference Banner for Extra 13.1 & 13.2 -->
-                        <div id="saknamExtraBanner" class="hidden w-full bg-parchment-100 rounded-2xl p-2.5 border border-parchment-300 shadow-2xs text-center space-y-1.5">
-                            <div class="text-[10px] font-extrabold text-amber-800 uppercase tracking-wider flex items-center justify-center gap-1">
+                        <div id="saknamExtraBanner" class="hidden w-full bg-white/10 rounded-2xl p-2.5 border border-white/15 shadow-2xs text-center space-y-1.5">
+                            <div class="text-[10px] font-extrabold text-amber-300 uppercase tracking-wider flex items-center justify-center gap-1">
                                 <span>⭐</span>
                                 <span id="saknamBannerTitle">Chuk-sak Finals & Ektum/Kusek Sound Marks Reference</span>
                                 <span>⭐</span>
                             </div>
-                            <img id="saknamBannerImg" src="img/extra_chuk_ektum.png" alt="Chuk-sak & Ektum/Kusek Reference Chart" class="w-full h-auto rounded-xl object-contain border border-parchment-200 bg-white shadow-2xs">
+                            <img id="saknamBannerImg" src="img/extra_chuk_ektum.png" alt="Chuk-sak & Ektum/Kusek Reference Chart" class="w-full h-auto rounded-xl object-contain border border-white/15 bg-white/95 shadow-2xs">
                             
-                            <!-- Practice Category Switcher for Extra 13.1 / 13.2 -->
-                            <div id="saknamExtraModeBar" class="flex items-center justify-center gap-1.5 p-1 bg-white/90 rounded-xl border border-parchment-300 shadow-2xs">
-                                <button id="extraFilterAllBtn" onclick="switchExtraSaknamMode('all')" class="flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-parchment-100 text-slate-700 hover:bg-parchment-200">
+                            <div id="saknamExtraModeBar" class="flex items-center justify-center gap-1.5 p-1 bg-slate-950/70 rounded-xl border border-white/10 shadow-2xs">
+                                <button id="extraFilterAllBtn" onclick="switchExtraSaknamMode('all')" class="tactile-btn flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-white/10 text-slate-300 hover:bg-white/15">
                                     🌟 All 14
                                 </button>
-                                <button id="extraFilterFinalsBtn" onclick="switchExtraSaknamMode('finals')" class="flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-emerald-700 text-white shadow-2xs">
+                                <button id="extraFilterFinalsBtn" onclick="switchExtraSaknamMode('finals')" class="tactile-btn flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-emerald-500 text-slate-950 shadow-2xs">
                                     ✨ 8 Finals
                                 </button>
-                                <button id="extraFilterMarksBtn" onclick="switchExtraSaknamMode('marks')" class="flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-parchment-100 text-slate-700 hover:bg-parchment-200">
+                                <button id="extraFilterMarksBtn" onclick="switchExtraSaknamMode('marks')" class="tactile-btn flex-1 py-1 px-2 rounded-lg text-[10px] font-extrabold transition bg-white/10 text-slate-300 hover:bg-white/15">
                                     💫 6 Marks
                                 </button>
                             </div>
                         </div>
 
                         <!-- Target Syllable / Mark Card -->
-                        <div class="bg-white rounded-3xl p-3 sm:p-4 border border-parchment-300 shadow-sm text-center space-y-1.5">
-                            <span id="saknamInstruction" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+                        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-3 sm:p-4 border border-white/15 shadow-lg text-center space-y-1.5">
+                            <span id="saknamInstruction" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
                                 Combine Consonant + Vowel Matra
                             </span>
 
-                            <!-- Half-Letter Equation (Level 15): e.g. ᤁ (क) ➔ ᤰ (क्) -->
-                            <div id="saknamHalfLetterEquation" class="hidden flex items-center justify-center gap-2 py-1.5 px-3 bg-amber-50/80 rounded-xl border border-amber-200/90 text-xs font-bold text-slatebrand-900">
-                                <span id="eqFullConsonant" class="font-limbu text-2xl font-bold">ᤁ</span>
-                                <span class="text-terracotta-600 font-extrabold text-base">➔</span>
-                                <span id="eqHalfConsonant" class="font-limbu text-2xl font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-lg border border-emerald-300 shadow-2xs">ᤰ</span>
-                                <span id="eqHalfDeva" class="text-xs font-black text-emerald-900">चुक् (क्) आधा अक्षर</span>
+                            <div id="saknamHalfLetterEquation" class="hidden flex items-center justify-center gap-2 py-1.5 px-3 bg-slate-950/60 rounded-xl border border-amber-400/30 text-xs font-bold text-white">
+                                <span id="eqFullConsonant" class="font-limbu text-2xl font-bold text-amber-300">ᤁ</span>
+                                <span class="text-amber-300 font-extrabold text-base">➔</span>
+                                <span id="eqHalfConsonant" class="font-limbu text-2xl font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-lg border border-emerald-400/30 shadow-2xs">ᤰ</span>
+                                <span id="eqHalfDeva" class="text-xs font-black text-emerald-200">चुक् (क्) आधा अक्षर</span>
                             </div>
 
                             <div class="flex items-center justify-center gap-3 py-1">
-                                <div class="px-4 py-2 rounded-2xl bg-parchment-50 border border-parchment-300 shadow-inner">
-                                    <div id="saknamTargetDeva" class="font-deva text-3xl font-extrabold text-slatebrand-900">का</div>
-                                    <div id="saknamTargetLatin" class="text-xs font-extrabold text-emerald-700">Kaa</div>
+                                <div class="px-4 py-2 rounded-2xl bg-slate-950/60 border border-white/15 shadow-inner">
+                                    <div id="saknamTargetDeva" class="font-deva text-3xl font-extrabold text-white">का</div>
+                                    <div id="saknamTargetLatin" class="text-xs font-extrabold text-emerald-300">Kaa</div>
                                 </div>
                                 <div class="text-left space-y-0.5">
-                                    <div id="saknamRuleTitle" class="text-xs font-extrabold text-slatebrand-900">Ka (ᤁ) + Amma (ᤠ)</div>
-                                    <p id="saknamRuleDesc" class="text-[11px] text-slate-600">Add the Amma matra to lengthen the vowel.</p>
+                                    <div id="saknamRuleTitle" class="text-xs font-extrabold text-white">Ka (ᤁ) + Amma (ᤠ)</div>
+                                    <p id="saknamRuleDesc" class="text-[11px] text-slate-300">Add the Amma matra to lengthen the vowel.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 4 Syllable / Mark Choices -->
-                        <div id="saknamOptionsGrid" class="grid grid-cols-2 gap-2.5 pt-1">
-                            <!-- Populated via JS -->
-                        </div>
+                        <div id="saknamOptionsGrid" class="grid grid-cols-2 gap-2.5 pt-1"></div>
                     </div>
 
-                    <!-- Feedback & Pinned Next Button -->
                     <div class="shrink-0 space-y-1.5 pt-1">
                         <div id="saknamFeedbackBox" class="hidden p-2.5 rounded-2xl text-xs font-bold text-center"></div>
-                        <button id="saknamNextBtn" onclick="advanceSaknamStep()" disabled class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition cursor-pointer">
+                        <button id="saknamNextBtn" onclick="triggerHaptic('light'); advanceSaknamStep()" disabled class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition">
                             Select the Matching Form
                         </button>
                     </div>
@@ -843,34 +1129,34 @@
                 <!-- ================================================= -->
                 <!-- MODE E: 3-STAR VICTORY CELEBRATION SCREEN         -->
                 <!-- ================================================= -->
-                <div id="victoryWorkspace" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6 space-y-5">
-                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-goldaccent-400 to-emerald-600 p-1 shadow-xl">
-                        <div class="w-full h-full bg-slatebrand-900 rounded-[20px] flex flex-col items-center justify-center text-white">
-                            <span class="font-limbu text-3xl text-goldaccent-400">ᤛᤣᤘᤠᤖᤥ</span>
-                            <span class="text-[10px] font-bold uppercase tracking-widest mt-0.5 text-parchment-200">Sewaro!</span>
+                <div id="victoryWorkspace" class="hidden animate-victory-pop flex-1 flex flex-col items-center justify-center text-center p-6 space-y-5">
+                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-amber-400 to-emerald-500 p-1 shadow-xl">
+                        <div class="w-full h-full bg-[#0b1329] rounded-[20px] flex flex-col items-center justify-center text-white">
+                            <span class="font-limbu text-3xl text-amber-300">ᤛᤣᤘᤠᤖᤥ</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest mt-0.5 text-emerald-200">Sewaro!</span>
                         </div>
                     </div>
 
-                    <div id="victoryStarsDisplay" class="flex items-center justify-center gap-2 text-4xl text-goldaccent-400">
+                    <div id="victoryStarsDisplay" class="flex items-center justify-center gap-2 text-4xl text-amber-400">
                         <span>★</span><span>★</span><span>★</span>
                     </div>
 
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-center gap-2">
-                            <span id="victoryBadgeText" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                            <span id="victoryBadgeText" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                 Level Completed!
                             </span>
-                            <span id="victoryXpPill" class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                            <span id="victoryXpPill" class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
                                 +40 XP
                             </span>
                         </div>
-                        <h2 id="victoryHeadline" class="text-2xl font-extrabold text-slatebrand-900">Kheni! Well Done!</h2>
-                        <p id="victorySubText" class="text-xs text-slate-600 max-w-xs mx-auto">
+                        <h2 id="victoryHeadline" class="text-2xl font-extrabold text-white">Kheni! Well Done!</h2>
+                        <p id="victorySubText" class="text-xs text-slate-300 max-w-xs mx-auto">
                             Next stage unlocked on your Yakthung Pan adventure path.
                         </p>
                     </div>
 
-                    <button onclick="finishLevelAndReturn()" class="w-full max-w-xs py-3.5 px-6 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white shadow-lg transition active:scale-95">
+                    <button onclick="triggerHaptic('medium'); finishLevelAndReturn()" class="tactile-btn w-full max-w-xs py-3.5 px-6 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg transition cursor-pointer">
                         Continue on Map →
                     </button>
                 </div>
@@ -879,102 +1165,93 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- MODAL 3: NON-INTRUSIVE SUPPORTER & AUDIO STUDIO MODAL     -->
+        <!-- MODAL 3: SUPPORTER & DEVELOPER SANDBOX MODAL              -->
         <!-- ========================================================= -->
-        <div id="supporterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-            <div class="w-full max-w-[400px] bg-parchment-50 rounded-3xl border border-parchment-300 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-                <div class="dhaka-header text-white px-4 py-3.5 flex items-center justify-between border-b border-emerald-700/50">
+        <div id="supporterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040911]/90 backdrop-blur-md">
+            <div class="animate-modal-in w-full max-w-[400px] bg-gradient-to-b from-[#0b1329] via-[#0d1829] to-[#04261d] text-white rounded-3xl border border-emerald-500/25 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                <div class="bg-[#0b1329]/90 text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10">
                     <div class="flex items-center gap-2">
                         <span class="text-rose-400 text-lg">♥</span>
-                        <h2 class="text-sm font-extrabold">Supporter & Audio Studio</h2>
+                        <h2 class="text-sm font-extrabold">Supporter &amp; Dialect Mission</h2>
                     </div>
-                    <button onclick="closeSupporterModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold">
+                    <button onclick="closeSupporterModal()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer">
                         ✕
                     </button>
                 </div>
 
-                <div class="p-4 overflow-y-auto space-y-4 text-xs text-slate-700">
-                                        <!-- Phedape Limbu Dialect & Community Mission -->
-                    <div class="bg-white rounded-2xl p-3.5 border border-parchment-200 space-y-1.5">
+                <div class="p-4 overflow-y-auto space-y-4 text-xs text-slate-300 no-scrollbar">
+                    <!-- Phedape Limbu Dialect & Community Mission -->
+                    <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 space-y-1.5">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="font-limbu text-xl text-emerald-700">ᤛᤣᤘᤠᤖᤥ</span>
-                                <h3 class="font-extrabold text-slatebrand-900 text-sm">Phedape Limbu Dialect (फेदापे)</h3>
+                                <span class="font-limbu text-xl text-amber-300">ᤛᤣᤘᤠᤖᤥ</span>
+                                <h3 class="font-extrabold text-white text-sm">Phedape Limbu Dialect (फेदापे)</h3>
                             </div>
-                            <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Authentic</span>
+                            <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Authentic</span>
                         </div>
-                        <p class="leading-relaxed text-slate-600">
+                        <p class="leading-relaxed text-slate-300">
                             Preserving authentic Sirijonga script and Phedape Limbu dialect (फेदापे याक्थुङ पान) spoken in historical Phedap / Eastern Nepal (Tehrathum, Sankhuwasabha). Lessons remain 100% free and ad-free.
                         </p>
                     </div>
 
                     <!-- Developer Quick Level Testing & Dialect Controls -->
-                    <div class="bg-amber-50 rounded-2xl p-3 border border-amber-200 space-y-2">
+                    <div class="bg-amber-500/10 rounded-2xl p-3 border border-amber-400/30 space-y-2">
                         <div class="flex items-center justify-between">
-                            <div class="font-extrabold text-amber-900 text-xs flex items-center gap-1.5">
-                                <span>🛠️</span> Developer & Testing Sandbox
+                            <div class="font-extrabold text-amber-200 text-xs flex items-center gap-1.5">
+                                <span>🛠️</span> Developer &amp; Testing Sandbox
                             </div>
-                            <span id="modalDevBadge" class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">Dev Active</span>
+                            <span id="modalDevBadge" class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">Dev Active</span>
                         </div>
-                        <p class="text-[10px] text-amber-800 leading-snug">
+                        <p class="text-[10px] text-amber-200/80 leading-snug">
                             All 21 levels are unlocked for instant testing without completing prior levels.
                         </p>
                         <div class="flex items-center gap-2 pt-1">
-                            <select id="devJumpSelect" onchange="jumpToSelectedLevel(this.value)" class="flex-1 text-[11px] font-bold p-1.5 rounded-xl border border-amber-300 bg-white text-slatebrand-900">
+                            <select id="devJumpSelect" onchange="jumpToSelectedLevel(this.value)" class="flex-1 text-[11px] font-bold p-1.5 rounded-xl border border-amber-400/40 bg-slate-950/90 text-white">
                                 <option value="">⚡ Jump to Any Level (1–21)...</option>
                             </select>
-                            <button onclick="toggleDevMode()" class="px-2.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[10px] transition shrink-0">
+                            <button onclick="toggleDevMode()" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] transition shrink-0 cursor-pointer">
                                 Toggle Mode
                             </button>
                         </div>
-                        <button onclick="unlockAllLevelsPermanently()" class="w-full py-1.5 px-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-extrabold text-[10px] transition text-center shadow-xs flex items-center justify-center gap-1.5">
+                        <button onclick="unlockAllLevelsPermanently()" class="tactile-btn w-full py-1.5 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-extrabold text-[10px] transition text-center shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
                             <span>🔓</span> Unlock All 21 Levels in Progress (Permanent)
+                        </button>
+                        <button id="devVoiceStudioSandboxBtn" onclick="closeSupporterModal(); openVoiceStudio();" class="hidden w-full py-1.5 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-extrabold text-[10px] transition text-center flex items-center justify-center gap-1.5 cursor-pointer">
+                            <span>🎙️</span> Open Developer Voice Studio
                         </button>
                     </div>
 
                     <!-- Support Options -->
                     <div class="grid grid-cols-2 gap-2.5">
-                        <button onclick="handleSupportAction('eSewa / Khalti ID copied: 9800000000 (Yakthung Pan)')" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left space-y-1 transition active:scale-95">
-                            <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-600 text-white">Nepal Local</span>
-                            <div class="font-extrabold text-slatebrand-900 text-xs">eSewa / Khalti</div>
-                            <p class="text-[10px] text-slate-600">Tap to copy supporter ID</p>
+                        <button onclick="handleSupportAction('eSewa / Khalti ID copied: 9800000000 (Yakthung Pan)')" class="tactile-btn p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-left space-y-1 transition cursor-pointer">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-500 text-slate-950">Nepal Local</span>
+                            <div class="font-extrabold text-white text-xs">eSewa / Khalti</div>
+                            <p class="text-[10px] text-slate-300">Tap to copy supporter ID</p>
                         </button>
 
-                        <button onclick="handleSupportAction('Thank you! Diaspora Chiya / Ko-fi link copied.')" class="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left space-y-1 transition active:scale-95">
-                            <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-600 text-white">Diaspora</span>
-                            <div class="font-extrabold text-slatebrand-900 text-xs">Buy Us Chiya</div>
-                            <p class="text-[10px] text-slate-600">Support audio preservation</p>
+                        <button onclick="handleSupportAction('Thank you! Diaspora Chiya / Ko-fi link copied.')" class="tactile-btn p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left space-y-1 transition cursor-pointer">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">Diaspora</span>
+                            <div class="font-extrabold text-white text-xs">Buy Us Chiya</div>
+                            <p class="text-[10px] text-slate-300">Support audio preservation</p>
                         </button>
-                    </div>
-
-                                        <!-- Audio Studio Status -->
-                    <div class="bg-emerald-900/10 rounded-2xl p-3 border border-emerald-600/30 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="text-base">🎙️</span>
-                            <div>
-                                <div class="font-extrabold text-slatebrand-900 text-xs">Audio Loader Active</div>
-                                <div class="text-[10px] text-slate-600">Plays <code class="bg-parchment-200 px-1 py-0.5 rounded text-[9px]">audio/&lt;id&gt;.mp3</code> with Web Audio chime fallback</div>
-                            </div>
-                        </div>
-                        <span id="audioStudioStatusPill" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Auto</span>
                     </div>
 
                     <!-- Complete Curriculum Overview -->
-                    <div class="bg-white rounded-2xl p-3 border border-parchment-200 space-y-1">
-                        <h4 class="font-extrabold text-slatebrand-900">Complete Sirijonga Sak-sak Curriculum</h4>
-                        <p class="text-[11px] text-slate-600 leading-relaxed">
-                            Covers all 25 Consonants (<span class="font-limbu font-bold">ᤁ</span>–<span class="font-limbu font-bold">ᤜ</span> + <span class="font-limbu font-bold">ᤄ</span>), 9 Kubung-sak Vowels (<span class="font-limbu font-bold">ᤀ</span>–<span class="font-limbu font-bold">ᤀᤧ</span>), 9-Form Naukhari matrix, 8 Saknam-sak Matras, Chuk-sak finals, Ektum-sak conjuncts, Kusek-sak marks, and Khanin numerals (<span class="font-limbu font-bold">᥆</span>–<span class="font-limbu font-bold">᥇᥆</span>).
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/15 space-y-1">
+                        <h4 class="font-extrabold text-white">Complete Sirijonga Sak-sak Curriculum</h4>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Covers all 25 Consonants (<span class="font-limbu font-bold text-amber-300">ᤁ</span>–<span class="font-limbu font-bold text-amber-300">ᤜ</span> + <span class="font-limbu font-bold text-amber-300">ᤄ</span>), 9 Kubung-sak Vowels (<span class="font-limbu font-bold text-amber-300">ᤀ</span>–<span class="font-limbu font-bold text-amber-300">ᤀᤧ</span>), 9-Form Naukhari matrix, 8 Saknam-sak Matras, Chuk-sak finals, Ektum-sak conjuncts, Kusek-sak marks, and Khanin numerals (<span class="font-limbu font-bold text-amber-300">᥆</span>–<span class="font-limbu font-bold text-amber-300">᥇᥆</span>).
                         </p>
                     </div>
 
                     <!-- Progress Summary & Two-Step Reset -->
-                    <div class="pt-2 border-t border-parchment-200 flex items-center justify-between gap-2">
-                        <div class="text-[11px] text-slate-500">
-                            <span id="modalStatsSummary" class="font-bold text-slatebrand-800">0/45 Items Mastered</span>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                        <div class="text-[11px] text-slate-400">
+                            <span id="modalStatsSummary" class="font-bold text-emerald-300">0/45 Items Mastered</span>
                         </div>
 
                         <div id="resetConfirmGroup">
-                            <button onclick="promptResetProgress()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] transition">
+                            <button onclick="promptResetProgress()" class="tactile-btn px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/30 font-bold text-[11px] transition cursor-pointer">
                                 Reset Progress
                             </button>
                         </div>
@@ -984,109 +1261,106 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- MODAL 4: YAKTHUNG VOICE STUDIO (RECORDING & AUDIO UPLOAD) -->
+        <!-- MODAL 4: YAKTHUNG VOICE STUDIO (ADMIN / DEV ONLY)         -->
         <!-- ========================================================= -->
-        <div id="voiceStudioModal" class="hidden fixed inset-0 z-50 flex justify-center bg-slate-950/85 backdrop-blur-sm">
-            <div class="w-full max-w-[460px] bg-parchment-50 h-full flex flex-col shadow-2xl overflow-hidden">
+        <div id="voiceStudioModal" class="hidden fixed inset-0 z-50 flex justify-center bg-[#040911]/90 backdrop-blur-md">
+            <div class="animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b1329] via-[#0d1829] to-[#04261d] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-emerald-500/20">
                 <!-- Header -->
-                <div class="dhaka-header text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
+                <div class="bg-[#0b1329]/95 text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
                     <div class="flex items-center gap-2">
                         <span class="text-xl">🎙️</span>
                         <div>
                             <h2 class="text-sm font-extrabold leading-none" data-i18n="voice_studio_title">Yakthung Voice Studio</h2>
-                            <p class="text-[10px] text-parchment-200 mt-0.5" data-i18n="voice_studio_sub">Record authentic pronunciation for every letter & word</p>
+                            <p class="text-[10px] text-emerald-300/80 mt-0.5" data-i18n="voice_studio_sub">Admin / Developer Audio Console</p>
                         </div>
                     </div>
-                    <button onclick="closeVoiceStudio()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition">
+                    <button onclick="closeVoiceStudio()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition cursor-pointer">
                         ✕
                     </button>
                 </div>
 
                 <!-- Main Content Body -->
-                <div class="flex-1 overflow-y-auto p-3.5 space-y-3">
+                <div class="flex-1 overflow-y-auto p-3.5 space-y-3 no-scrollbar">
                     
-                    <!-- Direct Folder Storage & Batch Assign Banner -->
-                    <div class="bg-emerald-950 text-white rounded-2xl p-3 border border-emerald-700/50 space-y-2">
+                    <div class="bg-emerald-950/70 text-white rounded-2xl p-3 border border-emerald-500/30 space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="font-extrabold text-xs text-goldaccent-300 flex items-center gap-1.5">
-                                <span>📁</span> Audio Folder & Word Assignment
+                            <span class="font-extrabold text-xs text-amber-300 flex items-center gap-1.5">
+                                <span>📁</span> Audio Folder &amp; Word Assignment
                             </span>
-                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-200">
+                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
                                 <span class="custom-voice-count-badge">0</span> Audio Assigned
                             </span>
                         </div>
-                        <p class="text-[11px] text-emerald-100 leading-snug">
-                            Assign any audio file (<code class="bg-emerald-900/80 px-1 py-0.5 rounded text-[10px] text-goldaccent-300">.mp3</code>, <code class="bg-emerald-900/80 px-1 py-0.5 rounded text-[10px] text-goldaccent-300">.wav</code>) to each word below. Files are saved directly to your <code class="bg-emerald-900/80 px-1 py-0.5 rounded text-[10px] text-emerald-300">audio/</code> folder! You can also copy files straight into <code class="bg-emerald-900/80 px-1 py-0.5 rounded text-[10px] text-emerald-300">audio/&lt;id&gt;.mp3</code> on your computer.
+                        <p class="text-[11px] text-emerald-100/90 leading-snug">
+                            Assign audio files (<code class="bg-slate-950 px-1 py-0.5 rounded text-[10px] text-amber-300">.mp3</code>, <code class="bg-slate-950 px-1 py-0.5 rounded text-[10px] text-amber-300">.wav</code>) to each item or batch assign MP3s.
                         </p>
                         <div class="pt-1 flex items-center gap-2">
-                            <button onclick="triggerBatchAudioUpload()" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs shadow-md transition flex items-center justify-center gap-1.5">
+                            <button onclick="triggerBatchAudioUpload()" class="tactile-btn flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
                                 <span>📁</span> <span>Batch Assign Multiple MP3s</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Active Recording Dock Card -->
-                    <div id="voiceStudioActiveDock" class="bg-white rounded-3xl p-4 border border-parchment-300 shadow-sm space-y-3">
+                    <div id="voiceStudioActiveDock" class="bg-white/10 backdrop-blur-md rounded-3xl p-4 border border-white/15 shadow-lg space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-3">
-                                <div class="w-14 h-14 rounded-2xl bg-parchment-100 border border-parchment-300 flex items-center justify-center shadow-inner shrink-0">
-                                    <span id="dockTargetGlyph" class="font-limbu text-4xl text-slatebrand-900 leading-none">ᤁ</span>
+                                <div class="w-14 h-14 rounded-2xl bg-slate-950/70 border border-emerald-400/30 flex items-center justify-center shadow-inner shrink-0">
+                                    <span id="dockTargetGlyph" class="font-limbu text-4xl text-amber-300 leading-none">ᤁ</span>
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-1.5">
-                                        <h3 id="dockTargetTitle" class="text-base font-extrabold text-slatebrand-900 leading-none">Ka</h3>
-                                        <span id="dockTargetDeva" class="font-deva text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800">क</span>
+                                        <h3 id="dockTargetTitle" class="text-base font-extrabold text-white leading-none">Ka</h3>
+                                        <span id="dockTargetDeva" class="font-deva text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">क</span>
                                     </div>
-                                    <p id="dockTargetMeaning" class="text-xs text-slate-500 font-semibold mt-1">Friend / Companion</p>
+                                    <p id="dockTargetMeaning" class="text-xs text-slate-300 font-semibold mt-1">Friend / Companion</p>
                                 </div>
                             </div>
 
-                            <span id="dockCustomActiveBadge" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500 text-white shadow-xs">
+                            <span id="dockCustomActiveBadge" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 shadow-xs">
                                 🎙️ Custom Voice Active
                             </span>
                         </div>
 
                         <!-- Mic Recording Hub -->
-                        <div class="bg-parchment-100/80 rounded-2xl p-3.5 border border-parchment-300 flex flex-col items-center justify-center gap-2 relative">
+                        <div class="bg-slate-950/60 rounded-2xl p-3.5 border border-white/10 flex flex-col items-center justify-center gap-2 relative">
                             <div class="relative flex items-center justify-center">
                                 <div id="voiceStudioPulseRing" class="hidden absolute w-20 h-20 rounded-full bg-rose-500/30 animate-ping"></div>
-                                <button id="voiceStudioRecordBtn" onclick="toggleStudioRecord()" class="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white flex items-center justify-center text-2xl shadow-lg transition z-10" title="Tap to record voice">
+                                <button id="voiceStudioRecordBtn" onclick="toggleStudioRecord()" class="tactile-btn w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center text-2xl shadow-lg transition z-10 cursor-pointer" title="Tap to record voice">
                                     🎙️
                                 </button>
                             </div>
 
                             <div class="flex items-center gap-2">
-                                <span id="voiceStudioTimer" class="font-mono text-xs font-black text-slatebrand-900">00:00</span>
-                                <span class="text-slate-400">•</span>
-                                <p id="voiceStudioStatusText" class="text-[11px] font-bold text-slate-600">Tap mic to start recording</p>
+                                <span id="voiceStudioTimer" class="font-mono text-xs font-black text-amber-300">00:00</span>
+                                <span class="text-slate-500">•</span>
+                                <p id="voiceStudioStatusText" class="text-[11px] font-bold text-slate-300">Tap mic to start recording</p>
                             </div>
 
-                            <!-- Post-Recording Action Buttons -->
                             <div class="flex items-center gap-2 pt-1">
-                                <button id="voiceStudioPreviewBtn" onclick="HardwareRecorder.playPreview()" class="hidden px-3 py-1.5 rounded-xl bg-slatebrand-900 hover:bg-slatebrand-800 text-goldaccent-300 font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1">
+                                <button id="voiceStudioPreviewBtn" onclick="HardwareRecorder.playPreview()" class="hidden px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer">
                                     <span>▶</span>
                                     <span data-i18n="test_playback">Play Preview</span>
                                 </button>
-                                <button id="voiceStudioSaveBtn" onclick="saveRecordedVoice()" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1">
+                                <button id="voiceStudioSaveBtn" onclick="saveRecordedVoice()" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer">
                                     <span>💾</span>
                                     <span data-i18n="save_voice">Save Custom Voice</span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Secondary Controls: Upload File, Download .mp3, Reset to Default -->
                         <div class="flex items-center justify-between gap-1.5 pt-1 text-[11px]">
-                            <button onclick="triggerAudioFileUpload()" class="px-2.5 py-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slatebrand-900 font-bold transition flex items-center gap-1">
+                            <button onclick="triggerAudioFileUpload()" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition flex items-center gap-1 cursor-pointer">
                                 <span>📁</span>
                                 <span data-i18n="upload_audio_file">Upload Audio</span>
                             </button>
 
                             <div class="flex items-center gap-1.5">
-                                <button id="dockDownloadBtn" onclick="exportCurrentTargetVoice()" style="display: none;" class="px-2.5 py-1.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slatebrand-900 font-bold transition flex items-center gap-1" title="Download recording as .mp3">
+                                <button id="dockDownloadBtn" onclick="exportCurrentTargetVoice()" style="display: none;" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition flex items-center gap-1 cursor-pointer" title="Download recording">
                                     <span>📥</span>
                                     <span data-i18n="download_clip">Download</span>
                                 </button>
-                                <button id="dockResetBtn" onclick="resetCurrentTargetVoice()" style="display: none;" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold transition flex items-center gap-1" title="Reset this character to default chime">
+                                <button id="dockResetBtn" onclick="resetCurrentTargetVoice()" style="display: none;" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold transition flex items-center gap-1 cursor-pointer" title="Reset to default chime">
                                     <span>↺</span>
                                     <span data-i18n="reset_voice">Reset</span>
                                 </button>
@@ -1096,45 +1370,40 @@
 
                     <!-- Filter Chips & Search Bar -->
                     <div class="space-y-2">
-                        <!-- Horizontal Filter Chips -->
                         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                            <button id="studioFilter_all" onclick="setVoiceStudioFilter('all')" class="px-3 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600 text-white shadow-xs transition shrink-0" data-i18n="filter_all">All Items</button>
-                            <button id="studioFilter_consonants" onclick="setVoiceStudioFilter('consonants')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-700 border border-parchment-300 hover:bg-parchment-100 transition shrink-0" data-i18n="filter_consonants">Consonants (25)</button>
-                            <button id="studioFilter_vowels" onclick="setVoiceStudioFilter('vowels')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-700 border border-parchment-300 hover:bg-parchment-100 transition shrink-0" data-i18n="filter_vowels">Vowels (9)</button>
-                            <button id="studioFilter_extras" onclick="setVoiceStudioFilter('extras')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-700 border border-parchment-300 hover:bg-parchment-100 transition shrink-0" data-i18n="filter_extras">Extra Keys</button>
-                            <button id="studioFilter_matras" onclick="setVoiceStudioFilter('matras')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-700 border border-parchment-300 hover:bg-parchment-100 transition shrink-0" data-i18n="filter_matras">Matras</button>
-                            <button id="studioFilter_phrases" onclick="setVoiceStudioFilter('phrases')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-700 border border-parchment-300 hover:bg-parchment-100 transition shrink-0" data-i18n="filter_phrases">Phrases</button>
+                            <button id="studioFilter_all" onclick="setVoiceStudioFilter('all')" class="px-3 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-500 text-slate-950 shadow-xs transition shrink-0" data-i18n="filter_all">All Items</button>
+                            <button id="studioFilter_consonants" onclick="setVoiceStudioFilter('consonants')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white/10 text-slate-200 border border-white/15 hover:bg-white/15 transition shrink-0" data-i18n="filter_consonants">Consonants (25)</button>
+                            <button id="studioFilter_vowels" onclick="setVoiceStudioFilter('vowels')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white/10 text-slate-200 border border-white/15 hover:bg-white/15 transition shrink-0" data-i18n="filter_vowels">Vowels (9)</button>
+                            <button id="studioFilter_extras" onclick="setVoiceStudioFilter('extras')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white/10 text-slate-200 border border-white/15 hover:bg-white/15 transition shrink-0" data-i18n="filter_extras">Extra Keys</button>
+                            <button id="studioFilter_matras" onclick="setVoiceStudioFilter('matras')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white/10 text-slate-200 border border-white/15 hover:bg-white/15 transition shrink-0" data-i18n="filter_matras">Matras</button>
+                            <button id="studioFilter_phrases" onclick="setVoiceStudioFilter('phrases')" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-white/10 text-slate-200 border border-white/15 hover:bg-white/15 transition shrink-0" data-i18n="filter_phrases">Phrases</button>
                         </div>
 
-                        <!-- Search Box -->
                         <div class="relative">
-                            <input id="voiceStudioSearch" oninput="renderVoiceStudioList()" type="text" placeholder="Search character, word or meaning..." data-i18n-placeholder="voice_studio_search" class="w-full px-3.5 py-2 pl-9 rounded-2xl bg-white border border-parchment-300 text-xs font-bold text-slatebrand-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input id="voiceStudioSearch" oninput="renderVoiceStudioList()" type="text" placeholder="Search character, word or meaning..." data-i18n-placeholder="voice_studio_search" class="w-full px-3.5 py-2 pl-9 rounded-2xl bg-slate-950/70 border border-white/15 text-xs font-bold text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400">
                             <span class="absolute left-3 top-2.5 text-xs text-slate-400">🔍</span>
                         </div>
                     </div>
 
-                    <!-- List of Characters & Items -->
-                    <div id="voiceStudioListContainer" class="space-y-1.5">
-                        <!-- Dynamically populated by renderVoiceStudioList() -->
-                    </div>
+                    <div id="voiceStudioListContainer" class="space-y-1.5"></div>
 
                     <!-- Backup & Portable Audio Pack Bar -->
-                    <div class="bg-white rounded-2xl p-3 border border-parchment-300 space-y-2">
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/15 space-y-2">
                         <div class="flex items-center justify-between">
-                            <div class="font-extrabold text-xs text-slatebrand-900 flex items-center gap-1.5">
-                                <span>📦</span> Audio Pack Backup & Portability
+                            <div class="font-extrabold text-xs text-white flex items-center gap-1.5">
+                                <span>📦</span> Audio Pack Backup &amp; Portability
                             </div>
-                            <span class="text-[9px] font-bold text-slate-500">JSON + Audio</span>
+                            <span class="text-[9px] font-bold text-slate-300">JSON + Audio</span>
                         </div>
-                        <p class="text-[10px] text-slate-600 leading-snug">
-                            Export all your authentic voice recordings to share with family or import onto another phone.
+                        <p class="text-[10px] text-slate-300 leading-snug">
+                            Export voice recordings to share or import onto another phone.
                         </p>
                         <div class="grid grid-cols-2 gap-2 pt-0.5">
-                            <button onclick="CustomAudioStore.exportAudioPack()" class="py-2 px-2.5 rounded-xl bg-slatebrand-900 hover:bg-slatebrand-800 text-white font-extrabold text-[10px] shadow-xs transition flex items-center justify-center gap-1">
+                            <button onclick="CustomAudioStore.exportAudioPack()" class="tactile-btn py-2 px-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-[10px] shadow-xs transition flex items-center justify-center gap-1 cursor-pointer">
                                 <span>📦</span>
                                 <span data-i18n="export_backup">Export Pack</span>
                             </button>
-                            <button onclick="triggerAudioPackUpload()" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px] shadow-xs transition flex items-center justify-center gap-1">
+                            <button onclick="triggerAudioPackUpload()" class="tactile-btn py-2 px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] shadow-xs transition flex items-center justify-center gap-1 cursor-pointer">
                                 <span>📥</span>
                                 <span data-i18n="import_backup">Import Pack</span>
                             </button>
@@ -1143,7 +1412,6 @@
 
                 </div>
 
-                <!-- Hidden Input Elements for File Uploads -->
                 <input type="file" id="voiceStudioFileInput" accept="audio/*" onchange="handleAudioFileSelected(event)" class="hidden">
                 <input type="file" id="voiceStudioPackInput" accept=".json,application/json" onchange="handleAudioPackSelected(event)" class="hidden">
             </div>
@@ -1152,31 +1420,29 @@
         <!-- ========================================================= -->
         <!-- MODAL 5: CREDITS & CONTRIBUTORS MODAL                     -->
         <!-- ========================================================= -->
-        <div id="creditsModal" class="hidden fixed inset-0 z-50 flex justify-center bg-slate-950/85 backdrop-blur-sm">
-            <div class="w-full max-w-[460px] bg-parchment-50 h-full flex flex-col shadow-2xl overflow-hidden">
+        <div id="creditsModal" class="hidden fixed inset-0 z-50 flex justify-center bg-[#040911]/90 backdrop-blur-md">
+            <div class="animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b1329] via-[#0d1829] to-[#04261d] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-emerald-500/20">
                 <!-- Header -->
-                <div class="dhaka-header text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
+                <div class="bg-[#0b1329]/95 text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
                     <div class="flex items-center gap-2">
                         <span class="text-xl">👥</span>
                         <div>
-                            <h2 class="text-sm font-extrabold leading-none" data-i18n="credits_modal_title">Credits & Contributors</h2>
-                            <p class="text-[10px] text-parchment-200 mt-0.5" data-i18n="credits_modal_sub">The cultural elders, linguists, voice artists, and builders</p>
+                            <h2 class="text-sm font-extrabold leading-none" data-i18n="credits_modal_title">Credits &amp; Contributors</h2>
+                            <p class="text-[10px] text-emerald-300/80 mt-0.5" data-i18n="credits_modal_sub">The cultural elders, linguists, voice artists, and builders</p>
                         </div>
                     </div>
-                    <button onclick="closeCreditsModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition">
+                    <button onclick="closeCreditsModal()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition cursor-pointer">
                         ✕
                     </button>
                 </div>
 
                 <!-- Content Container -->
-                <div class="flex-1 overflow-y-auto p-4 space-y-4">
-                    <div id="creditsListContainer" class="space-y-4">
-                        <!-- Dynamically populated by renderCreditsModal() -->
-                    </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                    <div id="creditsListContainer" class="space-y-4"></div>
 
                     <!-- Cultural Acknowledgement Callout -->
-                    <div class="bg-gradient-to-br from-emerald-900 to-slatebrand-900 text-white rounded-2xl p-4 border border-emerald-500/30 text-center space-y-1.5 shadow-md">
-                        <div class="font-limbu text-2xl text-goldaccent-400 font-bold">ᤛᤣᤘᤠᤖᤥ • Sewaro!</div>
+                    <div class="bg-gradient-to-br from-emerald-500/20 to-teal-900/40 text-white rounded-2xl p-4 border border-emerald-400/30 text-center space-y-1.5 shadow-lg">
+                        <div class="font-limbu text-2xl text-amber-300 font-bold">ᤛᤣᤘᤠᤖᤥ • Sewaro!</div>
                         <h4 class="font-extrabold text-xs">Preserving Yakthung Heritage for Future Generations</h4>
                         <p class="text-[10px] text-emerald-200/90 leading-relaxed">
                             Every character, stroke, and audio recording in this application is created to celebrate the rich cultural heritage and linguistic beauty of the Limbu community.
@@ -1185,345 +1451,24 @@
                 </div>
             </div>
         </div>
-
-        <!-- ========================================================= -->
-        <!-- MODAL 6: MODERN ACCOUNT & CLOUD PROGRESS SYNC             -->
-        <!-- ========================================================= -->
-        <div id="authModal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/85 backdrop-blur-md p-0 sm:p-4">
-            <div class="w-full max-w-sm sm:max-w-md bg-gradient-to-b from-[#131d2e] via-[#0f1728] to-[#090e17] text-white border-t sm:border border-emerald-500/20 rounded-t-[32px] sm:rounded-[32px] flex flex-col shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] overflow-hidden max-h-[94vh]">
-                
-                <!-- Mobile top drag indicator -->
-                <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mt-3 mb-1 sm:hidden"></div>
-
-                <!-- Modern Modal Header -->
-                <div class="px-5 py-4 flex items-center justify-between border-b border-white/10 shrink-0">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 border border-emerald-400/40 flex items-center justify-center shadow-md">
-                            <span class="font-limbu text-lg text-white font-bold">ᤕ</span>
-                        </div>
-                        <div>
-                            <h2 id="authModalDynamicTitle" class="text-sm font-black tracking-tight text-white leading-none">Sign In &amp; Progress Sync</h2>
-                            <p id="authModalDynamicSub" class="text-[11px] text-emerald-300/80 font-medium mt-1">Keep your trail, stars, XP &amp; voices synced across devices</p>
-                        </div>
-                    </div>
-                    <button id="authModalCloseBtn" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center text-sm font-bold transition active:scale-90 cursor-pointer" title="Close">
-                        ✕
-                    </button>
-                </div>
-
-                <!-- Main Scrollable Content -->
-                <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-                    
-                    <!-- Guest Card (Shown when not signed in) -->
-                    <div id="authGuestCard" class="space-y-4">
-                        <div class="bg-slate-900/60 rounded-3xl p-4 sm:p-5 border border-white/10 shadow-inner text-center space-y-4">
-                            
-                            <!-- Sleek Segmented Tab Switcher (Google, Email, Sign Up) -->
-                            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-950/80 rounded-2xl border border-slate-700/60 text-xs font-bold shadow-inner">
-                                <button id="tabBtnGoogle" onclick="switchAuthTab('google')" class="py-2.5 px-2 rounded-xl text-center transition bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-md font-black cursor-pointer">
-                                    <span>🌐 Google</span>
-                                </button>
-                                <button id="tabBtnEmail" onclick="switchAuthTab('email')" class="py-2.5 px-2 rounded-xl text-center transition text-slate-400 hover:text-white font-bold cursor-pointer">
-                                    <span>✉️ Log In</span>
-                                </button>
-                                <button id="tabBtnRegister" onclick="switchAuthTab('register')" class="py-2.5 px-2 rounded-xl text-center transition text-slate-400 hover:text-white font-bold cursor-pointer">
-                                    <span>✨ Sign Up</span>
-                                </button>
-                            </div>
-
-                            <!-- Tab 1: Official Google Sign-In -->
-                            <div id="tabContentGoogle" class="pt-2 space-y-4">
-                                <!-- Official Google Button -->
-                                <button id="btnContinueGoogle" onclick="handleGoogleSignInBtnClick()" class="w-full py-4 px-6 rounded-2xl bg-white hover:bg-slate-50 active:translate-y-0.5 text-slate-800 font-black text-sm shadow-[0_5px_0_#cbd5e1] active:shadow-[0_1px_0_#cbd5e1] flex items-center justify-center gap-3 transition cursor-pointer relative">
-                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
-                                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                                    </svg>
-                                    <span>Continue with Google</span>
-                                    <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">Official</span>
-                                </button>
-                                <p class="text-[11px] text-slate-400 text-center">Fast, official web sign-in with your Google account</p>
-
-                                <!-- Trust & Security Info Card -->
-                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/20 text-left space-y-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xs">🔒</div>
-                                        <div class="text-xs font-bold text-emerald-300">Official Google OAuth Verification</div>
-                                    </div>
-                                    <div class="text-[11px] text-slate-300/90 leading-relaxed">
-                                        Authenticates through Google's official security servers. Automatically synchronizes your 21 mountain trail levels, stars, XP, and audio recordings.
-                                    </div>
-                                    <div class="pt-1 flex items-center gap-2">
-                                        <div class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300">✓ Multi-Device Sync</div>
-                                        <div class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300">✓ Progress Backup</div>
-                                        <div class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300">✓ Cloud Restored</div>
-                                    </div>
-                                </div>
-
-                                <div class="pt-2 text-center text-xs text-slate-400">
-                                    <div>Prefer email? <button onclick="switchAuthTab('email')" type="button" class="text-emerald-400 font-extrabold hover:underline cursor-pointer">Log In with Email</button></div>
-                                </div>
-                            </div>\n                            <!-- Tab 2: Modern Email & Password Sign-In -->
-                            <div id="tabContentEmail" class="hidden pt-1 space-y-4 text-left">
-                                <!-- Email Input -->
-                                <div>
-                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
-                                    <div class="relative flex items-center bg-slate-950/80 border border-slate-700/80 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
-                                        <span class="pl-3.5 text-base text-slate-400 select-none">✉️</span>
-                                        <input id="firebaseEmailInput" onkeydown="if(event.key==='Enter') signInWithEmailPassword()" type="email" autocomplete="email" placeholder="learner@example.com" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
-                                    </div>
-                                </div>
-
-                                <!-- Password Input with Visibility Eye Toggle -->
-                                <div>
-                                    <div class="flex items-center justify-between mb-1.5">
-                                        <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Password</label>
-                                        <button onclick="resetPasswordWithFirebase()" type="button" class="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 hover:underline cursor-pointer">Forgot password?</button>
-                                    </div>
-                                    <div class="relative flex items-center bg-slate-950/80 border border-slate-700/80 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
-                                        <span class="pl-3.5 text-base text-slate-400 select-none">🔒</span>
-                                        <input id="firebasePasswordInput" onkeydown="if(event.key==='Enter') signInWithEmailPassword()" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
-                                        <button type="button" onclick="togglePasswordVisibility('firebasePasswordInput', this)" class="pr-3.5 pl-2 text-sm text-slate-400 hover:text-white transition cursor-pointer select-none" title="Show / Hide Password">👁️</button>
-                                    </div>
-                                </div>
-
-                                <!-- Tactile 3D Action Button -->
-                                <button onclick="signInWithEmailPassword()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 hover:from-emerald-400 hover:to-emerald-600 active:translate-y-0.5 text-white font-black text-sm shadow-[0_5px_0_#064e3b] flex items-center justify-center gap-2 transition cursor-pointer">
-                                    <span>🔐</span>
-                                    <span>Log In with Email</span>
-                                    <span class="text-emerald-200">→</span>
-                                </button>
-
-                                <!-- Switch to Register -->
-                                <p class="text-center text-xs text-slate-400 pt-1">
-                                    Don't have an account? <button onclick="switchAuthTab('register')" type="button" class="text-emerald-400 font-extrabold hover:underline cursor-pointer">Create Account (Sign Up)</button>
-                                </p>
-                            </div>
-
-                            <!-- Tab 3: Modern Sign Up & Dynamic Avatar Preview -->
-                            <div id="tabContentRegister" class="hidden pt-1 space-y-3.5 text-left">
-                                <!-- Dynamic Live Avatar Preview -->
-                                <div class="flex items-center justify-center pb-1">
-                                    <div class="relative">
-                                        <div id="regAvatarPreview" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border-2 border-emerald-400/50 flex items-center justify-center shadow-lg overflow-hidden text-2xl">
-                                            👤
-                                        </div>
-                                        <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 text-[8px] font-black uppercase border border-emerald-500/40">Avatar</span>
-                                    </div>
-                                </div>
-
-                                <!-- Field 1: Choose Username -->
-                                <div>
-                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Choose Username</label>
-                                    <div class="relative flex items-center bg-slate-950/80 border border-slate-700/80 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
-                                        <span class="pl-3.5 text-base text-slate-400 select-none">👤</span>
-                                        <input id="firebaseRegUsernameInput" oninput="if(typeof updateRegAvatarPreview==='function') updateRegAvatarPreview(this.value)" onkeydown="if(event.key==='Enter') signUpWithEmailPassword()" type="text" autocomplete="username" placeholder="e.g. Suman Limbu or LimbuHero" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
-                                    </div>
-                                    <p class="text-[10px] text-slate-400 mt-1 pl-1">Your display name on the trail &amp; leaderboards</p>
-                                </div>
-
-                                <!-- Field 2: Email Address -->
-                                <div>
-                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
-                                    <div class="relative flex items-center bg-slate-950/80 border border-slate-700/80 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
-                                        <span class="pl-3.5 text-base text-slate-400 select-none">✉️</span>
-                                        <input id="firebaseRegEmailInput" onkeydown="if(event.key==='Enter') signUpWithEmailPassword()" type="email" autocomplete="email" placeholder="learner@example.com" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
-                                    </div>
-                                </div>
-
-                                <!-- Field 3: Password (6+ chars) -->
-                                <div>
-                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1.5">Create Password (6+ characters)</label>
-                                    <div class="relative flex items-center bg-slate-950/80 border border-slate-700/80 rounded-2xl focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/25 transition overflow-hidden">
-                                        <span class="pl-3.5 text-base text-slate-400 select-none">🔒</span>
-                                        <input id="firebaseRegPasswordInput" onkeydown="if(event.key==='Enter') signUpWithEmailPassword()" type="password" autocomplete="new-password" placeholder="At least 6 characters" class="w-full bg-transparent px-3 py-3 text-white placeholder-slate-500 text-xs sm:text-sm font-medium focus:outline-none">
-                                        <button type="button" onclick="togglePasswordVisibility('firebaseRegPasswordInput', this)" class="pr-3.5 pl-2 text-sm text-slate-400 hover:text-white transition cursor-pointer select-none" title="Show / Hide Password">👁️</button>
-                                    </div>
-                                </div>
-
-                                <!-- Tactile 3D Action Button -->
-                                <button onclick="signUpWithEmailPassword()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:opacity-95 active:translate-y-0.5 text-white font-black text-sm shadow-[0_5px_0_#064e3b] flex items-center justify-center gap-2 transition cursor-pointer">
-                                    <span>✨</span>
-                                    <span>Create Account &amp; Start Learning</span>
-                                    <span class="text-teal-200">→</span>
-                                </button>
-
-                                <!-- Switch to Log In -->
-                                <p class="text-center text-xs text-slate-400 pt-1">
-                                    Already have an account? <button onclick="switchAuthTab('email')" type="button" class="text-emerald-400 font-extrabold hover:underline cursor-pointer">Log In</button>
-                                </p>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <!-- Signed-In Profile Card (Shown when authenticated) -->
-                    <div id="authProfileCard" class="hidden space-y-4">
-                        <div class="bg-slate-900/70 rounded-3xl p-5 border border-white/10 shadow-lg text-center space-y-4">
-                            <div class="relative w-20 h-20 mx-auto">
-                                <img id="authProfileImage" src="" alt="Profile" class="w-full h-full object-cover rounded-full border-2 border-emerald-500 shadow-md">
-                                <span class="w-4 h-4 rounded-full bg-emerald-500 absolute bottom-0 right-0 ring-2 ring-slate-900"></span>
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-center gap-2">
-                                    <h3 id="authProfileName" class="font-black text-lg text-white">Yakthung Learner</h3>
-                                    <button onclick="toggleEditUsername(true)" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition cursor-pointer" title="Change Username">
-                                        ✏️
-                                    </button>
-                                </div>
-                                <!-- Inline username editor -->
-                                <div id="usernameEditRow" class="hidden mt-2 p-2.5 rounded-2xl bg-slate-950/80 border border-slate-700 text-left space-y-1.5">
-                                    <label class="block text-[10px] font-bold text-slate-400">Change Username</label>
-                                    <div class="flex items-center gap-2">
-                                        <input id="editUsernameInput" type="text" placeholder="Enter new username" class="flex-1 px-3 py-2 text-xs bg-slate-900 text-white border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
-                                        <button onclick="saveChosenUsername()" class="px-3.5 py-2 text-xs font-bold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 active:scale-95 transition">Save</button>
-                                        <button onclick="toggleEditUsername(false)" class="px-2.5 py-2 text-xs font-bold bg-white/10 text-white rounded-xl hover:bg-white/20">✕</button>
-                                    </div>
-                                </div>
-                                <p id="authProfileEmail" class="text-xs text-slate-400 mt-1">ag9tes.yt@gmail.com</p>
-                                <span id="authProviderBadge" class="inline-block mt-2 text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30" data-i18n="signed_in_badge">
-                                    ● Account Connected &amp; Synced
-                                </span>
-                                <span id="authProfileWidgets" class="inline-block mt-2 ml-1 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                                    0 🎁
-                                </span>
-                                <p id="authProfilePassBanner" class="hidden mt-2 text-[10px] font-extrabold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30"></p>
-                            </div>
-
-                            <!-- Progress Summary Strip -->
-                            <div class="grid grid-cols-3 gap-2 p-2.5 bg-slate-950/60 rounded-2xl border border-white/5 text-center">
-                                <div class="p-1.5">
-                                    <div class="text-[10px] text-slate-400 font-bold uppercase">Trail</div>
-                                    <div id="authProfileLevel" class="text-sm font-black text-emerald-300">Level 1</div>
-                                </div>
-                                <div class="p-1.5 border-x border-white/10">
-                                    <div class="text-[10px] text-slate-400 font-bold uppercase">Stars</div>
-                                    <div id="authProfileStars" class="text-sm font-black text-amber-300">0 ★</div>
-                                </div>
-                                <div class="p-1.5">
-                                    <div class="text-[10px] text-slate-400 font-bold uppercase">Total XP</div>
-                                    <div id="authProfileXp" class="text-sm font-black text-cyan-300">0 ⚡</div>
-                                </div>
-                            </div>
-
-                            <!-- Cloud Sync Status Bar -->
-                            <div class="bg-slate-950/70 rounded-2xl p-3.5 border border-emerald-500/30 flex items-center justify-between gap-2 text-left">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="text-xl">☁️</span>
-                                    <div>
-                                        <div class="font-extrabold text-xs text-emerald-300" data-i18n="cloud_synced_badge">Cloud Sync Active ✓</div>
-                                        <div class="text-[10px] text-slate-400">Last synced: <span id="authSyncTimestamp" class="text-white">Just now</span></div>
-                                    </div>
-                                </div>
-                                <button onclick="syncCloudProgress(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] shadow-sm transition active:scale-95 cursor-pointer" data-i18n="sync_now_btn">
-                                    Sync Now
-                                </button>
-                            </div>
-
-                            <!-- Sign Out Button -->
-                            <div class="pt-2 border-t border-white/10">
-                                <button onclick="signOutUser()" class="w-full py-3 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-extrabold text-xs transition border border-rose-500/30 active:scale-95 cursor-pointer" data-i18n="signout_btn">
-                                    Sign Out
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Cloud Features Explainer -->
-                    <div class="bg-slate-900/50 rounded-2xl p-4 border border-white/5 space-y-2 text-xs text-slate-300">
-                        <h4 class="font-extrabold text-white flex items-center gap-1.5">
-                            <span>✨</span> What gets synchronized?
-                        </h4>
-                        <ul class="space-y-1.5 text-[11px] text-slate-400">
-                            <li class="flex items-center gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>All 21 Mountain Trail levels &amp; star ratings</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Mastered characters, daily streak &amp; earned XP</span>
-                            </li>
-                            <li class="flex items-center gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Personalized audio recordings in your Voice Studio</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Quick Controls & Learning Tools Card -->
-                    <div class="bg-slate-900/60 rounded-3xl p-4 border border-white/10 space-y-3">
-                        <div class="flex items-center justify-between pb-2 border-b border-white/10">
-                            <span class="text-xs font-black text-white flex items-center gap-1.5">
-                                <span>⚙️</span> Learning Tools &amp; Settings
-                            </span>
-                            <span class="text-[10px] font-bold text-slate-400">
-                                Mastered: <span id="hudMastered" class="text-amber-400 font-extrabold">0/45</span>
-                            </span>
-                        </div>
-
-                        <!-- Grid of Quick Action Buttons -->
-                        <div class="grid grid-cols-2 gap-2">
-                            <!-- Developer Mode Toggle -->
-                            <button id="devModeToggleBtn" onclick="toggleDevMode()" class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition active:scale-95 cursor-pointer" title="Unlock all 21 levels for testing">
-                                <div class="text-sm"><span id="devModeIcon">🔓</span></div>
-                                <div id="devModeText" class="text-[11px] font-extrabold text-white mt-0.5">Developer Mode</div>
-                                <div class="text-[9px] text-slate-400">Unlock 21 levels</div>
-                            </button>
-
-                            <!-- Credits & Scholars Modal -->
-                            <button onclick="openCreditsModal()" class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition active:scale-95 cursor-pointer">
-                                <div class="text-sm">👥</div>
-                                <div class="text-[11px] font-extrabold text-white mt-0.5" data-i18n="credits_btn">Credits</div>
-                                <div class="text-[9px] text-slate-400">Scholars &amp; Sources</div>
-                            </button>
-
-                            <!-- Supporter Heart Modal -->
-                            <button onclick="openSupporterModal()" class="p-2.5 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-left transition active:scale-95 cursor-pointer">
-                                <div class="text-sm text-rose-400">♥</div>
-                                <div class="text-[11px] font-extrabold text-rose-300 mt-0.5">Support Project</div>
-                                <div class="text-[9px] text-rose-400/80">Language preservation</div>
-                            </button>
-
-                            <!-- Welcoming Screen Launcher -->
-                            <button onclick="showWelcomeScreen(); closeAuthModal(true);" class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition active:scale-95 cursor-pointer">
-                                <div class="text-sm">🏠</div>
-                                <div class="text-[11px] font-extrabold text-white mt-0.5">Welcome Screen</div>
-                                <div class="text-[9px] text-slate-400">Landing &amp; Switch</div>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Admin Portal Discrete Link -->
-                    <div class="text-center pt-1 pb-1">
-                        <a href="admin.html" class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-emerald-400 transition font-bold py-1 px-3 rounded-full hover:bg-white/5 border border-transparent hover:border-slate-800">
-                            <span>🛡️</span>
-                            <span>Admin Portal</span>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- ========================================================= -->
     <!-- MODULAR APPLICATION ENGINE                                -->
     <!-- ========================================================= -->
-    <script src="js/i18n.js?v=25"></script>
-    <script src="js/curriculum.js?v=25"></script>
-    <script src="js/storage.js?v=25"></script>
-    <script src="js/custom-audio.js?v=25"></script>
-    <script src="js/auth.js?v=25"></script>
-    <script src="js/credits.js?v=25"></script>
-    <script src="js/audio.js?v=25"></script>
-    <script src="js/map.js?v=25"></script>
-    <script src="js/chart.js?v=25"></script>
-    <script src="js/tracing.js?v=25"></script>
-    <script src="js/quiz.js?v=25"></script>
-    <script src="js/saknam.js?v=25"></script>
-    <script src="js/tiles.js?v=25"></script>
-    <script src="js/app.js?v=25"></script>
+    <script src="js/i18n.js?v=26"></script>
+    <script src="js/curriculum.js?v=26"></script>
+    <script src="js/storage.js?v=26"></script>
+    <script src="js/custom-audio.js?v=26"></script>
+    <script src="js/auth.js?v=26"></script>
+    <script src="js/credits.js?v=26"></script>
+    <script src="js/audio.js?v=26"></script>
+    <script src="js/map.js?v=26"></script>
+    <script src="js/chart.js?v=26"></script>
+    <script src="js/tracing.js?v=26"></script>
+    <script src="js/quiz.js?v=26"></script>
+    <script src="js/saknam.js?v=26"></script>
+    <script src="js/tiles.js?v=26"></script>
+    <script src="js/app.js?v=26"></script>
 </body>
 </html>

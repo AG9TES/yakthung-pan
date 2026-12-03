@@ -85,7 +85,7 @@ function renderQuizQuestion() {
 
     const nextBtn = document.getElementById('quizNextBtn');
     nextBtn.disabled = true;
-    nextBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition';
+    nextBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition';
     nextBtn.textContent = 'Select an Answer';
 
     const grid = document.getElementById('quizOptionsGrid');
@@ -94,16 +94,16 @@ function renderQuizQuestion() {
     q.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.dataset.optId = opt.id;
-        btn.className = 'p-3.5 rounded-2xl bg-white hover:bg-parchment-50 border-2 border-parchment-300 text-center shadow-xs active:scale-95 transition flex flex-col items-center justify-center gap-0.5';
+        btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-center shadow-lg active:scale-95 transition flex flex-col items-center justify-center gap-0.5 text-white';
         if (isReverse) {
             btn.innerHTML = `
-                <span class="font-limbu text-4xl text-slatebrand-900 leading-tight py-1">${opt.char}</span>
+                <span class="font-limbu text-4xl text-amber-300 leading-tight py-1">${opt.char}</span>
             `;
         } else {
             btn.innerHTML = `
-                <span class="text-lg font-extrabold text-slatebrand-900">${opt.latin}</span>
-                <span class="font-deva text-sm font-bold text-emerald-700">${opt.deva}</span>
-                <span class="text-[10px] text-slate-500 font-semibold">${opt.wordLatin || opt.latin}</span>
+                <span class="text-lg font-extrabold text-white">${opt.latin}</span>
+                <span class="font-deva text-sm font-bold text-emerald-300">${opt.deva}</span>
+                <span class="text-[10px] text-slate-300 font-semibold">${opt.wordLatin || opt.latin}</span>
             `;
         }
         btn.onclick = () => selectQuizOption(btn, opt.id === q.target.id, q.target);
@@ -125,9 +125,9 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
     const allBtns = document.querySelectorAll('#quizOptionsGrid button');
     allBtns.forEach(b => {
         b.disabled = true;
-        b.classList.remove('active:scale-95', 'hover:bg-parchment-50');
+        b.classList.remove('active:scale-95', 'hover:bg-white/15');
         if (b.dataset.optId === target.id) {
-            b.className = 'p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-bold shadow-md';
+            b.className = 'p-3.5 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 font-bold shadow-lg';
         }
     });
 
@@ -135,14 +135,16 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
     fb.classList.remove('hidden');
 
     if (isCorrect) {
+        if (typeof triggerHaptic === 'function') triggerHaptic('success');
         playTone(523.25, 'success');
         session.quizCorrectCount++;
-        clickedBtn.className = 'p-3.5 rounded-2xl bg-emerald-600 border-2 border-emerald-600 text-white font-bold shadow-md';
-        fb.className = 'p-3 rounded-2xl text-xs font-bold text-center bg-emerald-100 text-emerald-900 border border-emerald-300';
+        clickedBtn.className = 'p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 border-2 border-emerald-300 text-slate-950 font-black shadow-lg';
+        fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
         fb.textContent = `✓ Correct! ${target.char} represents ${target.latin} (${target.deva}).`;
     } else {
+        if (typeof triggerHaptic === 'function') triggerHaptic('error');
         playTone(165, 'error');
-        clickedBtn.className = 'p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold';
+        clickedBtn.className = 'p-3.5 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-rose-200 font-bold';
         if (!session.quizMissedItems.some(i => i.id === target.id)) {
             session.quizMissedItems.push(target);
         }
@@ -155,7 +157,7 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
             document.getElementById('lessonStepCounter').textContent = `${session.stepIdx + 1} / ${session.quizQuestions.length}`;
         }
 
-        fb.className = 'p-3 rounded-2xl text-xs font-bold text-center bg-rose-100 text-rose-900 border border-rose-300';
+        fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-rose-500/20 text-rose-200 border border-rose-400/40';
         fb.textContent = `✗ Not quite! ${target.char} is ${target.latin} (${target.deva}). We'll review it again!`;
     }
 
@@ -163,7 +165,7 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
 
     const nextBtn = document.getElementById('quizNextBtn');
     nextBtn.disabled = false;
-    nextBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow transition active:scale-95';
+    nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
     nextBtn.textContent = (session.stepIdx < session.quizQuestions.length - 1) ? 'Next Question →' : 'See Boss Quiz Results →';
 }
 

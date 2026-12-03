@@ -2,8 +2,12 @@ package com.yakthung.pan;
 
 import android.os.Bundle;
 import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.view.HapticFeedbackConstants;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -64,6 +68,42 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
         }
+
+        @JavascriptInterface
+        public void vibrate(final String style) {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (webView != null) {
+                            int feedbackConst = HapticFeedbackConstants.KEYBOARD_TAP;
+                            if ("celebration".equals(style) || "success".equals(style)) {
+                                feedbackConst = Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.LONG_PRESS;
+                            } else if ("error".equals(style)) {
+                                feedbackConst = Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS;
+                            }
+                            webView.performHapticFeedback(feedbackConst, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                        }
+
+                        Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                        if (v != null && v.hasVibrator()) {
+                            long ms = 12;
+                            int amp = 75;
+                            if ("medium".equals(style)) { ms = 18; amp = 120; }
+                            else if ("success".equals(style)) { ms = 26; amp = 160; }
+                            else if ("error".equals(style)) { ms = 42; amp = 210; }
+                            else if ("celebration".equals(style)) { ms = 55; amp = 240; }
+
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                v.vibrate(VibrationEffect.createOneShot(ms, amp));
+                            } else {
+                                v.vibrate(ms);
+                            }
+                        }
+                    } catch (Exception ignored) {}
+                }
+            });
+        }
     }
 
     @Override
@@ -87,8 +127,10 @@ public class MainActivity extends AppCompatActivity {
         webView = new WebView(this);
         setContentView(webView);
 
-        // Native Google Sign-In JavaScript Bridge
-        webView.addJavascriptInterface(new WebAppInterface(), "AndroidNativeGoogleAuth");
+        // Native Google Sign-In & Haptics JavaScript Bridge
+        WebAppInterface bridge = new WebAppInterface();
+        webView.addJavascriptInterface(bridge, "AndroidNativeGoogleAuth");
+        webView.addJavascriptInterface(bridge, "AndroidNativeHaptics");
 
         android.webkit.CookieManager cookieManager = android.webkit.CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);

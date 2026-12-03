@@ -313,9 +313,9 @@ function drawVisualGuide(w, h) {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Parchment notebook alignment lines
+    // Emerald-Night Slate Notebook Alignment Lines
     ctx.save();
-    ctx.strokeStyle = '#ece3d0';
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.16)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(18, h * 0.16);
@@ -325,7 +325,7 @@ function drawVisualGuide(w, h) {
     ctx.stroke();
 
     ctx.setLineDash([6, 6]);
-    ctx.strokeStyle = '#dfd0b3';
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.14)';
     ctx.beginPath();
     ctx.moveTo(18, h * 0.5);
     ctx.lineTo(w - 18, h * 0.5);
@@ -345,19 +345,19 @@ function drawVisualGuide(w, h) {
         ctx.scale(scale, scale);
 
         if (session.ghostMode) {
-            ctx.fillStyle = 'rgba(200, 75, 49, 0.04)';
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.05)';
             ctx.fill(path);
         } else {
-            // Light terracotta fill with clean dashed outline (matching user attachment)
-            ctx.fillStyle = 'rgba(200, 75, 49, 0.10)';
+            // Subtle golden glow fill with crisp amber dashed guide
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
             ctx.fill(path);
             ctx.setLineDash([4 / scale, 4 / scale]);
             ctx.lineWidth = 1.8 / scale;
-            ctx.strokeStyle = 'rgba(200, 75, 49, 0.60)';
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
             ctx.stroke(path);
         }
     } else {
-        // Sleek dashed outline (lineWidth = 1.5, [4, 4] dash, subtle 0.09 fill opacity in terracotta/orange-red)
+        // Sleek dashed outline (lineWidth = 1.5, [4, 4] dash, subtle golden-amber guide for dark slate)
         ctx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -365,14 +365,14 @@ function drawVisualGuide(w, h) {
         const pos = getGlyphDrawPos(ctx, letter.char, w, h);
 
         if (session.ghostMode) {
-            ctx.fillStyle = 'rgba(200, 75, 49, 0.04)';
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.05)';
             ctx.fillText(letter.char, pos.x, pos.y);
         } else {
-            ctx.fillStyle = 'rgba(200, 75, 49, 0.09)';
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
             ctx.fillText(letter.char, pos.x, pos.y);
             ctx.setLineDash([4, 4]);
             ctx.lineWidth = 1.5;
-            ctx.strokeStyle = 'rgba(200, 75, 49, 0.45)';
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
             ctx.strokeText(letter.char, pos.x, pos.y);
         }
     }
@@ -416,9 +416,9 @@ function onPointerMove(ev) {
     const sy = Math.min(canvas.height - 1, Math.max(0, Math.round(pt.y)));
     const isNearLetter = targetMaskCtx.getImageData(sx, sy, 1, 1).data[3] > 20;
 
-    // 16px crisp black pen ink (#0f172a) on-target, rose (#f43f5e) stray warning
+    // 16px glowing emerald pen ink (#34d399) on-target, coral-rose (#fb7185) stray warning
     ctx.save();
-    ctx.strokeStyle = isNearLetter ? '#0f172a' : '#f43f5e';
+    ctx.strokeStyle = isNearLetter ? '#34d399' : '#fb7185';
     ctx.lineWidth = 16;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -492,8 +492,12 @@ function evaluateShapeSimilarity() {
     }
 
     session.currentAccuracy = score;
+    const wasPassed = !!session.stepPassed;
     const passed = score >= 60 && strayRatio <= 0.50;
     session.stepPassed = passed;
+    if (passed && !wasPassed && typeof triggerHaptic === 'function') {
+        triggerHaptic('success');
+    }
 
     updateAccuracyUI(score, passed, strayRatio > 0.50);
 }
@@ -511,16 +515,16 @@ function updateAccuracyUI(score, passed, tooMessy = false) {
     if (passed) {
         if (badge) {
             badge.textContent = `Great Match: ${score}% ✓`;
-            badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+            badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
         }
-        if (bar) bar.className = 'h-full bg-emerald-500 transition-all duration-150';
+        if (bar) bar.className = 'h-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)] transition-all duration-150';
 
         const total = session.isSinglePractice ? 1 : (session.activeLevel && session.activeLevel.letterIds ? session.activeLevel.letterIds.length : 1);
         const isLast = session.stepIdx >= total - 1;
 
         if (nextBtn) {
             nextBtn.disabled = false;
-            nextBtn.className = 'flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow transition-all flex items-center justify-center gap-1.5';
+            nextBtn.className = 'tactile-btn flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 active:scale-95 text-slate-950 shadow-lg transition-all flex items-center justify-center gap-1.5';
         }
         if (nextLbl) {
             nextLbl.textContent = session.isSinglePractice
@@ -533,17 +537,17 @@ function updateAccuracyUI(score, passed, tooMessy = false) {
                 ? `Off-Target (${score}%) • Stay on Lines`
                 : `Accuracy: ${score}% (Goal: 60%)`;
             badge.className = tooMessy
-                ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800'
-                : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30'
+                : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
         }
         if (bar) {
             bar.className = tooMessy
-                ? 'h-full bg-rose-500 transition-all duration-150'
-                : 'h-full bg-goldaccent-400 transition-all duration-150';
+                ? 'h-full bg-rose-400 transition-all duration-150'
+                : 'h-full bg-amber-400 transition-all duration-150';
         }
         if (nextBtn) {
             nextBtn.disabled = true;
-            nextBtn.className = 'flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition-all flex items-center justify-center gap-1.5';
+            nextBtn.className = 'flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition-all flex items-center justify-center gap-1.5';
         }
         if (nextLbl) {
             nextLbl.textContent = 'Trace 60% to Unlock';
@@ -553,16 +557,17 @@ function updateAccuracyUI(score, passed, tooMessy = false) {
 
 function toggleGhostMode() {
     session.ghostMode = !session.ghostMode;
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const btn = document.getElementById('ghostToggleBtn');
     const txt = document.getElementById('ghostText');
     const ico = document.getElementById('ghostIcon');
 
     if (session.ghostMode) {
-        if (btn) btn.className = 'text-[11px] font-bold px-2.5 py-1 rounded-xl border bg-slatebrand-900 border-slatebrand-900 text-goldaccent-400 flex items-center gap-1 transition';
+        if (btn) btn.className = 'tactile-btn text-[11px] font-bold px-2.5 py-1 rounded-xl border bg-amber-500/20 border-amber-400/50 text-amber-300 flex items-center gap-1 transition';
         if (txt) txt.textContent = 'Ghost: On';
         if (ico) ico.textContent = '👻';
     } else {
-        if (btn) btn.className = 'text-[11px] font-bold px-2.5 py-1 rounded-xl border bg-parchment-50 border-parchment-300 text-slatebrand-800 flex items-center gap-1 transition';
+        if (btn) btn.className = 'tactile-btn text-[11px] font-bold px-2.5 py-1 rounded-xl border bg-white/10 border-white/15 text-slate-200 flex items-center gap-1 transition';
         if (txt) txt.textContent = 'Ghost: Off';
         if (ico) ico.textContent = '👁️';
     }
@@ -590,7 +595,7 @@ function loadCurrentTraceCard() {
     const glyphSvg = getGlyphSvgPath(letter);
     if (glyphEl) {
         if (glyphSvg) {
-            glyphEl.innerHTML = `<svg viewBox="0 0 ${glyphSvg.width} ${glyphSvg.height}" class="w-9 h-9 fill-slate-800 inline-block"><path d="${glyphSvg.d}" /></svg>`;
+            glyphEl.innerHTML = `<svg viewBox="0 0 ${glyphSvg.width} ${glyphSvg.height}" class="w-9 h-9 fill-amber-300 inline-block"><path d="${glyphSvg.d}" /></svg>`;
         } else {
             glyphEl.textContent = letter.char;
         }

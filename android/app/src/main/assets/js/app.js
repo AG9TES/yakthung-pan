@@ -72,48 +72,151 @@ function hideAllLessonWorkspaces() {
 }
 window.hideAllLessonWorkspaces = hideAllLessonWorkspaces;
 
-// Bottom Navigation Dock Controller
+const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbers', 'profile'];
+let currentMainPage = 'trail';
+let swipeScrollRaf = null;
+let isProgrammaticPageScroll = false;
+
+function triggerHaptic(style = 'light') {
+    try {
+        if (typeof window !== 'undefined' && window.AndroidNativeHaptics && typeof window.AndroidNativeHaptics.vibrate === 'function') {
+            window.AndroidNativeHaptics.vibrate(style);
+            return;
+        }
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            if (style === 'celebration') navigator.vibrate([20, 45, 30, 45, 45]);
+            else if (style === 'success') navigator.vibrate([15, 35, 25]);
+            else if (style === 'error') navigator.vibrate([30, 40, 30]);
+            else if (style === 'medium') navigator.vibrate(18);
+            else navigator.vibrate(10);
+        }
+    } catch (e) {}
+}
+window.triggerHaptic = triggerHaptic;
+
+// Bottom Navigation Dock & Top Swipe Pill Controller
 function setNavTabActive(tabName) {
-    const tabs = ['trail', 'letters', 'studio', 'profile'];
+    const tabs = ['trail', 'letters', 'profile'];
     tabs.forEach(t => {
         const btn = document.getElementById(`navTab_${t}`);
         if (!btn) return;
         if (t === tabName) {
-            btn.className = 'flex flex-col items-center gap-0.5 text-emerald-600 font-black transition active:scale-95 cursor-pointer select-none';
+            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black transition cursor-pointer select-none shadow-xs';
         } else {
-            btn.className = 'flex flex-col items-center gap-0.5 text-slate-400 font-semibold hover:text-slate-700 transition active:scale-95 cursor-pointer select-none';
+            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none';
         }
     });
 }
 window.setNavTabActive = setNavTabActive;
 
-function switchNavTab(tabName) {
-    setNavTabActive(tabName);
-    if (tabName === 'trail') {
-        if (typeof closeChartModal === 'function') closeChartModal(true);
-        if (typeof closeVoiceStudio === 'function') closeVoiceStudio(true);
-        if (typeof closeAuthModal === 'function') closeAuthModal(true);
-        if (typeof closeCreditsModal === 'function') closeCreditsModal();
-        if (typeof closeSupporterModal === 'function') closeSupporterModal();
+function updateMainPagerIndicators(pageKey) {
+    currentMainPage = pageKey || 'trail';
+    if (pageKey === 'trail') {
+        setNavTabActive('trail');
+    } else if (pageKey === 'profile') {
+        setNavTabActive('profile');
+    } else {
+        setNavTabActive('letters');
+        session.activeChartTab = pageKey;
+    }
+
+    document.querySelectorAll('[data-pager-pill]').forEach(btn => {
+        const key = btn.getAttribute('data-pager-pill');
+        if (key === currentMainPage) {
+            btn.className = 'tactile-btn px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500 text-slate-950 shadow-sm shrink-0 transition cursor-pointer';
+            try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
+        } else {
+            btn.className = 'tactile-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 shrink-0 transition cursor-pointer';
+        }
+    });
+}
+
+function goToMainPage(pageKeyOrIndex, instant = false) {
+    let idx = typeof pageKeyOrIndex === 'number'
+        ? pageKeyOrIndex
+        : MAIN_PAGES.indexOf(pageKeyOrIndex);
+    if (idx < 0) idx = 0;
+    const pageKey = MAIN_PAGES[idx];
+
+    const pager = document.getElementById('mainSwipePager');
+    if (pager) {
+        isProgrammaticPageScroll = true;
+        pager.scrollTo({
+            left: idx * pager.clientWidth,
+            behavior: instant ? 'auto' : 'smooth'
+        });
+        setTimeout(() => { isProgrammaticPageScroll = false; }, instant ? 40 : 420);
+    }
+
+    if (pageKey !== currentMainPage && !instant) {
+        triggerHaptic('light');
+    }
+
+    updateMainPagerIndicators(pageKey);
+
+    if (['consonants', 'vowels', 'naukhari', 'marks', 'numbers'].includes(pageKey)) {
+        if (typeof renderChartSection === 'function') {
+            renderChartSection(pageKey);
+        }
+    } else if (pageKey === 'profile') {
+        if (typeof updateAuthUI === 'function') updateAuthUI();
+        if (typeof updateDevModeUI === 'function') updateDevModeUI();
+    } else if (pageKey === 'trail') {
         if (typeof renderWindingMap === 'function') renderWindingMap();
+    }
+}
+window.goToMainPage = goToMainPage;
+
+function setupSwipePager() {
+    const pager = document.getElementById('mainSwipePager');
+    if (!pager) return;
+
+    let lastIdx = 0;
+    pager.addEventListener('scroll', () => {
+        if (swipeScrollRaf) cancelAnimationFrame(swipeScrollRaf);
+        swipeScrollRaf = requestAnimationFrame(() => {
+            const w = pager.clientWidth || 1;
+            const idx = Math.min(MAIN_PAGES.length - 1, Math.max(0, Math.round(pager.scrollLeft / w)));
+            if (idx !== lastIdx) {
+                lastIdx = idx;
+                const pageKey = MAIN_PAGES[idx];
+                if (!isProgrammaticPageScroll) {
+                    triggerHaptic('light');
+                }
+                updateMainPagerIndicators(pageKey);
+                if (['consonants', 'vowels', 'naukhari', 'marks', 'numbers'].includes(pageKey) && typeof renderChartSection === 'function') {
+                    renderChartSection(pageKey);
+                } else if (pageKey === 'profile') {
+                    if (typeof updateAuthUI === 'function') updateAuthUI();
+                    if (typeof updateDevModeUI === 'function') updateDevModeUI();
+                }
+            }
+        });
+    }, { passive: true });
+}
+
+function switchNavTab(tabName) {
+    triggerHaptic('light');
+    if (typeof closeCreditsModal === 'function') closeCreditsModal();
+    if (typeof closeSupporterModal === 'function') closeSupporterModal();
+    if (typeof closeVoiceStudio === 'function') closeVoiceStudio(true);
+
+    if (tabName === 'trail') {
+        goToMainPage('trail');
     } else if (tabName === 'letters') {
-        if (typeof closeVoiceStudio === 'function') closeVoiceStudio(true);
-        if (typeof closeAuthModal === 'function') closeAuthModal(true);
-        if (typeof closeCreditsModal === 'function') closeCreditsModal();
-        if (typeof closeSupporterModal === 'function') closeSupporterModal();
-        if (typeof openChartModal === 'function') openChartModal();
+        const target = ['consonants', 'vowels', 'naukhari', 'marks', 'numbers'].includes(currentMainPage)
+            ? currentMainPage
+            : (session.activeChartTab || 'consonants');
+        goToMainPage(target);
     } else if (tabName === 'studio') {
-        if (typeof closeChartModal === 'function') closeChartModal(true);
-        if (typeof closeAuthModal === 'function') closeAuthModal(true);
-        if (typeof closeCreditsModal === 'function') closeCreditsModal();
-        if (typeof closeSupporterModal === 'function') closeSupporterModal();
+        const canAccessDevStudio = Boolean((typeof devMode !== 'undefined' && devMode) || (typeof progress !== 'undefined' && progress && (progress.role === 'admin' || progress.role === 'moderator')));
+        if (!canAccessDevStudio) {
+            showToast('Voice Studio is reserved for developers & admins.', '🛠️');
+            return;
+        }
         if (typeof openVoiceStudio === 'function') openVoiceStudio();
     } else if (tabName === 'profile') {
-        if (typeof closeChartModal === 'function') closeChartModal(true);
-        if (typeof closeVoiceStudio === 'function') closeVoiceStudio(true);
-        if (typeof closeCreditsModal === 'function') closeCreditsModal();
-        if (typeof closeSupporterModal === 'function') closeSupporterModal();
-        if (typeof openAuthModal === 'function') openAuthModal();
+        goToMainPage('profile');
     }
 }
 window.switchNavTab = switchNavTab;
@@ -126,7 +229,7 @@ function closeLessonModal() {
     }
     const navDock = document.getElementById('bottomNavDock');
     if (navDock) navDock.classList.remove('hidden');
-    if (typeof setNavTabActive === 'function') setNavTabActive('trail');
+    updateMainPagerIndicators(currentMainPage || 'trail');
     hideAllLessonWorkspaces();
     renderWindingMap();
 }
@@ -227,6 +330,7 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
     }
 
     try { playTone(523.25, 'success'); } catch (e) {}
+    triggerHaptic('celebration');
 
     // Show Victory Screen
     showLessonWorkspace('victoryWorkspace');
@@ -237,7 +341,8 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
         for (let i = 1; i <= 3; i++) {
             const span = document.createElement('span');
             span.textContent = '★';
-            span.className = i <= stars ? 'text-goldaccent-400 drop-shadow' : 'text-slate-300';
+            span.className = i <= stars ? 'text-amber-400 drop-shadow-md animate-victory-pop' : 'text-slate-600';
+            span.style.animationDelay = `${(i - 1) * 110}ms`;
             starEl.appendChild(span);
         }
     }
@@ -384,6 +489,7 @@ function goToOnboardingStep(stepNum) {
     if (welcome) welcome.scrollTop = 0;
 
     try { playTone(523.25, 'note'); } catch (e) {}
+    triggerHaptic('light');
 }
 window.goToOnboardingStep = goToOnboardingStep;
 
@@ -399,7 +505,7 @@ function showWelcomeScreen(startStep = 1) {
     try { playTone(440, 'note'); } catch (e) {}
 }
 
-function dismissWelcomeScreen() {
+function dismissWelcomeScreen(skipScrollToTrail = false) {
     const welcome = document.getElementById('welcomeScreen');
     if (welcome) {
         welcome.classList.add('hidden');
@@ -409,11 +515,16 @@ function dismissWelcomeScreen() {
     }
     try { localStorage.setItem('yakthung_welcome_seen', 'true'); } catch (e) {}
     try { playTone(523.25, 'note'); } catch (e) {}
+    triggerHaptic('medium');
     try {
-        const targetLvl = (typeof getEffectiveUnlockedLevel === 'function') 
-            ? getEffectiveUnlockedLevel() 
+        const targetLvl = (typeof getEffectiveUnlockedLevel === 'function')
+            ? getEffectiveUnlockedLevel()
             : ((typeof progress !== 'undefined' && progress.unlockedLevel) ? progress.unlockedLevel : 1);
         if (typeof renderWindingMap === 'function') renderWindingMap(targetLvl);
+        if (typeof renderAllChartPages === 'function') renderAllChartPages();
+        if (!skipScrollToTrail) {
+            goToMainPage('trail', true);
+        }
     } catch (e) {
         console.warn('[Welcome] renderWindingMap error:', e);
     }
@@ -487,6 +598,8 @@ window.onload = async function () {
     try { updateDevModeUI(); } catch (e) {}
     try { setupCanvasEvents(); } catch (e) {}
     try { renderWindingMap(); } catch (e) {}
+    try { if (typeof renderAllChartPages === 'function') renderAllChartPages(); } catch (e) {}
+    try { setupSwipePager(); } catch (e) {}
     try { initPwaSystem(); } catch (e) {}
     try { setupWelcomeListeners(); } catch (e) {}
 

@@ -31,7 +31,8 @@ function getDefaultProgress() {
         activePasses: [],
         shortTermUnlockExpiresAt: null,
         hasActiveShortTermPass: false,
-        accountStatus: 'active'
+        accountStatus: 'active',
+        role: 'user'
     };
 }
 
@@ -222,24 +223,35 @@ function updateDevModeUI() {
     const icon = document.getElementById('devModeIcon');
     const text = document.getElementById('devModeText');
     const modalBadge = document.getElementById('modalDevBadge');
+    const devStudioBtn = document.getElementById('devVoiceStudioBtn');
+    const devStudioSandboxBtn = document.getElementById('devVoiceStudioSandboxBtn');
 
     if (btn && icon && text) {
         if (devMode) {
-            btn.className = 'px-2 py-1 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/50 text-amber-300 font-extrabold text-[10px] flex items-center gap-1 transition shadow-xs';
+            btn.className = 'p-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-left transition active:scale-95 cursor-pointer';
             icon.textContent = '🔓';
-            text.textContent = 'Dev: Open';
+            text.textContent = 'Dev: All 21 Open';
+            text.className = 'text-[11px] font-extrabold text-amber-300 mt-0.5';
         } else {
-            btn.className = 'px-2 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-300 font-extrabold text-[10px] flex items-center gap-1 transition shadow-xs';
+            btn.className = 'p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition active:scale-95 cursor-pointer';
             icon.textContent = '🔒';
-            text.textContent = 'Normal';
+            text.textContent = 'Developer Mode';
+            text.className = 'text-[11px] font-extrabold text-white mt-0.5';
         }
     }
     if (modalBadge) {
         modalBadge.textContent = devMode ? 'Dev: All 21 Open' : 'Normal Locked';
         modalBadge.className = devMode
-            ? 'text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900'
-            : 'text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+            ? 'text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30'
+            : 'text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-slate-300 border border-white/15';
     }
+
+    const canAccessDevStudio = Boolean(devMode || (typeof progress !== 'undefined' && progress && (progress.role === 'admin' || progress.role === 'moderator')));
+    [devStudioBtn, devStudioSandboxBtn].forEach(el => {
+        if (!el) return;
+        if (canAccessDevStudio) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+    });
 }
 
 function populateDevJumpSelect() {

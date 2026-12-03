@@ -53,13 +53,14 @@ function renderTileTrays() {
     } else {
         session.tileSelected.forEach(tile => {
             const chip = document.createElement('button');
-            chip.className = 'px-3 py-2 rounded-xl bg-slatebrand-900 text-white shadow-xs flex flex-col items-center active:scale-95 transition';
+            chip.className = 'tactile-btn px-3 py-2 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/50 text-white shadow-md flex flex-col items-center active:scale-95 transition';
             chip.innerHTML = `
-                <span class="font-limbu text-lg text-goldaccent-400 leading-none">${tile.limbu}</span>
-                <span class="text-[10px] font-bold mt-0.5">${tile.latin}</span>
+                <span class="font-limbu text-lg text-amber-300 leading-none">${tile.limbu}</span>
+                <span class="text-[10px] font-bold text-emerald-200 mt-0.5">${tile.latin}</span>
             `;
             chip.onclick = () => {
                 if (session.tileChecked) return;
+                if (typeof triggerHaptic === 'function') triggerHaptic('light');
                 session.tileSelected = session.tileSelected.filter(t => t.uid !== tile.uid);
                 renderTileTrays();
             };
@@ -73,13 +74,14 @@ function renderTileTrays() {
         const chip = document.createElement('button');
         chip.disabled = isUsed || session.tileChecked;
         chip.className = isUsed
-            ? 'px-3 py-2 rounded-xl bg-slate-200/60 border border-slate-300 text-transparent select-none'
-            : 'px-3 py-2 rounded-xl bg-white hover:bg-parchment-50 border-2 border-parchment-300 shadow-xs flex flex-col items-center active:scale-95 transition';
+            ? 'px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-transparent select-none opacity-35'
+            : 'tactile-btn px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white shadow-md flex flex-col items-center active:scale-95 transition';
         chip.innerHTML = `
-            <span class="font-limbu text-lg ${isUsed ? 'opacity-0' : 'text-slatebrand-900'} leading-none">${tile.limbu}</span>
-            <span class="text-[10px] font-bold mt-0.5 ${isUsed ? 'opacity-0' : 'text-emerald-700'}">${tile.latin}</span>
+            <span class="font-limbu text-lg ${isUsed ? 'opacity-0' : 'text-amber-300'} leading-none">${tile.limbu}</span>
+            <span class="text-[10px] font-bold mt-0.5 ${isUsed ? 'opacity-0' : 'text-emerald-300'}">${tile.latin}</span>
         `;
         chip.onclick = () => {
+            if (typeof triggerHaptic === 'function') triggerHaptic('light');
             playTone(493.9, 'note');
             session.tileSelected.push(tile);
             renderTileTrays();
@@ -90,11 +92,11 @@ function renderTileTrays() {
     if (!session.tileChecked) {
         if (session.tileSelected.length > 0) {
             actionBtn.disabled = false;
-            actionBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow transition active:scale-95';
+            actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
             actionBtn.textContent = 'Check Answer';
         } else {
             actionBtn.disabled = true;
-            actionBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-slate-300 text-slate-500 cursor-not-allowed transition';
+            actionBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed transition';
             actionBtn.textContent = 'Check Answer';
         }
     }
@@ -102,6 +104,7 @@ function renderTileTrays() {
 
 function clearCurrentTileSelection() {
     if (session.tileChecked) return;
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
     session.tileSelected = [];
     renderTileTrays();
 }
@@ -119,15 +122,17 @@ function handleTileAction() {
         fb.classList.remove('hidden');
         if (isRight) {
             session.tileChecked = true;
+            if (typeof triggerHaptic === 'function') triggerHaptic('success');
             playTone(523.25, 'success');
-            fb.className = 'p-3 rounded-2xl text-xs font-bold text-center bg-emerald-100 text-emerald-900 border border-emerald-300';
+            fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
             fb.textContent = `✓ Sewaro! "${item.tiles.map(t => t.limbu).join(' ')}" (${expected}) is right!`;
-            actionBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow transition active:scale-95';
+            actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-emerald-400 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
             actionBtn.textContent = (session.stepIdx < VILLAGE_PHRASES.length - 1) ? 'Next Phrase →' : 'Complete Finale →';
             renderTileTrays();
         } else {
+            if (typeof triggerHaptic === 'function') triggerHaptic('error');
             playTone(165, 'error');
-            fb.className = 'p-3 rounded-2xl text-xs font-bold text-center bg-rose-100 text-rose-900 border border-rose-300';
+            fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-rose-500/20 text-rose-200 border border-rose-400/40';
             fb.textContent = `✗ Try again! Expected order: ${expected}`;
         }
     } else {

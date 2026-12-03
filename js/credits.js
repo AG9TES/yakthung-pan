@@ -232,9 +232,9 @@ function renderCreditsModal() {
         const sponsorHeading = isNe ? 'प्रायोजक तथा आर्थिक सहयोगीहरू' : 'Sponsors & Financial Contributors';
         html += `
             <div class="space-y-2">
-                <div class="flex items-center gap-2 border-b border-parchment-300 pb-1.5 pt-1">
-                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h3 class="font-extrabold text-xs text-slatebrand-900 uppercase tracking-wide">${sponsorHeading}</h3>
+                <div class="flex items-center gap-2 border-b border-white/10 pb-1.5 pt-1">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <h3 class="font-extrabold text-xs text-amber-200 uppercase tracking-wide">${sponsorHeading}</h3>
                 </div>
                 <div class="grid grid-cols-1 gap-2">
         `;
@@ -243,19 +243,19 @@ function renderCreditsModal() {
             const role = isNe ? (sp.roleNe || sp.roleEn) : sp.roleEn;
             const initials = String(name || 'YP').trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') || 'YP';
             html += `
-                <div class="p-3 rounded-2xl bg-white border border-amber-200 shadow-xs flex items-center gap-3 transition hover:border-amber-400">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border border-amber-300 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                <div class="animate-card-in p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-400/25 shadow-lg flex items-center gap-3 transition hover:border-amber-400/50">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border border-amber-300/60 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
                         <img src="${escapeCreditHtml(sp.photo || '')}" alt="${escapeCreditHtml(name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <span style="display:none" class="w-full h-full items-center justify-center text-white font-black text-xs">${escapeCreditHtml(initials)}</span>
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-1.5 mb-0.5">
-                            <h4 class="font-extrabold text-xs text-slatebrand-900 truncate">${escapeCreditHtml(name)}</h4>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
+                            <h4 class="font-extrabold text-xs text-white truncate">${escapeCreditHtml(name)}</h4>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">
                                 ${escapeCreditHtml(sp.amount || '')}
                             </span>
                         </div>
-                        <p class="text-[11px] text-slate-600 leading-snug">${escapeCreditHtml(role)}</p>
+                        <p class="text-[11px] text-slate-300 leading-snug">${escapeCreditHtml(role)}</p>
                     </div>
                 </div>
             `;
@@ -271,9 +271,9 @@ function renderCreditsModal() {
 
         html += `
             <div class="space-y-2">
-                <div class="flex items-center gap-2 border-b border-parchment-300 pb-1.5 pt-1">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <h3 class="font-extrabold text-xs text-slatebrand-900 uppercase tracking-wide">${title}</h3>
+                <div class="flex items-center gap-2 border-b border-white/10 pb-1.5 pt-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <h3 class="font-extrabold text-xs text-emerald-200 uppercase tracking-wide">${title}</h3>
                 </div>
                 <div class="grid grid-cols-1 gap-2">
         `;
@@ -284,18 +284,18 @@ function renderCreditsModal() {
             const badge = isNe ? member.badgeNe : member.badgeEn;
 
             html += `
-                <div class="p-3 rounded-2xl bg-white border border-parchment-300 shadow-xs flex items-start gap-3 transition hover:border-emerald-400">
-                    <div class="w-10 h-10 rounded-2xl bg-parchment-100 border border-parchment-300 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                <div class="animate-card-in p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg flex items-start gap-3 transition hover:border-emerald-400/50">
+                    <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-xl shrink-0 shadow-inner">
                         ${member.avatar}
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-1.5 mb-0.5">
-                            <h4 class="font-extrabold text-xs text-slatebrand-900 truncate">${name}</h4>
-                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+                            <h4 class="font-extrabold text-xs text-white truncate">${name}</h4>
+                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">
                                 ${badge}
                             </span>
                         </div>
-                        <p class="text-[11px] text-slate-600 leading-snug">${role}</p>
+                        <p class="text-[11px] text-slate-300 leading-snug">${role}</p>
                     </div>
                 </div>
             `;
