@@ -303,6 +303,7 @@ function setupOnboardingSwipe() {
     welcome.addEventListener('touchend', (e) => {
         if (!active || !e.changedTouches || !e.changedTouches.length) return;
         active = false;
+        if (currentOnboardingStep === 'start') return;
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
@@ -567,6 +568,28 @@ function promptPwaInstall() {
 let currentOnboardingStep = 1;
 
 function goToOnboardingStep(stepNum) {
+    const startView = document.getElementById('onboardingStepStart');
+    const dotsEl = document.getElementById('onboardingStepDots');
+    const skipBtn = document.getElementById('onboardingSkipBtn');
+
+    if (stepNum === 'start') {
+        currentOnboardingStep = 'start';
+        if (startView) startView.classList.remove('hidden');
+        for (let i = 1; i <= 4; i++) {
+            const stepEl = document.getElementById('onboardingStep' + i);
+            if (stepEl) stepEl.classList.add('hidden');
+        }
+        if (dotsEl) dotsEl.classList.add('invisible', 'pointer-events-none');
+        if (skipBtn) skipBtn.classList.add('invisible', 'pointer-events-none');
+        updateReturningStartScreen();
+        const welcome = document.getElementById('welcomeScreen');
+        if (welcome) welcome.scrollTop = 0;
+        return;
+    }
+
+    if (startView) startView.classList.add('hidden');
+    if (dotsEl) dotsEl.classList.remove('invisible', 'pointer-events-none');
+
     const target = Math.min(4, Math.max(1, Number(stepNum) || 1));
     currentOnboardingStep = target;
 
@@ -592,7 +615,6 @@ function goToOnboardingStep(stepNum) {
         }
     });
 
-    const skipBtn = document.getElementById('onboardingSkipBtn');
     if (skipBtn) {
         if (target >= 4) {
             skipBtn.classList.add('invisible', 'pointer-events-none');
@@ -612,6 +634,40 @@ function goToOnboardingStep(stepNum) {
     triggerHaptic('light');
 }
 window.goToOnboardingStep = goToOnboardingStep;
+
+function updateReturningStartScreen() {
+    const nameEl = document.getElementById('startProfileName');
+    const statusEl = document.getElementById('startProfileStatus');
+    const avatarEl = document.getElementById('startProfileAvatar');
+    const lvlEl = document.getElementById('startProfileLevelBadge');
+    const streakEl = document.getElementById('startStatStreak');
+    const xpEl = document.getElementById('startStatXp');
+    const starsEl = document.getElementById('startStatStars');
+
+    const user = (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null;
+    if (nameEl) nameEl.textContent = (user && (user.name || user.email)) ? (user.name || user.email.split('@')[0]) : 'Yakthung Explorer';
+    if (statusEl) statusEl.textContent = user ? 'Cloud Synced Account' : 'Guest Mode';
+
+    if (avatarEl) {
+        if (user && user.picture) {
+            avatarEl.innerHTML = `<img src="${user.picture}" alt="Avatar" class="w-full h-full object-cover">`;
+        } else {
+            avatarEl.textContent = (user && user.name) ? user.name.charAt(0).toUpperCase() : '👤';
+        }
+    }
+
+    const curLvl = (typeof getEffectiveUnlockedLevel === 'function')
+        ? getEffectiveUnlockedLevel()
+        : ((typeof progress !== 'undefined' && progress.unlockedLevel) ? progress.unlockedLevel : 1);
+    const totalStars = (typeof progress !== 'undefined' && progress.levelStars)
+        ? Object.values(progress.levelStars).reduce((a, b) => a + (Number(b) || 0), 0)
+        : 0;
+
+    if (lvlEl) lvlEl.textContent = `Level ${curLvl}`;
+    if (streakEl) streakEl.textContent = `${(typeof progress !== 'undefined' && progress.streak) || 1} 🔥`;
+    if (xpEl) xpEl.textContent = `${(typeof progress !== 'undefined' && progress.xp) || 0} ⚡`;
+    if (starsEl) starsEl.textContent = `${totalStars} ★`;
+}
 
 function showWelcomeScreen(startStep = 1) {
     const welcome = document.getElementById('welcomeScreen');
@@ -653,7 +709,7 @@ window.dismissWelcomeScreen = dismissWelcomeScreen;
 window.showWelcomeScreen = showWelcomeScreen;
 
 function setupWelcomeListeners() {
-    ['welcomeStartBtn', 'welcomeCloseBtn'].forEach(id => {
+    ['welcomeStartBtn', 'welcomeCloseBtn', 'returningStartBtn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
             const onDismiss = (e) => {
@@ -672,13 +728,15 @@ function setupWelcomeListeners() {
 
 function updateWelcomeScreenUI() {
     const startBtnText = document.getElementById('welcomeStartBtnText');
-    const startBtn = document.getElementById('welcomeStartBtn');
     const hasProgress = progress && (progress.xp > 0 || (progress.unlockedLevel && Number(progress.unlockedLevel) > 1));
 
     if (startBtnText) {
         startBtnText.textContent = hasProgress 
             ? (typeof t === 'function' ? t('continue_adventure') : 'Continue Adventure')
             : (typeof t === 'function' ? t('start_learning') : 'Start Learning');
+    }
+    if (typeof updateReturningStartScreen === 'function') {
+        updateReturningStartScreen();
     }
 }
 
@@ -725,16 +783,20 @@ window.onload = async function () {
     try { initPwaSystem(); } catch (e) {}
     try { setupWelcomeListeners(); } catch (e) {}
 
-    // Welcome Landing Screen Check: check if already seen
+    // Welcome Landing Check:
+    // - 1st install: show full 4-step Onboarding + Sponsors + Login
+    // - 2nd+ launch: show Returning Start launch page so user taps "Start" before entering play
     try {
         const welcomeEl = document.getElementById('welcomeScreen');
         const welcomeSeen = localStorage.getItem('yakthung_welcome_seen') === 'true';
         if (welcomeEl) {
             if (welcomeSeen) {
-                welcomeEl.classList.add('hidden');
-                welcomeEl.style.setProperty('display', 'none', 'important');
-                welcomeEl.style.setProperty('pointer-events', 'none', 'important');
-                welcomeEl.style.setProperty('visibility', 'hidden', 'important');
+                goToOnboardingStep('start');
+                updateWelcomeScreenUI();
+                welcomeEl.classList.remove('hidden');
+                welcomeEl.style.setProperty('display', 'flex', 'important');
+                welcomeEl.style.setProperty('pointer-events', 'auto', 'important');
+                welcomeEl.style.setProperty('visibility', 'visible', 'important');
             } else {
                 goToOnboardingStep(1);
                 updateWelcomeScreenUI();
