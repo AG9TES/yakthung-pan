@@ -30,6 +30,7 @@ var activeUserSessionUid = null;
 var activeUserSessionPromise = null;
 var pendingSignupUsername = null;
 var justSignedUpUid = null;
+var isExplicitUserSignIn = false;
 
 function getCurrentUser() {
     return currentUser;
@@ -139,6 +140,7 @@ function initFirebaseService() {
             if (typeof firebaseAuth.getRedirectResult === 'function') {
                 firebaseAuth.getRedirectResult().then((result) => {
                     if (result && result.user) {
+                        isExplicitUserSignIn = true;
                         console.log('[Auth] Google Redirect Sign-In Success:', result.user.email);
                         if (typeof showToast === 'function') {
                             showToast(`Signed in as ${result.user.displayName || result.user.email}!`, '✅');
@@ -198,11 +200,14 @@ async function handleFirebaseAuthStateChanged(user) {
             restoreCloudProgress(user.email || user.uid);
         }
 
-        // Dismiss auth modal and welcome screen immediately on successful login
+        // Dismiss welcome screen ONLY on explicit user login — NOT on automatic session restore at startup
         const modal = document.getElementById('authModal');
         if (modal) modal.classList.add('hidden');
-        if (typeof dismissWelcomeScreen === 'function') {
+        if (isExplicitUserSignIn && typeof dismissWelcomeScreen === 'function') {
+            isExplicitUserSignIn = false;
             dismissWelcomeScreen();
+        } else if (typeof updateWelcomeScreenUI === 'function') {
+            updateWelcomeScreenUI();
         }
 
         updateAuthHUD();
@@ -587,6 +592,7 @@ if (typeof window !== 'undefined') {
 
 // 1. Unified Google Authentication Handler
 async function handleGoogleSignInBtnClick() {
+    isExplicitUserSignIn = true;
     // A. Native Google Play Services SDK (Inside Android APK - shows official device Google accounts)
     if (typeof window !== 'undefined' && window.AndroidNativeGoogleAuth && typeof window.AndroidNativeGoogleAuth.promptNativeGoogleSignIn === 'function') {
         if (typeof showToast === 'function') {
@@ -612,6 +618,7 @@ if (typeof window !== 'undefined') {
  * Receives the verified Google account details directly from Google Play Services SDK.
  */
 async function onNativeGoogleSignInSuccess(emailOrObj, argName, argPhoto, argToken) {
+    isExplicitUserSignIn = true;
     let email = emailOrObj;
     let name = argName;
     let photoUrl = argPhoto;
@@ -833,6 +840,7 @@ function confirmGoogleAccountConnection() {
 
 // 2. Sign In with Email & Password (STRICT: ONLY FOR EXISTING USERS)
 async function signInWithEmailPassword(email = null, password = null) {
+    isExplicitUserSignIn = true;
     const emailInput = (email || (document.getElementById('firebaseEmailInput') ? document.getElementById('firebaseEmailInput').value.trim() : '')).toLowerCase();
     const passInput = password || (document.getElementById('firebasePasswordInput') ? document.getElementById('firebasePasswordInput').value : '');
 

@@ -76,13 +76,21 @@ const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbe
 let currentMainPage = 'trail';
 let currentMainPageIdx = 0;
 
+let hasUserInteracted = false;
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    const markUserInteracted = () => { hasUserInteracted = true; };
+    window.addEventListener('pointerdown', markUserInteracted, { once: true, capture: true, passive: true });
+    window.addEventListener('touchstart', markUserInteracted, { once: true, capture: true, passive: true });
+    window.addEventListener('keydown', markUserInteracted, { once: true, capture: true, passive: true });
+}
+
 function triggerHaptic(style = 'light') {
     try {
         if (typeof window !== 'undefined' && window.AndroidNativeHaptics && typeof window.AndroidNativeHaptics.vibrate === 'function') {
             window.AndroidNativeHaptics.vibrate(style);
             return;
         }
-        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        if (hasUserInteracted && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
             if (style === 'celebration') navigator.vibrate([20, 45, 30, 45, 45]);
             else if (style === 'success') navigator.vibrate([15, 35, 25]);
             else if (style === 'error') navigator.vibrate([30, 40, 30]);
@@ -567,7 +575,7 @@ function promptPwaInstall() {
 // Welcome Screen & 4-Step Onboarding Controller
 let currentOnboardingStep = 1;
 
-function goToOnboardingStep(stepNum) {
+function goToOnboardingStep(stepNum, silent = false) {
     const startView = document.getElementById('onboardingStepStart');
     const dotsEl = document.getElementById('onboardingStepDots');
     const skipBtn = document.getElementById('onboardingSkipBtn');
@@ -630,8 +638,10 @@ function goToOnboardingStep(stepNum) {
     const welcome = document.getElementById('welcomeScreen');
     if (welcome) welcome.scrollTop = 0;
 
-    try { playTone(523.25, 'note'); } catch (e) {}
-    triggerHaptic('light');
+    if (!silent) {
+        try { playTone(523.25, 'note'); } catch (e) {}
+        triggerHaptic('light');
+    }
 }
 window.goToOnboardingStep = goToOnboardingStep;
 
@@ -741,7 +751,31 @@ function updateWelcomeScreenUI() {
 }
 
 // Application Bootstrapping
+function applyInitialWelcomeScreenState() {
+    try {
+        const welcomeEl = document.getElementById('welcomeScreen');
+        const welcomeSeen = localStorage.getItem('yakthung_welcome_seen') === 'true';
+        if (welcomeEl) {
+            if (welcomeSeen) {
+                goToOnboardingStep('start', true);
+            } else {
+                goToOnboardingStep(1, true);
+            }
+            updateWelcomeScreenUI();
+            welcomeEl.classList.remove('hidden');
+            welcomeEl.style.setProperty('display', 'flex', 'important');
+            welcomeEl.style.setProperty('pointer-events', 'auto', 'important');
+            welcomeEl.style.setProperty('visibility', 'visible', 'important');
+        }
+    } catch (e) {}
+}
+
 window.onload = async function () {
+    // Immediately apply cached theme & Start/Onboarding state BEFORE async awaits (prevents flash)
+    try { loadProgress(); } catch (e) {}
+    try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) {}
+    applyInitialWelcomeScreenState();
+
     try { await loadCurriculumData(); } catch (e) { console.warn('[Boot] Curriculum load notice:', e); }
     try { loadProgress(); } catch (e) { console.warn('[Boot] Progress load notice:', e); }
     try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) {}
@@ -783,29 +817,7 @@ window.onload = async function () {
     try { initPwaSystem(); } catch (e) {}
     try { setupWelcomeListeners(); } catch (e) {}
 
-    // Welcome Landing Check:
-    // - 1st install: show full 4-step Onboarding + Sponsors + Login
-    // - 2nd+ launch: show Returning Start launch page so user taps "Start" before entering play
-    try {
-        const welcomeEl = document.getElementById('welcomeScreen');
-        const welcomeSeen = localStorage.getItem('yakthung_welcome_seen') === 'true';
-        if (welcomeEl) {
-            if (welcomeSeen) {
-                goToOnboardingStep('start');
-                updateWelcomeScreenUI();
-                welcomeEl.classList.remove('hidden');
-                welcomeEl.style.setProperty('display', 'flex', 'important');
-                welcomeEl.style.setProperty('pointer-events', 'auto', 'important');
-                welcomeEl.style.setProperty('visibility', 'visible', 'important');
-            } else {
-                goToOnboardingStep(1);
-                updateWelcomeScreenUI();
-                welcomeEl.classList.remove('hidden');
-                welcomeEl.style.setProperty('display', 'flex', 'important');
-                welcomeEl.style.setProperty('pointer-events', 'auto', 'important');
-                welcomeEl.style.setProperty('visibility', 'visible', 'important');
-            }
-        }
-    } catch (e) {}
+    // Keep Start / Onboarding screen updated with loaded user/progress stats
+    try { updateWelcomeScreenUI(); } catch (e) {}
 };
 
