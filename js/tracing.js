@@ -7,14 +7,18 @@
  * - Real-time 60% accuracy threshold gating, matchMeterBar & matchMeterText updates, and Next unlock
  */
 
-// Canvas & Offscreen Pixel-Mask Buffers
+// Canvas & Offscreen Dual-Mask Buffers (Core Shape + Finger-Friendly Tolerance Zone)
 let canvas = null, ctx = null;
 let targetMaskCanvas = null, targetMaskCtx = null;
+let targetCoreCanvas = null, targetCoreCtx = null;
 let userStrokeCanvas = null, userStrokeCtx = null;
 let targetPixelSet = new Uint8Array(0);
+let targetCoreSet = new Uint8Array(0);
+let totalCorePixels = 0;
 let totalTargetPixels = 0;
 let isDrawing = false;
 let lastX = 0, lastY = 0;
+let lastEvalTime = 0;
 
 // Authentic Vector Paths for 8 Limbu Matras (eliminates fallback dotted circles)
 const MATRA_SVG_PATHS = {
@@ -159,6 +163,9 @@ function setupCanvasEvents() {
     targetMaskCanvas = document.createElement('canvas');
     targetMaskCtx = targetMaskCanvas.getContext('2d', { willReadFrequently: true });
 
+    targetCoreCanvas = document.createElement('canvas');
+    targetCoreCtx = targetCoreCanvas.getContext('2d', { willReadFrequently: true });
+
     userStrokeCanvas = document.createElement('canvas');
     userStrokeCtx = userStrokeCanvas.getContext('2d', { willReadFrequently: true });
 
@@ -199,7 +206,7 @@ function setupCanvasEvents() {
 function initTracingBuffers() {
     const box = document.getElementById('canvasBox');
     if (!box) return;
-    if (!canvas || !targetMaskCanvas || !userStrokeCanvas) {
+    if (!canvas || !targetMaskCanvas || !targetCoreCanvas || !userStrokeCanvas) {
         setupCanvasEvents();
     }
     if (!canvas) return;
@@ -212,6 +219,8 @@ function initTracingBuffers() {
     canvas.height = h;
     targetMaskCanvas.width = w;
     targetMaskCanvas.height = h;
+    targetCoreCanvas.width = w;
+    targetCoreCanvas.height = h;
     userStrokeCanvas.width = w;
     userStrokeCanvas.height = h;
 
@@ -237,28 +246,27 @@ function getGlyphDrawPos(context, text, w, h) {
 
 function buildTargetGlyphMask(w, h) {
     const letter = getCurrentLetterObj();
-    if (!letter || !targetMaskCtx) return;
+    if (!letter || !targetMaskCtx || !targetCoreCtx) return;
     const isCombined = letter.char && letter.char.length > 1;
     const fontSize = isCombined
         ? Math.min(w * 0.56, h * 0.64, 220)
         : Math.min(w * 0.72, h * 0.76, 265);
 
+    const glyphSvg = getGlyphSvgPath(letter);
+
+    // 1. Generous 26px fingertip tolerance zone (for on-target ink & anti-stray check)
     targetMaskCtx.clearRect(0, 0, w, h);
     targetMaskCtx.save();
-
-    const glyphSvg = getGlyphSvgPath(letter);
     if (glyphSvg && typeof Path2D !== 'undefined') {
         const path = new Path2D(glyphSvg.d);
-        // Moderately smaller scale (matches user 'smaller' feedback for Level 14 and comfortable sizing for Level 15)
         const scale = Math.min((w * 0.36) / glyphSvg.width, (h * 0.32) / glyphSvg.height, 0.28);
         const offsetX = (w - glyphSvg.width * scale) / 2;
         const offsetY = (h - glyphSvg.height * scale) / 2;
-
         targetMaskCtx.translate(offsetX, offsetY);
         targetMaskCtx.scale(scale, scale);
         targetMaskCtx.lineJoin = 'round';
         targetMaskCtx.lineCap = 'round';
-        targetMaskCtx.lineWidth = 18 / scale;
+        targetMaskCtx.lineWidth = 28 / scale;
         targetMaskCtx.strokeStyle = '#000000';
         targetMaskCtx.fillStyle = '#000000';
         targetMaskCtx.stroke(path);
@@ -267,40 +275,71 @@ function buildTargetGlyphMask(w, h) {
         targetMaskCtx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
         targetMaskCtx.textAlign = 'center';
         targetMaskCtx.textBaseline = 'middle';
-
         const pos = getGlyphDrawPos(targetMaskCtx, letter.char, w, h);
-
-        // Tight 14px hit-zone mask with shadowBlur = 4 (exact match to old.html)
         targetMaskCtx.lineJoin = 'round';
         targetMaskCtx.lineCap = 'round';
-        targetMaskCtx.lineWidth = 14;
+        targetMaskCtx.lineWidth = 26;
         targetMaskCtx.shadowColor = '#000000';
-        targetMaskCtx.shadowBlur = 4;
+        targetMaskCtx.shadowBlur = 5;
         targetMaskCtx.strokeStyle = '#000000';
         targetMaskCtx.fillStyle = '#000000';
-
         targetMaskCtx.strokeText(letter.char, pos.x, pos.y);
         targetMaskCtx.fillText(letter.char, pos.x, pos.y);
     }
     targetMaskCtx.restore();
 
-    const imgData = targetMaskCtx.getImageData(0, 0, w, h).data;
+    // 2. Core letter shape (tight skeleton/fill so clean 1-pass tracing reaches 100%)
+    targetCoreCtx.clearRect(0, 0, w, h);
+    targetCoreCtx.save();
+    if (glyphSvg && typeof Path2D !== 'undefined') {
+        const path = new Path2D(glyphSvg.d);
+        const scale = Math.min((w * 0.36) / glyphSvg.width, (h * 0.32) / glyphSvg.height, 0.28);
+        const offsetX = (w - glyphSvg.width * scale) / 2;
+        const offsetY = (h - glyphSvg.height * scale) / 2;
+        targetCoreCtx.translate(offsetX, offsetY);
+        targetCoreCtx.scale(scale, scale);
+        targetCoreCtx.lineJoin = 'round';
+        targetCoreCtx.lineCap = 'round';
+        targetCoreCtx.lineWidth = 10 / scale;
+        targetCoreCtx.strokeStyle = '#000000';
+        targetCoreCtx.fillStyle = '#000000';
+        targetCoreCtx.stroke(path);
+        targetCoreCtx.fill(path);
+    } else {
+        targetCoreCtx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
+        targetCoreCtx.textAlign = 'center';
+        targetCoreCtx.textBaseline = 'middle';
+        const pos = getGlyphDrawPos(targetCoreCtx, letter.char, w, h);
+        targetCoreCtx.fillStyle = '#000000';
+        targetCoreCtx.fillText(letter.char, pos.x, pos.y);
+    }
+    targetCoreCtx.restore();
+
+    const hitData = targetMaskCtx.getImageData(0, 0, w, h).data;
+    const coreData = targetCoreCtx.getImageData(0, 0, w, h).data;
     const totalSamples = Math.ceil((w * h) / 4);
     targetPixelSet = new Uint8Array(totalSamples);
-    let count = 0;
+    targetCoreSet = new Uint8Array(totalSamples);
+    let hitCount = 0;
+    let coreCount = 0;
     let sampleIdx = 0;
 
     for (let y = 0; y < h; y += 2) {
         for (let x = 0; x < w; x += 2) {
-            const alpha = imgData[(y * w + x) * 4 + 3];
-            if (alpha > 25) {
+            const pxOffset = (y * w + x) * 4 + 3;
+            if (hitData[pxOffset] > 20) {
                 targetPixelSet[sampleIdx] = 1;
-                count++;
+                hitCount++;
+            }
+            if (coreData[pxOffset] > 25) {
+                targetCoreSet[sampleIdx] = 1;
+                coreCount++;
             }
             sampleIdx++;
         }
     }
-    totalTargetPixels = Math.max(1, count);
+    totalTargetPixels = Math.max(1, hitCount);
+    totalCorePixels = Math.max(1, coreCount);
 }
 
 function drawVisualGuide(w, h) {
@@ -401,11 +440,30 @@ function getPointerXY(ev) {
 }
 
 function onPointerDown(ev) {
-    if (!canvas) return;
+    if (!canvas || !ctx || !targetMaskCtx || !userStrokeCtx) return;
     isDrawing = true;
     const pt = getPointerXY(ev);
     lastX = pt.x;
     lastY = pt.y;
+
+    const sx = Math.min(canvas.width - 1, Math.max(0, Math.round(pt.x)));
+    const sy = Math.min(canvas.height - 1, Math.max(0, Math.round(pt.y)));
+    const isNearLetter = targetMaskCtx.getImageData(sx, sy, 1, 1).data[3] > 20;
+
+    // Stamp an initial dot so taps & marks register immediately
+    ctx.save();
+    ctx.fillStyle = isNearLetter ? '#38bdf8' : '#fb7185';
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    userStrokeCtx.save();
+    userStrokeCtx.fillStyle = '#000000';
+    userStrokeCtx.beginPath();
+    userStrokeCtx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+    userStrokeCtx.fill();
+    userStrokeCtx.restore();
 }
 
 function onPointerMove(ev) {
@@ -416,7 +474,7 @@ function onPointerMove(ev) {
     const sy = Math.min(canvas.height - 1, Math.max(0, Math.round(pt.y)));
     const isNearLetter = targetMaskCtx.getImageData(sx, sy, 1, 1).data[3] > 20;
 
-    // 16px crisp ice-sky pen ink (#38bdf8) on-target, coral-rose (#fb7185) stray warning
+    // 16px crisp visual ice-sky pen ink (#38bdf8) on-target, coral-rose (#fb7185) stray warning
     ctx.save();
     ctx.strokeStyle = isNearLetter ? '#38bdf8' : '#fb7185';
     ctx.lineWidth = 16;
@@ -428,9 +486,10 @@ function onPointerMove(ev) {
     ctx.stroke();
     ctx.restore();
 
+    // 22px evaluation stroke width so natural single-pass finger strokes fully cover core lines
     userStrokeCtx.save();
     userStrokeCtx.strokeStyle = '#000000';
-    userStrokeCtx.lineWidth = 16;
+    userStrokeCtx.lineWidth = 22;
     userStrokeCtx.lineCap = 'round';
     userStrokeCtx.lineJoin = 'round';
     userStrokeCtx.beginPath();
@@ -441,6 +500,12 @@ function onPointerMove(ev) {
 
     lastX = pt.x;
     lastY = pt.y;
+
+    const now = Date.now();
+    if (now - lastEvalTime > 120) {
+        lastEvalTime = now;
+        evaluateShapeSimilarity();
+    }
 }
 
 function onPointerUp() {
@@ -450,12 +515,12 @@ function onPointerUp() {
 }
 
 function evaluateShapeSimilarity() {
-    if (!userStrokeCanvas || !userStrokeCtx || !targetPixelSet || totalTargetPixels === 0) return;
+    if (!userStrokeCanvas || !userStrokeCtx || !targetPixelSet || !targetCoreSet || totalCorePixels === 0) return;
     const w = userStrokeCanvas.width;
     const h = userStrokeCanvas.height;
     const userData = userStrokeCtx.getImageData(0, 0, w, h).data;
 
-    let matchedTargetPixels = 0;
+    let matchedCorePixels = 0;
     let strayUserPixels = 0;
     let totalUserPixels = 0;
     let sampleIdx = 0;
@@ -464,12 +529,13 @@ function evaluateShapeSimilarity() {
         for (let x = 0; x < w; x += 2) {
             const userAlpha = userData[(y * w + x) * 4 + 3];
             const isUserInk = userAlpha > 30;
-            const isTarget = targetPixelSet[sampleIdx] === 1;
+            const isCore = targetCoreSet[sampleIdx] === 1;
+            const isInHitZone = targetPixelSet[sampleIdx] === 1;
 
             if (isUserInk) {
                 totalUserPixels++;
-                if (isTarget) matchedTargetPixels++;
-                else strayUserPixels++;
+                if (isCore) matchedCorePixels++;
+                if (!isInHitZone) strayUserPixels++;
             }
             sampleIdx++;
         }
@@ -480,26 +546,29 @@ function evaluateShapeSimilarity() {
         return;
     }
 
-    const rawCoverage = matchedTargetPixels / Math.max(1, totalTargetPixels);
-    const boostedCoverage = Math.min(1, Math.pow(rawCoverage, 0.72));
+    // Covering >= 74% of core glyph pixels maps smoothly up to 100% for natural 1-pass strokes
+    const rawCoreCoverage = matchedCorePixels / Math.max(1, totalCorePixels);
+    const scaledCoverage = Math.min(1, rawCoreCoverage / 0.74);
+    const boostedCoverage = Math.pow(scaledCoverage, 0.72);
     const strayRatio = strayUserPixels / Math.max(1, totalUserPixels);
 
-    const strayPenalty = strayRatio > 0.25 ? (strayRatio - 0.25) * 1.4 : 0;
+    // Forgiving 25% stray allowance; heavy scribbling outside the hit-zone still lowers score
+    const strayPenalty = strayRatio > 0.25 ? (strayRatio - 0.25) * 1.15 : 0;
     let score = Math.round(Math.max(0, Math.min(100, (boostedCoverage - strayPenalty) * 100)));
 
-    if (strayRatio > 0.55) {
+    if (strayRatio > 0.58) {
         score = Math.min(score, 32);
     }
 
     session.currentAccuracy = score;
     const wasPassed = !!session.stepPassed;
-    const passed = score >= 60 && strayRatio <= 0.50;
+    const passed = score >= 60 && strayRatio <= 0.55;
     session.stepPassed = passed;
     if (passed && !wasPassed && typeof triggerHaptic === 'function') {
         triggerHaptic('success');
     }
 
-    updateAccuracyUI(score, passed, strayRatio > 0.50);
+    updateAccuracyUI(score, passed, strayRatio > 0.55);
 }
 
 function updateAccuracyUI(score, passed, tooMessy = false) {
@@ -681,6 +750,7 @@ function loadCurrentTraceCard() {
 
 function advanceTraceStep() {
     if (!session.stepPassed) return;
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
 
     const currentLetter = getCurrentLetterObj();
     if (currentLetter && !progress.masteredChars.includes(currentLetter.id)) {
