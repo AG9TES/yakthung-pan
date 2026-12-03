@@ -16,6 +16,116 @@
     cursor: crosshair;
 }
 
+/* Dynamic User-Selectable Themes (Obsidian, Parchment Light, Pine Emerald, Sunset Plum, Glacial Cobalt) */
+body[data-theme="obsidian"] {
+    --shell-bg: linear-gradient(to bottom, #0b0f19, #101626, #0a0f1c);
+    --bar-bg: rgba(11, 15, 25, 0.96);
+    --card-bg: #151d30;
+    --card-border: rgba(255, 255, 255, 0.12);
+    --canvas-bg: #0c1322;
+}
+
+body[data-theme="emerald"] {
+    --shell-bg: linear-gradient(to bottom, #071819, #062922, #031c17);
+    --bar-bg: rgba(7, 24, 25, 0.96);
+    --card-bg: #0d2b24;
+    --card-border: rgba(52, 211, 153, 0.22);
+    --canvas-bg: #081c18;
+}
+
+body[data-theme="sunset"] {
+    --shell-bg: linear-gradient(to bottom, #150b1c, #21102a, #120918);
+    --bar-bg: rgba(21, 11, 28, 0.96);
+    --card-bg: #24142e;
+    --card-border: rgba(251, 146, 60, 0.22);
+    --canvas-bg: #180c21;
+}
+
+body[data-theme="ocean"] {
+    --shell-bg: linear-gradient(to bottom, #061224, #0b1f3a, #06162c);
+    --bar-bg: rgba(6, 18, 36, 0.96);
+    --card-bg: #102544;
+    --card-border: rgba(34, 211, 238, 0.22);
+    --canvas-bg: #081830;
+}
+
+body[data-theme="himalaya"] {
+    --shell-bg: linear-gradient(to bottom, #fdfaf5, #f5ede0, #efe5d3);
+    --bar-bg: rgba(253, 250, 245, 0.96);
+    --card-bg: #ffffff;
+    --card-border: #dfd0b3;
+    --canvas-bg: #fdfaf5;
+    background-color: #e6dcc7 !important;
+    color: #0f172a !important;
+}
+
+body[data-theme] .theme-shell {
+    background: var(--shell-bg) !important;
+}
+
+body[data-theme] .theme-bar {
+    background-color: var(--bar-bg) !important;
+    border-color: var(--card-border) !important;
+}
+
+body[data-theme] .bg-\[\#151d30\] {
+    background-color: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+}
+
+body[data-theme] #canvasBox {
+    background-color: var(--canvas-bg) !important;
+    border-color: var(--card-border) !important;
+}
+
+/* Crisp Light Mode Overrides for Sacred Parchment Theme */
+body[data-theme="himalaya"] header,
+body[data-theme="himalaya"] #scriptSubNav,
+body[data-theme="himalaya"] #bottomNavDock,
+body[data-theme="himalaya"] .theme-shell {
+    color: #0f172a !important;
+}
+body[data-theme="himalaya"] .text-white:not(.bg-indigo-500):not(.bg-emerald-600):not([class*="from-indigo-"]):not([class*="from-purple-"]),
+body[data-theme="himalaya"] .text-slate-100,
+body[data-theme="himalaya"] .text-slate-200 {
+    color: #0f172a !important;
+}
+body[data-theme="himalaya"] .text-slate-300,
+body[data-theme="himalaya"] .text-slate-400 {
+    color: #475569 !important;
+}
+body[data-theme="himalaya"] .text-amber-300,
+body[data-theme="himalaya"] .text-amber-400 {
+    color: #b45309 !important;
+}
+body[data-theme="himalaya"] .text-sky-300,
+body[data-theme="himalaya"] .text-sky-200 {
+    color: #0369a1 !important;
+}
+body[data-theme="himalaya"] .bg-white\/5,
+body[data-theme="himalaya"] .bg-white\/10,
+body[data-theme="himalaya"] .bg-slate-950\/50,
+body[data-theme="himalaya"] .bg-slate-950\/60,
+body[data-theme="himalaya"] .bg-slate-950\/70,
+body[data-theme="himalaya"] .bg-slate-950\/80 {
+    background-color: #f7f1e5 !important;
+    border-color: #dfd0b3 !important;
+    color: #0f172a !important;
+}
+body[data-theme="himalaya"] .border-white\/10,
+body[data-theme="himalaya"] .border-white\/12,
+body[data-theme="himalaya"] .border-white\/15 {
+    border-color: #dfd0b3 !important;
+}
+body[data-theme="himalaya"] #lessonModal [class*="from-indigo-"],
+body[data-theme="himalaya"] #welcomeScreen [class*="from-indigo-"] {
+    color: #ffffff !important;
+}
+body[data-theme="himalaya"] [data-pager-pill].bg-amber-400 {
+    background-color: #0f172a !important;
+    color: #fbbf24 !important;
+}
+
 .dhaka-header {
     background-color: #0b0f19;
     background-image:

@@ -54,8 +54,11 @@ function renderWindingMap(targetLvlOverride) {
     const bottomPad = 140;
     const totalHeight = topPad + (reversedLevels.length - 1) * stepHeight + bottomPad;
 
+    const activeTheme = (typeof getActiveAppTheme === 'function') ? getActiveAppTheme() : null;
+    const isLightTheme = activeTheme && activeTheme.id === 'himalaya';
+
     container.style.height = `${totalHeight}px`;
-    container.className = 'relative w-full bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#131b2e] overflow-hidden';
+    container.className = `relative w-full bg-gradient-to-b ${activeTheme ? activeTheme.mapBg : 'from-[#0b0f19] via-[#101626] to-[#131b2e]'} overflow-hidden`;
 
     // Explicit X-coordinates for serpentine mountain trail (Levels 1-21)
     const levelXMap = {
@@ -109,31 +112,31 @@ function renderWindingMap(targetLvlOverride) {
         }
     });
 
-    // 1. Subtle Indigo-Slate path aura
+    // 1. Subtle Path Aura
     const trailBorder = document.createElementNS(svgNS, 'path');
     trailBorder.setAttribute('d', d);
     trailBorder.setAttribute('fill', 'none');
-    trailBorder.setAttribute('stroke', 'rgba(99, 102, 241, 0.26)');
+    trailBorder.setAttribute('stroke', activeTheme ? activeTheme.mapAura : 'rgba(99, 102, 241, 0.26)');
     trailBorder.setAttribute('stroke-width', '22');
     trailBorder.setAttribute('stroke-linecap', 'round');
     trailBorder.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(trailBorder);
 
-    // 2. Deep charcoal mountain track
+    // 2. Mountain track
     const trailBody = document.createElementNS(svgNS, 'path');
     trailBody.setAttribute('d', d);
     trailBody.setAttribute('fill', 'none');
-    trailBody.setAttribute('stroke', '#172033');
+    trailBody.setAttribute('stroke', activeTheme ? activeTheme.mapTrack : '#172033');
     trailBody.setAttribute('stroke-width', '16');
     trailBody.setAttribute('stroke-linecap', 'round');
     trailBody.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(trailBody);
 
-    // 3. Warm Himalayan gold dashed guideline
+    // 3. Center dashed guideline
     const trailDash = document.createElementNS(svgNS, 'path');
     trailDash.setAttribute('d', d);
     trailDash.setAttribute('fill', 'none');
-    trailDash.setAttribute('stroke', '#fbbf24');
+    trailDash.setAttribute('stroke', activeTheme ? activeTheme.mapDash : '#fbbf24');
     trailDash.setAttribute('stroke-opacity', '0.52');
     trailDash.setAttribute('stroke-width', '1.6');
     trailDash.setAttribute('stroke-dasharray', '3 4');
@@ -187,10 +190,10 @@ function renderWindingMap(targetLvlOverride) {
             banner.className = 'absolute left-1/2 -translate-x-1/2 z-20 w-[88%] max-w-[380px] pointer-events-none';
             banner.style.top = `${Math.max(12, nodeCoord.yPx - 78)}px`;
             banner.innerHTML = `
-                <div class="bg-[#151d30]/95 border border-white/10 rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between gap-2">
+                <div class="${isLightTheme ? 'bg-white/95 border-parchment-300' : 'bg-[#151d30] border-white/10'} border rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between gap-2">
                     <div>
-                        <div class="text-[11px] font-extrabold text-white leading-tight">${chap.title}</div>
-                        <div class="text-[10px] font-semibold text-sky-300/85">${chap.subtitle}</div>
+                        <div class="text-[11px] font-extrabold ${isLightTheme ? 'text-slate-900' : 'text-white'} leading-tight">${chap.title}</div>
+                        <div class="text-[10px] font-semibold ${isLightTheme ? 'text-amber-700' : 'text-sky-300/85'}">${chap.subtitle}</div>
                     </div>
                     <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${chap.badgeColor}">
                         Unit ${chap.id}
@@ -280,18 +283,20 @@ function renderWindingMap(targetLvlOverride) {
         wrapper.appendChild(btn);
 
         const starRow = document.createElement('div');
-        starRow.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-[#151d30] border border-white/10 shadow-md flex items-center gap-0.5 text-xs select-none';
+        starRow.className = `mt-2 px-2.5 py-0.5 rounded-full ${isLightTheme ? 'bg-white border-parchment-300' : 'bg-[#151d30] border-white/10'} border shadow-md flex items-center gap-0.5 text-xs select-none`;
         for (let s = 1; s <= 3; s++) {
             const st = document.createElement('span');
             st.textContent = '★';
-            st.className = s <= stars ? 'text-amber-400 drop-shadow-2xs' : 'text-slate-600';
+            st.className = s <= stars ? 'text-amber-400 drop-shadow-2xs' : (isLightTheme ? 'text-slate-300' : 'text-slate-600');
             starRow.appendChild(st);
         }
         wrapper.appendChild(starRow);
 
         const lbl = document.createElement('span');
         lbl.className = `mt-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg whitespace-nowrap shadow-md select-none ${
-            isLocked ? 'text-slate-400 bg-[#111827] border border-white/5' : 'text-slate-100 bg-[#151d30] border border-white/15'
+            isLightTheme
+                ? (isLocked ? 'text-slate-500 bg-white/80 border border-parchment-200' : 'text-slate-900 bg-white border border-parchment-300')
+                : (isLocked ? 'text-slate-400 bg-[#111827] border border-white/5' : 'text-slate-100 bg-[#151d30] border border-white/15')
         }`;
         lbl.textContent = lvl.title;
         wrapper.appendChild(lbl);

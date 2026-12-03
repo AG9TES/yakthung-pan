@@ -32,8 +32,172 @@ function getDefaultProgress() {
         shortTermUnlockExpiresAt: null,
         hasActiveShortTermPass: false,
         accountStatus: 'active',
-        role: 'user'
+        role: 'user',
+        theme: 'obsidian'
     };
+}
+
+const APP_THEMES = {
+    obsidian: {
+        id: 'obsidian',
+        name: 'Midnight Obsidian',
+        subtitle: 'Sleek indigo & gold',
+        swatches: ['#0b0f19', '#6366f1', '#fbbf24'],
+        mapBg: 'from-[#0b0f19] via-[#101626] to-[#131b2e]',
+        mapAura: 'rgba(99, 102, 241, 0.26)',
+        mapTrack: '#172033',
+        mapDash: '#fbbf24',
+        canvasGridA: 'rgba(148, 163, 184, 0.16)',
+        canvasGridB: 'rgba(251, 191, 36, 0.14)',
+        guideFill: 'rgba(251, 191, 36, 0.12)',
+        guideGhostFill: 'rgba(251, 191, 36, 0.05)',
+        guideStroke: 'rgba(251, 191, 36, 0.72)',
+        penInk: '#38bdf8'
+    },
+    himalaya: {
+        id: 'himalaya',
+        name: 'Sacred Parchment',
+        subtitle: 'Warm snowy light',
+        swatches: ['#fdfaf5', '#c84b31', '#0f172a'],
+        mapBg: 'from-[#fdfaf5] via-[#f5ede0] to-[#ebe0ca]',
+        mapAura: 'rgba(200, 75, 49, 0.16)',
+        mapTrack: '#dfd0b3',
+        mapDash: '#a83820',
+        canvasGridA: '#ece3d0',
+        canvasGridB: '#dfd0b3',
+        guideFill: 'rgba(200, 75, 49, 0.10)',
+        guideGhostFill: 'rgba(200, 75, 49, 0.04)',
+        guideStroke: 'rgba(200, 75, 49, 0.62)',
+        penInk: '#0f172a'
+    },
+    emerald: {
+        id: 'emerald',
+        name: 'Himalayan Pine',
+        subtitle: 'Classic emerald night',
+        swatches: ['#061614', '#10b981', '#fbbf24'],
+        mapBg: 'from-[#071819] via-[#072622] to-[#04211b]',
+        mapAura: 'rgba(16, 185, 129, 0.30)',
+        mapTrack: '#0d2b26',
+        mapDash: '#34d399',
+        canvasGridA: 'rgba(16, 185, 129, 0.16)',
+        canvasGridB: 'rgba(251, 191, 36, 0.14)',
+        guideFill: 'rgba(251, 191, 36, 0.12)',
+        guideGhostFill: 'rgba(251, 191, 36, 0.05)',
+        guideStroke: 'rgba(251, 191, 36, 0.72)',
+        penInk: '#34d399'
+    },
+    sunset: {
+        id: 'sunset',
+        name: 'Kanchenjunga Plum',
+        subtitle: 'Twilight crimson & amber',
+        swatches: ['#150b1c', '#f97316', '#fbbf24'],
+        mapBg: 'from-[#150b1c] via-[#21102a] to-[#120918]',
+        mapAura: 'rgba(249, 115, 22, 0.25)',
+        mapTrack: '#2d1738',
+        mapDash: '#fb923c',
+        canvasGridA: 'rgba(251, 146, 60, 0.18)',
+        canvasGridB: 'rgba(251, 191, 36, 0.15)',
+        guideFill: 'rgba(251, 191, 36, 0.12)',
+        guideGhostFill: 'rgba(251, 191, 36, 0.05)',
+        guideStroke: 'rgba(251, 191, 36, 0.72)',
+        penInk: '#fb923c'
+    },
+    ocean: {
+        id: 'ocean',
+        name: 'Glacial Cobalt',
+        subtitle: 'Deep sky & cyan',
+        swatches: ['#061224', '#06b6d4', '#e0f2fe'],
+        mapBg: 'from-[#061224] via-[#0b1f3a] to-[#06162c]',
+        mapAura: 'rgba(6, 182, 212, 0.26)',
+        mapTrack: '#112a4a',
+        mapDash: '#22d3ee',
+        canvasGridA: 'rgba(34, 211, 238, 0.16)',
+        canvasGridB: 'rgba(186, 230, 253, 0.14)',
+        guideFill: 'rgba(251, 191, 36, 0.12)',
+        guideGhostFill: 'rgba(251, 191, 36, 0.05)',
+        guideStroke: 'rgba(251, 191, 36, 0.72)',
+        penInk: '#22d3ee'
+    }
+};
+
+function getActiveAppThemeId() {
+    let saved = 'obsidian';
+    try {
+        saved = localStorage.getItem('yakthung_theme') || (typeof progress !== 'undefined' && progress && progress.theme) || 'obsidian';
+    } catch (e) {}
+    return APP_THEMES[saved] ? saved : 'obsidian';
+}
+
+function getActiveAppTheme() {
+    return APP_THEMES[getActiveAppThemeId()] || APP_THEMES.obsidian;
+}
+
+function applyAppTheme(themeId) {
+    const validId = APP_THEMES[themeId] ? themeId : 'obsidian';
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.setAttribute('data-theme', validId);
+        document.documentElement.setAttribute('data-theme', validId);
+    }
+    const metaTheme = typeof document !== 'undefined' ? document.querySelector('meta[name="theme-color"]') : null;
+    if (metaTheme) {
+        metaTheme.setAttribute('content', APP_THEMES[validId].swatches[0]);
+    }
+    renderThemeSelector();
+}
+
+function setAppTheme(themeId) {
+    if (!APP_THEMES[themeId]) return;
+    try { localStorage.setItem('yakthung_theme', themeId); } catch (e) {}
+    if (typeof progress !== 'undefined' && progress) {
+        progress.theme = themeId;
+        if (typeof saveProgress === 'function') saveProgress();
+    }
+    applyAppTheme(themeId);
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    if (typeof renderWindingMap === 'function') renderWindingMap();
+    if (typeof renderAllChartPages === 'function') renderAllChartPages();
+    if (typeof resetTracingCanvas === 'function' && document.getElementById('tracingWorkspace') && !document.getElementById('tracingWorkspace').classList.contains('hidden')) {
+        resetTracingCanvas();
+    }
+    if (typeof showToast === 'function') {
+        showToast(`Theme changed to ${APP_THEMES[themeId].name}`, '🎨');
+    }
+}
+
+function renderThemeSelector() {
+    const grid = document.getElementById('profileThemeGrid');
+    if (!grid) return;
+    const activeId = getActiveAppThemeId();
+    grid.innerHTML = Object.values(APP_THEMES).map(th => {
+        const isSelected = th.id === activeId;
+        return `
+            <button type="button" onclick="setAppTheme('${th.id}')" class="tactile-btn p-2.5 rounded-2xl text-left transition cursor-pointer flex items-center gap-2.5 border ${
+                isSelected
+                    ? 'bg-amber-400/15 border-amber-400 ring-1 ring-amber-400/50'
+                    : 'bg-white/5 hover:bg-white/10 border-white/10'
+            }">
+                <div class="w-9 h-9 rounded-xl border border-white/20 shrink-0 flex items-center justify-center relative overflow-hidden shadow-inner" style="background: ${th.swatches[0]}">
+                    <span class="w-4 h-4 rounded-full shadow-xs" style="background: ${th.swatches[1]}"></span>
+                    <span class="w-2.5 h-2.5 rounded-full -ml-1.5 border border-black/30" style="background: ${th.swatches[2]}"></span>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[11px] font-black text-white truncate">${th.name}</span>
+                        ${isSelected ? '<span class="text-[10px] font-black text-amber-300 shrink-0">✓</span>' : ''}
+                    </div>
+                    <div class="text-[9px] text-slate-400 truncate">${th.subtitle}</div>
+                </div>
+            </button>
+        `;
+    }).join('');
+}
+
+if (typeof window !== 'undefined') {
+    window.APP_THEMES = APP_THEMES;
+    window.getActiveAppTheme = getActiveAppTheme;
+    window.applyAppTheme = applyAppTheme;
+    window.setAppTheme = setAppTheme;
+    window.renderThemeSelector = renderThemeSelector;
 }
 
 function isShortTermVipActive() {

@@ -170,6 +170,7 @@ function goToMainPage(pageKeyOrIndex, instant = false) {
     } else if (pageKey === 'profile') {
         if (typeof updateAuthUI === 'function') updateAuthUI();
         if (typeof updateDevModeUI === 'function') updateDevModeUI();
+        if (typeof renderThemeSelector === 'function') renderThemeSelector();
     } else if (pageKey === 'trail') {
         if (typeof renderWindingMap === 'function') renderWindingMap();
     }
@@ -685,6 +686,7 @@ function updateWelcomeScreenUI() {
 window.onload = async function () {
     try { await loadCurriculumData(); } catch (e) { console.warn('[Boot] Curriculum load notice:', e); }
     try { loadProgress(); } catch (e) { console.warn('[Boot] Progress load notice:', e); }
+    try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) {}
 
     // Initialize Authentic Custom Voice DB (IndexedDB)
     try {

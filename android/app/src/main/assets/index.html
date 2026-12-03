@@ -71,13 +71,13 @@
 <body class="bg-[#050811] text-white font-sans h-screen overflow-hidden flex justify-center selection:bg-amber-400 selection:text-slate-950">
 
     <!-- MOBILE-FIRST APP SHELL (max-w-[460px]) -->
-    <div class="w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-screen flex flex-col shadow-2xl relative overflow-hidden border-x border-white/10">
+    <div id="appShell" class="theme-shell w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-screen flex flex-col shadow-2xl relative overflow-hidden border-x border-white/10">
 
         <!-- ========================================================= -->
         <!-- SCREEN 0: 4-STEP SWIPEABLE ONBOARDING & SIGN-IN FLOW      -->
         <!-- ========================================================= -->
         <div id="welcomeScreen" class="fixed inset-0 z-50 flex justify-center bg-[#050811]/95 overflow-y-auto">
-            <div class="w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] min-h-screen flex flex-col justify-between p-6 text-white shadow-2xl relative border-x border-white/10">
+            <div class="theme-shell w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] min-h-screen flex flex-col justify-between p-6 text-white shadow-2xl relative border-x border-white/10">
 
                 <!-- Top Bar: Language on Left, Progress Dots in Center, Skip on Right -->
                 <div class="flex items-center justify-between gap-2 shrink-0">
@@ -327,7 +327,7 @@
         <!-- ========================================================= -->
         <!-- MODERN TOP STATUS HUD: STREAK, XP, LANGUAGE & AVATAR      -->
         <!-- ========================================================= -->
-        <header class="sticky top-0 z-30 w-full bg-[#0b0f19]/95 border-b border-white/10 px-4 py-2.5 flex items-center justify-between shadow-lg shrink-0 select-none">
+        <header class="theme-bar sticky top-0 z-30 w-full bg-[#0b0f19]/95 border-b border-white/10 px-4 py-2.5 flex items-center justify-between shadow-lg shrink-0 select-none">
             <div class="tactile-btn px-3.5 py-1.5 rounded-full bg-white/10 border border-white/12 shadow-inner flex items-center gap-1.5 transition cursor-pointer" onclick="triggerHaptic('light'); showToast('Daily Streak: Keep practicing daily!', '🔥')" title="Daily Streak">
                 <span class="text-base leading-none">🔥</span>
                 <span id="hudStreak" class="text-xs font-black text-amber-300">1</span>
@@ -353,7 +353,7 @@
         </header>
 
         <!-- STICKY QUICK-SWIPE PILL STRIP -->
-        <div id="scriptSubNav" class="bg-[#0b0f19]/95 border-b border-white/10 px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 z-20 select-none">
+        <div id="scriptSubNav" class="theme-bar bg-[#0b0f19]/95 border-b border-white/10 px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 z-20 select-none">
             <button type="button" data-pager-pill="trail" onclick="goToMainPage('trail')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-black bg-amber-400 text-slate-950 shadow-sm transition shrink-0 cursor-pointer flex items-center gap-1">
                 <span>🏔️</span><span>Trail</span>
             </button>
@@ -653,6 +653,19 @@
                     </ul>
                 </div>
 
+                <!-- Appearance & App Theme Picker -->
+                <div class="bg-[#151d30] rounded-3xl p-4 border border-white/15 space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                        <span class="text-xs font-black text-white flex items-center gap-1.5">
+                            <span>🎨</span> App Theme &amp; Look
+                        </span>
+                        <span class="text-[10px] font-bold text-slate-400">Instant Preview</span>
+                    </div>
+                    <div id="profileThemeGrid" class="grid grid-cols-2 gap-2">
+                        <!-- Dynamically populated by renderThemeSelector() -->
+                    </div>
+                </div>
+
                 <!-- Quick Controls & Learning Tools Card -->
                 <div class="bg-[#151d30] rounded-3xl p-4 border border-white/15 space-y-3 shadow-lg">
                     <div class="flex items-center justify-between pb-2 border-b border-white/10">
@@ -717,7 +730,7 @@
         <!-- ========================================================= -->
         <!-- FLOATING BOTTOM NAVIGATION DOCK (3 TABS: TRAIL, LETTERS, PROFILE) -->
         <!-- ========================================================= -->
-        <nav id="bottomNavDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] bg-[#0b0f19]/95 border border-white/12 rounded-3xl shadow-[0_14px_36px_rgba(0,0,0,0.6)] px-4 py-2 flex items-center justify-around z-30">
+        <nav id="bottomNavDock" class="theme-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] bg-[#0b0f19]/95 border border-white/12 rounded-3xl shadow-[0_14px_36px_rgba(0,0,0,0.6)] px-4 py-2 flex items-center justify-around z-30">
             <!-- Tab 1: Trail -->
             <button id="navTab_trail" onclick="switchNavTab('trail')" class="tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-amber-300 font-black transition cursor-pointer select-none shadow-xs">
                 <span class="text-xl leading-none">🏔️</span>
@@ -747,10 +760,10 @@
         <!-- MODAL 2: ACTIVE LESSON WORKSPACE (TRACE / QUIZ / TILES)   -->
         <!-- ========================================================= -->
         <div id="lessonModal" class="hidden fixed inset-0 z-40 flex justify-center bg-[#050811]/90">
-            <div class="animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-white/12">
+            <div class="theme-shell animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-white/12">
                 
                 <!-- Top Lesson Progress Header -->
-                <div class="bg-[#0b0f19]/95 text-white px-4 py-3 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
+                <div class="theme-bar bg-[#0b0f19]/95 text-white px-4 py-3 flex items-center justify-between gap-3 border-b border-white/10 shrink-0">
                     <button onclick="closeLessonModal()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition cursor-pointer" aria-label="Exit Lesson">
                         ✕
                     </button>
@@ -1146,8 +1159,8 @@
         <!-- MODAL 3: SUPPORTER & DEVELOPER SANDBOX MODAL              -->
         <!-- ========================================================= -->
         <div id="supporterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/90">
-            <div class="animate-modal-in w-full max-w-[400px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white rounded-3xl border border-white/12 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-                <div class="bg-[#0b0f19]/95 text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10">
+            <div class="theme-shell animate-modal-in w-full max-w-[400px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white rounded-3xl border border-white/12 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                <div class="theme-bar bg-[#0b0f19]/95 text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10">
                     <div class="flex items-center gap-2">
                         <span class="text-rose-400 text-lg">♥</span>
                         <h2 class="text-sm font-extrabold">Supporter &amp; Dialect Mission</h2>
@@ -1399,9 +1412,9 @@
         <!-- MODAL 5: CREDITS & CONTRIBUTORS MODAL                     -->
         <!-- ========================================================= -->
         <div id="creditsModal" class="hidden fixed inset-0 z-50 flex justify-center bg-[#050811]/90">
-            <div class="animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-white/12">
+            <div class="theme-shell animate-modal-in w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-full flex flex-col shadow-2xl overflow-hidden border-x border-white/12">
                 <!-- Header -->
-                <div class="bg-[#0b0f19]/95 text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
+                <div class="theme-bar bg-[#0b0f19]/95 text-white px-4 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
                     <div class="flex items-center gap-2">
                         <span class="text-xl">👥</span>
                         <div>
@@ -1436,17 +1449,17 @@
     <!-- ========================================================= -->
     <script src="js/i18n.js?v=27"></script>
     <script src="js/curriculum.js?v=27"></script>
-    <script src="js/storage.js?v=27"></script>
+    <script src="js/storage.js?v=29"></script>
     <script src="js/custom-audio.js?v=27"></script>
     <script src="js/auth.js?v=27"></script>
     <script src="js/credits.js?v=27"></script>
     <script src="js/audio.js?v=27"></script>
-    <script src="js/map.js?v=27"></script>
+    <script src="js/map.js?v=29"></script>
     <script src="js/chart.js?v=27"></script>
-    <script src="js/tracing.js?v=28"></script>
+    <script src="js/tracing.js?v=29"></script>
     <script src="js/quiz.js?v=27"></script>
     <script src="js/saknam.js?v=27"></script>
     <script src="js/tiles.js?v=27"></script>
-    <script src="js/app.js?v=27"></script>
+    <script src="js/app.js?v=29"></script>
 </body>
 </html>

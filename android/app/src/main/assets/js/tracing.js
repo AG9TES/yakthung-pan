@@ -266,7 +266,7 @@ function buildTargetGlyphMask(w, h) {
         targetMaskCtx.scale(scale, scale);
         targetMaskCtx.lineJoin = 'round';
         targetMaskCtx.lineCap = 'round';
-        targetMaskCtx.lineWidth = 28 / scale;
+        targetMaskCtx.lineWidth = 22 / scale;
         targetMaskCtx.strokeStyle = '#000000';
         targetMaskCtx.fillStyle = '#000000';
         targetMaskCtx.stroke(path);
@@ -278,9 +278,9 @@ function buildTargetGlyphMask(w, h) {
         const pos = getGlyphDrawPos(targetMaskCtx, letter.char, w, h);
         targetMaskCtx.lineJoin = 'round';
         targetMaskCtx.lineCap = 'round';
-        targetMaskCtx.lineWidth = 26;
+        targetMaskCtx.lineWidth = 20;
         targetMaskCtx.shadowColor = '#000000';
-        targetMaskCtx.shadowBlur = 5;
+        targetMaskCtx.shadowBlur = 4;
         targetMaskCtx.strokeStyle = '#000000';
         targetMaskCtx.fillStyle = '#000000';
         targetMaskCtx.strokeText(letter.char, pos.x, pos.y);
@@ -352,9 +352,16 @@ function drawVisualGuide(w, h) {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Midnight Slate Notebook Alignment Lines
+    const theme = (typeof getActiveAppTheme === 'function') ? getActiveAppTheme() : null;
+    const linePrimary = theme ? theme.canvasGridA : 'rgba(148, 163, 184, 0.16)';
+    const lineMid = theme ? theme.canvasGridB : 'rgba(251, 191, 36, 0.14)';
+    const guideFill = theme ? theme.guideFill : 'rgba(251, 191, 36, 0.12)';
+    const guideGhostFill = theme ? theme.guideGhostFill : 'rgba(251, 191, 36, 0.05)';
+    const guideStroke = theme ? theme.guideStroke : 'rgba(251, 191, 36, 0.72)';
+
+    // Notebook Alignment Lines
     ctx.save();
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.strokeStyle = linePrimary;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(18, h * 0.16);
@@ -364,7 +371,7 @@ function drawVisualGuide(w, h) {
     ctx.stroke();
 
     ctx.setLineDash([6, 6]);
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.14)';
+    ctx.strokeStyle = lineMid;
     ctx.beginPath();
     ctx.moveTo(18, h * 0.5);
     ctx.lineTo(w - 18, h * 0.5);
@@ -375,7 +382,6 @@ function drawVisualGuide(w, h) {
     const glyphSvg = getGlyphSvgPath(letter);
     if (glyphSvg && typeof Path2D !== 'undefined') {
         const path = new Path2D(glyphSvg.d);
-        // Moderately smaller scale (matches user 'smaller' feedback for Level 14 and comfortable sizing for Level 15)
         const scale = Math.min((w * 0.36) / glyphSvg.width, (h * 0.32) / glyphSvg.height, 0.28);
         const offsetX = (w - glyphSvg.width * scale) / 2;
         const offsetY = (h - glyphSvg.height * scale) / 2;
@@ -384,19 +390,17 @@ function drawVisualGuide(w, h) {
         ctx.scale(scale, scale);
 
         if (session.ghostMode) {
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.05)';
+            ctx.fillStyle = guideGhostFill;
             ctx.fill(path);
         } else {
-            // Subtle golden glow fill with crisp amber dashed guide
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+            ctx.fillStyle = guideFill;
             ctx.fill(path);
             ctx.setLineDash([4 / scale, 4 / scale]);
             ctx.lineWidth = 1.8 / scale;
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+            ctx.strokeStyle = guideStroke;
             ctx.stroke(path);
         }
     } else {
-        // Sleek dashed outline (lineWidth = 1.5, [4, 4] dash, subtle golden-amber guide for dark slate)
         ctx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -404,14 +408,14 @@ function drawVisualGuide(w, h) {
         const pos = getGlyphDrawPos(ctx, letter.char, w, h);
 
         if (session.ghostMode) {
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.05)';
+            ctx.fillStyle = guideGhostFill;
             ctx.fillText(letter.char, pos.x, pos.y);
         } else {
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+            ctx.fillStyle = guideFill;
             ctx.fillText(letter.char, pos.x, pos.y);
             ctx.setLineDash([4, 4]);
             ctx.lineWidth = 1.5;
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+            ctx.strokeStyle = guideStroke;
             ctx.strokeText(letter.char, pos.x, pos.y);
         }
     }
@@ -449,10 +453,11 @@ function onPointerDown(ev) {
     const sx = Math.min(canvas.width - 1, Math.max(0, Math.round(pt.x)));
     const sy = Math.min(canvas.height - 1, Math.max(0, Math.round(pt.y)));
     const isNearLetter = targetMaskCtx.getImageData(sx, sy, 1, 1).data[3] > 20;
+    const penColor = (typeof getActiveAppTheme === 'function') ? getActiveAppTheme().penInk : '#38bdf8';
 
     // Stamp an initial dot so taps & marks register immediately
     ctx.save();
-    ctx.fillStyle = isNearLetter ? '#38bdf8' : '#fb7185';
+    ctx.fillStyle = isNearLetter ? penColor : '#fb7185';
     ctx.beginPath();
     ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
     ctx.fill();
@@ -461,7 +466,7 @@ function onPointerDown(ev) {
     userStrokeCtx.save();
     userStrokeCtx.fillStyle = '#000000';
     userStrokeCtx.beginPath();
-    userStrokeCtx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+    userStrokeCtx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
     userStrokeCtx.fill();
     userStrokeCtx.restore();
 }
@@ -473,10 +478,11 @@ function onPointerMove(ev) {
     const sx = Math.min(canvas.width - 1, Math.max(0, Math.round(pt.x)));
     const sy = Math.min(canvas.height - 1, Math.max(0, Math.round(pt.y)));
     const isNearLetter = targetMaskCtx.getImageData(sx, sy, 1, 1).data[3] > 20;
+    const penColor = (typeof getActiveAppTheme === 'function') ? getActiveAppTheme().penInk : '#38bdf8';
 
-    // 16px crisp visual ice-sky pen ink (#38bdf8) on-target, coral-rose (#fb7185) stray warning
+    // 16px visual pen ink on-target, coral-rose (#fb7185) stray warning
     ctx.save();
-    ctx.strokeStyle = isNearLetter ? '#38bdf8' : '#fb7185';
+    ctx.strokeStyle = isNearLetter ? penColor : '#fb7185';
     ctx.lineWidth = 16;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -486,10 +492,10 @@ function onPointerMove(ev) {
     ctx.stroke();
     ctx.restore();
 
-    // 22px evaluation stroke width so natural single-pass finger strokes fully cover core lines
+    // 18px evaluation stroke width (prevents incomplete outlines from getting inflated 100%)
     userStrokeCtx.save();
     userStrokeCtx.strokeStyle = '#000000';
-    userStrokeCtx.lineWidth = 22;
+    userStrokeCtx.lineWidth = 18;
     userStrokeCtx.lineCap = 'round';
     userStrokeCtx.lineJoin = 'round';
     userStrokeCtx.beginPath();
@@ -546,29 +552,33 @@ function evaluateShapeSimilarity() {
         return;
     }
 
-    // Covering >= 74% of core glyph pixels maps smoothly up to 100% for natural 1-pass strokes
+    // Honest coverage: requires >= 90% true core glyph coverage + low stray to earn 100%
     const rawCoreCoverage = matchedCorePixels / Math.max(1, totalCorePixels);
-    const scaledCoverage = Math.min(1, rawCoreCoverage / 0.74);
-    const boostedCoverage = Math.pow(scaledCoverage, 0.72);
+    const linearCoverage = Math.min(1, rawCoreCoverage / 0.90);
     const strayRatio = strayUserPixels / Math.max(1, totalUserPixels);
 
-    // Forgiving 25% stray allowance; heavy scribbling outside the hit-zone still lowers score
-    const strayPenalty = strayRatio > 0.25 ? (strayRatio - 0.25) * 1.15 : 0;
-    let score = Math.round(Math.max(0, Math.min(100, (boostedCoverage - strayPenalty) * 100)));
+    // 18% natural corner grace, then linear penalty for lines outside pattern
+    const strayPenalty = strayRatio > 0.18 ? (strayRatio - 0.18) * 1.25 : 0;
+    let score = Math.round(Math.max(0, Math.min(100, (linearCoverage - strayPenalty) * 100)));
 
-    if (strayRatio > 0.58) {
-        score = Math.min(score, 32);
+    // Only allow 100% when almost the full pattern is traced cleanly
+    if (score === 100 && (rawCoreCoverage < 0.88 || strayRatio > 0.16)) {
+        score = 96;
+    }
+
+    if (strayRatio > 0.50) {
+        score = Math.min(score, 34);
     }
 
     session.currentAccuracy = score;
     const wasPassed = !!session.stepPassed;
-    const passed = score >= 60 && strayRatio <= 0.55;
+    const passed = score >= 60 && strayRatio <= 0.46 && rawCoreCoverage >= 0.50;
     session.stepPassed = passed;
     if (passed && !wasPassed && typeof triggerHaptic === 'function') {
         triggerHaptic('success');
     }
 
-    updateAccuracyUI(score, passed, strayRatio > 0.55);
+    updateAccuracyUI(score, passed, strayRatio > 0.46);
 }
 
 function updateAccuracyUI(score, passed, tooMessy = false) {
