@@ -313,9 +313,9 @@ function drawVisualGuide(w, h) {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Emerald-Night Slate Notebook Alignment Lines
+    // Midnight Slate Notebook Alignment Lines
     ctx.save();
-    ctx.strokeStyle = 'rgba(16, 185, 129, 0.16)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(18, h * 0.16);
@@ -416,9 +416,9 @@ function onPointerMove(ev) {
     const sy = Math.min(canvas.height - 1, Math.max(0, Math.round(pt.y)));
     const isNearLetter = targetMaskCtx.getImageData(sx, sy, 1, 1).data[3] > 20;
 
-    // 16px glowing emerald pen ink (#34d399) on-target, coral-rose (#fb7185) stray warning
+    // 16px crisp ice-sky pen ink (#38bdf8) on-target, coral-rose (#fb7185) stray warning
     ctx.save();
-    ctx.strokeStyle = isNearLetter ? '#34d399' : '#fb7185';
+    ctx.strokeStyle = isNearLetter ? '#38bdf8' : '#fb7185';
     ctx.lineWidth = 16;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -524,7 +524,7 @@ function updateAccuracyUI(score, passed, tooMessy = false) {
 
         if (nextBtn) {
             nextBtn.disabled = false;
-            nextBtn.className = 'tactile-btn flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 active:scale-95 text-slate-950 shadow-lg transition-all flex items-center justify-center gap-1.5';
+            nextBtn.className = 'tactile-btn flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 active:scale-95 text-white shadow-lg transition-all flex items-center justify-center gap-1.5';
         }
         if (nextLbl) {
             nextLbl.textContent = session.isSinglePractice

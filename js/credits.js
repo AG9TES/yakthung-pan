@@ -74,8 +74,8 @@ function renderOnboardingSponsors() {
         const initials = String(name || 'YP').trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') || 'YP';
 
         return `
-            <div class="p-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs flex items-center gap-3 text-left transition hover:bg-white/15">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border-2 border-amber-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-md relative">
+            <div class="p-3 rounded-2xl bg-[#151d30] border border-white/12 flex items-center gap-3 text-left transition hover:bg-[#1b253d]">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-700 border-2 border-amber-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-md relative">
                     <img src="${escapeCreditHtml(sp.photo || '')}" alt="${escapeCreditHtml(name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none" class="w-full h-full items-center justify-center text-white font-black text-sm">${escapeCreditHtml(initials)}</span>
                 </div>
@@ -86,8 +86,8 @@ function renderOnboardingSponsors() {
                             ${escapeCreditHtml(sp.amount || '')}
                         </span>
                     </div>
-                    <p class="text-[11px] text-emerald-200/90 truncate mt-0.5">${escapeCreditHtml(role)}</p>
-                    <span class="inline-block mt-1 text-[9px] font-bold uppercase tracking-wider text-emerald-300/80">${escapeCreditHtml(tier)}</span>
+                    <p class="text-[11px] text-slate-300 truncate mt-0.5">${escapeCreditHtml(role)}</p>
+                    <span class="inline-block mt-1 text-[9px] font-bold uppercase tracking-wider text-sky-300">${escapeCreditHtml(tier)}</span>
                 </div>
             </div>
         `;
@@ -243,8 +243,8 @@ function renderCreditsModal() {
             const role = isNe ? (sp.roleNe || sp.roleEn) : sp.roleEn;
             const initials = String(name || 'YP').trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') || 'YP';
             html += `
-                <div class="animate-card-in p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-400/25 shadow-lg flex items-center gap-3 transition hover:border-amber-400/50">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 border border-amber-300/60 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                <div class="animate-card-in p-3 rounded-2xl bg-[#151d30] border border-amber-400/25 shadow-lg flex items-center gap-3 transition hover:border-amber-400/50">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-700 border border-amber-300/60 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
                         <img src="${escapeCreditHtml(sp.photo || '')}" alt="${escapeCreditHtml(name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <span style="display:none" class="w-full h-full items-center justify-center text-white font-black text-xs">${escapeCreditHtml(initials)}</span>
                     </div>
@@ -272,8 +272,8 @@ function renderCreditsModal() {
         html += `
             <div class="space-y-2">
                 <div class="flex items-center gap-2 border-b border-white/10 pb-1.5 pt-1">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <h3 class="font-extrabold text-xs text-emerald-200 uppercase tracking-wide">${title}</h3>
+                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                    <h3 class="font-extrabold text-xs text-sky-200 uppercase tracking-wide">${title}</h3>
                 </div>
                 <div class="grid grid-cols-1 gap-2">
         `;
@@ -284,14 +284,14 @@ function renderCreditsModal() {
             const badge = isNe ? member.badgeNe : member.badgeEn;
 
             html += `
-                <div class="animate-card-in p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg flex items-start gap-3 transition hover:border-emerald-400/50">
+                <div class="animate-card-in p-3 rounded-2xl bg-[#151d30] border border-white/12 shadow-lg flex items-start gap-3 transition hover:border-indigo-400/50">
                     <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-xl shrink-0 shadow-inner">
                         ${member.avatar}
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-1.5 mb-0.5">
                             <h4 class="font-extrabold text-xs text-white truncate">${name}</h4>
-                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">
+                            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 shrink-0">
                                 ${badge}
                             </span>
                         </div>

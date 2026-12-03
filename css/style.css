@@ -1,4 +1,4 @@
-/* Yakthung Pan • Unified Emerald-Night Core Stylesheet & Motion System */
+/* Yakthung Pan • Midnight Obsidian-Gold Stylesheet & 60/120fps Swipe Engine */
 
 .hidden {
     display: none !important;
@@ -17,76 +17,80 @@
 }
 
 .dhaka-header {
-    background-color: #0b1329;
+    background-color: #0b0f19;
     background-image:
-        radial-gradient(rgba(16, 185, 129, 0.25) 0.9px, transparent 0.9px),
-        radial-gradient(rgba(245, 158, 11, 0.2) 0.9px, #0b1329 0.9px);
+        radial-gradient(rgba(99, 102, 241, 0.2) 0.9px, transparent 0.9px),
+        radial-gradient(rgba(251, 191, 36, 0.16) 0.9px, #0b0f19 0.9px);
     background-size: 20px 20px;
     background-position: 0 0, 10px 10px;
 }
 
-/* Horizontal Swipe Pager (60fps native snap physics) */
+/* Hardware-Accelerated Axis-Locked Swipe ViewPager */
 #mainSwipePager {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
     overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
+}
+
+#swipeTrack {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
 }
 
 .swipe-page {
+    flex: 0 0 100%;
     width: 100%;
     min-width: 100%;
     height: 100%;
-    flex-shrink: 0;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
+    contain: layout style paint;
 }
 
-/* Springy Tactile Interactions */
+/* Tactile Press & Micro-Interactions */
 .node-3d {
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.16s ease;
 }
 .node-3d:active {
     transform: translateY(4px) scale(0.94);
 }
 
 .tactile-btn {
-    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .tactile-btn:active {
     transform: scale(0.95);
 }
 
 @keyframes cardFadeUp {
-    0% { opacity: 0; transform: translateY(10px) scale(0.98); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 .animate-card-in {
-    animation: cardFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: cardFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes modalSlideUp {
-    0% { opacity: 0; transform: translateY(20px) scale(0.98); }
+    0% { opacity: 0; transform: translateY(18px) scale(0.985); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 .animate-modal-in {
-    animation: modalSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: modalSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes victoryPop {
-    0% { opacity: 0; transform: scale(0.75); }
-    65% { opacity: 1; transform: scale(1.06); }
+    0% { opacity: 0; transform: scale(0.78); }
+    65% { opacity: 1; transform: scale(1.05); }
     100% { opacity: 1; transform: scale(1); }
 }
 .animate-victory-pop {
-    animation: victoryPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation: victoryPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 @keyframes pulseRing {
@@ -116,20 +120,17 @@
     animation: shakeNode 0.35s ease-in-out;
 }
 
-/* Dark Glass Scrollbar */
+/* Sleek Dark Scrollbar */
 ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
 }
 ::-webkit-scrollbar-track {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(16, 185, 129, 0.35);
-    border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(16, 185, 129, 0.6);
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -138,10 +139,4 @@
 .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
-}
-
-/* Floating Bottom Navigation Dock */
-#bottomNavDock {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
 }

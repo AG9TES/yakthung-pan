@@ -74,8 +74,7 @@ window.hideAllLessonWorkspaces = hideAllLessonWorkspaces;
 
 const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbers', 'profile'];
 let currentMainPage = 'trail';
-let swipeScrollRaf = null;
-let isProgrammaticPageScroll = false;
+let currentMainPageIdx = 0;
 
 function triggerHaptic(style = 'light') {
     try {
@@ -101,7 +100,7 @@ function setNavTabActive(tabName) {
         const btn = document.getElementById(`navTab_${t}`);
         if (!btn) return;
         if (t === tabName) {
-            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black transition cursor-pointer select-none shadow-xs';
+            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-amber-300 font-black transition cursor-pointer select-none shadow-xs';
         } else {
             btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none';
         }
@@ -111,6 +110,9 @@ window.setNavTabActive = setNavTabActive;
 
 function updateMainPagerIndicators(pageKey) {
     currentMainPage = pageKey || 'trail';
+    const idx = MAIN_PAGES.indexOf(currentMainPage);
+    if (idx >= 0) currentMainPageIdx = idx;
+
     if (pageKey === 'trail') {
         setNavTabActive('trail');
     } else if (pageKey === 'profile') {
@@ -123,12 +125,24 @@ function updateMainPagerIndicators(pageKey) {
     document.querySelectorAll('[data-pager-pill]').forEach(btn => {
         const key = btn.getAttribute('data-pager-pill');
         if (key === currentMainPage) {
-            btn.className = 'tactile-btn px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500 text-slate-950 shadow-sm shrink-0 transition cursor-pointer';
+            btn.className = 'tactile-btn px-3 py-1.5 rounded-full text-[11px] font-black bg-amber-400 text-slate-950 shadow-sm shrink-0 transition cursor-pointer flex items-center gap-1';
             try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
         } else {
-            btn.className = 'tactile-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 shrink-0 transition cursor-pointer';
+            btn.className = 'tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 shrink-0 transition cursor-pointer flex items-center gap-1';
         }
     });
+}
+
+function setSwipeTrackTransform(idx, dxPx = 0, animate = true) {
+    const track = document.getElementById('swipeTrack');
+    if (!track) return;
+    track.style.transition = animate
+        ? 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)'
+        : 'none';
+    const pct = -idx * 100;
+    track.style.transform = dxPx === 0
+        ? `translate3d(${pct}%, 0, 0)`
+        : `translate3d(calc(${pct}% + ${dxPx}px), 0, 0)`;
 }
 
 function goToMainPage(pageKeyOrIndex, instant = false) {
@@ -136,19 +150,14 @@ function goToMainPage(pageKeyOrIndex, instant = false) {
         ? pageKeyOrIndex
         : MAIN_PAGES.indexOf(pageKeyOrIndex);
     if (idx < 0) idx = 0;
+    if (idx >= MAIN_PAGES.length) idx = MAIN_PAGES.length - 1;
     const pageKey = MAIN_PAGES[idx];
+    const pageChanged = idx !== currentMainPageIdx;
+    currentMainPageIdx = idx;
 
-    const pager = document.getElementById('mainSwipePager');
-    if (pager) {
-        isProgrammaticPageScroll = true;
-        pager.scrollTo({
-            left: idx * pager.clientWidth,
-            behavior: instant ? 'auto' : 'smooth'
-        });
-        setTimeout(() => { isProgrammaticPageScroll = false; }, instant ? 40 : 420);
-    }
+    setSwipeTrackTransform(idx, 0, !instant);
 
-    if (pageKey !== currentMainPage && !instant) {
+    if (pageChanged && !instant) {
         triggerHaptic('light');
     }
 
@@ -171,27 +180,137 @@ function setupSwipePager() {
     const pager = document.getElementById('mainSwipePager');
     if (!pager) return;
 
-    let lastIdx = 0;
-    pager.addEventListener('scroll', () => {
-        if (swipeScrollRaf) cancelAnimationFrame(swipeScrollRaf);
-        swipeScrollRaf = requestAnimationFrame(() => {
-            const w = pager.clientWidth || 1;
-            const idx = Math.min(MAIN_PAGES.length - 1, Math.max(0, Math.round(pager.scrollLeft / w)));
-            if (idx !== lastIdx) {
-                lastIdx = idx;
-                const pageKey = MAIN_PAGES[idx];
-                if (!isProgrammaticPageScroll) {
-                    triggerHaptic('light');
-                }
-                updateMainPagerIndicators(pageKey);
-                if (['consonants', 'vowels', 'naukhari', 'marks', 'numbers'].includes(pageKey) && typeof renderChartSection === 'function') {
-                    renderChartSection(pageKey);
-                } else if (pageKey === 'profile') {
-                    if (typeof updateAuthUI === 'function') updateAuthUI();
-                    if (typeof updateDevModeUI === 'function') updateDevModeUI();
-                }
+    setSwipeTrackTransform(currentMainPageIdx, 0, false);
+
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let lastDx = 0;
+    let lockAxis = null; // null | 'x' | 'y'
+    let activeTouch = false;
+    let dragRaf = null;
+
+    const resetGesture = () => {
+        activeTouch = false;
+        lockAxis = null;
+        lastDx = 0;
+        if (dragRaf) {
+            cancelAnimationFrame(dragRaf);
+            dragRaf = null;
+        }
+    };
+
+    pager.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const target = e.target;
+        if (target && target.closest && target.closest('.no-swipe-capture, input, textarea, select')) {
+            return;
+        }
+        activeTouch = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = performance.now();
+        lastDx = 0;
+        lockAxis = null;
+    }, { passive: true });
+
+    pager.addEventListener('touchmove', (e) => {
+        if (!activeTouch || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        if (!lockAxis) {
+            if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+            if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+                lockAxis = 'x';
+            } else {
+                lockAxis = 'y';
+                return;
             }
-        });
+        }
+
+        if (lockAxis !== 'x') return;
+        e.preventDefault();
+
+        let appliedDx = dx;
+        if ((currentMainPageIdx === 0 && dx > 0) || (currentMainPageIdx === MAIN_PAGES.length - 1 && dx < 0)) {
+            appliedDx = dx * 0.25;
+        }
+        lastDx = appliedDx;
+
+        if (!dragRaf) {
+            dragRaf = requestAnimationFrame(() => {
+                setSwipeTrackTransform(currentMainPageIdx, lastDx, false);
+                dragRaf = null;
+            });
+        }
+    }, { passive: false });
+
+    const finishSwipe = () => {
+        if (!activeTouch) return;
+        const wasHorizontal = lockAxis === 'x';
+        const dx = lastDx;
+        const dt = Math.max(16, performance.now() - startTime);
+        resetGesture();
+
+        if (!wasHorizontal) return;
+
+        const w = pager.clientWidth || 360;
+        const velocity = dx / dt; // px per ms
+        let nextIdx = currentMainPageIdx;
+
+        if (dx < -w * 0.20 || velocity < -0.32) {
+            nextIdx = Math.min(MAIN_PAGES.length - 1, currentMainPageIdx + 1);
+        } else if (dx > w * 0.20 || velocity > 0.32) {
+            nextIdx = Math.max(0, currentMainPageIdx - 1);
+        }
+
+        if (nextIdx !== currentMainPageIdx) {
+            goToMainPage(nextIdx, false);
+        } else {
+            setSwipeTrackTransform(currentMainPageIdx, 0, true);
+        }
+    };
+
+    pager.addEventListener('touchend', finishSwipe, { passive: true });
+    pager.addEventListener('touchcancel', () => {
+        if (activeTouch && lockAxis === 'x') {
+            setSwipeTrackTransform(currentMainPageIdx, 0, true);
+        }
+        resetGesture();
+    }, { passive: true });
+}
+
+function setupOnboardingSwipe() {
+    const welcome = document.getElementById('welcomeScreen');
+    if (!welcome) return;
+
+    let startX = 0;
+    let startY = 0;
+    let active = false;
+
+    welcome.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        if (e.target && e.target.closest && e.target.closest('button, input, a')) {
+            // Still allow swipe if they drag horizontally on cards
+        }
+        active = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    welcome.addEventListener('touchend', (e) => {
+        if (!active || !e.changedTouches || !e.changedTouches.length) return;
+        active = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            if (dx < 0 && currentOnboardingStep < 4) {
+                goToOnboardingStep(currentOnboardingStep + 1);
+            } else if (dx > 0 && currentOnboardingStep > 1) {
+                goToOnboardingStep(currentOnboardingStep - 1);
+            }
+        }
     }, { passive: true });
 }
 
@@ -464,11 +583,11 @@ function goToOnboardingStep(stepNum) {
     document.querySelectorAll('[data-step-dot]').forEach(dot => {
         const dotStep = Number(dot.getAttribute('data-step-dot'));
         if (dotStep === target) {
-            dot.className = 'w-5 h-2 rounded-full bg-emerald-400 transition-all cursor-pointer';
+            dot.className = 'w-5 h-2 rounded-full bg-amber-400 transition-all cursor-pointer';
         } else if (dotStep < target) {
-            dot.className = 'w-2 h-2 rounded-full bg-emerald-400/60 transition-all cursor-pointer';
+            dot.className = 'w-2 h-2 rounded-full bg-indigo-400 transition-all cursor-pointer';
         } else {
-            dot.className = 'w-2 h-2 rounded-full bg-white/25 transition-all cursor-pointer';
+            dot.className = 'w-2 h-2 rounded-full bg-white/20 transition-all cursor-pointer';
         }
     });
 
@@ -600,6 +719,7 @@ window.onload = async function () {
     try { renderWindingMap(); } catch (e) {}
     try { if (typeof renderAllChartPages === 'function') renderAllChartPages(); } catch (e) {}
     try { setupSwipePager(); } catch (e) {}
+    try { setupOnboardingSwipe(); } catch (e) {}
     try { initPwaSystem(); } catch (e) {}
     try { setupWelcomeListeners(); } catch (e) {}
 

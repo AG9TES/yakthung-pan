@@ -94,7 +94,7 @@ function renderQuizQuestion() {
     q.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.dataset.optId = opt.id;
-        btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-center shadow-lg active:scale-95 transition flex flex-col items-center justify-center gap-0.5 text-white';
+        btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border border-white/12 text-center shadow-md active:scale-95 transition flex flex-col items-center justify-center gap-0.5 text-white';
         if (isReverse) {
             btn.innerHTML = `
                 <span class="font-limbu text-4xl text-amber-300 leading-tight py-1">${opt.char}</span>
@@ -102,8 +102,8 @@ function renderQuizQuestion() {
         } else {
             btn.innerHTML = `
                 <span class="text-lg font-extrabold text-white">${opt.latin}</span>
-                <span class="font-deva text-sm font-bold text-emerald-300">${opt.deva}</span>
-                <span class="text-[10px] text-slate-300 font-semibold">${opt.wordLatin || opt.latin}</span>
+                <span class="font-deva text-sm font-bold text-sky-300">${opt.deva}</span>
+                <span class="text-[10px] text-slate-400 font-semibold">${opt.wordLatin || opt.latin}</span>
             `;
         }
         btn.onclick = () => selectQuizOption(btn, opt.id === q.target.id, q.target);
@@ -165,7 +165,7 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
 
     const nextBtn = document.getElementById('quizNextBtn');
     nextBtn.disabled = false;
-    nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
+    nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 text-white shadow-lg transition active:scale-95';
     nextBtn.textContent = (session.stepIdx < session.quizQuestions.length - 1) ? 'Next Question →' : 'See Boss Quiz Results →';
 }
 

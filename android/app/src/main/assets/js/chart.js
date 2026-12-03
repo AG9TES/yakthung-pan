@@ -1,6 +1,6 @@
 /**
  * Yakthung Pan • Swipeable 5-Section Sirijonga Sak-sak Script Pages
- * Explores Consonants, Vowels, Naukhari Matrix, Marks, and Numerals in unified Emerald-Night Glass UI.
+ * Explores Consonants, Vowels, Naukhari Matrix, Marks, and Numerals in Obsidian-Gold Glass UI.
  */
 
 function renderAllChartPages() {
@@ -40,14 +40,14 @@ function renderChartSection(tabName, customBody = null) {
 
     if (tabName === 'consonants') {
         const card = document.createElement('div');
-        card.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-3.5 border border-emerald-500/20 shadow-xl space-y-3';
+        card.className = 'animate-card-in bg-[#151d30] rounded-3xl p-3.5 border border-white/10 shadow-lg space-y-3';
         card.innerHTML = `
             <div class="flex items-center justify-between px-1">
                 <div>
                     <div class="text-xs font-black text-white">Kudhuku-sak • 25 Consonants</div>
-                    <p class="text-[10px] text-emerald-300/80 font-semibold mt-0.5">Tap any letter to hear &amp; practice tracing</p>
+                    <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Tap any letter to hear &amp; practice tracing</p>
                 </div>
-                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Swipe → Vowels</span>
+                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Swipe → Vowels</span>
             </div>
         `;
         const grid = document.createElement('div');
@@ -59,15 +59,15 @@ function renderChartSection(tabName, customBody = null) {
             const btn = document.createElement('button');
             btn.className = `${isLastCentered ? 'col-start-2 col-span-2' : ''} tactile-btn relative rounded-2xl p-2 ${
                 isMastered
-                    ? 'bg-emerald-500/20 border border-emerald-400/60 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
+                    ? 'bg-indigo-500/20 border border-indigo-400/50 shadow-sm'
                     : 'bg-white/5 hover:bg-white/10 border border-white/10'
             } flex flex-col items-center justify-center gap-0.5 cursor-pointer`;
             btn.innerHTML = `
-                ${isMastered ? '<span class="absolute top-1 right-1.5 text-[10px] font-black text-emerald-300">✓</span>' : ''}
+                ${isMastered ? '<span class="absolute top-1 right-1.5 text-[10px] font-black text-amber-300">✓</span>' : ''}
                 <div class="flex items-center justify-center gap-1.5">
                     <span class="font-limbu text-3xl text-amber-300 leading-none">${item.char}</span>
                     <div class="flex flex-col items-start leading-tight">
-                        <span class="font-deva text-xs font-bold text-emerald-300">${item.deva}</span>
+                        <span class="font-deva text-xs font-bold text-sky-300">${item.deva}</span>
                         <span class="text-[10px] font-extrabold text-white">${item.latin}</span>
                     </div>
                 </div>
@@ -85,14 +85,14 @@ function renderChartSection(tabName, customBody = null) {
 
     } else if (tabName === 'vowels') {
         const card = document.createElement('div');
-        card.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-4 border border-emerald-500/20 shadow-xl space-y-3';
+        card.className = 'animate-card-in bg-[#151d30] rounded-3xl p-4 border border-white/10 shadow-lg space-y-3';
         card.innerHTML = `
             <div class="flex items-center justify-between px-1">
                 <div>
                     <div class="text-xs font-black text-white">Kubung-sak • 9 Core Vowels</div>
-                    <p class="text-[10px] text-emerald-300/80 font-semibold mt-0.5">3×3 Vowel Matrix • Tap to hear &amp; trace</p>
+                    <p class="text-[10px] text-slate-400 font-semibold mt-0.5">3×3 Vowel Matrix • Tap to hear &amp; trace</p>
                 </div>
-                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">Swipe → Naukhari</span>
+                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Swipe → Naukhari</span>
             </div>
         `;
         const grid = document.createElement('div');
@@ -103,14 +103,14 @@ function renderChartSection(tabName, customBody = null) {
             const btn = document.createElement('button');
             btn.className = `tactile-btn relative rounded-2xl p-3 ${
                 isMastered
-                    ? 'bg-emerald-500/20 border border-emerald-400/60 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
+                    ? 'bg-indigo-500/20 border border-indigo-400/50 shadow-sm'
                     : 'bg-white/5 hover:bg-white/10 border border-white/10'
             } flex flex-col items-center justify-center gap-1 cursor-pointer`;
             btn.innerHTML = `
-                ${isMastered ? '<span class="absolute top-1.5 right-2 text-[10px] font-black text-emerald-300">✓</span>' : ''}
+                ${isMastered ? '<span class="absolute top-1.5 right-2 text-[10px] font-black text-amber-300">✓</span>' : ''}
                 <span class="font-limbu text-4xl text-amber-300 leading-none">${item.char}</span>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-deva text-sm font-bold text-emerald-300">${item.deva}</span>
+                    <span class="font-deva text-sm font-bold text-sky-300">${item.deva}</span>
                     <span class="text-xs font-extrabold text-white">${item.latin}</span>
                 </div>
                 <span class="text-[9px] font-semibold text-slate-400">${item.wordLatin} (${item.meaning.split('/')[0].trim()})</span>
@@ -130,16 +130,16 @@ function renderChartSection(tabName, customBody = null) {
         const stemLatin = selectedCons.latin.slice(0, -1);
 
         const explorerCard = document.createElement('div');
-        explorerCard.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-4 border border-emerald-500/20 shadow-xl space-y-3';
+        explorerCard.className = 'animate-card-in bg-[#151d30] rounded-3xl p-4 border border-white/10 shadow-lg space-y-3';
 
         const headerHtml = document.createElement('div');
         headerHtml.className = 'flex items-center justify-between gap-2';
         headerHtml.innerHTML = `
             <div>
                 <div class="text-xs font-black text-white">Saknam-bhan (Naukhari 9-Form)</div>
-                <p class="text-[10px] text-emerald-300/80 font-semibold mt-0.5">Pick a consonant, tap any 3×3 syllable to hear</p>
+                <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Pick a consonant, tap any 3×3 syllable to hear</p>
             </div>
-            <div class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center gap-1.5 shrink-0">
+            <div class="px-2.5 py-1 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center gap-1.5 shrink-0">
                 <span class="font-limbu text-xl text-amber-300 font-bold">${selectedCons.char}</span>
                 <span class="text-xs font-extrabold text-white">${selectedCons.latin}</span>
             </div>
@@ -147,12 +147,12 @@ function renderChartSection(tabName, customBody = null) {
         explorerCard.appendChild(headerHtml);
 
         const pillBar = document.createElement('div');
-        pillBar.className = 'flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1';
+        pillBar.className = 'no-swipe-capture flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1';
         SIRIJONGA_25.forEach(c => {
             const isSelected = c.id === selectedCons.id;
             const pill = document.createElement('button');
             pill.className = isSelected
-                ? 'tactile-btn px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black shadow-sm flex items-center gap-1 shrink-0 cursor-pointer'
+                ? 'tactile-btn px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black shadow-sm flex items-center gap-1 shrink-0 cursor-pointer'
                 : 'tactile-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 flex items-center gap-1 shrink-0 cursor-pointer';
             pill.innerHTML = `
                 <span class="font-limbu text-base leading-none">${c.char}</span>
@@ -178,12 +178,12 @@ function renderChartSection(tabName, customBody = null) {
             const noteFreq = Math.min(1150, selectedCons.freq + form.toneOffset);
 
             const cell = document.createElement('button');
-            cell.className = 'tactile-btn rounded-2xl p-2.5 bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer';
+            cell.className = 'tactile-btn rounded-2xl p-2.5 bg-white/5 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer';
             cell.innerHTML = `
                 <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">${form.name}</span>
                 <span class="font-limbu text-3xl text-amber-300 leading-tight">${combinedLimbu}</span>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-deva text-xs font-bold text-emerald-300">${combinedDeva}</span>
+                    <span class="font-deva text-xs font-bold text-sky-300">${combinedDeva}</span>
                     <span class="text-xs font-extrabold text-white">${combinedLatin}</span>
                 </div>
             `;
@@ -199,18 +199,18 @@ function renderChartSection(tabName, customBody = null) {
 
     } else if (tabName === 'marks') {
         const matraCard = document.createElement('div');
-        matraCard.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-3.5 border border-emerald-500/20 shadow-xl space-y-2.5';
+        matraCard.className = 'animate-card-in bg-[#151d30] rounded-3xl p-3.5 border border-white/10 shadow-lg space-y-2.5';
         matraCard.innerHTML = `
             <div class="flex items-center justify-between">
                 <div class="text-xs font-black text-white">Saknam-sak • 8 Vowel Matras</div>
-                <span class="text-[10px] font-bold text-emerald-300">Tap to Hear</span>
+                <span class="text-[10px] font-bold text-sky-300">Tap to Hear</span>
             </div>
         `;
         const matraGrid = document.createElement('div');
         matraGrid.className = 'grid grid-cols-2 gap-2';
         SAKNAM_MATRAS.forEach(m => {
             const b = document.createElement('button');
-            b.className = 'tactile-btn p-2.5 rounded-2xl bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 flex items-center justify-between text-left cursor-pointer';
+            b.className = 'tactile-btn p-2.5 rounded-2xl bg-white/5 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 flex items-center justify-between text-left cursor-pointer';
             b.innerHTML = `
                 <div>
                     <div class="text-xs font-extrabold text-white">${m.name}</div>
@@ -218,7 +218,7 @@ function renderChartSection(tabName, customBody = null) {
                 </div>
                 <div class="text-right">
                     <span class="font-limbu text-2xl text-amber-300 font-bold">${m.demo}</span>
-                    <span class="block text-[10px] font-bold text-emerald-300">${m.latin}</span>
+                    <span class="block text-[10px] font-bold text-sky-300">${m.latin}</span>
                 </div>
             `;
             b.onclick = () => {
@@ -231,7 +231,7 @@ function renderChartSection(tabName, customBody = null) {
         body.appendChild(matraCard);
 
         const chukCard = document.createElement('div');
-        chukCard.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-3.5 border border-amber-500/20 shadow-xl space-y-2.5';
+        chukCard.className = 'animate-card-in bg-[#151d30] rounded-3xl p-3.5 border border-white/10 shadow-lg space-y-2.5';
         chukCard.innerHTML = `<div class="text-xs font-black text-white">Chuk-sak • 8 Half / Subjoined Final Consonants</div>`;
         const chukGrid = document.createElement('div');
         chukGrid.className = 'grid grid-cols-4 gap-1.5';
@@ -240,7 +240,7 @@ function renderChartSection(tabName, customBody = null) {
             div.className = 'p-2 rounded-xl bg-white/5 border border-white/10 text-center';
             div.innerHTML = `
                 <div class="font-limbu text-xl text-amber-300">${c.demo}</div>
-                <div class="font-deva text-[10px] font-bold text-emerald-300">${c.sound}</div>
+                <div class="font-deva text-[10px] font-bold text-sky-300">${c.sound}</div>
             `;
             chukGrid.appendChild(div);
         });
@@ -248,7 +248,7 @@ function renderChartSection(tabName, customBody = null) {
         body.appendChild(chukCard);
 
         const ekCard = document.createElement('div');
-        ekCard.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-3.5 border border-purple-500/20 shadow-xl space-y-2.5';
+        ekCard.className = 'animate-card-in bg-[#151d30] rounded-3xl p-3.5 border border-white/10 shadow-lg space-y-2.5';
         ekCard.innerHTML = `<div class="text-xs font-black text-white">Ektum-sak (Conjuncts) &amp; Kusek-sak (Sound Marks)</div>`;
         const list = document.createElement('div');
         list.className = 'space-y-1.5';
@@ -269,14 +269,14 @@ function renderChartSection(tabName, customBody = null) {
 
     } else if (tabName === 'numbers') {
         const card = document.createElement('div');
-        card.className = 'animate-card-in bg-slate-900/75 backdrop-blur-md rounded-3xl p-4 border border-emerald-500/20 shadow-xl space-y-3';
+        card.className = 'animate-card-in bg-[#151d30] rounded-3xl p-4 border border-white/10 shadow-lg space-y-3';
         card.innerHTML = `
             <div class="flex items-center justify-between px-1">
                 <div>
                     <div class="text-xs font-black text-white">Khanin • Limbu Numerals 0–10</div>
-                    <p class="text-[10px] text-emerald-300/80 font-semibold mt-0.5">Tap any digit to hear &amp; practice tracing</p>
+                    <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Tap any digit to hear &amp; practice tracing</p>
                 </div>
-                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30">Swipe → Profile</span>
+                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Swipe → Profile</span>
             </div>
         `;
         const grid = document.createElement('div');
@@ -287,13 +287,13 @@ function renderChartSection(tabName, customBody = null) {
             const btn = document.createElement('button');
             btn.className = `tactile-btn relative rounded-2xl p-3 ${
                 isMastered
-                    ? 'bg-emerald-500/20 border border-emerald-400/60 shadow-[0_0_15px_rgba(16,185,129,0.15)]'
+                    ? 'bg-indigo-500/20 border border-indigo-400/50 shadow-sm'
                     : 'bg-white/5 hover:bg-white/10 border border-white/10'
             } flex flex-col items-center justify-center gap-1 cursor-pointer`;
             btn.innerHTML = `
-                ${isMastered ? '<span class="absolute top-1.5 right-2 text-[10px] font-black text-emerald-300">✓</span>' : ''}
+                ${isMastered ? '<span class="absolute top-1.5 right-2 text-[10px] font-black text-amber-300">✓</span>' : ''}
                 <span class="font-limbu text-3xl text-amber-300 leading-none">${item.char}</span>
-                <span class="text-xs font-extrabold text-emerald-300">${item.latin}</span>
+                <span class="text-xs font-extrabold text-sky-300">${item.latin}</span>
                 <span class="font-limbu text-xs text-slate-300">${item.wordLimbu} (${item.wordLatin})</span>
             `;
             btn.onclick = () => {

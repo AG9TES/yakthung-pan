@@ -53,10 +53,10 @@ function renderTileTrays() {
     } else {
         session.tileSelected.forEach(tile => {
             const chip = document.createElement('button');
-            chip.className = 'tactile-btn px-3 py-2 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/50 text-white shadow-md flex flex-col items-center active:scale-95 transition';
+            chip.className = 'tactile-btn px-3 py-2 rounded-xl bg-indigo-500/25 border border-indigo-400/50 text-white shadow-md flex flex-col items-center active:scale-95 transition';
             chip.innerHTML = `
                 <span class="font-limbu text-lg text-amber-300 leading-none">${tile.limbu}</span>
-                <span class="text-[10px] font-bold text-emerald-200 mt-0.5">${tile.latin}</span>
+                <span class="text-[10px] font-bold text-sky-200 mt-0.5">${tile.latin}</span>
             `;
             chip.onclick = () => {
                 if (session.tileChecked) return;
@@ -75,10 +75,10 @@ function renderTileTrays() {
         chip.disabled = isUsed || session.tileChecked;
         chip.className = isUsed
             ? 'px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-transparent select-none opacity-35'
-            : 'tactile-btn px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white shadow-md flex flex-col items-center active:scale-95 transition';
+            : 'tactile-btn px-3 py-2 rounded-xl bg-[#151d30] hover:bg-[#1b253d] border border-white/15 text-white shadow-md flex flex-col items-center active:scale-95 transition';
         chip.innerHTML = `
             <span class="font-limbu text-lg ${isUsed ? 'opacity-0' : 'text-amber-300'} leading-none">${tile.limbu}</span>
-            <span class="text-[10px] font-bold mt-0.5 ${isUsed ? 'opacity-0' : 'text-emerald-300'}">${tile.latin}</span>
+            <span class="text-[10px] font-bold mt-0.5 ${isUsed ? 'opacity-0' : 'text-sky-300'}">${tile.latin}</span>
         `;
         chip.onclick = () => {
             if (typeof triggerHaptic === 'function') triggerHaptic('light');
@@ -92,7 +92,7 @@ function renderTileTrays() {
     if (!session.tileChecked) {
         if (session.tileSelected.length > 0) {
             actionBtn.disabled = false;
-            actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
+            actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 text-white shadow-lg transition active:scale-95';
             actionBtn.textContent = 'Check Answer';
         } else {
             actionBtn.disabled = true;
@@ -126,7 +126,7 @@ function handleTileAction() {
             playTone(523.25, 'success');
             fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
             fb.textContent = `✓ Sewaro! "${item.tiles.map(t => t.limbu).join(' ')}" (${expected}) is right!`;
-            actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-emerald-400 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
+            actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
             actionBtn.textContent = (session.stepIdx < VILLAGE_PHRASES.length - 1) ? 'Next Phrase →' : 'Complete Finale →';
             renderTileTrays();
         } else {

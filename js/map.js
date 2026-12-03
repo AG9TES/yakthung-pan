@@ -55,7 +55,7 @@ function renderWindingMap(targetLvlOverride) {
     const totalHeight = topPad + (reversedLevels.length - 1) * stepHeight + bottomPad;
 
     container.style.height = `${totalHeight}px`;
-    container.className = 'relative w-full bg-gradient-to-b from-[#081322] via-[#0a2324] to-[#052e22] overflow-hidden';
+    container.className = 'relative w-full bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#131b2e] overflow-hidden';
 
     // Explicit X-coordinates for serpentine mountain trail (Levels 1-21)
     const levelXMap = {
@@ -109,32 +109,32 @@ function renderWindingMap(targetLvlOverride) {
         }
     });
 
-    // 1. Glowing emerald outer path aura
+    // 1. Subtle Indigo-Slate path aura
     const trailBorder = document.createElementNS(svgNS, 'path');
     trailBorder.setAttribute('d', d);
     trailBorder.setAttribute('fill', 'none');
-    trailBorder.setAttribute('stroke', 'rgba(16, 185, 129, 0.35)');
+    trailBorder.setAttribute('stroke', 'rgba(99, 102, 241, 0.26)');
     trailBorder.setAttribute('stroke-width', '22');
     trailBorder.setAttribute('stroke-linecap', 'round');
     trailBorder.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(trailBorder);
 
-    // 2. Deep pine slate mountain track
+    // 2. Deep charcoal mountain track
     const trailBody = document.createElementNS(svgNS, 'path');
     trailBody.setAttribute('d', d);
     trailBody.setAttribute('fill', 'none');
-    trailBody.setAttribute('stroke', '#0f292b');
+    trailBody.setAttribute('stroke', '#172033');
     trailBody.setAttribute('stroke-width', '16');
     trailBody.setAttribute('stroke-linecap', 'round');
     trailBody.setAttribute('stroke-linejoin', 'round');
     svg.appendChild(trailBody);
 
-    // 3. Bright emerald dashed guideline
+    // 3. Warm Himalayan gold dashed guideline
     const trailDash = document.createElementNS(svgNS, 'path');
     trailDash.setAttribute('d', d);
     trailDash.setAttribute('fill', 'none');
-    trailDash.setAttribute('stroke', '#34d399');
-    trailDash.setAttribute('stroke-opacity', '0.6');
+    trailDash.setAttribute('stroke', '#fbbf24');
+    trailDash.setAttribute('stroke-opacity', '0.52');
     trailDash.setAttribute('stroke-width', '1.6');
     trailDash.setAttribute('stroke-dasharray', '3 4');
     trailDash.setAttribute('stroke-linecap', 'round');
@@ -142,27 +142,27 @@ function renderWindingMap(targetLvlOverride) {
 
     container.appendChild(svg);
 
-    // Decorative Himalayan pine tree accents on mountain slopes
+    // Subtle starry peak accents on mountain slopes
     const treeCoords = [
-        { x: 10, y: 160, s: '🌲' },
-        { x: 88, y: 260, s: '🌲' },
-        { x: 12, y: 420, s: '🌲' },
-        { x: 86, y: 540, s: '🌲' },
-        { x: 14, y: 700, s: '🌲' },
-        { x: 85, y: 860, s: '🌲' },
-        { x: 10, y: 1020, s: '🌲' },
-        { x: 88, y: 1180, s: '🌲' },
-        { x: 12, y: 1360, s: '🌲' },
-        { x: 85, y: 1520, s: '🌲' },
-        { x: 10, y: 1700, s: '🌲' },
-        { x: 88, y: 1880, s: '🌲' },
-        { x: 14, y: 2040, s: '🌲' },
-        { x: 85, y: 2220, s: '🌲' },
-        { x: 10, y: 2400, s: '🌲' }
+        { x: 10, y: 160, s: '🏔️' },
+        { x: 88, y: 260, s: '✦' },
+        { x: 12, y: 420, s: '✦' },
+        { x: 86, y: 540, s: '🏔️' },
+        { x: 14, y: 700, s: '🏔️' },
+        { x: 85, y: 860, s: '✦' },
+        { x: 10, y: 1020, s: '✦' },
+        { x: 88, y: 1180, s: '🏔️' },
+        { x: 12, y: 1360, s: '🏔️' },
+        { x: 85, y: 1520, s: '✦' },
+        { x: 10, y: 1700, s: '✦' },
+        { x: 88, y: 1880, s: '🏔️' },
+        { x: 14, y: 2040, s: '✦' },
+        { x: 85, y: 2220, s: '🏔️' },
+        { x: 10, y: 2400, s: '✦' }
     ];
     treeCoords.forEach(t => {
         const tree = document.createElement('div');
-        tree.className = 'absolute text-xl sm:text-2xl opacity-40 select-none pointer-events-none z-10';
+        tree.className = 'absolute text-lg sm:text-xl opacity-30 text-amber-300 select-none pointer-events-none z-10';
         tree.style.left = `${t.x}%`;
         tree.style.top = `${t.y}px`;
         tree.textContent = t.s;
@@ -187,10 +187,10 @@ function renderWindingMap(targetLvlOverride) {
             banner.className = 'absolute left-1/2 -translate-x-1/2 z-20 w-[88%] max-w-[380px] pointer-events-none';
             banner.style.top = `${Math.max(12, nodeCoord.yPx - 78)}px`;
             banner.innerHTML = `
-                <div class="bg-slate-900/90 backdrop-blur-md border border-emerald-500/30 rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between gap-2">
+                <div class="bg-[#151d30]/95 border border-white/10 rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between gap-2">
                     <div>
                         <div class="text-[11px] font-extrabold text-white leading-tight">${chap.title}</div>
-                        <div class="text-[10px] font-semibold text-emerald-300/80">${chap.subtitle}</div>
+                        <div class="text-[10px] font-semibold text-sky-300/85">${chap.subtitle}</div>
                     </div>
                     <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${chap.badgeColor}">
                         Unit ${chap.id}
@@ -222,10 +222,9 @@ function renderWindingMap(targetLvlOverride) {
         wrapper.style.left = `${xPct}%`;
         wrapper.style.top = `${yPx}px`;
 
-        // Floating PLAY callout on current active unlocked node (glowing gold with cheerful PLAY pill)
         if (isCurrent && !devMode && !isLocked) {
             const badge = document.createElement('div');
-            badge.className = 'float-play-badge absolute -top-8 left-1/2 bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-lg border-2 border-white whitespace-nowrap z-30 select-none';
+            badge.className = 'float-play-badge absolute -top-8 left-1/2 bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-lg border-2 border-white whitespace-nowrap z-30 select-none';
             badge.textContent = 'PLAY';
             wrapper.appendChild(badge);
 
@@ -237,17 +236,15 @@ function renderWindingMap(targetLvlOverride) {
         const btn = document.createElement('button');
         let btnColors = '';
         if (isLocked) {
-            btnColors = 'bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 border-[3px] border-slate-600/80 text-slate-400 shadow-[0_6px_0_#0f172a]';
+            btnColors = 'bg-gradient-to-b from-slate-800 to-slate-900 border-[3px] border-slate-700 text-slate-400 shadow-[0_6px_0_#090d16]';
         } else if (lvl.isBoss) {
-            // Boss levels ALWAYS retain their majestic purple / indigo Boss styling!
             btnColors = 'bg-gradient-to-b from-purple-500 via-indigo-600 to-purple-800 border-[3.5px] border-amber-300 text-white shadow-[0_6px_0_#312e81] hover:brightness-110';
         } else if (isDone) {
-            btnColors = 'bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-600 border-[3.5px] border-emerald-200 text-slate-950 shadow-[0_6px_0_#064e3b] hover:brightness-110';
+            btnColors = 'bg-gradient-to-b from-indigo-500 via-blue-600 to-indigo-700 border-[3.5px] border-sky-300 text-white shadow-[0_6px_0_#1e1b4b] hover:brightness-110';
         } else if (isCurrent) {
             btnColors = 'bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 border-[3.5px] border-amber-100 text-slate-950 shadow-[0_6px_0_#92400e] hover:brightness-110';
         } else {
-            // Granular unlock, Short-Term VIP Pass, or Dev Mode open node
-            btnColors = 'bg-gradient-to-b from-emerald-500 to-teal-700 border-[3.5px] border-emerald-300 text-white shadow-[0_6px_0_#064e3b] hover:brightness-110';
+            btnColors = 'bg-gradient-to-b from-sky-500 to-indigo-600 border-[3.5px] border-sky-300 text-white shadow-[0_6px_0_#1e1b4b] hover:brightness-110';
         }
 
         const sizeClass = lvl.isBoss ? 'w-[74px] h-[74px]' : 'w-[68px] h-[68px]';
@@ -267,10 +264,9 @@ function renderWindingMap(targetLvlOverride) {
                 showToast(`Level ${lvl.levelNum} locked. Complete previous levels to unlock!`, '🔒');
             };
         } else {
-            // Open Level: Display character glyph
             const iconStyle = (lvl.type === 'trace' || lvl.type === 'saknam') ? 'font-limbu text-2xl' : 'text-2xl';
             btn.innerHTML = `
-                ${isDone ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-900 border-2 border-slate-950 text-[10px] font-black flex items-center justify-center shadow">✓</span>' : ''}
+                ${isDone ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 border-2 border-[#0b0f19] text-[10px] font-black flex items-center justify-center shadow">✓</span>' : ''}
                 <span class="${iconStyle} leading-none font-bold drop-shadow-xs">${lvl.icon}</span>
                 <span class="text-[9px] font-black uppercase mt-0.5 tracking-tight">Lvl ${lvl.levelNum}</span>
             `;
@@ -283,9 +279,8 @@ function renderWindingMap(targetLvlOverride) {
 
         wrapper.appendChild(btn);
 
-        // 3-Star Pill underneath node
         const starRow = document.createElement('div');
-        starRow.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-white/15 shadow-md flex items-center gap-0.5 text-xs select-none';
+        starRow.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-[#151d30] border border-white/10 shadow-md flex items-center gap-0.5 text-xs select-none';
         for (let s = 1; s <= 3; s++) {
             const st = document.createElement('span');
             st.textContent = '★';
@@ -294,10 +289,9 @@ function renderWindingMap(targetLvlOverride) {
         }
         wrapper.appendChild(starRow);
 
-        // Level Title Tag
         const lbl = document.createElement('span');
         lbl.className = `mt-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg whitespace-nowrap shadow-md select-none ${
-            isLocked ? 'text-slate-400 bg-slate-900/75 border border-white/5' : 'text-emerald-100 bg-slate-900/90 border border-emerald-500/30'
+            isLocked ? 'text-slate-400 bg-[#111827] border border-white/5' : 'text-slate-100 bg-[#151d30] border border-white/15'
         }`;
         lbl.textContent = lvl.title;
         wrapper.appendChild(lbl);
@@ -305,9 +299,8 @@ function renderWindingMap(targetLvlOverride) {
         container.appendChild(wrapper);
     });
 
-    // Auto-scroll smoothly to active level (with secondary pass to guarantee mobile stability)
     const scrollToTarget = () => {
-        const mapEl = document.getElementById('mapView');
+        const mapEl = document.getElementById('pageTrail') || document.getElementById('mapView');
         let targetLevelNum = targetLvlOverride;
         if (!targetLevelNum) {
             targetLevelNum = (typeof getEffectiveUnlockedLevel === 'function')
