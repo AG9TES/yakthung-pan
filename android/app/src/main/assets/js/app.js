@@ -338,10 +338,59 @@ function promptPwaInstall() {
     });
 }
 
-// Welcome Screen Controller
-function showWelcomeScreen() {
+// Welcome Screen & 4-Step Onboarding Controller
+let currentOnboardingStep = 1;
+
+function goToOnboardingStep(stepNum) {
+    const target = Math.min(4, Math.max(1, Number(stepNum) || 1));
+    currentOnboardingStep = target;
+
+    for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById('onboardingStep' + i);
+        if (stepEl) {
+            if (i === target) {
+                stepEl.classList.remove('hidden');
+            } else {
+                stepEl.classList.add('hidden');
+            }
+        }
+    }
+
+    document.querySelectorAll('[data-step-dot]').forEach(dot => {
+        const dotStep = Number(dot.getAttribute('data-step-dot'));
+        if (dotStep === target) {
+            dot.className = 'w-5 h-2 rounded-full bg-emerald-400 transition-all cursor-pointer';
+        } else if (dotStep < target) {
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400/60 transition-all cursor-pointer';
+        } else {
+            dot.className = 'w-2 h-2 rounded-full bg-white/25 transition-all cursor-pointer';
+        }
+    });
+
+    const skipBtn = document.getElementById('onboardingSkipBtn');
+    if (skipBtn) {
+        if (target >= 4) {
+            skipBtn.classList.add('invisible', 'pointer-events-none');
+        } else {
+            skipBtn.classList.remove('invisible', 'pointer-events-none');
+        }
+    }
+
+    if (target === 3 && typeof renderOnboardingSponsors === 'function') {
+        renderOnboardingSponsors();
+    }
+
+    const welcome = document.getElementById('welcomeScreen');
+    if (welcome) welcome.scrollTop = 0;
+
+    try { playTone(523.25, 'note'); } catch (e) {}
+}
+window.goToOnboardingStep = goToOnboardingStep;
+
+function showWelcomeScreen(startStep = 1) {
     const welcome = document.getElementById('welcomeScreen');
     if (!welcome) return;
+    goToOnboardingStep(startStep);
     updateWelcomeScreenUI();
     welcome.classList.remove('hidden');
     welcome.style.setProperty('display', 'flex', 'important');
@@ -452,6 +501,7 @@ window.onload = async function () {
                 welcomeEl.style.setProperty('pointer-events', 'none', 'important');
                 welcomeEl.style.setProperty('visibility', 'hidden', 'important');
             } else {
+                goToOnboardingStep(1);
                 updateWelcomeScreenUI();
                 welcomeEl.classList.remove('hidden');
                 welcomeEl.style.setProperty('display', 'flex', 'important');
