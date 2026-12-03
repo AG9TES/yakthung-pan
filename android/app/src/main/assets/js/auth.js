@@ -27,6 +27,7 @@ var firestoreDb = null;
 var isAuthListenerAttached = false;
 var activeUserSessionControls = null;
 var activeUserSessionUid = null;
+var activeUserSessionPromise = null;
 var pendingSignupUsername = null;
 var justSignedUpUid = null;
 
@@ -72,10 +73,15 @@ function initAuthSystem() {
     initFirebaseService();
     initGoogleIdentityServices();
 
-    if (currentUser) {
+    if (currentUser && currentUser.isLocalAccount) {
         setTimeout(() => {
-            restoreCloudProgress(currentUser.email || currentUser.id);
-        }, 300);
+            if (!firebaseAuth || !firebaseAuth.currentUser) {
+                restoreCloudProgress(currentUser.email || currentUser.id);
+                if (currentUser.provider === 'google' && typeof showToast === 'function') {
+                    showToast('Please Sign Out & tap Continue with Google once to link live Cloud Sync!', '☁️');
+                }
+            }
+        }, 500);
     }
 
     // Real-time App Launch Telemetry: Notifies Admin Dashboard when app is opened
@@ -236,8 +242,9 @@ async function syncUserSession(user, onOverridesUpdated = null) {
     const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
     if (!db || !user || !user.uid || user.isAnonymous) return null;
 
-    if (activeUserSessionUid === user.uid && activeUserSessionControls) {
-        return activeUserSessionControls;
+    if (activeUserSessionUid === user.uid) {
+        if (activeUserSessionControls) return activeUserSessionControls;
+        if (activeUserSessionPromise) return activeUserSessionPromise;
     }
 
     if (activeUserSessionControls && typeof activeUserSessionControls.stopAll === 'function') {
@@ -247,6 +254,8 @@ async function syncUserSession(user, onOverridesUpdated = null) {
     const FieldValue = window.firebase.firestore.FieldValue;
     const userRef = db.collection('users').doc(user.uid);
     activeUserSessionUid = user.uid;
+
+    activeUserSessionPromise = (async () => {
 
     try {
         const snap = await userRef.get();
@@ -343,12 +352,17 @@ async function syncUserSession(user, onOverridesUpdated = null) {
             if (activeUserSessionControls === controls) {
                 activeUserSessionControls = null;
                 activeUserSessionUid = null;
+                activeUserSessionPromise = null;
             }
         }
     };
 
     activeUserSessionControls = controls;
+    activeUserSessionPromise = null;
     return controls;
+    })();
+
+    return activeUserSessionPromise;
 }
 
 async function recordUserProgress(uid, {
@@ -466,7 +480,7 @@ if (typeof window !== 'undefined') {
     window.applyAdminOverridesToLocalApp = applyAdminOverridesToLocalApp;
 }
 
-var GOOGLE_WEB_CLIENT_ID = "847227028746-jesk67phleei8vgdaveiekluddu66al2.apps.googleusercontent.com";
+var GOOGLE_WEB_CLIENT_ID = "923150025349-92q8j8447cedud48e68pp2ungs0b82b9.apps.googleusercontent.com";
 
 // ---------------------------------------------------------------------
 // Sign-In & Registration Handlers (Web-Based Authentication Flow)
@@ -616,6 +630,10 @@ async function onNativeGoogleSignInSuccess(emailOrObj, argName, argPhoto, argTok
     }
 
     console.log('[Auth] Google Play Services sign-in success for:', email || name);
+
+    if (!firebaseAuth && typeof initFirebaseService === 'function') {
+        initFirebaseService();
+    }
 
     // 1. Authenticate with Firebase if valid ID token exists
     if (idToken && isFirebaseAvailable() && firebaseAuth && window.firebase && window.firebase.auth && window.firebase.auth.GoogleAuthProvider) {
@@ -1685,9 +1703,14 @@ function updateAuthUI() {
         }
         if (providerBadge) {
             let label = 'Account Connected';
-            if (currentUser.provider === 'google.com' || currentUser.provider === 'google') label = 'Google Account';
-            else if (currentUser.provider === 'email') label = 'Email Account';
-            else if (currentUser.isAnonymous) label = 'Guest Account';
+            const isFirebaseLive = Boolean(firebaseAuth && firebaseAuth.currentUser) && !currentUser.isLocalAccount;
+            if (isFirebaseLive) {
+                if (currentUser.provider === 'google.com' || currentUser.provider === 'google') label = 'Google Cloud Synced ✓';
+                else if (currentUser.provider === 'email' || currentUser.provider === 'password') label = 'Cloud Synced ✓';
+                else if (currentUser.isAnonymous) label = 'Guest Account';
+            } else {
+                label = 'Local Only (Re-sign in for Cloud Sync)';
+            }
             providerBadge.textContent = '● ' + label;
         }
     } else {

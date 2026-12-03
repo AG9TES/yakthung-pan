@@ -72,9 +72,10 @@ public class MainActivity extends AppCompatActivity {
         supportRequestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
-        // Official Google Play Services Sign-In: Direct Email & Profile from device (1-Tap, never fails)
+        // Official Google Play Services Sign-In with Firebase Web Client ID token for Cloud Auth & Firestore Sync
         try {
             GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                    .requestIdToken("923150025349-92q8j8447cedud48e68pp2ungs0b82b9.apps.googleusercontent.com")
                     .requestEmail()
                     .requestProfile()
                     .build();

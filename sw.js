@@ -3,7 +3,7 @@
  * Enables 100% offline access, caching modular scripts, curriculum, audio, and UI shell.
  */
 
-const CACHE_NAME = 'yakthung-pan-v24';
+const CACHE_NAME = 'yakthung-pan-v25';
 
 const CORE_ASSETS = [
     './',
@@ -18,20 +18,20 @@ const CORE_ASSETS = [
     './img/chuk_sak_book_upright.jpg',
     './audio/ka.mp3',
     './js/tailwind.js',
-    './js/i18n.js?v=23',
-    './js/custom-audio.js?v=23',
-    './js/auth.js?v=23',
-    './js/credits.js?v=23',
-    './js/audio.js?v=23',
-    './js/curriculum.js?v=23',
-    './js/storage.js?v=23',
-    './js/map.js?v=23',
-    './js/chart.js?v=23',
-    './js/tracing.js?v=23',
-    './js/quiz.js?v=23',
-    './js/saknam.js?v=23',
-    './js/tiles.js?v=23',
-    './js/app.js?v=23'
+    './js/i18n.js?v=24',
+    './js/custom-audio.js?v=24',
+    './js/auth.js?v=24',
+    './js/credits.js?v=24',
+    './js/audio.js?v=24',
+    './js/curriculum.js?v=24',
+    './js/storage.js?v=24',
+    './js/map.js?v=24',
+    './js/chart.js?v=24',
+    './js/tracing.js?v=24',
+    './js/quiz.js?v=24',
+    './js/saknam.js?v=24',
+    './js/tiles.js?v=24',
+    './js/app.js?v=24'
 ];
 
 // Pre-cache core application shell during installation
