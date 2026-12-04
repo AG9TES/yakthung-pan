@@ -680,13 +680,21 @@ function loadCurrentTraceCard() {
         }
     }
 
-    // Top Equivalence Header (Matras for Level 14, Chuk-sak for Level 15)
+    // Top Equivalence Header (Combos for Level 15, Matras for Level 14, Chuk-sak if single practice)
     const matraBar = document.getElementById('traceMatraRelationBar');
     const matraNepali = document.getElementById('matraNepaliText');
     const matraLimbu = document.getElementById('matraLimbuText');
     const isChuk = letter.id && (letter.id.startsWith('c_') || letter.category === 'Chuk-sak Half Letter');
 
-    if (isChuk) {
+    if (letter.comboFormula) {
+        if (matraBar) matraBar.classList.remove('hidden');
+        if (matraNepali) {
+            matraNepali.textContent = letter.comboFormula;
+        }
+        if (matraLimbu) {
+            matraLimbu.textContent = letter.limbuMatra || `${letter.char} (${letter.deva || ''})`;
+        }
+    } else if (isChuk) {
         if (matraBar) matraBar.classList.remove('hidden');
         if (matraNepali) {
             matraNepali.textContent = `${letter.fullLetter || ''} (${letter.fullDeva || ''}) ➔ ${letter.char} (${letter.deva || ''})`;
@@ -712,7 +720,9 @@ function loadCurrentTraceCard() {
 
     const hintEl = document.getElementById('cardPhoneticHint');
     if (hintEl) {
-        if (isChuk) {
+        if (letter.comboFormula) {
+            hintEl.textContent = `Ka + Matra • Trace ${letter.char} (${letter.latin})`;
+        } else if (isChuk) {
             hintEl.textContent = `Chuk-sak • 8 Half Letters (${letter.matraName || letter.latin})`;
         } else if (letter.nepaliMatra) {
             hintEl.textContent = `Saknam • 8 Matras (${letter.matraName || letter.latin})`;

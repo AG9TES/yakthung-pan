@@ -945,7 +945,146 @@ let CHUK_7_LETTERS = [
     }
 ];
 
-let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS];
+let KA_MATRA_COMBOS_8 = [
+    {
+        "id": "ka_aa",
+        "char": "ᤁᤠ",
+        "latin": "Kaa",
+        "deva": "का",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Amma =",
+        "comboDetail": "ᤁ + ᤠ ➔ ᤁᤠ (Kaa)",
+        "nepaliMatra": "Ka + Amma =",
+        "limbuMatra": "ᤁᤠ (का)",
+        "matraName": "Amma (आम्मा)",
+        "wordLimbu": "ᤁᤠᤶ",
+        "wordLatin": "Kam",
+        "meaning": "Ka (ᤁ) + Amma (ᤠ) = ᤁᤠ",
+        "emoji": "✍️",
+        "freq": 280.0
+    },
+    {
+        "id": "ka_i",
+        "char": "ᤁᤡ",
+        "latin": "Ki",
+        "deva": "कि",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Iksu =",
+        "comboDetail": "ᤁ + ᤡ ➔ ᤁᤡ (Ki)",
+        "nepaliMatra": "Ka + Iksu =",
+        "limbuMatra": "ᤁᤡ (कि)",
+        "matraName": "Iksu (इक्सु)",
+        "wordLimbu": "ᤁᤡ᤺",
+        "wordLatin": "Ki:",
+        "meaning": "Ka (ᤁ) + Iksu (ᤡ) = ᤁᤡ",
+        "emoji": "✍️",
+        "freq": 310.0
+    },
+    {
+        "id": "ka_u",
+        "char": "ᤁᤢ",
+        "latin": "Ku",
+        "deva": "कु",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Uksu =",
+        "comboDetail": "ᤁ + ᤢ ➔ ᤁᤢ (Ku)",
+        "nepaliMatra": "Ka + Uksu =",
+        "limbuMatra": "ᤁᤢ (कु)",
+        "matraName": "Uksu (उक्सु)",
+        "wordLimbu": "ᤁᤢᤛᤣᤰ",
+        "wordLatin": "Kusek",
+        "meaning": "Ka (ᤁ) + Uksu (ᤢ) = ᤁᤢ",
+        "emoji": "✍️",
+        "freq": 340.0
+    },
+    {
+        "id": "ka_e",
+        "char": "ᤁᤣ",
+        "latin": "Ke",
+        "deva": "के",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Ettu =",
+        "comboDetail": "ᤁ + ᤣ ➔ ᤁᤣ (Ke)",
+        "nepaliMatra": "Ka + Ettu =",
+        "limbuMatra": "ᤁᤣ (के)",
+        "matraName": "Ettu (एत्तु)",
+        "wordLimbu": "ᤁᤣᤶ",
+        "wordLatin": "Kem",
+        "meaning": "Ka (ᤁ) + Ettu (ᤣ) = ᤁᤣ",
+        "emoji": "✍️",
+        "freq": 370.0
+    },
+    {
+        "id": "ka_ai",
+        "char": "ᤁᤤ",
+        "latin": "Kai",
+        "deva": "कै",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Ainu =",
+        "comboDetail": "ᤁ + ᤤ ➔ ᤁᤤ (Kai)",
+        "nepaliMatra": "Ka + Ainu =",
+        "limbuMatra": "ᤁᤤ (कै)",
+        "matraName": "Ainu (ऐनु)",
+        "wordLimbu": "ᤁᤤᤴ",
+        "wordLatin": "Kain",
+        "meaning": "Ka (ᤁ) + Ainu (ᤤ) = ᤁᤤ",
+        "emoji": "✍️",
+        "freq": 405.0
+    },
+    {
+        "id": "ka_o",
+        "char": "ᤁᤥ",
+        "latin": "Ko",
+        "deva": "को",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Tumo =",
+        "comboDetail": "ᤁ + ᤥ ➔ ᤁᤥ (Ko)",
+        "nepaliMatra": "Ka + Tumo =",
+        "limbuMatra": "ᤁᤥ (को)",
+        "matraName": "Tumo (तुमो)",
+        "wordLimbu": "ᤁᤥᤰ",
+        "wordLatin": "Kok",
+        "meaning": "Ka (ᤁ) + Tumo (ᤥ) = ᤁᤥ",
+        "emoji": "✍️",
+        "freq": 445.0
+    },
+    {
+        "id": "ka_au",
+        "char": "ᤁᤦ",
+        "latin": "Kau",
+        "deva": "कौ",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Tumbo =",
+        "comboDetail": "ᤁ + ᤦ ➔ ᤁᤦ (Kau)",
+        "nepaliMatra": "Ka + Tumbo =",
+        "limbuMatra": "ᤁᤦ (कौ)",
+        "matraName": "Tumbo (तुम्बो)",
+        "wordLimbu": "ᤁᤦᤛᤠ",
+        "wordLatin": "Kausa",
+        "meaning": "Ka (ᤁ) + Tumbo (ᤦ) = ᤁᤦ",
+        "emoji": "✍️",
+        "freq": 495.0
+    },
+    {
+        "id": "ka_ae",
+        "char": "ᤁᤧ",
+        "latin": "Kae",
+        "deva": "के़",
+        "category": "Ka + Matra Combination",
+        "comboFormula": "Ka + Pechwa =",
+        "comboDetail": "ᤁ + ᤧ ➔ ᤁᤧ (Kae)",
+        "nepaliMatra": "Ka + Pechwa =",
+        "limbuMatra": "ᤁᤧ (के़)",
+        "matraName": "Pechwa (पेच्व)",
+        "wordLimbu": "ᤁᤧᤴ",
+        "wordLatin": "Kaen",
+        "meaning": "Ka (ᤁ) + Pechwa (ᤧ) = ᤁᤧ",
+        "emoji": "✍️",
+        "freq": 525.0
+    }
+];
+
+let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...KA_MATRA_COMBOS_8, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS];
 let ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
 let NAUKHARI_FORMS = [
@@ -2987,226 +3126,18 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 15,
         "chapter": 5,
-        "type": "saknam",
-        "title": "Chuk-sak: 8 Finals",
-        "icon": "ᤁᤰ",
-        "items": [
-            {
-                "badge": "✨ Chuk-sak • Final -k (चुक्-सक् -क्)",
-                "instruction": "Form syllable \"Yak\" (यक्)",
-                "targetDeva": "यक् (Yak)",
-                "targetLatin": "Ya (ᤕ) + Chuk-k (ᤰ)",
-                "ruleTitle": "Ya + Subjoined -k = ᤕᤰ",
-                "ruleDesc": "The opening syllable of our language and identity: \"Yakthung\" (ᤕᤰᤌᤢᤱ).",
-                "answer": "ᤕᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤕᤰ",
-                        "label": "Yak (-k ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤕᤱ",
-                        "label": "Yang (-ng ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤕᤶ",
-                        "label": "Yam (-m ᤶ)"
-                    },
-                    {
-                        "limbu": "ᤕᤳ",
-                        "label": "Yat (-t ᤳ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -ng (चुक्-सक् -ङ्)",
-                "instruction": "Form syllable \"Thung\" (थुङ्)",
-                "targetDeva": "थुङ् (Thung)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-ng (ᤱ)",
-                "ruleTitle": "Thu + Subjoined -ng = ᤌᤢᤱ",
-                "ruleDesc": "Second syllable of \"Yakthung\" (ᤕᤰᤌᤢᤱ) and root of \"Drink\" (ᤌᤢᤱ).",
-                "answer": "ᤌᤢᤱ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤵ",
-                        "label": "Thup (-p ᤵ)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (-ng ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (-r ᤷ)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (-l ᤸ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -t (चुक्-सक् -त्)",
-                "instruction": "Form word \"Net\" (Two / ᥈)",
-                "targetDeva": "नेत् (Net - Two)",
-                "targetLatin": "Ne (ᤏᤣ) + Chuk-t (ᤳ)",
-                "ruleTitle": "Ne + Subjoined -t = ᤏᤣᤳ",
-                "ruleDesc": "The Limbu numeral word for \"Two\" (᥈ Net).",
-                "answer": "ᤏᤣᤳ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤣᤳ",
-                        "label": "Net (-t ᤳ)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤰ",
-                        "label": "Nek (-k ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤵ",
-                        "label": "Nep (-p ᤵ)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤶ",
-                        "label": "Nem (-m ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -n (चुक्-सक् -न्)",
-                "instruction": "Form word \"Pan\" (Word / Language)",
-                "targetDeva": "पान् (Pan - Word / Language)",
-                "targetLatin": "Paa (ᤐᤠ) + Chuk-n (ᤴ)",
-                "ruleTitle": "Paa + Subjoined -n = ᤐᤠᤴ",
-                "ruleDesc": "The core word of \"Yakthung Pan\" (ᤕᤠᤰᤌᤢᤱ ᤐᤠᤴ), meaning language or speech.",
-                "answer": "ᤐᤠᤴ",
-                "options": [
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "label": "Pan (-n ᤴ)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤳ",
-                        "label": "Pat (-t ᤳ)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤰ",
-                        "label": "Pak (-k ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤶ",
-                        "label": "Pam (-m ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -p (चुक्-सक् -प्)",
-                "instruction": "Form word \"Thip\" (Zero / ᥆)",
-                "targetDeva": "थिप् (Thip - Zero)",
-                "targetLatin": "Thi (ᤌᤡ) + Chuk-p (ᤵ)",
-                "ruleTitle": "Thi + Subjoined -p = ᤌᤡᤵ",
-                "ruleDesc": "The Limbu numeral word for \"Zero\" (᥆ Thip).",
-                "answer": "ᤌᤡᤵ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤡᤰ",
-                        "label": "Thik (-k ᤰ / One)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤵ",
-                        "label": "Thip (-p ᤵ / Zero)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤱ",
-                        "label": "Thing (-ng ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤳ",
-                        "label": "Thit (-t ᤳ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -m (चुक्-सक् -म्)",
-                "instruction": "Form word \"Kam\" (Friend / Companion)",
-                "targetDeva": "काम् (Kam - Friend)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "Kaa + Subjoined -m = ᤁᤠᤶ",
-                "ruleDesc": "Used in the phrase \"Anga Kam\" (ᤀᤱᤃᤠ ᤁᤠᤶ = My Friend).",
-                "answer": "ᤁᤠᤶ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (-m ᤶ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (-ng ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (-k ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤵ",
-                        "label": "Kap (-p ᤵ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -r (चुक्-सक् -र्)",
-                "instruction": "Select Subjoined Final -r (ᤷ)",
-                "targetDeva": "सर् (Sar)",
-                "targetLatin": "Sa (ᤛ) + Chuk-r (ᤷ)",
-                "ruleTitle": "Sa + Subjoined -r = ᤛᤷ",
-                "ruleDesc": "Attaches under the letter to represent a terminal -r.",
-                "answer": "ᤛᤷ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤷ",
-                        "label": "Sar (-r ᤷ)"
-                    },
-                    {
-                        "limbu": "ᤛᤸ",
-                        "label": "Sal (-l ᤸ)"
-                    },
-                    {
-                        "limbu": "ᤛᤳ",
-                        "label": "Sat (-t ᤳ)"
-                    },
-                    {
-                        "limbu": "ᤛᤶ",
-                        "label": "Sam (-m ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Chuk-sak • Final -l (चुक्-सक् -ल्)",
-                "instruction": "Select Subjoined Final -l (ᤸ)",
-                "targetDeva": "थुल् (Thul)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-l (ᤸ)",
-                "ruleTitle": "Thu + Subjoined -l = ᤌᤢᤸ",
-                "ruleDesc": "Final liquid consonant mark in authentic Sirijonga orthography.",
-                "answer": "ᤌᤢᤸ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (-l ᤸ)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (-r ᤷ)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (-ng ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤰ",
-                        "label": "Thuk (-k ᤰ)"
-                    }
-                ]
-            }
+        "type": "trace",
+        "title": "Ka + Matras: ᤁᤠ–ᤁᤧ",
+        "icon": "ᤁᤠ",
+        "letterIds": [
+            "ka_aa",
+            "ka_i",
+            "ka_u",
+            "ka_e",
+            "ka_ai",
+            "ka_o",
+            "ka_au",
+            "ka_ae"
         ]
     },
     {
@@ -3760,16 +3691,17 @@ function applyCurriculumData(data) {
     }
 
     if (data.chuk7Letters && Array.isArray(data.chuk7Letters)) CHUK_7_LETTERS = data.chuk7Letters;
-    ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS];
+    if (data.kaMatraCombos8 && Array.isArray(data.kaMatraCombos8)) KA_MATRA_COMBOS_8 = data.kaMatraCombos8;
+    ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...KA_MATRA_COMBOS_8, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS];
     ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
     // Re-link dynamic references
     ADVENTURE_LEVELS.forEach(lvl => {
         if (lvl.levelNum === 15) {
             lvl.type = 'trace';
-            lvl.title = 'Chuk-sak: 8 Half Letters (चुक्-साक् - आधा अक्षर)';
-            lvl.icon = 'ᤰ';
-            lvl.letterIds = ['c_k', 'c_ng', 'c_t', 'c_n', 'c_p', 'c_m', 'c_r', 'c_l'];
+            lvl.title = 'Ka + Matras: ᤁᤠ–ᤁᤧ';
+            lvl.icon = 'ᤁᤠ';
+            lvl.letterIds = ['ka_aa', 'ka_i', 'ka_u', 'ka_e', 'ka_ai', 'ka_o', 'ka_au', 'ka_ae'];
         }
         if (lvl.type === 'saknam' && (!lvl.items || lvl.items.length === 0)) {
             if (lvl.levelNum === 14) lvl.items = SAKNAM_LEVEL_14_ITEMS;
