@@ -72,7 +72,7 @@ function hideAllLessonWorkspaces() {
 }
 window.hideAllLessonWorkspaces = hideAllLessonWorkspaces;
 
-const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbers', 'profile'];
+const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbers', 'ai', 'profile'];
 let currentMainPage = 'trail';
 let currentMainPageIdx = 0;
 
@@ -103,14 +103,14 @@ window.triggerHaptic = triggerHaptic;
 
 // Bottom Navigation Dock & Top Swipe Pill Controller
 function setNavTabActive(tabName) {
-    const tabs = ['trail', 'letters', 'profile'];
+    const tabs = ['trail', 'letters', 'ai', 'profile'];
     tabs.forEach(t => {
         const btn = document.getElementById(`navTab_${t}`);
         if (!btn) return;
         if (t === tabName) {
-            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-amber-300 font-black transition cursor-pointer select-none shadow-xs';
+            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-amber-300 font-black transition cursor-pointer select-none shadow-xs';
         } else {
-            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none';
+            btn.className = 'tactile-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none';
         }
     });
 }
@@ -123,6 +123,8 @@ function updateMainPagerIndicators(pageKey) {
 
     if (pageKey === 'trail') {
         setNavTabActive('trail');
+    } else if (pageKey === 'ai') {
+        setNavTabActive('ai');
     } else if (pageKey === 'profile') {
         setNavTabActive('profile');
     } else {
@@ -175,6 +177,8 @@ function goToMainPage(pageKeyOrIndex, instant = false) {
         if (typeof renderChartSection === 'function') {
             renderChartSection(pageKey);
         }
+    } else if (pageKey === 'ai') {
+        if (typeof renderAiWorkspace === 'function') renderAiWorkspace();
     } else if (pageKey === 'profile') {
         if (typeof updateAuthUI === 'function') updateAuthUI();
         if (typeof updateDevModeUI === 'function') updateDevModeUI();
@@ -344,6 +348,8 @@ function switchNavTab(tabName) {
             return;
         }
         if (typeof openVoiceStudio === 'function') openVoiceStudio();
+    } else if (tabName === 'ai') {
+        goToMainPage('ai');
     } else if (tabName === 'profile') {
         goToMainPage('profile');
     }
@@ -812,6 +818,7 @@ window.onload = async function () {
     try { setupCanvasEvents(); } catch (e) { }
     try { renderWindingMap(); } catch (e) { }
     try { if (typeof renderAllChartPages === 'function') renderAllChartPages(); } catch (e) { }
+    try { if (typeof initAiTutor === 'function') initAiTutor(); } catch (e) { }
     try { setupSwipePager(); } catch (e) { }
     try { setupOnboardingSwipe(); } catch (e) { }
     try { initPwaSystem(); } catch (e) { }

@@ -441,6 +441,9 @@
             <button type="button" data-pager-pill="numbers" onclick="goToMainPage('numbers')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition shrink-0 cursor-pointer flex items-center gap-1">
                 <span class="font-limbu text-amber-300">᥆</span><span>Numbers</span>
             </button>
+            <button type="button" data-pager-pill="ai" onclick="goToMainPage('ai')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span>🤖</span><span>AI Tutor</span>
+            </button>
             <button type="button" data-pager-pill="profile" onclick="goToMainPage('profile')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition shrink-0 cursor-pointer flex items-center gap-1">
                 <span>👤</span><span>Profile</span>
             </button>
@@ -486,7 +489,12 @@
                 <div id="chartPage_numbers" class="space-y-3"></div>
             </section>
 
-            <!-- PAGE 6: FULL-SCREEN PROFILE, SYNC & SETTINGS PAGE -->
+            <!-- PAGE 6: YAKTHUNG AI TUTOR & TRANSLATOR -->
+            <section id="pageAi" data-page="ai" class="swipe-page p-3.5 pb-28 space-y-3 no-scrollbar">
+                <div id="aiTutorContainer" class="space-y-3"></div>
+            </section>
+
+            <!-- PAGE 7: FULL-SCREEN PROFILE, SYNC & SETTINGS PAGE -->
             <section id="pageProfile" data-page="profile" class="swipe-page p-4 pb-28 space-y-4 no-scrollbar">
                 <!-- Profile Header Card -->
                 <div class="rounded-3xl bg-[#151d30] border border-white/15 px-4 py-3.5 flex items-center justify-between shadow-lg">
@@ -797,21 +805,26 @@
         </main>
 
         <!-- ========================================================= -->
-        <!-- FLOATING BOTTOM NAVIGATION DOCK (3 TABS: TRAIL, LETTERS, PROFILE) -->
+        <!-- FLOATING BOTTOM NAVIGATION DOCK (4 TABS: TRAIL, LETTERS, AI, PROFILE) -->
         <!-- ========================================================= -->
-        <nav id="bottomNavDock" class="theme-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] bg-[#0b0f19]/95 border border-white/12 rounded-3xl shadow-[0_14px_36px_rgba(0,0,0,0.6)] px-4 py-2 flex items-center justify-around z-30">
+        <nav id="bottomNavDock" class="theme-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] bg-[#0b0f19]/95 border border-white/12 rounded-3xl shadow-[0_14px_36px_rgba(0,0,0,0.6)] px-3 py-2 flex items-center justify-around z-30">
             <!-- Tab 1: Trail -->
-            <button id="navTab_trail" onclick="switchNavTab('trail')" class="tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-amber-300 font-black transition cursor-pointer select-none shadow-xs">
+            <button id="navTab_trail" onclick="switchNavTab('trail')" class="tactile-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-amber-300 font-black transition cursor-pointer select-none shadow-xs">
                 <span class="text-xl leading-none">🏔️</span>
                 <span class="text-[10px] tracking-tight">Trail</span>
             </button>
             <!-- Tab 2: Letters -->
-            <button id="navTab_letters" onclick="switchNavTab('letters')" class="tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none">
+            <button id="navTab_letters" onclick="switchNavTab('letters')" class="tactile-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none">
                 <span class="font-limbu text-xl leading-none font-bold">ᤁ</span>
                 <span class="text-[10px] tracking-tight">Letters</span>
             </button>
-            <!-- Tab 3: Profile -->
-            <button id="navTab_profile" onclick="switchNavTab('profile')" class="tactile-btn flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none">
+            <!-- Tab 3: AI Tutor -->
+            <button id="navTab_ai" onclick="switchNavTab('ai')" class="tactile-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none">
+                <span class="text-xl leading-none">🤖</span>
+                <span class="text-[10px] tracking-tight">AI</span>
+            </button>
+            <!-- Tab 4: Profile -->
+            <button id="navTab_profile" onclick="switchNavTab('profile')" class="tactile-btn flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl border border-transparent text-slate-400 font-semibold hover:text-white transition cursor-pointer select-none">
                 <span class="text-xl leading-none">👤</span>
                 <span class="text-[10px] tracking-tight">Profile</span>
             </button>
@@ -1529,6 +1542,7 @@
     <script src="js/quiz.js?v=34"></script>
     <script src="js/saknam.js?v=34"></script>
     <script src="js/tiles.js?v=34"></script>
-    <script src="js/app.js?v=34"></script>
+    <script src="js/ai.js?v=1"></script>
+    <script src="js/app.js?v=35"></script>
 </body>
 </html>
