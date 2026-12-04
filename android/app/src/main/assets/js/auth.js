@@ -1,7 +1,7 @@
 /**
  * Yakthung Pan • Authentication & Cloud Progress Engine
  * Enables account creation, Google sign-in, and seamless multi-device progress synchronization.
- * Offline-first: Backs up all 21 levels, stars, XP, streak, and voices with zero interruptions.
+ * Offline-first: Backs up all 100 levels, stars, XP, streak, and voices with zero interruptions.
  */
 
 var AUTH_STORAGE_KEY = 'yakthung_auth_profile';
@@ -318,7 +318,7 @@ async function syncUserSession(user, onOverridesUpdated = null) {
 
         const totalLevels = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length)
             ? ADVENTURE_LEVELS.length
-            : 21;
+            : 100;
         const allLevels = Array.from({ length: totalLevels }, (_, idx) => idx + 1);
         const effectiveUnlockedLevels = hasActiveShortTermPass
             ? allLevels
@@ -413,7 +413,8 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
     const prev = meta.prevSnapState;
     if (!meta.isFirstSnapshot && prev && typeof showToast === 'function') {
         if (!prev.hasActiveShortTermPass && overrides.hasActiveShortTermPass) {
-            showToast('VIP All-Access Pass activated! All 21 levels unlocked!', '👑');
+            const totalLvls = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length) ? ADVENTURE_LEVELS.length : 100;
+            showToast(`VIP All-Access Pass activated! All ${totalLvls} levels unlocked!`, '👑');
         } else if ((Number(overrides.widgetsEarned) || 0) > (Number(prev.widgetsEarned) || 0)) {
             const diffW = (Number(overrides.widgetsEarned) || 0) - (Number(prev.widgetsEarned) || 0);
             showToast(`Received +${diffW} Widget reward from Admin!`, '🎁');
@@ -442,7 +443,7 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
     // Reconcile levelStars cleanly with Firestore levelCompletionMap so both 100% unlocks AND Admin Resets apply immediately
     const totalLevels = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length)
         ? ADVENTURE_LEVELS.length
-        : 21;
+        : 100;
     const compMap = progress.levelCompletionMap || {};
     const nextStars = {};
     for (let i = 1; i <= totalLevels; i++) {

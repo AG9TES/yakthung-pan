@@ -7,14 +7,16 @@
   <title>Yakthung Pan — Admin Control Center</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Noto Sans Limbu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Limbu&display=swap" rel="stylesheet" />
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- App Curriculum (100 Levels) -->
+  <script src="js/curriculum.js?v=34"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -443,7 +445,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button onclick="adminUnlockAllLevels100()" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
               <i class="fa-solid fa-unlock-keyhole"></i>
-              <span>Unlock Every Level (1–21) &amp; 100%</span>
+              <span>Unlock Every Level (1–100) &amp; 100%</span>
             </button>
 
             <button onclick="adminSetCurrentLevel100()" class="py-2.5 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition flex items-center justify-center gap-2">
@@ -510,9 +512,9 @@
             <span class="text-xs font-semibold text-slate-300 block">Direct Current Level &amp; Bar Override</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label class="text-[10px] text-slate-400 block mb-1">Current Level (1–21)</label>
+                <label class="text-[10px] text-slate-400 block mb-1">Current Level (1–100)</label>
                 <select id="override-current-level" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500">
-                  <!-- Populated 1 to 21 -->
+                  <!-- Populated 1 to 100 -->
                 </select>
               </div>
               <div>
@@ -528,13 +530,13 @@
           </div>
         </div>
 
-        <!-- SECTION 3: Granular 15-Level & Label Progress Control -->
+        <!-- SECTION 3: Granular 100-Level & Label Progress Control -->
         <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
                 <i class="fa-solid fa-layer-group text-emerald-400"></i>
-                <span>Granular Level &amp; Label Control (1–21)</span>
+                <span>Granular Level &amp; Label Control (1–100)</span>
               </h4>
               <p class="text-[11px] text-slate-400">Toggle unlock status, drag 0–100% completion sliders, or click 100% per label</p>
             </div>
@@ -544,8 +546,10 @@
             </button>
           </div>
 
+          <input type="text" id="granular-levels-filter" oninput="filterGranularLevels(this.value)" placeholder="Filter levels (e.g. 50, Matras, Numbers, Summit)..." class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+
           <div id="granular-levels-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
-            <!-- 21 Level/Label rows rendered dynamically -->
+            <!-- 100 Level/Label rows rendered dynamically -->
           </div>
         </div>
 
@@ -753,7 +757,7 @@ export async function syncUserSession(user, onOverridesUpdated = null) {
         (typeof data.shortTermUnlockExpiresAt === "number" &amp;&amp; data.shortTermUnlockExpiresAt &gt; now);
 
       const effectiveUnlockedLevels = hasActiveShortTermPass
-        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+        ? Array.from({ length: 100 }, (_, i) => i + 1)
         : (data.unlockedLevels || [1]);
 
       if (typeof onOverridesUpdated === "function") {
@@ -831,29 +835,17 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
       measurementId: "G-EJYGVV0LL1"
     };
 
-    const YAKTHUNG_LEVEL_LABELS = [
-      { level: 1, key: 'level_1', title: 'Row 1: Ka – Nga' },
-      { level: 2, key: 'level_2', title: 'Row 2: Cha – Na' },
-      { level: 3, key: 'level_3', title: 'Row 3: Ta – Dha' },
-      { level: 4, key: 'level_4', title: 'Boss I: Rows 1–3' },
-      { level: 5, key: 'level_5', title: 'Row 4: Pa – Bha' },
-      { level: 6, key: 'level_6', title: 'Row 5: Ma – La' },
-      { level: 7, key: 'level_7', title: 'Rows 6–7: Wa – Gha' },
-      { level: 8, key: 'level_8', title: 'Boss II: Rows 4–7' },
-      { level: 9, key: 'level_9', title: 'Grand Boss I (All 25)' },
-      { level: 10, key: 'level_10', title: 'Grand Boss II (Reverse)' },
-      { level: 11, key: 'level_11', title: 'Vowels I: A – E' },
-      { level: 12, key: 'level_12', title: 'Vowels II: Ai – Ae' },
-      { level: 13, key: 'level_13', title: 'Boss Quiz: 9 Vowels' },
-      { level: 14, key: 'level_14', title: 'Saknam-sak: 8 Matras' },
-      { level: 15, key: 'level_15', title: 'Chuk-sak: 8 Half Letters' },
-      { level: 16, key: 'level_16', title: 'Ektum & Kusek Marks' },
-      { level: 17, key: 'level_17', title: 'Boss Quiz: Matras & Half Letters' },
-      { level: 18, key: 'level_18', title: 'Khanin: Numbers 0–5' },
-      { level: 19, key: 'level_19', title: 'Khanin: Numbers 6–10' },
-      { level: 20, key: 'level_20', title: 'Boss: Numbers 0–10' },
-      { level: 21, key: 'level_21', title: 'Phedape Conversations' }
-    ];
+    const YAKTHUNG_LEVEL_LABELS = (typeof ADVENTURE_LEVELS !== 'undefined' && Array.isArray(ADVENTURE_LEVELS) && ADVENTURE_LEVELS.length)
+      ? ADVENTURE_LEVELS.map(l => ({
+          level: Number(l.levelNum),
+          key: `level_${l.levelNum}`,
+          title: l.title || `Level ${l.levelNum}`
+        }))
+      : Array.from({ length: 100 }, (_, i) => ({
+          level: i + 1,
+          key: `level_${i + 1}`,
+          title: `Level ${i + 1}`
+        }));
     const TOTAL_CURRICULUM_LEVELS = YAKTHUNG_LEVEL_LABELS.length;
 
     const PRESET_SPECIAL_UNLOCKS = [
@@ -1224,13 +1216,13 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
         });
       }
 
-      // 2. Level Tiers Bar Chart
+      // 2. Level Tiers Bar Chart (100 Levels)
       const tierCounts = [0, 0, 0, 0];
       usersData.forEach(u => {
         const lvl = Number(u.currentLevel) || 1;
-        if (lvl <= 5) tierCounts[0]++;
-        else if (lvl <= 10) tierCounts[1]++;
-        else if (lvl <= 16) tierCounts[2]++;
+        if (lvl <= 13) tierCounts[0]++;
+        else if (lvl <= 50) tierCounts[1]++;
+        else if (lvl <= 82) tierCounts[2]++;
         else tierCounts[3]++;
       });
 
@@ -1240,7 +1232,7 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
         levelsChartInstance = new Chart(lvlCtx, {
           type: 'bar',
           data: {
-            labels: ['Lvl 1–5 (Beginner)', 'Lvl 6–10 (Learner)', 'Lvl 11–16 (Fluent)', 'Lvl 17–21 (Master)'],
+            labels: ['Lvl 1–13 (Roots)', 'Lvl 14–50 (Syllables)', 'Lvl 51–82 (Fluency)', 'Lvl 83–100 (Summit)'],
             datasets: [{
               label: 'Users',
               data: tierCounts,
@@ -1557,15 +1549,17 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
         </span>
       `;
 
-      // Render Granular 15-Level & Label List
+      // Render Granular 100-Level & Label List
       const unlockedSet = new Set(user.unlockedLevels || [1]);
       const compMap = user.levelCompletionMap || {};
+      const filterInput = document.getElementById('granular-levels-filter');
+      if (filterInput) filterInput.value = '';
       const levelsListEl = document.getElementById('granular-levels-list');
       levelsListEl.innerHTML = YAKTHUNG_LEVEL_LABELS.map(item => {
         const isUnlocked = unlockedSet.has(item.level);
         const pct = Math.min(100, Math.max(0, Number(compMap[item.key]) || 0));
         return `
-          <div class="p-2.5 rounded-xl bg-slate-900/90 border ${isUnlocked ? 'border-slate-700/80' : 'border-slate-800/50 opacity-75'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div data-level-row="${escapeHtml(`Level ${item.level} ${item.title} ${item.key}`)}" class="p-2.5 rounded-xl bg-slate-900/90 border ${isUnlocked ? 'border-slate-700/80' : 'border-slate-800/50 opacity-75'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-[200px]">
               <button 
                 type="button"
@@ -1722,6 +1716,14 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
     }
 
     // --- Granular Level & Label Sliders ---
+    function filterGranularLevels(query) {
+      const q = String(query || '').trim().toLowerCase();
+      document.querySelectorAll('#granular-levels-list [data-level-row]').forEach(row => {
+        const hay = (row.getAttribute('data-level-row') || '').toLowerCase();
+        row.style.display = (!q || hay.includes(q)) ? '' : 'none';
+      });
+    }
+
     function toggleLevelUnlockRow(levelNum) {
       const btn = document.getElementById(`lvl-unlock-btn-${levelNum}`);
       const isNowUnlocked = btn.dataset.unlocked !== '1';
@@ -1768,7 +1770,7 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
         levelCompletionMap,
         currentLevel: highestUnlocked,
         levelProgress: highestPct
-      }, 'Saved all 21 level & label overrides to Firestore!');
+      }, `Saved all ${TOTAL_CURRICULUM_LEVELS} level & label overrides to Firestore!`);
     }
 
     // --- XP, Widgets & Direct Level Override ---
