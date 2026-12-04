@@ -696,13 +696,8 @@ function loadCurrentTraceCard() {
         }
     } else if (letter.nepaliMatra || letter.limbuMatra) {
         if (matraBar) matraBar.classList.remove('hidden');
-        const nepaliVowelMap = {
-            'm_aa': 'आ', 'm_i': 'इ', 'm_u': 'उ', 'm_e': 'ए',
-            'm_ai': 'ऐ', 'm_o': 'ओ', 'm_au': 'औ', 'm_ae': 'ए़'
-        };
-        const vowelHint = nepaliVowelMap[letter.id] || letter.deva || '';
         if (matraNepali) {
-            matraNepali.textContent = vowelHint ? `${letter.nepaliMatra || ''} (${vowelHint})` : (letter.nepaliMatra || '');
+            matraNepali.textContent = letter.nepaliMatra || letter.deva || '';
         }
         if (matraLimbu) matraLimbu.textContent = letter.limbuMatra || '';
     } else {

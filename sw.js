@@ -3,7 +3,7 @@
  * Enables 100% offline access, caching modular scripts, curriculum, audio, and UI shell.
  */
 
-const CACHE_NAME = 'yakthung-pan-v32';
+const CACHE_NAME = 'yakthung-pan-v33';
 
 const CORE_ASSETS = [
     './',
@@ -27,7 +27,7 @@ const CORE_ASSETS = [
     './js/storage.js?v=29',
     './js/map.js?v=29',
     './js/chart.js?v=27',
-    './js/tracing.js?v=29',
+    './js/tracing.js?v=32',
     './js/quiz.js?v=27',
     './js/saknam.js?v=27',
     './js/tiles.js?v=27',
