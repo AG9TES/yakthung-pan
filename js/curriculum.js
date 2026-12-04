@@ -13606,7 +13606,12 @@ function getLetterById(id) {
 }
 
 function getCurrentLetterObj() {
-    if (session.isSinglePractice) return session.activeLevel.singleItem;
+    if (session.isSinglePractice && session.activeLevel && session.activeLevel.singleItem) {
+        return session.activeLevel.singleItem;
+    }
+    if (!session.activeLevel || !Array.isArray(session.activeLevel.letterIds)) {
+        return SIRIJONGA_25[0];
+    }
     const id = session.activeLevel.letterIds[session.stepIdx];
     return getLetterById(id);
 }

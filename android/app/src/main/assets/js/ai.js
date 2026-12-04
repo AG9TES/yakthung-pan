@@ -129,13 +129,17 @@ const AI_PHRASEBOOK = [
 ];
 
 let aiState = {
+    initialized: false,
     mode: 'chat', // 'chat' | 'translate'
     direction: 'en-to-lim', // 'en-to-lim' | 'lim-to-en'
+    translateInput: '',
     messages: [],
     isBusy: false,
     showSettings: false,
     apiKey: '',
-    model: 'gemini-2.5-flash'
+    proxyUrl: '',
+    model: 'gemini-2.5-flash',
+    lastLiveError: ''
 };
 
 function escapeAiHtml(str) {
@@ -148,11 +152,14 @@ function escapeAiHtml(str) {
 }
 
 function loadAiSettings() {
+    if (aiState.initialized) return;
+    aiState.initialized = true;
     try {
         const raw = localStorage.getItem(AI_SETTINGS_KEY);
         if (raw) {
             const parsed = JSON.parse(raw);
             aiState.apiKey = String(parsed.apiKey || '').trim();
+            aiState.proxyUrl = String(parsed.proxyUrl || '').trim();
             aiState.model = parsed.model || 'gemini-2.5-flash';
         }
         const histRaw = localStorage.getItem(AI_HISTORY_KEY);
@@ -169,6 +176,7 @@ function saveAiSettingsLocal() {
     try {
         localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify({
             apiKey: aiState.apiKey,
+            proxyUrl: aiState.proxyUrl,
             model: aiState.model
         }));
     } catch (e) {}
@@ -627,10 +635,11 @@ function buildOfflineAiReply(userPrompt) {
 }
 
 /**
- * Optional Live Gemini API Call (Grounded with local lexicon matches).
+ * Optional Live Gemini AI Call (via Firebase-authenticated Proxy URL or direct Gemini API Key).
+ * Always grounded with local lexicon matches so Sirijonga script stays accurate.
  */
 async function callGeminiTutor(userPrompt) {
-    if (!aiState.apiKey) throw new Error('NO_API_KEY');
+    if (!aiState.proxyUrl && !aiState.apiKey) throw new Error('NO_AI_BACKEND');
     const lexiconHints = searchYakthungKnowledge(userPrompt)
         .map(m => `- "${m.meaning}": Sirijonga=${m.limbu}, Roman=${m.latin}`)
         .join('\n');
@@ -643,22 +652,47 @@ async function callGeminiTutor(userPrompt) {
         lexiconHints ? `Verified dictionary references for this query:\n${lexiconHints}` : ''
     ].filter(Boolean).join('\n');
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiState.model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(aiState.apiKey)}`;
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
-        })
-    });
-
-    if (!res.ok) {
-        throw new Error(`Gemini HTTP ${res.status}`);
+    let replyText = '';
+    if (aiState.proxyUrl) {
+        let idToken = '';
+        try {
+            const fbUser = window.firebase && window.firebase.auth && window.firebase.auth().currentUser;
+            if (fbUser && typeof fbUser.getIdToken === 'function') {
+                idToken = await fbUser.getIdToken();
+            }
+        } catch (e) {}
+        const headers = { 'Content-Type': 'application/json' };
+        if (idToken) headers['Authorization'] = `Bearer ${idToken}`;
+        const res = await fetch(aiState.proxyUrl, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+                prompt: userPrompt,
+                systemPrompt,
+                model: aiState.model || 'gemini-2.5-flash'
+            })
+        });
+        if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+        const payload = await res.json();
+        replyText = payload?.text || payload?.reply || payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+    } else {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiState.model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(aiState.apiKey)}`;
+        const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
+            })
+        });
+        if (!res.ok) {
+            throw new Error(`Gemini HTTP ${res.status}`);
+        }
+        const payload = await res.json();
+        replyText = payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
     }
-    const payload = await res.json();
-    const replyText = payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+
     if (!replyText) throw new Error('Empty Gemini response');
 
     const offlineFallback = translateYakthungOffline(userPrompt, 'auto');
@@ -700,14 +734,17 @@ function toggleAiSettingsPanel() {
 
 function saveAiApiKeyFromUI() {
     const keyInput = document.getElementById('aiGeminiKeyInput');
+    const proxyInput = document.getElementById('aiProxyUrlInput');
     const modelSelect = document.getElementById('aiGeminiModelSelect');
     if (keyInput) aiState.apiKey = keyInput.value.trim();
+    if (proxyInput) aiState.proxyUrl = proxyInput.value.trim();
     if (modelSelect) aiState.model = modelSelect.value || 'gemini-2.5-flash';
+    aiState.lastLiveError = '';
     saveAiSettingsLocal();
     aiState.showSettings = false;
     renderAiWorkspace();
     if (typeof showToast === 'function') {
-        showToast(aiState.apiKey ? 'Live Gemini AI enabled!' : 'Using Built-in Offline AI Engine.', '🤖');
+        showToast((aiState.proxyUrl || aiState.apiKey) ? 'Live Gemini AI enabled!' : 'Using Built-in Offline AI Engine.', '🤖');
     }
 }
 
@@ -747,11 +784,17 @@ function copyAiText(text) {
     } catch (e) {}
 }
 
+function handleAiTranslateInput(val) {
+    aiState.translateInput = String(val ?? '');
+    runInstantTranslator();
+}
+
 function runInstantTranslator() {
     const inputEl = document.getElementById('aiTranslateInput');
     const outBox = document.getElementById('aiTranslateOutputBox');
     if (!inputEl || !outBox) return;
 
+    aiState.translateInput = inputEl.value;
     const val = inputEl.value.trim();
     if (!val) {
         outBox.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Type an English phrase (e.g. "Thank you"), Romanized Limbu ("Sewaro"), or Limbu script above.</p>`;
@@ -777,8 +820,8 @@ function runInstantTranslator() {
                     <div class="text-xs font-extrabold text-white mt-1">${escapeAiHtml(res.latin)}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="speakAiPhrase('${escapeAiHtml(res.latin).replace(/'/g, "\\'")}')" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-bold cursor-pointer">🔊</button>
-                    <button type="button" onclick="copyAiText('${escapeAiHtml(res.limbu).replace(/'/g, "\\'")}')" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-200 text-xs font-bold cursor-pointer">📋</button>
+                    <button type="button" data-ai-action="speak" data-ai-text="${escapeAiHtml(res.latin)}" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-bold cursor-pointer">🔊</button>
+                    <button type="button" data-ai-action="copy" data-ai-text="${escapeAiHtml(res.limbu)}" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-200 text-xs font-bold cursor-pointer">📋</button>
                 </div>
             </div>
 
@@ -800,6 +843,15 @@ function runInstantTranslator() {
 
 function swapAiTranslateDirection() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    const prevInput = (aiState.translateInput || '').trim();
+    if (prevInput) {
+        const res = translateYakthungOffline(prevInput, aiState.direction);
+        if (aiState.direction === 'en-to-lim' && res && res.limbu) {
+            aiState.translateInput = res.limbu;
+        } else if (aiState.direction === 'lim-to-en' && res && res.latin) {
+            aiState.translateInput = res.latin;
+        }
+    }
     aiState.direction = (aiState.direction === 'en-to-lim') ? 'lim-to-en' : 'en-to-lim';
     renderAiWorkspace();
     runInstantTranslator();
@@ -816,13 +868,15 @@ async function sendAiChatMessage(presetText = null) {
 
     aiState.messages.push({ role: 'user', text });
     aiState.isBusy = true;
+    aiState.lastLiveError = '';
     renderAiWorkspace();
 
     let reply = null;
-    if (aiState.apiKey && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+    if ((aiState.proxyUrl || aiState.apiKey) && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
         try {
             reply = await callGeminiTutor(text);
         } catch (err) {
+            aiState.lastLiveError = err && err.message ? err.message : 'Connection failed';
             console.warn('[AI Tutor] Live Gemini fallback to offline engine:', err);
         }
     }
@@ -835,19 +889,40 @@ async function sendAiChatMessage(presetText = null) {
     aiState.isBusy = false;
     saveAiHistory();
     renderAiWorkspace();
+}
 
-    const feed = document.getElementById('aiChatMessages');
-    if (feed) {
-        setTimeout(() => { feed.scrollTop = feed.scrollHeight; }, 30);
-    }
+function bindAiDelegatedEvents(container) {
+    if (!container || container.dataset.aiBound === '1') return;
+    container.dataset.aiBound = '1';
+    container.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-ai-action]') : null;
+        if (!btn) return;
+        const action = btn.getAttribute('data-ai-action');
+        const val = btn.getAttribute('data-ai-text') || '';
+        if (action === 'speak') {
+            speakAiPhrase(val);
+        } else if (action === 'copy') {
+            copyAiText(val);
+        } else if (action === 'chip') {
+            sendAiChatMessage(val);
+        } else if (action === 'fill-translate') {
+            aiState.translateInput = val;
+            const inp = document.getElementById('aiTranslateInput');
+            if (inp) inp.value = val;
+            runInstantTranslator();
+        }
+    });
 }
 
 function renderAiWorkspace() {
+    loadAiSettings();
     const container = document.getElementById('aiTutorContainer');
     if (!container) return;
+    bindAiDelegatedEvents(container);
 
     ensureInitialAiGreeting();
-    const isLive = Boolean(aiState.apiKey);
+    const isLive = Boolean(aiState.proxyUrl || aiState.apiKey);
+    const liveBadgeLabel = aiState.proxyUrl ? 'Google + Gemini' : (aiState.apiKey ? 'Gemini Live' : 'Offline Smart');
 
     const settingsHtml = aiState.showSettings ? `
         <div class="bg-[#151d30] rounded-2xl p-3.5 border border-indigo-400/35 space-y-2.5 shadow-lg animate-card-in">
@@ -856,9 +931,10 @@ function renderAiWorkspace() {
                 <button type="button" onclick="toggleAiSettingsPanel()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <p class="text-[11px] text-slate-300 leading-snug">
-                Yakthung AI works <strong>100% offline</strong> out-of-the-box. Optionally add your own Gemini API key below (saved only on your device) for open-ended AI conversation.
+                Yakthung AI works <strong>100% offline</strong> out-of-the-box. For live Gemini AI across signed-in Google users without individual API keys, connect a Firebase/Cloud AI proxy URL or set a Gemini API key below.
             </p>
-            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Paste Gemini API Key (optional)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL (optional, uses Google Sign-In)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Gemini API Key (saved locally)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
             <div class="flex items-center gap-2">
                 <select id="aiGeminiModelSelect" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white">
                     <option value="gemini-2.5-flash" ${aiState.model === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Fast)</option>
@@ -866,6 +942,13 @@ function renderAiWorkspace() {
                 </select>
                 <button type="button" onclick="saveAiApiKeyFromUI()" class="tactile-btn px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold cursor-pointer">Save</button>
             </div>
+        </div>
+    ` : '';
+
+    const liveWarningHtml = aiState.lastLiveError ? `
+        <div class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+            <span>⚠️ Live Gemini unavailable (${escapeAiHtml(aiState.lastLiveError)}) — answered with Offline Smart Tutor.</span>
+            <button type="button" onclick="aiState.lastLiveError=''; renderAiWorkspace();" class="text-xs font-bold cursor-pointer">✕</button>
         </div>
     ` : '';
 
@@ -881,11 +964,11 @@ function renderAiWorkspace() {
                     <button type="button" onclick="swapAiTranslateDirection()" class="tactile-btn px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-amber-300 cursor-pointer">⇄ Swap</button>
                 </div>
 
-                <textarea id="aiTranslateInput" rows="3" oninput="runInstantTranslator()" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Thank you", "water") or Romanized ("sewaro", "yakthung pan")...' : 'Paste Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu"></textarea>
+                <textarea id="aiTranslateInput" rows="3" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Thank you", "water") or Romanized ("sewaro", "yakthung pan")...' : 'Paste Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu">${escapeAiHtml(aiState.translateInput)}</textarea>
 
                 <div class="flex flex-wrap gap-1.5">
                     ${['Sewaro', 'Thank you', 'How are you', 'Yakthung Pan', 'Chyabrung', 'I am fine'].map(w => `
-                        <button type="button" onclick="document.getElementById('aiTranslateInput').value='${w}'; runInstantTranslator();" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-bold text-slate-300 cursor-pointer">${w}</button>
+                        <button type="button" data-ai-action="fill-translate" data-ai-text="${escapeAiHtml(w)}" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-bold text-slate-300 cursor-pointer">${escapeAiHtml(w)}</button>
                     `).join('')}
                 </div>
 
@@ -912,15 +995,15 @@ function renderAiWorkspace() {
                         ${m.latin ? `<div class="text-[11px] font-extrabold text-sky-300 mt-0.5">${escapeAiHtml(m.latin)}</div>` : ''}
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="speakAiPhrase('${escapeAiHtml(m.speakText || m.latin || '').replace(/'/g, "\\'")}')" class="tactile-btn w-8 h-8 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-xs cursor-pointer" title="Listen">🔊</button>
-                        <button type="button" onclick="copyAiText('${escapeAiHtml(m.limbu).replace(/'/g, "\\'")}')" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 border border-white/15 text-xs cursor-pointer" title="Copy">📋</button>
+                        <button type="button" data-ai-action="speak" data-ai-text="${escapeAiHtml(m.speakText || m.latin || '')}" class="tactile-btn w-8 h-8 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-xs cursor-pointer" title="Listen">🔊</button>
+                        <button type="button" data-ai-action="copy" data-ai-text="${escapeAiHtml(m.limbu)}" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 border border-white/15 text-xs cursor-pointer" title="Copy">📋</button>
                     </div>
                 </div>
             ` : '';
             const chipsHtml = (m.chips && m.chips.length) ? `
                 <div class="mt-2.5 flex flex-wrap gap-1.5">
                     ${m.chips.map(ch => `
-                        <button type="button" onclick="sendAiChatMessage('${escapeAiHtml(ch).replace(/'/g, "\\'")}')" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/12 text-[10px] font-bold text-amber-200 cursor-pointer">${escapeAiHtml(ch)}</button>
+                        <button type="button" data-ai-action="chip" data-ai-text="${escapeAiHtml(ch)}" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/12 text-[10px] font-bold text-amber-200 cursor-pointer">${escapeAiHtml(ch)}</button>
                     `).join('')}
                 </div>
             ` : '';
@@ -946,7 +1029,7 @@ function renderAiWorkspace() {
 
         bodyHtml = `
             <div class="flex flex-col gap-2.5">
-                <div id="aiChatMessages" class="no-swipe-capture space-y-3 max-h-[52vh] overflow-y-auto pr-1">
+                <div id="aiChatMessages" class="no-swipe-capture space-y-3 max-h-[46vh] overflow-y-auto pr-1">
                     ${msgsHtml}
                     ${typingHtml}
                 </div>
@@ -968,7 +1051,7 @@ function renderAiWorkspace() {
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <h2 class="text-sm font-black text-white truncate">Yakthung AI Tutor</h2>
-                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isLive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-400/15 text-amber-300 border border-amber-400/30'}">${isLive ? 'Gemini Live' : 'Offline Smart'}</span>
+                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isLive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-400/15 text-amber-300 border border-amber-400/30'}">${liveBadgeLabel}</span>
                     </div>
                     <p class="text-[10px] text-slate-300 truncate">Translate, learn grammar &amp; convert to Sirijonga</p>
                 </div>
@@ -980,6 +1063,7 @@ function renderAiWorkspace() {
         </div>
 
         ${settingsHtml}
+        ${liveWarningHtml}
 
         <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#151d30] border border-white/15">
             <button type="button" onclick="setAiMode('chat')" class="tactile-btn py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${aiState.mode === 'chat' ? 'bg-indigo-500 text-white shadow' : 'text-slate-300 hover:bg-white/5'}">
@@ -992,6 +1076,15 @@ function renderAiWorkspace() {
 
         ${bodyHtml}
     `;
+
+    if (aiState.mode === 'translate') {
+        const inp = document.getElementById('aiTranslateInput');
+        if (inp) inp.value = aiState.translateInput || '';
+        if (aiState.translateInput.trim()) runInstantTranslator();
+    } else if (aiState.mode === 'chat') {
+        const feed = document.getElementById('aiChatMessages');
+        if (feed) feed.scrollTop = feed.scrollHeight;
+    }
 }
 
 if (typeof window !== 'undefined') {
@@ -1002,6 +1095,7 @@ if (typeof window !== 'undefined') {
     window.clearAiChatHistory = clearAiChatHistory;
     window.speakAiPhrase = speakAiPhrase;
     window.copyAiText = copyAiText;
+    window.handleAiTranslateInput = handleAiTranslateInput;
     window.runInstantTranslator = runInstantTranslator;
     window.swapAiTranslateDirection = swapAiTranslateDirection;
     window.sendAiChatMessage = sendAiChatMessage;

@@ -779,7 +779,9 @@ function loadCurrentTraceCard() {
     }
 
     setTimeout(() => {
-        initTracingBuffers();
+        if (session && (session.isSinglePractice || (session.activeLevel && session.activeLevel.type === 'trace'))) {
+            initTracingBuffers();
+        }
     }, 25);
 }
 
