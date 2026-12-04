@@ -113,8 +113,8 @@ function renderSaknamStep() {
     document.getElementById('saknamRuleDesc').textContent = item.ruleDesc;
     document.getElementById('saknamFeedbackBox').classList.add('hidden');
 
-    // Level 15 Half-Letters (Chuk-sak) Banner
-    const isChukLevel = session.activeLevel && (session.activeLevel.levelNum === 15 || String(session.activeLevel.levelNum) === '15');
+    // Half-Letters (Chuk-sak) Reference Banner
+    const isChukLevel = Boolean(session.activeLevel && (session.activeLevel.showChukBanner || session.activeLevel.levelNum === 53 || String(session.activeLevel.levelNum) === '53'));
     const chukBanner = document.getElementById('saknamChukSakBanner');
     const eqBox = document.getElementById('saknamHalfLetterEquation');
 

@@ -244,13 +244,32 @@ function getGlyphDrawPos(context, text, w, h) {
     return { x: w / 2, y: h / 2 + 20 };
 }
 
+function getTracingFontSize(context, text, w, h) {
+    const len = text ? text.length : 1;
+    let fontSize;
+    if (len <= 1) {
+        fontSize = Math.min(w * 0.72, h * 0.76, 265);
+    } else if (len === 2) {
+        fontSize = Math.min(w * 0.56, h * 0.64, 220);
+    } else if (len <= 5) {
+        fontSize = Math.min(w * 0.40, h * 0.52, 165);
+    } else {
+        fontSize = Math.min(w * 0.30, h * 0.42, 128);
+    }
+    try {
+        context.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
+        const measured = context.measureText(text || '');
+        if (measured && measured.width > w * 0.80) {
+            fontSize = Math.max(36, Math.floor(fontSize * ((w * 0.78) / measured.width)));
+        }
+    } catch (e) {}
+    return fontSize;
+}
+
 function buildTargetGlyphMask(w, h) {
     const letter = getCurrentLetterObj();
     if (!letter || !targetMaskCtx || !targetCoreCtx) return;
-    const isCombined = letter.char && letter.char.length > 1;
-    const fontSize = isCombined
-        ? Math.min(w * 0.56, h * 0.64, 220)
-        : Math.min(w * 0.72, h * 0.76, 265);
+    const fontSize = getTracingFontSize(targetMaskCtx, letter.char, w, h);
 
     const glyphSvg = getGlyphSvgPath(letter);
 
@@ -345,10 +364,7 @@ function buildTargetGlyphMask(w, h) {
 function drawVisualGuide(w, h) {
     const letter = getCurrentLetterObj();
     if (!letter || !ctx) return;
-    const isCombined = letter.char && letter.char.length > 1;
-    const fontSize = isCombined
-        ? Math.min(w * 0.56, h * 0.64, 220)
-        : Math.min(w * 0.72, h * 0.76, 265);
+    const fontSize = getTracingFontSize(ctx, letter.char, w, h);
 
     ctx.clearRect(0, 0, w, h);
 
@@ -689,6 +705,7 @@ function loadCurrentTraceCard() {
     if (letter.comboFormula) {
         if (matraBar) matraBar.classList.remove('hidden');
         if (matraNepali) {
+            matraNepali.className = 'font-limbu font-deva text-base sm:text-lg font-extrabold text-amber-200 bg-amber-500/20 px-4 py-1 rounded-xl border border-amber-400/35 whitespace-nowrap';
             matraNepali.textContent = letter.comboFormula;
         }
         if (matraLimbu) {
@@ -697,6 +714,7 @@ function loadCurrentTraceCard() {
     } else if (isChuk) {
         if (matraBar) matraBar.classList.remove('hidden');
         if (matraNepali) {
+            matraNepali.className = 'font-limbu font-deva text-sm sm:text-base font-extrabold text-amber-200 bg-amber-500/20 px-4 py-1 rounded-xl border border-amber-400/35 whitespace-nowrap';
             matraNepali.textContent = `${letter.fullLetter || ''} (${letter.fullDeva || ''}) ➔ ${letter.char} (${letter.deva || ''})`;
         }
         if (matraLimbu) {
@@ -705,6 +723,7 @@ function loadCurrentTraceCard() {
     } else if (letter.nepaliMatra || letter.limbuMatra) {
         if (matraBar) matraBar.classList.remove('hidden');
         if (matraNepali) {
+            matraNepali.className = 'font-deva text-sm sm:text-base font-extrabold text-amber-200 bg-amber-500/20 px-4 py-1 rounded-xl border border-amber-400/35 whitespace-nowrap';
             matraNepali.textContent = letter.nepaliMatra || letter.deva || '';
         }
         if (matraLimbu) matraLimbu.textContent = letter.limbuMatra || '';
@@ -721,13 +740,14 @@ function loadCurrentTraceCard() {
     const hintEl = document.getElementById('cardPhoneticHint');
     if (hintEl) {
         if (letter.comboFormula) {
-            hintEl.textContent = `Ka + Matra • Trace ${letter.char} (${letter.latin})`;
+            const cleanFormula = letter.comboFormula.replace(/\s*=\s*$/, '');
+            hintEl.textContent = `${cleanFormula} • Trace ${letter.char} (${letter.latin})`;
         } else if (isChuk) {
             hintEl.textContent = `Chuk-sak • 8 Half Letters (${letter.matraName || letter.latin})`;
         } else if (letter.nepaliMatra) {
             hintEl.textContent = `Saknam • 8 Matras (${letter.matraName || letter.latin})`;
         } else {
-            hintEl.textContent = `Row ${letter.row || 1} • ${letter.category || 'Consonant'}`;
+            hintEl.textContent = `${letter.row ? 'Row ' + letter.row + ' • ' : ''}${letter.category || 'Consonant'}`;
         }
     }
 

@@ -97,7 +97,7 @@ function triggerHaptic(style = 'light') {
             else if (style === 'medium') navigator.vibrate(18);
             else navigator.vibrate(10);
         }
-    } catch (e) {}
+    } catch (e) { }
 }
 window.triggerHaptic = triggerHaptic;
 
@@ -134,7 +134,7 @@ function updateMainPagerIndicators(pageKey) {
         const key = btn.getAttribute('data-pager-pill');
         if (key === currentMainPage) {
             btn.className = 'tactile-btn px-3 py-1.5 rounded-full text-[11px] font-black bg-amber-400 text-slate-950 shadow-sm shrink-0 transition cursor-pointer flex items-center gap-1';
-            try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
+            try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) { }
         } else {
             btn.className = 'tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 shrink-0 transition cursor-pointer flex items-center gap-1';
         }
@@ -389,7 +389,7 @@ function startAdventureLevel(lvl) {
         initSaknamBuilder(lvl);
     } else if (lvl.type === 'tiles') {
         showLessonWorkspace('tileWorkspace');
-        initVillageTiles();
+        initVillageTiles(lvl);
     }
 }
 
@@ -458,7 +458,7 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
         });
     }
 
-    try { playTone(523.25, 'success'); } catch (e) {}
+    try { playTone(523.25, 'success'); } catch (e) { }
     triggerHaptic('celebration');
 
     // Show Victory Screen
@@ -639,7 +639,7 @@ function goToOnboardingStep(stepNum, silent = false) {
     if (welcome) welcome.scrollTop = 0;
 
     if (!silent) {
-        try { playTone(523.25, 'note'); } catch (e) {}
+        try { playTone(523.25, 'note'); } catch (e) { }
         triggerHaptic('light');
     }
 }
@@ -688,7 +688,7 @@ function showWelcomeScreen(startStep = 1) {
     welcome.style.setProperty('display', 'flex', 'important');
     welcome.style.setProperty('pointer-events', 'auto', 'important');
     welcome.style.setProperty('visibility', 'visible', 'important');
-    try { playTone(440, 'note'); } catch (e) {}
+    try { playTone(440, 'note'); } catch (e) { }
 }
 
 function dismissWelcomeScreen(skipScrollToTrail = false) {
@@ -699,8 +699,8 @@ function dismissWelcomeScreen(skipScrollToTrail = false) {
         welcome.style.setProperty('pointer-events', 'none', 'important');
         welcome.style.setProperty('visibility', 'hidden', 'important');
     }
-    try { localStorage.setItem('yakthung_welcome_seen', 'true'); } catch (e) {}
-    try { playTone(523.25, 'note'); } catch (e) {}
+    try { localStorage.setItem('yakthung_welcome_seen', 'true'); } catch (e) { }
+    try { playTone(523.25, 'note'); } catch (e) { }
     triggerHaptic('medium');
     try {
         const targetLvl = (typeof getEffectiveUnlockedLevel === 'function')
@@ -741,7 +741,7 @@ function updateWelcomeScreenUI() {
     const hasProgress = progress && (progress.xp > 0 || (progress.unlockedLevel && Number(progress.unlockedLevel) > 1));
 
     if (startBtnText) {
-        startBtnText.textContent = hasProgress 
+        startBtnText.textContent = hasProgress
             ? (typeof t === 'function' ? t('continue_adventure') : 'Continue Adventure')
             : (typeof t === 'function' ? t('start_learning') : 'Start Learning');
     }
@@ -767,18 +767,18 @@ function applyInitialWelcomeScreenState() {
             welcomeEl.style.setProperty('pointer-events', 'auto', 'important');
             welcomeEl.style.setProperty('visibility', 'visible', 'important');
         }
-    } catch (e) {}
+    } catch (e) { }
 }
 
 window.onload = async function () {
     // Immediately apply cached theme & Start/Onboarding state BEFORE async awaits (prevents flash)
-    try { loadProgress(); } catch (e) {}
-    try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) {}
+    try { loadProgress(); } catch (e) { }
+    try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) { }
     applyInitialWelcomeScreenState();
 
     try { await loadCurriculumData(); } catch (e) { console.warn('[Boot] Curriculum load notice:', e); }
     try { loadProgress(); } catch (e) { console.warn('[Boot] Progress load notice:', e); }
-    try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) {}
+    try { if (typeof applyAppTheme === 'function' && typeof getActiveAppThemeId === 'function') applyAppTheme(getActiveAppThemeId()); } catch (e) { }
 
     // Initialize Authentic Custom Voice DB (IndexedDB)
     try {
@@ -808,16 +808,16 @@ window.onload = async function () {
         console.warn('[Boot] Language UI notice:', e);
     }
 
-    try { updateDevModeUI(); } catch (e) {}
-    try { setupCanvasEvents(); } catch (e) {}
-    try { renderWindingMap(); } catch (e) {}
-    try { if (typeof renderAllChartPages === 'function') renderAllChartPages(); } catch (e) {}
-    try { setupSwipePager(); } catch (e) {}
-    try { setupOnboardingSwipe(); } catch (e) {}
-    try { initPwaSystem(); } catch (e) {}
-    try { setupWelcomeListeners(); } catch (e) {}
+    try { updateDevModeUI(); } catch (e) { }
+    try { setupCanvasEvents(); } catch (e) { }
+    try { renderWindingMap(); } catch (e) { }
+    try { if (typeof renderAllChartPages === 'function') renderAllChartPages(); } catch (e) { }
+    try { setupSwipePager(); } catch (e) { }
+    try { setupOnboardingSwipe(); } catch (e) { }
+    try { initPwaSystem(); } catch (e) { }
+    try { setupWelcomeListeners(); } catch (e) { }
 
     // Keep Start / Onboarding screen updated with loaded user/progress stats
-    try { updateWelcomeScreenUI(); } catch (e) {}
+    try { updateWelcomeScreenUI(); } catch (e) { }
 };
 

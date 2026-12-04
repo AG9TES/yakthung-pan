@@ -195,7 +195,11 @@ function showBossQuizRetry(score, total, pct, threshold) {
     showLessonWorkspace('retryWorkspace');
 
     document.getElementById('retryScorePct').textContent = `${pct}%`;
-    document.getElementById('retrySubText').textContent = `You got ${score} out of ${total} (${pct}%). You need at least ${threshold}% to pass ${session.activeLevel.title} and unlock Level ${session.activeLevel.levelNum + 1}.`;
+    const totalLvls = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length) ? ADVENTURE_LEVELS.length : 100;
+    const nextUnlockText = (Number(session.activeLevel.levelNum) < totalLvls)
+        ? `and unlock Level ${session.activeLevel.levelNum + 1}`
+        : 'to master this Summit stage';
+    document.getElementById('retrySubText').textContent = `You got ${score} out of ${total} (${pct}%). You need at least ${threshold}% to pass ${session.activeLevel.title} ${nextUnlockText}.`;
 
     const missedBox = document.getElementById('retryMissedBox');
     const missedChips = document.getElementById('retryMissedChips');

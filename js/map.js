@@ -1,6 +1,6 @@
 /**
  * Yakthung Pan • Winding Mountain Adventure Map
- * Renders the winding trail, chapter banners, and interactive nodes (Levels 1 to 21).
+ * Renders the winding trail, chapter banners, and interactive nodes (Levels 1 to 100).
  */
 
 // Helper to evaluate locked state:
@@ -60,33 +60,11 @@ function renderWindingMap(targetLvlOverride) {
     container.style.height = `${totalHeight}px`;
     container.className = `relative w-full bg-gradient-to-b ${activeTheme ? activeTheme.mapBg : 'from-[#0b0f19] via-[#101626] to-[#131b2e]'} overflow-hidden`;
 
-    // Explicit X-coordinates for serpentine mountain trail (Levels 1-21)
-    const levelXMap = {
-        1: 50,
-        2: 75,
-        3: 48,
-        4: 24,
-        5: 52,
-        6: 76,
-        7: 48,
-        8: 24,
-        9: 52,
-        10: 75,
-        11: 48,
-        12: 24,
-        13: 48,
-        14: 72,
-        15: 48,
-        16: 24,
-        17: 50,
-        18: 75,
-        19: 48,
-        20: 24,
-        21: 50
-    };
-
+    // Serpentine X-coordinates supporting any level count (1 to 100+)
+    const serpentinePattern = [50, 75, 48, 24, 52, 76, 48, 24];
     const coords = reversedLevels.map((lvl, idx) => {
-        const x = levelXMap[lvl.levelNum] ?? levelXMap[String(lvl.levelNum)] ?? 50;
+        const num = Number(lvl.levelNum) || (idx + 1);
+        const x = serpentinePattern[(Math.max(1, Math.round(num)) - 1) % serpentinePattern.length];
         return {
             lvl,
             xPct: x,
@@ -145,24 +123,15 @@ function renderWindingMap(targetLvlOverride) {
 
     container.appendChild(svg);
 
-    // Subtle starry peak accents on mountain slopes
-    const treeCoords = [
-        { x: 10, y: 160, s: '🏔️' },
-        { x: 88, y: 260, s: '✦' },
-        { x: 12, y: 420, s: '✦' },
-        { x: 86, y: 540, s: '🏔️' },
-        { x: 14, y: 700, s: '🏔️' },
-        { x: 85, y: 860, s: '✦' },
-        { x: 10, y: 1020, s: '✦' },
-        { x: 88, y: 1180, s: '🏔️' },
-        { x: 12, y: 1360, s: '🏔️' },
-        { x: 85, y: 1520, s: '✦' },
-        { x: 10, y: 1700, s: '✦' },
-        { x: 88, y: 1880, s: '🏔️' },
-        { x: 14, y: 2040, s: '✦' },
-        { x: 85, y: 2220, s: '🏔️' },
-        { x: 10, y: 2400, s: '✦' }
-    ];
+    // Subtle starry peak accents along the full mountain height
+    const treeCoords = [];
+    for (let y = 160, i = 0; y < totalHeight - 100; y += 165, i++) {
+        treeCoords.push({
+            x: (i % 2 === 0) ? (10 + (i % 3) * 2) : (84 + (i % 3) * 2),
+            y,
+            s: (i % 2 === 0) ? '🏔️' : '✦'
+        });
+    }
     treeCoords.forEach(t => {
         const tree = document.createElement('div');
         tree.className = 'absolute text-lg sm:text-xl opacity-30 text-amber-300 select-none pointer-events-none z-10';

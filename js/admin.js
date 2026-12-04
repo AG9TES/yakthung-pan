@@ -1304,7 +1304,8 @@ function renderLearnersTable() {
         const providerBadge = getProviderBadge(user.provider);
         const userAvatar = getUserAvatarHtml(user.userName, user.email);
         const currentLevel = Number(user.currentLevel !== undefined ? user.currentLevel : (user.level || 1)) || 1;
-        const levelPct = Math.min(100, Math.round((currentLevel / 21) * 100));
+        const totalStages = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length) ? ADVENTURE_LEVELS.length : 100;
+        const levelPct = Math.min(100, Math.round((currentLevel / totalStages) * 100));
         const userXp = Number(user.xp !== undefined ? user.xp : (user.lastXp || 0)) || 0;
         const userScore = Number(user.score !== undefined ? user.score : userXp) || 0;
         const roleBadge = user.role === 'admin'
@@ -1339,7 +1340,7 @@ function renderLearnersTable() {
                 <td class="py-3.5 px-4">
                     <div class="space-y-1.5 min-w-[140px]">
                         <div class="flex items-center justify-between font-bold text-[11px]">
-                            <span class="text-amber-300">Stage ${currentLevel} / 21</span>
+                            <span class="text-amber-300">Stage ${currentLevel} / ${totalStages}</span>
                             <span class="text-slate-400 font-mono">${levelPct}%</span>
                         </div>
                         <div class="w-full h-1.5 bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
@@ -1388,7 +1389,8 @@ function inspectLearnerDetail(key) {
 
     const userAvatar = getUserAvatarHtml(user.userName, user.email, 'w-16 h-16 text-2xl');
     const currentLevel = Number(user.level) || 1;
-    const levelPct = Math.min(100, Math.round((currentLevel / 21) * 100));
+    const totalStages = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length) ? ADVENTURE_LEVELS.length : 100;
+    const levelPct = Math.min(100, Math.round((currentLevel / totalStages) * 100));
     const now = Date.now();
     const lastActiveMs = new Date(user.lastActive || 0).getTime();
     const isOnline = (now - lastActiveMs) < (15 * 60 * 1000);
@@ -1397,19 +1399,13 @@ function inspectLearnerDetail(key) {
         ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-extrabold text-[11px] animate-pulse"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online Now</span>`
         : `<span class="text-slate-400 text-xs font-semibold">Active ${formatTimeAgo(user.lastActive)}</span>`;
 
-    // 21 Mountain Trail Stage Titles
-    const stageTitles = [
-        "Row 1: Ka – Nga", "Row 2: Cha – Na", "Row 3: Ta – Na", "Row 4: Ta – Ma",
-        "Row 5: Ya – Wa", "Row 6: Sha – Ha", "Vowel Matras: Aa, I, U", "Vowel Matras: E, O, Ai, Au",
-        "Subjoined: Ya, Ra", "Subjoined: La, Wa", "Final Consonants 1", "Final Consonants 2",
-        "Basic Greetings", "Family & Kinship", "Numbers 1–10", "Colors & Nature",
-        "Food & Daily Life", "Time & Calendar", "Short Sentences", "Cultural Dialogue",
-        "Sirijonga Summit Mastery"
-    ];
-
+    // Mountain Trail Stage Titles (supports 100+ stages)
     let stagesHtml = '';
-    for (let i = 1; i <= 21; i++) {
-        const title = stageTitles[i - 1] || `Stage ${i}`;
+    for (let i = 1; i <= totalStages; i++) {
+        const advObj = (typeof ADVENTURE_LEVELS !== 'undefined' && Array.isArray(ADVENTURE_LEVELS))
+            ? ADVENTURE_LEVELS.find(l => Number(l.levelNum) === i)
+            : null;
+        const title = (advObj && advObj.title) ? advObj.title : `Stage ${i}`;
         let statusBadge = '';
         let cardStyle = '';
         if (i < currentLevel) {
@@ -1476,7 +1472,7 @@ function inspectLearnerDetail(key) {
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3">
             <div class="p-3 rounded-2xl bg-[#080c14] border border-white/10">
                 <div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Mountain Stage</div>
-                <div class="text-xl font-black text-amber-300 mt-0.5">Stage ${currentLevel} <span class="text-xs text-slate-500">/ 21</span></div>
+                <div class="text-xl font-black text-amber-300 mt-0.5">Stage ${currentLevel} <span class="text-xs text-slate-500">/ ${totalStages}</span></div>
                 <div class="text-[10px] text-slate-400 font-mono mt-1">${levelPct}% Completed</div>
             </div>
 
@@ -1503,9 +1499,9 @@ function inspectLearnerDetail(key) {
             <div class="flex items-center justify-between">
                 <h4 class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
                     <span>🏔️</span>
-                    <span>Mountain Trail 21-Stage Curriculum Breakdown</span>
+                    <span>Mountain Trail ${totalStages}-Stage Curriculum Breakdown</span>
                 </h4>
-                <span class="text-[11px] font-bold text-amber-300">${currentLevel} / 21 Stages Unlocked</span>
+                <span class="text-[11px] font-bold text-amber-300">${currentLevel} / ${totalStages} Stages Unlocked</span>
             </div>
             <div class="w-full h-1.5 bg-[#080c14] rounded-full overflow-hidden border border-white/10 mb-2">
                 <div class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 rounded-full" style="width: ${levelPct}%"></div>
@@ -1556,17 +1552,17 @@ function renderAnalyticsView() {
     const emailPct = Math.round((emailCount / total) * 100);
     const localPct = Math.round((localCount / total) * 100);
 
-    let lvl1_5 = 0;   // Foundations & Consonants
-    let lvl6_13 = 0;  // Vowels, Matras & Words
-    let lvl14_20 = 0; // Chuk-sak Half Letters
-    let lvl21 = 0;    // Mountain Champions
+    let lvl1_13 = 0;   // Foundations: Consonants & Vowels
+    let lvl14_50 = 0;  // 25 Consonants + 8 Matras
+    let lvl51_99 = 0;  // Finals, Numbers, Vocab & Conversations
+    let lvl100 = 0;    // Grand Summit Champions
 
     cachedLearners.forEach(u => {
         const l = Number(u.level) || 1;
-        if (l >= 21) lvl21++;
-        else if (l >= 14) lvl14_20++;
-        else if (l >= 6) lvl6_13++;
-        else lvl1_5++;
+        if (l >= 100) lvl100++;
+        else if (l >= 51) lvl51_99++;
+        else if (l >= 14) lvl14_50++;
+        else lvl1_13++;
     });
 
     let apkCount = 0;
@@ -1681,7 +1677,7 @@ function renderAnalyticsView() {
                 <div class="flex items-center justify-between">
                     <div>
                         <h4 class="font-black text-sm text-white tracking-tight">Mountain Trail Progression Funnel</h4>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Learner distribution across the 21 Mountain trail stages</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Learner distribution across the 100 Mountain trail stages</p>
                     </div>
                     <div class="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm">
                         🏔️
@@ -1692,48 +1688,48 @@ function renderAnalyticsView() {
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-emerald-400 flex items-center gap-1.5">
-                                <span>●</span> Stages 1–5: Foundations & Consonants (ᤰ–ᤘ)
+                                <span>●</span> Stages 1–13: Foundations (25 Consonants & 9 Vowels)
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl1_5} learners (${Math.round((lvl1_5/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl1_13} learners (${Math.round((lvl1_13/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl1_5/total)*100)}%"></div>
+                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl1_13/total)*100)}%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-teal-400 flex items-center gap-1.5">
-                                <span>●</span> Stages 6–13: Vowels, Matras & Words (ᤠ–ᤤ)
+                                <span>●</span> Stages 14–50: Saknam Matras & All Syllable Combinations
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl6_13} learners (${Math.round((lvl6_13/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl14_50} learners (${Math.round((lvl14_50/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-teal-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl6_13/total)*100)}%"></div>
+                            <div class="h-full bg-teal-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl14_50/total)*100)}%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-amber-400 flex items-center gap-1.5">
-                                <span>●</span> Stages 14–20: Chuk-sak Half Letters & Syllables (ᤵ–᤹)
+                                <span>●</span> Stages 51–99: Finals, Numbers, Vocabulary & Conversations
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl14_20} learners (${Math.round((lvl14_20/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl51_99} learners (${Math.round((lvl51_99/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl14_20/total)*100)}%"></div>
+                            <div class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl51_99/total)*100)}%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-purple-400 flex items-center gap-1.5">
-                                <span>●</span> Stage 21: Limbu Grand Summit Champions (ᤕᤰᤌᤢᤱ ᤐᤠᤴ ᤛᤢᤶᤔᤠᤳ)
+                                <span>●</span> Stage 100: Limbu Grand Summit Champions (ᤕᤰᤌᤢᤱ ᤐᤠᤴ)
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl21} learners (${Math.round((lvl21/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl100} learners (${Math.round((lvl100/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-purple-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl21/total)*100)}%"></div>
+                            <div class="h-full bg-purple-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl100/total)*100)}%"></div>
                         </div>
                     </div>
                 </div>

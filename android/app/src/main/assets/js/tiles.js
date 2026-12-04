@@ -3,14 +3,19 @@
  * Interactive sentence/phrase constructor for Phedape Limbu conversation.
  */
 
-function initVillageTiles() {
+function initVillageTiles(lvl) {
+    const activeLvl = lvl || session.activeLevel;
+    session.tileItems = (activeLvl && Array.isArray(activeLvl.items) && activeLvl.items.length)
+        ? activeLvl.items
+        : VILLAGE_PHRASES;
     session.stepIdx = 0;
     loadVillagePhraseStep();
 }
 
 function loadVillagePhraseStep() {
-    const total = VILLAGE_PHRASES.length;
-    const item = VILLAGE_PHRASES[session.stepIdx];
+    const phrases = (session.tileItems && session.tileItems.length) ? session.tileItems : VILLAGE_PHRASES;
+    const total = phrases.length;
+    const item = phrases[session.stepIdx];
     session.tileSelected = [];
     session.tileChecked = false;
 
@@ -35,7 +40,8 @@ function loadVillagePhraseStep() {
 }
 
 function playCurrentTileAudio() {
-    const item = VILLAGE_PHRASES ? VILLAGE_PHRASES[session.stepIdx] : null;
+    const phrases = (session.tileItems && session.tileItems.length) ? session.tileItems : VILLAGE_PHRASES;
+    const item = phrases ? phrases[session.stepIdx] : null;
     if (item) {
         AudioSystem.playItem(item, 440);
     }
@@ -110,7 +116,8 @@ function clearCurrentTileSelection() {
 }
 
 function handleTileAction() {
-    const item = VILLAGE_PHRASES[session.stepIdx];
+    const phrases = (session.tileItems && session.tileItems.length) ? session.tileItems : VILLAGE_PHRASES;
+    const item = phrases[session.stepIdx];
     const fb = document.getElementById('tileFeedbackBox');
     const actionBtn = document.getElementById('tileActionBtn');
 
@@ -127,7 +134,7 @@ function handleTileAction() {
             fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
             fb.textContent = `✓ Sewaro! "${item.tiles.map(t => t.limbu).join(' ')}" (${expected}) is right!`;
             actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
-            actionBtn.textContent = (session.stepIdx < VILLAGE_PHRASES.length - 1) ? 'Next Phrase →' : 'Complete Finale →';
+            actionBtn.textContent = (session.stepIdx < phrases.length - 1) ? 'Next Phrase →' : 'Complete Stage →';
             renderTileTrays();
         } else {
             if (typeof triggerHaptic === 'function') triggerHaptic('error');
@@ -136,11 +143,13 @@ function handleTileAction() {
             fb.textContent = `✗ Try again! Expected order: ${expected}`;
         }
     } else {
-        if (session.stepIdx < VILLAGE_PHRASES.length - 1) {
+        if (session.stepIdx < phrases.length - 1) {
             session.stepIdx++;
             loadVillagePhraseStep();
         } else {
-            completeLevelWithStars(3, 120, 'Completed all Phedape Conversations & Phrases!');
+            const xp = (session.activeLevel && session.activeLevel.xpReward) || 110;
+            const title = (session.activeLevel && session.activeLevel.title) || 'Phedape Conversations';
+            completeLevelWithStars(3, xp, `Completed ${title}!`);
         }
     }
 }

@@ -389,7 +389,7 @@ function startAdventureLevel(lvl) {
         initSaknamBuilder(lvl);
     } else if (lvl.type === 'tiles') {
         showLessonWorkspace('tileWorkspace');
-        initVillageTiles();
+        initVillageTiles(lvl);
     }
 }
 

@@ -21,7 +21,7 @@ function getDefaultProgress() {
         unlockedLevels: [1],
         levelStars: {},         // { 1: 3, 2: 2, ... }
         levelCompletionMap: { level_1: 0 },
-        masteredChars: [],      // up to 45 traceable items
+        masteredChars: [],      // dynamic traceable items count
         xp: 0,
         widgetsEarned: 0,
         levelProgress: 0,
@@ -370,6 +370,10 @@ function updateHudDisplay() {
 }
 
 // Developer Mode Controller
+function getTotalAdventureLevelCount() {
+    return (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length) ? ADVENTURE_LEVELS.length : 100;
+}
+
 function toggleDevMode() {
     devMode = !devMode;
     try {
@@ -378,7 +382,8 @@ function toggleDevMode() {
     updateDevModeUI();
     if (typeof renderWindingMap === 'function') renderWindingMap();
     if (typeof showToast === 'function') {
-        showToast(devMode ? 'Developer Mode: All 21 levels are OPEN!' : 'Normal Mode: Standard level progression restored', devMode ? '🔓' : '🔒');
+        const total = getTotalAdventureLevelCount();
+        showToast(devMode ? `Developer Mode: All ${total} levels are OPEN!` : 'Normal Mode: Standard level progression restored', devMode ? '🔓' : '🔒');
     }
 }
 
@@ -389,12 +394,13 @@ function updateDevModeUI() {
     const modalBadge = document.getElementById('modalDevBadge');
     const devStudioBtn = document.getElementById('devVoiceStudioBtn');
     const devStudioSandboxBtn = document.getElementById('devVoiceStudioSandboxBtn');
+    const total = getTotalAdventureLevelCount();
 
     if (btn && icon && text) {
         if (devMode) {
             btn.className = 'p-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-left transition active:scale-95 cursor-pointer';
             icon.textContent = '🔓';
-            text.textContent = 'Dev: All 21 Open';
+            text.textContent = `Dev: All ${total} Open`;
             text.className = 'text-[11px] font-extrabold text-amber-300 mt-0.5';
         } else {
             btn.className = 'p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition active:scale-95 cursor-pointer';
@@ -404,7 +410,7 @@ function updateDevModeUI() {
         }
     }
     if (modalBadge) {
-        modalBadge.textContent = devMode ? 'Dev: All 21 Open' : 'Normal Locked';
+        modalBadge.textContent = devMode ? `Dev: All ${total} Open` : 'Normal Locked';
         modalBadge.className = devMode
             ? 'text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30'
             : 'text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-slate-300 border border-white/15';
@@ -421,7 +427,8 @@ function updateDevModeUI() {
 function populateDevJumpSelect() {
     const sel = document.getElementById('devJumpSelect');
     if (!sel || typeof ADVENTURE_LEVELS === 'undefined') return;
-    sel.innerHTML = '<option value="">⚡ Jump to Any Level (1–21)...</option>';
+    const maxLvl = ADVENTURE_LEVELS.length ? ADVENTURE_LEVELS[ADVENTURE_LEVELS.length - 1].levelNum : 100;
+    sel.innerHTML = `<option value="">⚡ Jump to Any Level (1–${maxLvl})...</option>`;
     ADVENTURE_LEVELS.forEach(lvl => {
         const opt = document.createElement('option');
         opt.value = lvl.levelNum;
@@ -454,7 +461,7 @@ function unlockAllLevelsPermanently() {
     updateDevModeUI();
     if (typeof renderWindingMap === 'function') renderWindingMap();
     if (typeof showToast === 'function') {
-        showToast('All 21 Levels Unlocked Permanently!', '🎉');
+        showToast(`All ${getTotalAdventureLevelCount()} Levels Unlocked Permanently!`, '🎉');
     }
 }
 

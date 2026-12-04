@@ -191,7 +191,7 @@
                             </p>
                             <div class="flex items-center justify-start gap-1.5 flex-wrap pt-1">
                                 <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-amber-200">
-                                    🏔️ 21 Guided Levels
+                                    🏔️ 100 Guided Levels
                                 </span>
                                 <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-sky-200">
                                     🎙️ Native Audio
@@ -709,7 +709,7 @@
                     <ul class="space-y-1.5 text-[11px] text-slate-300/90">
                         <li class="flex items-center gap-2">
                             <span class="text-emerald-400 font-bold">✓</span>
-                            <span>All 21 Mountain Trail levels &amp; star ratings</span>
+                            <span>All 100 Mountain Trail levels &amp; star ratings</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <span class="text-emerald-400 font-bold">✓</span>
@@ -747,10 +747,10 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <button id="devModeToggleBtn" onclick="triggerHaptic('light'); toggleDevMode()" class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer" title="Unlock all 21 levels for testing">
+                        <button id="devModeToggleBtn" onclick="triggerHaptic('light'); toggleDevMode()" class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer" title="Unlock all 100 levels for testing">
                             <div class="text-sm"><span id="devModeIcon">🔓</span></div>
                             <div id="devModeText" class="text-[11px] font-extrabold text-white mt-0.5">Developer Mode</div>
-                            <div class="text-[9px] text-slate-400">Unlock 21 levels</div>
+                            <div class="text-[9px] text-slate-400">Unlock 100 levels</div>
                         </button>
 
                         <button onclick="triggerHaptic('light'); openCreditsModal()" class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer">
@@ -1263,18 +1263,18 @@
                             <span id="modalDevBadge" class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">Dev Active</span>
                         </div>
                         <p class="text-[10px] text-amber-200/80 leading-snug">
-                            All 21 levels are unlocked for instant testing without completing prior levels.
+                            All 100 levels are unlocked for instant testing without completing prior levels.
                         </p>
                         <div class="flex items-center gap-2 pt-1">
                             <select id="devJumpSelect" onchange="jumpToSelectedLevel(this.value)" class="flex-1 text-[11px] font-bold p-1.5 rounded-xl border border-amber-400/40 bg-slate-950/90 text-white">
-                                <option value="">⚡ Jump to Any Level (1–21)...</option>
+                                <option value="">⚡ Jump to Any Level (1–100)...</option>
                             </select>
                             <button onclick="toggleDevMode()" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] transition shrink-0 cursor-pointer">
                                 Toggle Mode
                             </button>
                         </div>
                         <button onclick="unlockAllLevelsPermanently()" class="tactile-btn w-full py-1.5 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-slate-950 font-extrabold text-[10px] transition text-center shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                            <span>🔓</span> Unlock All 21 Levels in Progress (Permanent)
+                            <span>🔓</span> Unlock All 100 Levels in Progress (Permanent)
                         </button>
                         <button id="devVoiceStudioSandboxBtn" onclick="closeSupporterModal(); openVoiceStudio();" class="hidden w-full py-1.5 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-indigo-400/35 text-emerald-200 font-extrabold text-[10px] transition text-center flex items-center justify-center gap-1.5 cursor-pointer">
                             <span>🎙️</span> Open Developer Voice Studio
@@ -1517,18 +1517,18 @@
     <!-- MODULAR APPLICATION ENGINE                                -->
     <!-- ========================================================= -->
     <script src="js/i18n.js?v=30"></script>
-    <script src="js/curriculum.js?v=33"></script>
-    <script src="js/storage.js?v=29"></script>
+    <script src="js/curriculum.js?v=34"></script>
+    <script src="js/storage.js?v=34"></script>
     <script src="js/custom-audio.js?v=27"></script>
     <script src="js/auth.js?v=31"></script>
     <script src="js/credits.js?v=27"></script>
     <script src="js/audio.js?v=27"></script>
-    <script src="js/map.js?v=29"></script>
+    <script src="js/map.js?v=34"></script>
     <script src="js/chart.js?v=27"></script>
-    <script src="js/tracing.js?v=33"></script>
-    <script src="js/quiz.js?v=27"></script>
-    <script src="js/saknam.js?v=27"></script>
-    <script src="js/tiles.js?v=27"></script>
-    <script src="js/app.js?v=31"></script>
+    <script src="js/tracing.js?v=34"></script>
+    <script src="js/quiz.js?v=34"></script>
+    <script src="js/saknam.js?v=34"></script>
+    <script src="js/tiles.js?v=34"></script>
+    <script src="js/app.js?v=34"></script>
 </body>
 </html>
