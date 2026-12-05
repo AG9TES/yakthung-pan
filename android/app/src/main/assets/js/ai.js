@@ -1,10 +1,12 @@
 /**
- * Yakthung Pan • Hybrid AI Tutor & Phedape Limbu Translator (js/ai.js)
+ * Yakthung Pan • Built-in Smart Yakthung Mini-AI & Phedape Limbu Translator (js/ai.js)
  * Features:
- * 1. Offline-first Phedape Limbu Lexicon & Curriculum Knowledge Engine (Zero API key needed).
- * 2. Bidirectional Romanized Phonetic <-> Sirijonga Script Transliterator + Syllable Analyzer.
- * 3. Conversational Tutor (teaches script rules, translates phrases, breaks down letters, quizzes).
- * 4. Optional Live Gemini AI Mode (uses user/admin-configured Gemini API key, with offline fallback).
+ * 1. Zero-quota, 100% offline Yakthung Mini-AI brain with intent understanding, multi-turn memory,
+ *    conversational roleplay, daily word coaching, learner progress tips, and graded quizzes.
+ * 2. Accurate Phedape Limbu Lexicon + Compositional SOV Sentence Builder (~120+ core words & phrases).
+ * 3. Full Latin-to-Sirijonga Name/Place/Word Transliterator (handles c, f, q, x, z & clusters cleanly)
+ *    plus Verified Yakthung Places & Names Gazetteer.
+ * 4. Optional Live Gemini Upgrade (via user API key or Firebase-auth Proxy URL).
  */
 
 const AI_SETTINGS_KEY = 'yakthung_ai_settings_v1';
@@ -22,6 +24,7 @@ const ROMAN_ONSETS = [
     ['ph',  '\u1911', 'फ', 'Pha'],
     ['bh',  '\u1913', 'भ', 'Bha'],
     ['sh',  '\u1919', 'श', 'Sha'],
+    ['jh',  '\u1909', 'झ', 'Jha'],
     ['k',   '\u1901', 'क', 'Ka'],
     ['g',   '\u1903', 'ग', 'Ga'],
     ['j',   '\u1908', 'ज', 'Ja'],
@@ -45,6 +48,8 @@ const ROMAN_MATRAS = [
     ['ai', '\u1924', 'ै', 'Ainu'],
     ['au', '\u1926', 'ौ', 'Tumbo'],
     ['ae', '\u1927', 'े़', 'Pechwa'],
+    ['ee', '\u1921', 'ि', 'Iksu'],
+    ['oo', '\u1922', 'ु', 'Uksu'],
     ['i',  '\u1921', 'ि', 'Iksu'],
     ['u',  '\u1922', 'ु', 'Uksu'],
     ['e',  '\u1923', 'े', 'Ettu'],
@@ -83,45 +88,87 @@ const LIMBU_CHAR_TO_LATIN = {
 const LIMBU_MATRA_SIGNS = new Set(['\u1920', '\u1921', '\u1922', '\u1923', '\u1924', '\u1925', '\u1926', '\u1927']);
 const LIMBU_CONSONANTS_SET = new Set([
     '\u1900', '\u1901', '\u1902', '\u1903', '\u1904', '\u1905', '\u1906', '\u1907',
-    '\u1908', '\u190b', '\u190c', '\u190d', '\u190e', '\u190f', '\u1910', '\u1911',
-    '\u1912', '\u1913', '\u1914', '\u1915', '\u1916', '\u1917', '\u1918', '\u1919',
-    '\u191b', '\u191c'
+    '\u1908', '\u1909', '\u190b', '\u190c', '\u190d', '\u190e', '\u190f', '\u1910',
+    '\u1911', '\u1912', '\u1913', '\u1914', '\u1915', '\u1916', '\u1917', '\u1918',
+    '\u1919', '\u191b', '\u191c'
 ]);
 const KHANIN_DIGITS = ['\u1946', '\u1947', '\u1948', '\u1949', '\u194a', '\u194b', '\u194c', '\u194d', '\u194e', '\u194f'];
 
-// Built-in Phedape Limbu Phrasebook & Dictionary (100% In-App Mini-AI Knowledge Base)
+// Gazetteer for popular Limbuwan / Nepal regions & traditional names so proper nouns spell authentically
+const AI_PLACES_AND_NAMES = {
+    'phedap':         { limbu: '\u1911\u1923\u190d\u1920\u1935', latin: 'Phedap', deva: 'फेदाप', kind: 'Place (Limbuwan region)' },
+    'phedape':        { limbu: '\u1911\u1923\u190d\u1920\u1910\u1923', latin: 'Phedape', deva: 'फेदापे', kind: 'Dialect / Region' },
+    'limbuwan':       { limbu: '\u1917\u1921\u1936\u1912\u1922\u1918\u1920\u1934', latin: 'Limbuwan', deva: 'लिम्बुवान', kind: 'Historical Yakthung Homeland' },
+    'yakthung laje':  { limbu: '\u1915\u1930\u190c\u1922\u1931 \u1917\u1920\u1908\u1923', latin: 'Yakthung Laje', deva: 'याक्थुङ लाजे', kind: 'Yakthung Land' },
+    'terhathum':      { limbu: '\u190b\u1923\u1916\u191c\u190c\u1922\u1936', latin: 'Terhathum', deva: 'तेह्रथुम', kind: 'Place (District)' },
+    'taplejung':      { limbu: '\u190b\u1935\u1917\u1923\u1908\u1922\u1931', latin: 'Taplejung', deva: 'ताप्लेजुङ', kind: 'Place (District)' },
+    'panchthar':      { limbu: '\u1910\u1934\u1906\u193b\u190c\u1920\u1937', latin: 'Panchthar', deva: 'पाँचथर', kind: 'Place (District)' },
+    'ilam':           { limbu: '\u1900\u1921\u1917\u1920\u1936', latin: 'Ilam', deva: 'इलाम', kind: 'Place (District)' },
+    'dhankuta':       { limbu: '\u190e\u1934\u1901\u1922\u190b\u1920', latin: 'Dhankuta', deva: 'धनकुटा', kind: 'Place (District)' },
+    'sankhuwasabha':  { limbu: '\u191b\u1931\u1902\u1922\u1918\u1920\u191b\u1913\u1920', latin: 'Sankhuwasabha', deva: 'संखुवासभा', kind: 'Place (District)' },
+    'bhojpur':        { limbu: '\u1913\u1925\u1908\u1910\u1922\u1937', latin: 'Bhojpur', deva: 'भोजपुर', kind: 'Place (District)' },
+    'jhapa':          { limbu: '\u1909\u1920\u1910\u1920', latin: 'Jhapa', deva: 'झापा', kind: 'Place (District)' },
+    'morang':         { limbu: '\u1914\u1925\u1916\u1920\u1931', latin: 'Morang', deva: 'मोरङ', kind: 'Place (District)' },
+    'sunsari':        { limbu: '\u191b\u1922\u1934\u191b\u1920\u1916\u1921', latin: 'Sunsari', deva: 'सुनसरी', kind: 'Place (District)' },
+    'dharan':         { limbu: '\u190e\u1916\u1920\u1934', latin: 'Dharan', deva: 'धरान', kind: 'Place (City)' },
+    'kathmandu':      { limbu: '\u1901\u1920\u190c\u193b\u1914\u1920\u1934\u190d\u1922', latin: 'Kathmandu', deva: 'काठमाडौं', kind: 'Place (Capital of Nepal)' },
+    'pokhara':        { limbu: '\u1910\u1925\u1902\u1916\u1920', latin: 'Pokhara', deva: 'पोखरा', kind: 'Place (City)' },
+    'nepal':          { limbu: '\u190f\u1923\u1910\u1920\u1938', latin: 'Nepal', deva: 'नेपाल', kind: 'Country' },
+    'sikkim':         { limbu: '\u191b\u1921\u1930\u1901\u1921\u1936', latin: 'Sikkim', deva: 'सिक्किम', kind: 'Place (State)' },
+    'darjeeling':     { limbu: '\u190d\u1920\u1937\u1908\u1921\u1917\u1921\u1931', latin: 'Darjeeling', deva: 'दार्जिलिङ', kind: 'Place (Hills)' },
+    'kanchenjunga':   { limbu: '\u191b\u1923\u1918\u1920\u1917\u1922\u1931\u1914\u1920', latin: 'Sewalungma (Kanchenjunga)', deva: 'सेवालुङमा / कञ्चनजङ्घा', kind: 'Sacred Peak' },
+    'sewalungma':     { limbu: '\u191b\u1923\u1918\u1920\u1917\u1922\u1931\u1914\u1920', latin: 'Sewalungma', deva: 'सेवालुङमा', kind: 'Sacred Peak (Mt. Kanchenjunga)' },
+    'pathibhara':     { limbu: '\u1914\u1922\u1901\u1922\u1936\u1917\u1922\u1931', latin: 'Mukumlung (Pathibhara)', deva: 'मुकुमलुङ / पाथीभरा', kind: 'Sacred Shrine' },
+    'mukumlung':      { limbu: '\u1914\u1922\u1901\u1922\u1936\u1917\u1922\u1931', latin: 'Mukumlung', deva: 'मुकुमलुङ', kind: 'Sacred Limbu Heritage Site' },
+    'sumnima':        { limbu: '\u191b\u1922\u1936\u190f\u1921\u1914\u1920', latin: 'Sumnima', deva: 'सुम्निमा', kind: 'Name' },
+    'sita':           { limbu: '\u191b\u1921\u190b\u1920', latin: 'Sita', deva: 'सीता', kind: 'Name' },
+    'ram':            { limbu: '\u1916\u1920\u1936', latin: 'Ram', deva: 'राम', kind: 'Name' },
+    'kiran':          { limbu: '\u1901\u1921\u1916\u1934', latin: 'Kiran', deva: 'किरण', kind: 'Name' },
+    'srijana':        { limbu: '\u191b\u192a\u1921\u1908\u190f\u1920', latin: 'Srijana', deva: 'सिर्जना', kind: 'Name' },
+    'sirijonga':      { limbu: '\u191b\u1921\u1916\u1921\u1908\u1931\u1903\u1920', latin: 'Sirijonga', deva: 'सिरिजङ्गा', kind: 'Historical Pioneer Name' }
+};
+
+// Built-in Phedape Limbu Phrasebook & Vocabulary (~100 authentic entries)
 const AI_PHRASEBOOK = [
     { english: 'hello', aliases: ['hi', 'hey', 'greetings', 'namaste', 'namaskar', 'good morning', 'good evening', 'sewaro'], limbu: '\u191b\u1923\u1918\u1920\u1916\u1925', latin: 'Sewaro', deva: 'सेवारो / नमस्कार', nepali: 'नमस्कार / सेवारो', cat: 'greeting', note: 'Traditional respectful Limbu greeting used anytime of day.' },
-    { english: 'thank you', aliases: ['thanks', 'thank u', 'thx', 'gratitude', 'dhanyabad', 'nogen'], limbu: '\u190f\u1925\u1903\u1923\u1934', latin: 'Nogen', deva: 'नोगेन / धन्यवाद', nepali: 'धन्यवाद', cat: 'greeting', note: 'Polite expression of gratitude.' },
-    { english: 'how are you', aliases: ['how are you?', 'how r u', 'sanchai hunuhuncha', 'ke chha', 'kusang nuba'], limbu: '\u1901\u1922\u191b\u1931 \u190f\u1922\u1912\u1920?', latin: 'Kusang nuba?', deva: 'कुसाङ नुबा?', nepali: 'सन्चै हुनुहुन्छ?', cat: 'greeting', note: 'Common Phedape well-being greeting.' },
-    { english: 'i am fine', aliases: ['i am well', 'im fine', 'im good', 'doing well', 'fine', 'good', 'well', 'sanchai chhu', 'nubaro'], limbu: '\u190f\u1922\u1912\u1920\u1916\u1925', latin: 'Nubaro', deva: 'नुबारो', nepali: 'मलाई सन्चै छ', cat: 'greeting', note: 'Natural reply when someone asks "Kusang nuba?".' },
+    { english: 'thank you', aliases: ['thanks', 'thank u', 'thx', 'thank you very much', 'gratitude', 'dhanyabad', 'nogen'], limbu: '\u190f\u1925\u1903\u1923\u1934', latin: 'Nogen', deva: 'नोगेन / धन्यवाद', nepali: 'धन्यवाद', cat: 'greeting', note: 'Polite expression of gratitude.' },
+    { english: 'how are you', aliases: ['how are you?', 'how r u', 'how are you doing', 'sanchai hunuhuncha', 'ke chha', 'kusang nuba'], limbu: '\u1901\u1922\u191b\u1931 \u190f\u1922\u1912\u1920?', latin: 'Kusang nuba?', deva: 'कुसाङ नुबा?', nepali: 'सन्चै हुनुहुन्छ?', cat: 'greeting', note: 'Common Phedape well-being greeting.' },
+    { english: 'i am fine', aliases: ['i am well', 'im fine', 'im good', 'doing well', 'fine', 'all good', 'sanchai chhu', 'nubaro'], limbu: '\u190f\u1922\u1912\u1920\u1916\u1925', latin: 'Nubaro', deva: 'नुबारो', nepali: 'मलाई सन्चै छ', cat: 'greeting', note: 'Natural reply when someone asks "Kusang nuba?".' },
     { english: 'what is your name', aliases: ['your name', 'khene ming the'], limbu: '\u1902\u1923\u190f\u1923 \u1914\u1921\u1931 \u190c\u1923?', latin: 'Khene ming the?', deva: 'खेने मिङ थे?', nepali: 'तपाईंको नाम के हो?', cat: 'greeting', note: 'Khene = you, Ming = name, The = what.' },
     { english: 'my name is', aliases: ['i am called', 'anga ming'], limbu: '\u1900\u1931\u1903\u1920 \u1914\u1921\u1931', latin: 'Anga ming', deva: 'आङगा मिङ', nepali: 'मेरो नाम', cat: 'greeting', note: 'Follow with your name (e.g. Anga ming Kiran).' },
-    { english: 'goodbye', aliases: ['bye', 'see you', 'see you again', 'yam tumsi'], limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1915\u1920\u1936 \u190b\u1922\u1936\u191b\u1921', latin: 'Sewaro • Yam tumsi', deva: 'सेवारो • याम तुम्सि', nepali: 'फेरि भेटौंला', cat: 'greeting', note: 'Sewaro followed by Yam tumsi (until we meet again).' },
+    { english: 'goodbye', aliases: ['bye', 'bye bye', 'see you', 'see you again', 'good night', 'yam tumsi'], limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1915\u1920\u1936 \u190b\u1922\u1936\u191b\u1921', latin: 'Sewaro • Yam tumsi', deva: 'सेवारो • याम तुम्सि', nepali: 'फेरि भेटौंला', cat: 'greeting', note: 'Sewaro followed by Yam tumsi (until we meet again).' },
     { english: 'welcome', aliases: ['please sit', 'sit down', 'yung-e'], limbu: '\u1915\u1922\u1931\u1900\u1923', latin: 'Yung-e', deva: 'युङए', nepali: 'बस्नुहोस् / स्वागतम्', cat: 'greeting', note: 'Warm invitation to sit and relax.' },
+    { english: 'please', aliases: ['kindly', 'kripaya'], limbu: '\u190f\u1922\u1912\u1920\u1916\u1925', latin: 'Nubaro', deva: 'नुबारो', nepali: 'कृपया', cat: 'greeting', role: 'particle', note: 'Polite courteous marker; verbs also end in -e for politeness.' },
+    { english: 'sorry', aliases: ['excuse me', 'forgive me', 'maaf garnuhos'], limbu: '\u1914\u1920\u1931\u1903\u1923\u1934', latin: 'Manggen', deva: 'माङ्गेन', nepali: 'माफ गर्नुहोस्', cat: 'greeting', note: 'Humble apology / asking forgiveness.' },
     { english: 'yes', aliases: ['yeah', 'yep', 'okay', 'ok', 'ho'], limbu: '\u1900\u1925', latin: 'O', deva: 'ओ', nepali: 'हो', cat: 'grammar', role: 'particle', note: 'Affirmative "Yes".' },
     { english: 'no', aliases: ['not', 'nope', 'hoina', 'men'], limbu: '\u1914\u1923\u1934', latin: 'Men', deva: 'मेन', nepali: 'होइन', cat: 'grammar', role: 'particle', note: 'Negative "No / Not".' },
     { english: 'what', aliases: ['ke', 'the'], limbu: '\u190c\u1923', latin: 'The', deva: 'थे', nepali: 'के', cat: 'grammar', role: 'question', note: 'Question word "What?".' },
     { english: 'how', aliases: ['kasari', 'kusang'], limbu: '\u1901\u1922\u191b\u1931', latin: 'Kusang', deva: 'कुसाङ', nepali: 'कस्तो / कसरी', cat: 'grammar', role: 'question', note: 'Question word "How?".' },
     { english: 'where', aliases: ['kaha', 'aten'], limbu: '\u1900\u1920\u190b\u1923\u1934', latin: 'Aten', deva: 'आतेन', nepali: 'कहाँ', cat: 'grammar', role: 'question', note: 'Question word "Where?".' },
     { english: 'who', aliases: ['ko', 'ase'], limbu: '\u1900\u1920\u191b\u1923', latin: 'Ase', deva: 'आसे', nepali: 'को', cat: 'grammar', role: 'question', note: 'Question word "Who?".' },
+    { english: 'when', aliases: ['kahile', 'athen'], limbu: '\u1900\u1920\u190c\u1923\u1934', latin: 'Athen', deva: 'आथेन', nepali: 'कहिले', cat: 'grammar', role: 'question', note: 'Question word "When?".' },
     { english: 'limbu language', aliases: ['yakthung language', 'yakthung pan', 'limbu'], limbu: '\u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934', latin: 'Yakthung Pan', deva: 'याक्थुङ पान', nepali: 'लिम्बु भाषा', cat: 'culture', role: 'noun', note: 'Literally the speech/language of the Yakthung (Limbu) people.' },
     { english: 'language', aliases: ['speech', 'word', 'bhasha', 'pan'], limbu: '\u1910\u1920\u1934', latin: 'Pan', deva: 'पान', nepali: 'भाषा / बोली', cat: 'culture', role: 'noun', note: 'Language or spoken word.' },
-    { english: 'my friend', aliases: ['friend', 'companion', 'buddy', 'sathi', 'kam', 'anga kam'], limbu: '\u1900\u1931\u1903\u1920 \u1901\u1920\u1936', latin: 'Anga Kam', deva: 'आङगा काम', nepali: 'मेरो साथी', cat: 'family', role: 'noun', note: 'Anga = I/My, Kam = Friend.' },
+    { english: 'my friend', aliases: ['anga kam'], limbu: '\u1900\u1931\u1903\u1920 \u1901\u1920\u1936', latin: 'Anga Kam', deva: 'आङगा काम', nepali: 'मेरो साथी', cat: 'family', role: 'noun', note: 'Anga = I/My, Kam = Friend.' },
     { english: 'drink water', aliases: ['wa thung-e'], limbu: '\u1918\u1920 \u190c\u1922\u1931\u1900\u1923', latin: 'Wa Thung-e', deva: 'वा थुङए', nepali: 'पानी पिउनुहोस्', cat: 'food', note: 'Wa = Water, Thung-e = Drink.' },
     { english: 'eat food', aliases: ['eat rice', 'eat meal', 'cha cho-e'], limbu: '\u1906\u1920 \u1906\u1925\u1900\u1923', latin: 'Cha Cho-e', deva: 'चा चोए', nepali: 'खाना खानुहोस्', cat: 'food', note: 'Cha = Cooked rice/food, Cho-e = Eat.' },
     { english: 'speak limbu', aliases: ['speak yakthung', 'pan pa-e'], limbu: '\u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934 \u1910\u1920\u1900\u1923', latin: 'Yakthung Pan Pa-e', deva: 'याक्थुङ पान पाए', nepali: 'लिम्बु भाषा बोल्नुहोस्', cat: 'culture', note: 'Pan = Language, Pa-e = Speak.' },
-    { english: 'water', aliases: ['pani', 'wa', 'stream'], limbu: '\u1918\u1920', latin: 'Wa', deva: 'वा', nepali: 'पानी', cat: 'nature', role: 'noun', note: 'Fresh water or stream.' },
+    { english: 'water', aliases: ['pani', 'wa', 'drinking water', 'stream'], limbu: '\u1918\u1920', latin: 'Wa', deva: 'वा', nepali: 'पानी', cat: 'nature', role: 'noun', note: 'Authentic Phedape Limbu word for water (Wa).' },
+    { english: 'river', aliases: ['khola', 'nadi', 'wahong'], limbu: '\u1918\u1920\u191c\u1925\u1931', latin: 'Wahong', deva: 'वाहोङ', nepali: 'नदी / खोला', cat: 'nature', role: 'noun', note: 'Built from Wa (water) + Hong (channel/river).' },
+    { english: 'rain', aliases: ['varsha', 'jharee', 'wahit'], limbu: '\u1918\u1920\u191c\u1921\u1933', latin: 'Wahit', deva: 'वाहित्', nepali: 'वर्षा / पानी पर्नु', cat: 'nature', role: 'noun', note: 'Wa (water) + Hit = Rain.' },
+    { english: 'fire', aliases: ['aago', 'flame', 'me'], limbu: '\u1914\u1923', latin: 'Me', deva: 'मे', nepali: 'आगो', cat: 'nature', role: 'noun', note: 'Limbu word for fire / hearth flame.' },
     { english: 'food', aliases: ['rice', 'meal', 'khana', 'bhat', 'cha'], limbu: '\u1906\u1920', latin: 'Cha', deva: 'चा', nepali: 'खाना / भात', cat: 'food', role: 'noun', note: 'Cooked grain / rice / meal.' },
     { english: 'tea', aliases: ['chiya', 'chai'], limbu: '\u1906\u1921\u1915\u1920', latin: 'Chiya', deva: 'चिया', nepali: 'चिया', cat: 'food', role: 'noun', note: 'Hot tea.' },
-    { english: 'drink', aliases: ['piunu', 'thung', 'thung-e'], limbu: '\u190c\u1922\u1931\u1900\u1923', latin: 'Thung-e', deva: 'थुङए', nepali: 'पिउनुहोस्', cat: 'verb', role: 'verb', note: 'Imperative/polite verb "to drink".' },
-    { english: 'eat', aliases: ['khanu', 'cho', 'cho-e'], limbu: '\u1906\u1925\u1900\u1923', latin: 'Cho-e', deva: 'चोए', nepali: 'खानुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "to eat".' },
-    { english: 'speak', aliases: ['talk', 'say', 'bolnu', 'pa-e'], limbu: '\u1910\u1920\u1900\u1923', latin: 'Pa-e', deva: 'पाए', nepali: 'बोल्नुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "to speak/talk".' },
-    { english: 'go', aliases: ['janu', 'walk', 'pege'], limbu: '\u1910\u1923\u1903\u1923', latin: 'Pege', deva: 'पेगे', nepali: 'जानुहोस्', cat: 'verb', role: 'verb', note: 'Verb "go".' },
+    { english: 'drink', aliases: ['piunu', 'thung', 'thung-e'], limbu: '\u190c\u1922\u1931\u1900\u1923', latin: 'Thung-e', deva: 'थुङए', nepali: 'पिउनुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "drink".' },
+    { english: 'eat', aliases: ['khanu', 'cho', 'cho-e'], limbu: '\u1906\u1925\u1900\u1923', latin: 'Cho-e', deva: 'चोए', nepali: 'खानुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "eat".' },
+    { english: 'give', aliases: ['dinu', 'pi-e'], limbu: '\u1910\u1921\u1900\u1923', latin: 'Pi-e', deva: 'पिए', nepali: 'दिनुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "give" (e.g. Wa pi-e = Give water).' },
+    { english: 'speak', aliases: ['talk', 'say', 'bolnu', 'pa-e'], limbu: '\u1910\u1920\u1900\u1923', latin: 'Pa-e', deva: 'पाए', nepali: 'बोल्नुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "speak / talk".' },
+    { english: 'go', aliases: ['janu', 'walk', 'pege'], limbu: '\u1910\u1923\u1903\u1923', latin: 'Pege', deva: 'पेगे', nepali: 'जानुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "go".' },
     { english: 'come', aliases: ['aunu', 'phe-e'], limbu: '\u1911\u1923\u1900\u1923', latin: 'Phe-e', deva: 'फेए', nepali: 'आउनुहोस्', cat: 'verb', role: 'verb', note: 'Polite verb "come".' },
     { english: 'love', aliases: ['like', 'maya', 'mimjira'], limbu: '\u1914\u1921\u1936\u1908\u1921\u1916\u1920', latin: 'Mimjira', deva: 'मिम्जिरा', nepali: 'माया / मन पराउनु', cat: 'verb', role: 'verb', note: 'Affection / love.' },
     { english: 'learn', aliases: ['read', 'study', 'padhnu', 'nire'], limbu: '\u190f\u1921\u1916\u1923', latin: 'Nire', deva: 'निरे', nepali: 'पढ्नु / सिक्नु', cat: 'verb', role: 'verb', note: 'Read / learn.' },
     { english: 'write', aliases: ['lekhnu', 'sakte'], limbu: '\u191b\u1930\u190b\u1923', latin: 'Sakte', deva: 'साक्ते', nepali: 'लेख्नुहोस्', cat: 'verb', role: 'verb', note: 'Write / inscribe.' },
+    { english: 'want', aliases: ['need', 'chahanu', 'mit'], limbu: '\u1914\u1921\u1933', latin: 'Mit', deva: 'मित्', nepali: 'चाहनु / इच्छा', cat: 'verb', role: 'verb', note: 'Wish / want.' },
     { english: 'mother', aliases: ['mom', 'mommy', 'aama', 'ama', 'amma'], limbu: '\u1900\u1920\u1936\u1914\u1920', latin: 'Amma', deva: 'आम्मा', nepali: 'आमा', cat: 'family', role: 'noun', note: 'Warm family word for mother.' },
     { english: 'father', aliases: ['dad', 'daddy', 'baba', 'buwa', 'amba'], limbu: '\u1900\u1920\u1936\u1912\u1920', latin: 'Amba', deva: 'आम्बा', nepali: 'बुबा', cat: 'family', role: 'noun', note: 'Respectful word for father.' },
     { english: 'brother', aliases: ['elder brother', 'dai', 'daju', 'aphu'], limbu: '\u1900\u1920\u1911\u1922', latin: 'Aphu', deva: 'आफु', nepali: 'दाजु / दाई', cat: 'family', role: 'noun', note: 'Elder brother in Phedape Limbu.' },
@@ -129,23 +176,29 @@ const AI_PHRASEBOOK = [
     { english: 'grandmother', aliases: ['grandma', 'hajurama', 'yuma'], limbu: '\u1915\u1922\u1914\u1920', latin: 'Yuma', deva: 'युमा', nepali: 'हजुरआमा', cat: 'family', role: 'noun', note: 'Revered word for Grandmother (also Tagera Yuma).' },
     { english: 'grandfather', aliases: ['grandpa', 'hajurba', 'theba'], limbu: '\u190c\u1923\u1912\u1920', latin: 'Theba', deva: 'थेबा', nepali: 'हजुरबुबा', cat: 'family', role: 'noun', note: 'Elder / Grandfather.' },
     { english: 'child', aliases: ['kid', 'son', 'daughter', 'baby', 'chhang'], limbu: '\u1907\u1920\u1931', latin: 'Chhang', deva: 'छाङ', nepali: 'बच्चा / सन्तान', cat: 'family', role: 'noun', note: 'Means child or offspring.' },
-    { english: 'friend', aliases: ['kam', 'sathi', 'companion'], limbu: '\u1901\u1920\u1936', latin: 'Kam', deva: 'काम', nepali: 'साथी', cat: 'family', role: 'noun', note: 'Friend or companion.' },
+    { english: 'friend', aliases: ['kam', 'sathi', 'companion', 'buddy'], limbu: '\u1901\u1920\u1936', latin: 'Kam', deva: 'काम', nepali: 'साथी', cat: 'family', role: 'noun', note: 'Friend or companion.' },
     { english: 'house', aliases: ['home', 'ghar', 'him', 'my home', 'anga him'], limbu: '\u191c\u1921\u1936', latin: 'Him', deva: 'हिम', nepali: 'घर', cat: 'home', role: 'noun', note: 'Anga Him = My house.' },
+    { english: 'place', aliases: ['village', 'town', 'thau', 'gau', 'ten'], limbu: '\u190b\u1923\u1934', latin: 'Ten', deva: 'तेन्', nepali: 'ठाउँ / गाउँ', cat: 'home', role: 'noun', note: 'Traditional Limbu word for place, settlement, or village.' },
+    { english: 'country', aliases: ['land', 'nation', 'desh', 'laje'], limbu: '\u1917\u1920\u1908\u1923', latin: 'Laje', deva: 'लाजे', nepali: 'देश / भूमि', cat: 'home', role: 'noun', note: 'Means land, country, or homeland.' },
+    { english: 'school', aliases: ['vidyalaya', 'nisamhim'], limbu: '\u190f\u1921\u191b\u1920\u1936\u191c\u1921\u1936', latin: 'Nisam-him', deva: 'निसामहिम', nepali: 'विद्यालय / स्कुल', cat: 'home', role: 'noun', note: 'Literally House (Him) of Learning (Nisam).' },
+    { english: 'teacher', aliases: ['guru', 'sir', 'madam', 'samba'], limbu: '\u191b\u1920\u1936\u1912\u1920', latin: 'Samba', deva: 'साम्बा', nepali: 'शिक्षक / गुरु', cat: 'culture', role: 'noun', note: 'Scholar, teacher, or oral mentor.' },
+    { english: 'book', aliases: ['kitab', 'saksak'], limbu: '\u191b\u1930\u191b\u1930', latin: 'Saksak', deva: 'साक्साक्', nepali: 'किताब / अक्षर', cat: 'home', role: 'noun', note: 'Script, letter, or book.' },
     { english: 'name', aliases: ['naam', 'ming'], limbu: '\u1914\u1921\u1931', latin: 'Ming', deva: 'मिङ', nepali: 'नाम', cat: 'identity', role: 'noun', note: 'Personal name.' },
-    { english: 'sun', aliases: ['sunshine', 'day', 'gham', 'nam'], limbu: '\u190f\u1920\u1936', latin: 'Nam', deva: 'नाम', nepali: 'घाम / सूर्य', cat: 'nature', role: 'noun', note: 'Sun or sunlight.' },
+    { english: 'sun', aliases: ['sunshine', 'day', 'gham', 'surya', 'nam'], limbu: '\u190f\u1920\u1936', latin: 'Nam', deva: 'नाम', nepali: 'घाम / सूर्य', cat: 'nature', role: 'noun', note: 'Sun or sunlight.' },
     { english: 'moon', aliases: ['chandrama', 'laba'], limbu: '\u1917\u1920\u1912\u1920', latin: 'Laba', deva: 'लाबा', nepali: 'चन्द्रमा', cat: 'nature', role: 'noun', note: 'Means Moon.' },
     { english: 'flower', aliases: ['blossom', 'phul', 'phung'], limbu: '\u1911\u1922\u1931', latin: 'Phung', deva: 'फुङ', nepali: 'फूल', cat: 'nature', role: 'noun', note: 'Flower or blossom.' },
-    { english: 'soil', aliases: ['earth', 'land', 'mato', 'kham'], limbu: '\u1902\u1920\u1936', latin: 'Kham', deva: 'खाम', nepali: 'माटो', cat: 'nature', role: 'noun', note: 'Soil, ground, or earth.' },
+    { english: 'soil', aliases: ['earth', 'mato', 'kham'], limbu: '\u1902\u1920\u1936', latin: 'Kham', deva: 'खाम', nepali: 'माटो', cat: 'nature', role: 'noun', note: 'Soil or earth.' },
     { english: 'tree', aliases: ['wood', 'forest', 'rukh', 'sing'], limbu: '\u191b\u1921\u1931', latin: 'Sing', deva: 'सिङ', nepali: 'रूख / काठ', cat: 'nature', role: 'noun', note: 'Tree or wood.' },
     { english: 'mountain', aliases: ['hill', 'pahaad', 'himal', 'yak'], limbu: '\u1915\u1930', latin: 'Yak', deva: 'याक', nepali: 'पहाड / डाँडा', cat: 'nature', role: 'noun', note: 'Hill / ridge (root of Yakthung!).' },
     { english: 'fish', aliases: ['machha', 'nga'], limbu: '\u1905\u1920', latin: 'Nga', deva: 'ङा', nepali: 'माछा', cat: 'nature', role: 'noun', note: 'Means fish.' },
     { english: 'meat', aliases: ['feast', 'masu', 'sha'], limbu: '\u1919\u1920', latin: 'Sha', deva: 'शा', nepali: 'मासु', cat: 'food', role: 'noun', note: 'Meat.' },
-    { english: 'good', aliases: ['nice', 'happy', 'ramro', 'nuba'], limbu: '\u190f\u1922\u1912\u1920', latin: 'Nuba', deva: 'नुबा', nepali: 'राम्रो', cat: 'adjective', role: 'adj', note: 'Good / fine / kind.' },
+    { english: 'good', aliases: ['nice', 'happy', 'ramro', 'nuba', 'clean', 'fresh'], limbu: '\u190f\u1922\u1912\u1920', latin: 'Nuba', deva: 'नुबा', nepali: 'राम्रो', cat: 'adjective', role: 'adj', note: 'Good / fine / clean / kind.' },
+    { english: 'cold', aliases: ['cool', 'chiso', 'chung'], limbu: '\u1906\u1922\u1931', latin: 'Chung', deva: 'चुङ', nepali: 'चिसो', cat: 'adjective', role: 'adj', note: 'Cold / cool (e.g. Chung Wa = Cold water).' },
     { english: 'small', aliases: ['little', 'sano', 'chukpa'], limbu: '\u1906\u1922\u1930\u1910\u1920', latin: 'Chukpa', deva: 'चुक्पा', nepali: 'सानो', cat: 'adjective', role: 'adj', note: 'Small / little (root of Chuk-sak half letters!).' },
     { english: 'big', aliases: ['large', 'great', 'thulo', 'yumba'], limbu: '\u1915\u1922\u1936\u1912\u1920', latin: 'Yumba', deva: 'युम्बा', nepali: 'ठूलो', cat: 'adjective', role: 'adj', note: 'Big / large / elder.' },
     { english: 'king', aliases: ['sovereign', 'leader', 'raja', 'hang'], limbu: '\u191c\u1920\u1931', latin: 'Hang', deva: 'हाङ', nepali: 'राजा / शासक', cat: 'culture', role: 'noun', note: 'Historical honorific meaning King or Ruler.' },
-    { english: 'spirit', aliases: ['deity', 'god', 'divine', 'mang'], limbu: '\u1914\u1920\u1931', latin: 'Mang', deva: 'माङ', nepali: 'देवता / शक्ति', cat: 'culture', role: 'noun', note: 'Sacred Limbu term for deity/spirit (e.g. Tagera Ningwaphuma).' },
-    { english: 'harvest', aliases: ['paddy', 'rice crop', 'dhan'], limbu: '\u190e\u1920\u190f', latin: 'Dhan', deva: 'धान', nepali: 'धान', cat: 'culture', role: 'noun', note: 'Harvest / paddy grain (like Dhan Nach / Yalak).' },
+    { english: 'spirit', aliases: ['deity', 'god', 'divine', 'mang'], limbu: '\u1914\u1920\u1931', latin: 'Mang', deva: 'माङ', nepali: 'देवता / शक्ति', cat: 'culture', role: 'noun', note: 'Sacred Limbu term for deity/spirit.' },
+    { english: 'harvest', aliases: ['paddy', 'rice crop', 'dhan'], limbu: '\u190e\u1920\u190f', latin: 'Dhan', deva: 'धान', nepali: 'धान', cat: 'culture', role: 'noun', note: 'Harvest / paddy grain.' },
     { english: 'horn', aliases: ['peak', 'hilltop', 'tang'], limbu: '\u190b\u1920\u1931', latin: 'Tang', deva: 'ताङ', nepali: 'सिङ / चुचुरो', cat: 'nature', role: 'noun', note: 'Horn or mountain peak.' },
     { english: 'drum', aliases: ['chyabrung', 'ke', 'music'], limbu: '\u1906\u1929\u1920\u1912\u192a\u1922\u1931', latin: 'Chyabrung', deva: 'च्याब्रुङ', nepali: 'च्याब्रुङ', cat: 'culture', role: 'noun', note: 'Sacred two-headed Phedape traditional drum (Ke).' },
     { english: 'mundhum', aliases: ['scripture', 'oral tradition', 'wisdom'], limbu: '\u1914\u1922\u1934\u190e\u1922\u1936', latin: 'Mundhum', deva: 'मुन्धुम', nepali: 'मुन्धुम', cat: 'culture', role: 'noun', note: 'Ancient Limbu oral scripture and spiritual tradition.' },
@@ -179,6 +232,7 @@ let aiState = {
     model: 'gemini-2.5-flash',
     lastLiveError: '',
     pendingQuiz: null,
+    lessonCursor: 0,
     context: {
         lastTopic: '',
         lastWord: null,
@@ -233,17 +287,45 @@ function saveAiHistory() {
     } catch (e) {}
 }
 
+function normalizeRomanForSirijonga(rawWord) {
+    let w = String(rawWord || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (!w) return '';
+    // Map English/borrowed consonants cleanly onto phonetic Sirijonga sounds so no raw ASCII survives
+    w = w
+        .replace(/tion$/g, 'shan')
+        .replace(/ph/g, 'ph')
+        .replace(/f/g, 'ph')
+        .replace(/qu/g, 'kw')
+        .replace(/q/g, 'k')
+        .replace(/x/g, 'ks')
+        .replace(/z/g, 'j')
+        .replace(/c([eiy])/g, 's$1')
+        .replace(/ch/g, 'ch')
+        .replace(/c/g, 'k');
+    return w;
+}
+
 /**
- * Converts a single Romanized syllable word (e.g. "sewaro", "yakthung", "kaa") into Sirijonga Limbu script.
+ * Converts a Romanized word, Name, or Place (e.g. "sewaaro", "phedap", "alex", "kathmandu")
+ * cleanly into Sirijonga Limbu Unicode script with zero stray ASCII characters.
  */
-function transliterateWordToLimbu(word) {
+function transliterateWordToLimbu(word, options = {}) {
     if (!word) return '';
     if (/^\d+$/.test(word)) {
         return word.split('').map(d => KHANIN_DIGITS[Number(d)] || d).join('');
     }
-    const clean = word.toLowerCase().replace(/[^a-z]/g, '');
+    const lowerRaw = String(word).trim().toLowerCase().replace(/[^a-z]/g, '');
+    if (!lowerRaw) return word;
+
+    // Check gazetteer first for famous Yakthung/Nepal places & names
+    if (AI_PLACES_AND_NAMES[lowerRaw]) {
+        return AI_PLACES_AND_NAMES[lowerRaw].limbu;
+    }
+
+    const clean = normalizeRomanForSirijonga(lowerRaw);
     if (!clean) return word;
 
+    const isProperNoun = Boolean(options.isProperNoun);
     let i = 0;
     let out = '';
 
@@ -268,9 +350,14 @@ function transliterateWordToLimbu(word) {
                 }
             }
             if (matra) {
-                out += onset[1] + matra[1];
+                let matraChar = matra[1];
+                // For multi-syllable names/places ending in single '-a' (e.g. Sita, Pokhara, Subba), use Amma (\u1920)
+                if (isProperNoun && matra[0] === 'a' && i + 1 === clean.length && out.length > 0) {
+                    matraChar = '\u1920';
+                }
+                out += onset[1] + matraChar;
                 i += matra[0].length;
-                // Check if next consonant is a coda (either at end of word OR followed directly by another consonant)
+                // Check if next consonant is a coda (at end of word OR followed directly by another consonant)
                 if (i < clean.length) {
                     for (const coda of ROMAN_CODAS) {
                         if (clean.startsWith(coda[0], i)) {
@@ -285,7 +372,7 @@ function transliterateWordToLimbu(word) {
                     }
                 }
             } else {
-                // Consonant at end of word or before another consonant without vowel -> Chuk-sak final if available, else consonant + Sa-i
+                // Bare consonant (at end or inside cluster without vowel): use Chuk-sak final, or consonant + Sa-i halanta (\u193b)
                 let matchedCoda = false;
                 for (const coda of ROMAN_CODAS) {
                     if (coda[0] === onset[0]) {
@@ -295,7 +382,7 @@ function transliterateWordToLimbu(word) {
                     }
                 }
                 if (!matchedCoda) {
-                    out += onset[1];
+                    out += onset[1] + (i < clean.length || isProperNoun ? '\u193b' : '');
                 }
             }
             continue;
@@ -328,19 +415,18 @@ function transliterateWordToLimbu(word) {
             continue;
         }
 
-        // Fallback single character
-        out += clean[i];
+        // Skip unrecognized char safely instead of leaking ASCII
         i += 1;
     }
 
     return out;
 }
 
-function transliterateRomanToLimbu(text) {
+function transliterateRomanToLimbu(text, options = {}) {
     if (!text) return '';
     return String(text).split(/(\s+|[.,!?;:\-]+)/).map(tok => {
         if (!tok || /^\s+$/.test(tok) || /^[.,!?;:\-]+$/.test(tok)) return tok;
-        return transliterateWordToLimbu(tok);
+        return transliterateWordToLimbu(tok, options);
     }).join('');
 }
 
@@ -358,7 +444,6 @@ function transliterateLimbuToRoman(text) {
                 out += stem + (LIMBU_CHAR_TO_LATIN[next] || '');
                 i++;
             } else if (next === '\u193b') {
-                // Sa-i halanta kills inherent vowel
                 out += base.endsWith('a') ? base.slice(0, -1) : base;
                 i++;
             } else {
@@ -403,8 +488,14 @@ function aiSimilarity(a, b) {
     return 1 - (aiEditDistance(a, b) / maxLen);
 }
 
+function hasWholeWord(haystack, needle) {
+    if (!haystack || !needle) return false;
+    const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?:^|\\b)${esc}(?:\\b|$)`, 'i').test(haystack);
+}
+
 /**
- * Searches AI_PHRASEBOOK (with fuzzy tolerance) + all curriculum arrays.
+ * Searches Gazeteer, AI_PHRASEBOOK, and Curriculum items cleanly (without spurious substring collisions).
  */
 function searchYakthungKnowledge(query) {
     const q = String(query || '').trim().toLowerCase();
@@ -419,22 +510,36 @@ function searchYakthungKnowledge(query) {
         results.push({ score, ...obj });
     };
 
-    // 1. Curated phrasebook (exact, substring, and typo-tolerant fuzzy match)
+    // 0. Named Places & Names Gazetteer (Exact match -> high priority)
+    if (AI_PLACES_AND_NAMES[q]) {
+        const pn = AI_PLACES_AND_NAMES[q];
+        addMatch(100, {
+            english: pn.latin,
+            limbu: pn.limbu,
+            latin: pn.latin,
+            deva: pn.deva,
+            isProperNoun: true,
+            meaning: `${pn.latin} (${pn.kind})`,
+            note: `Proper noun in Sirijonga script (${pn.kind}).`
+        });
+    }
+
+    // 1. Curated phrasebook (exact, whole-word, and typo-tolerant fuzzy match)
     for (const entry of AI_PHRASEBOOK) {
         const eng = entry.english.toLowerCase();
         const lat = entry.latin.toLowerCase();
         const nep = (entry.nepali || '').toLowerCase();
         const aliases = (entry.aliases || []).map(a => a.toLowerCase());
         let score = 0;
-        if (q === eng || q === lat || q === entry.limbu || aliases.includes(q)) score = 100;
-        else if (eng.includes(q) || lat.includes(q) || aliases.some(a => a.includes(q) || (q.length >= 3 && q.includes(a)))) score = 78;
-        else if (nep.includes(q)) score = 72;
-        else if (q.length >= 4) {
-            const bestFuzzy = Math.max(
-                aiSimilarity(q, eng),
-                aiSimilarity(q, lat),
-                ...aliases.filter(a => a.length >= 4).map(a => aiSimilarity(q, a))
-            );
+        if (q === eng || q === lat || q === entry.limbu || aliases.includes(q)) {
+            score = 100;
+        } else if (hasWholeWord(eng, q) || hasWholeWord(lat, q) || aliases.some(a => hasWholeWord(a, q))) {
+            score = 82;
+        } else if (nep.includes(q) && q.length >= 2) {
+            score = 76;
+        } else if (q.length >= 4) {
+            const candidates = [eng, lat, ...aliases.filter(a => a.length >= 4)];
+            const bestFuzzy = Math.max(...candidates.map(c => aiSimilarity(q, c)));
             const threshold = q.length >= 5 ? 0.65 : 0.74;
             if (bestFuzzy >= threshold) score = Math.round(bestFuzzy * 95);
         }
@@ -452,7 +557,7 @@ function searchYakthungKnowledge(query) {
         }
     }
 
-    // 2. Check curriculum traceable items & village phrases
+    // 2. Check curriculum traceable items (exact or exact whole-word meaning only — avoids collisions!)
     const allItems = (typeof ALL_TRACEABLE_ITEMS !== 'undefined' && Array.isArray(ALL_TRACEABLE_ITEMS)) ? ALL_TRACEABLE_ITEMS : [];
     for (const it of allItems) {
         const ch = (it.char || '').toLowerCase();
@@ -461,13 +566,13 @@ function searchYakthungKnowledge(query) {
         const mng = (it.meaning || '').toLowerCase();
         const deva = (it.deva || '').toLowerCase();
         let score = 0;
-        if (q === ch || q === lat || (wLat && q === wLat)) score = 95;
-        else if ((q.length >= 2 && (lat === q || mng.includes(q) || wLat.includes(q) || deva === q))) score = 60;
+        if (q === ch || q === lat || (wLat && q === wLat)) score = 92;
+        else if (q.length >= 3 && (hasWholeWord(mng, q) || deva === q)) score = 68;
         if (score > 0) {
             addMatch(score, {
                 english: it.meaning || it.latin,
-                limbu: it.wordLimbu && mng.includes(q) && q.length > 2 ? it.wordLimbu : it.char,
-                latin: it.wordLimbu && mng.includes(q) && q.length > 2 ? (it.wordLatin || it.latin) : it.latin,
+                limbu: (it.wordLimbu && hasWholeWord(mng, q)) ? it.wordLimbu : it.char,
+                latin: (it.wordLimbu && hasWholeWord(mng, q)) ? (it.wordLatin || it.latin) : it.latin,
                 deva: it.deva || '',
                 meaning: it.meaning || it.category || '',
                 note: `${it.category || 'Sirijonga'} • ${it.comboFormula ? it.comboFormula.replace(/\s*=\s*$/, '') + ' → ' + it.char : (it.matraName || '')}`.replace(/\s*•\s*$/, '')
@@ -475,15 +580,15 @@ function searchYakthungKnowledge(query) {
         }
     }
 
+    // 3. Village phrases (only match Limbu text or full pronounce or clean English phrase, NOT parenthetical "(Phedape)" notes)
     const phrases = (typeof VILLAGE_PHRASES !== 'undefined' && Array.isArray(VILLAGE_PHRASES)) ? VILLAGE_PHRASES : [];
     for (const p of phrases) {
-        const eng = (p.english || '').toLowerCase();
+        const engClean = (p.english || '').replace(/\(.*?\)/g, '').toLowerCase().trim();
         const pro = (p.pronounce || '').toLowerCase();
-        const nep = (p.nepali || '').toLowerCase();
         const lim = (p.tiles || []).map(t => t.limbu).join(' ');
-        if (eng.includes(q) || pro.includes(q) || nep.includes(q) || lim.includes(q)) {
+        if (q === pro || q === engClean || q === lim || (q.length >= 4 && hasWholeWord(engClean, q))) {
             addMatch(80, {
-                english: p.english,
+                english: engClean,
                 limbu: lim,
                 latin: p.pronounce,
                 deva: p.nepali,
@@ -498,12 +603,12 @@ function searchYakthungKnowledge(query) {
 }
 
 /**
- * Compositional SOV sentence builder for natural English multi-word inputs.
+ * Compositional SOV sentence builder for natural English multi-word inputs & names/places.
  */
-function composeLimbuSentence(cleaned) {
-    const rawWords = cleaned.split(/\s+/).filter(Boolean);
-    const stopWords = new Set(['a', 'an', 'the', 'is', 'am', 'are', 'to', 'please', 'do', 'does']);
-    const words = rawWords.filter(w => !stopWords.has(w));
+function composeLimbuSentence(rawWordsInput) {
+    const rawWords = String(rawWordsInput || '').split(/\s+/).filter(Boolean);
+    const stopWords = new Set(['a', 'an', 'the', 'is', 'am', 'are', 'to', 'please', 'do', 'does', 'for', 'of']);
+    const words = rawWords.filter(w => !stopWords.has(w.toLowerCase()));
     if (!words.length) return null;
 
     const subjects = [];
@@ -513,19 +618,22 @@ function composeLimbuSentence(cleaned) {
     const questions = [];
     let matchedCount = 0;
 
-    for (const w of words) {
-        const hit = searchYakthungKnowledge(w)[0];
-        if (hit && hit.score >= 70) {
+    for (const rawW of words) {
+        const wLower = rawW.toLowerCase();
+        const hit = searchYakthungKnowledge(wLower)[0];
+        if (hit && hit.score >= 68) {
             matchedCount++;
             const cleanLim = hit.limbu.split(/\s+/)[0].replace(/[()]/g, '');
-            const tok = { limbu: cleanLim, latin: hit.latin.replace(/\s*\(.*?\)/g, ''), src: w };
+            const tok = { limbu: cleanLim, latin: hit.latin.replace(/\s*\(.*?\)/g, ''), src: rawW };
             if (hit.role === 'subject') subjects.push(tok);
             else if (hit.role === 'verb') verbs.push(tok);
             else if (hit.role === 'question') questions.push(tok);
             else if (hit.role === 'adj') modifiers.push(tok);
             else objects.push(tok);
         } else {
-            objects.push({ limbu: transliterateWordToLimbu(w), latin: w, src: w, phonetic: true });
+            const capitalized = /^[A-Z]/.test(rawW);
+            const script = transliterateWordToLimbu(rawW, { isProperNoun: capitalized || words.length <= 2 });
+            objects.push({ limbu: script, latin: rawW, src: rawW, phonetic: true });
         }
     }
 
@@ -560,7 +668,23 @@ function breakdownLimbuSyllables(limbuText) {
 }
 
 /**
- * Translates text cleanly in offline/hybrid mode, returning structured metadata.
+ * Strips conversational filler questions to isolate the phrase/name/place being translated.
+ */
+function extractTranslationTarget(rawInput) {
+    let s = String(rawInput || '').trim()
+        .replace(/^[^\p{L}\p{N}\u1900-\u194f]+/u, '');
+    s = s
+        .replace(/^(please\s+|can you\s+|could you\s+|tell me\s+|help me\s+)*((how\s+(do\s+(you|we|i)\s+|to\s+)?say)|translate|what\s+(does|is\s+the\s+limbu\s+(word\s+)?for|is)|meaning\s+of|mean\s+of|write|convert|spell)\s+/i, '')
+        .replace(/^(the\s+)?(word|name|place|city|village|phrase)\s+(for\s+|called\s+|of\s+|is\s+)?/i, '')
+        .replace(/\s+(mean|means)(\s+in\s+(yakthung|limbu|sirijonga|english|nepali))?[\?\!.]*$/i, '')
+        .replace(/\s+(in|into|to)\s+(yakthung|limbu|sirijonga)(\s+language|\s+script|\s+please)?[\?\!.]*$/i, '')
+        .replace(/["'“”‘’\?\!]+/g, '')
+        .trim();
+    return s;
+}
+
+/**
+ * Translates text cleanly in offline/Mini-AI mode, handling phrases, SOV sentences, AND Names/Places.
  */
 function translateYakthungOffline(rawInput, direction = 'auto') {
     const input = String(rawInput || '').trim();
@@ -597,20 +721,33 @@ function translateYakthungOffline(rawInput, direction = 'auto') {
         };
     }
 
-    // English / Nepali / Romanized -> Limbu
-    // Check clean normalized phrases first (stripping emojis, quotes, and filler like "how to say", "translate", etc.)
-    const cleaned = input
-        .replace(/^[^\p{L}\p{N}\u1900-\u194f]+/u, '')
-        .toLowerCase()
-        .replace(/^(please\s+)?(how\s+(do\s+(you|i)\s+|to\s+)?say|translate|what\s+(is|does)|mean\s+of|meaning\s+of|write|convert|spell)\s+/i, '')
-        .replace(/\s+(in\s+(yakthung|limbu|sirijonga))[\?\!.]*$/i, '')
-        .replace(/["'“”‘’\?\!]+/g, '')
-        .trim();
+    const cleanedRaw = extractTranslationTarget(input);
+    const cleaned = cleanedRaw.toLowerCase();
+    if (!cleaned) return null;
 
+    // 1. Explicit Name / Place patterns ("my name is Kiran", "place Dharan", "name Alex")
+    const nameIntro = input.match(/(?:my name is|i am called|name is|this is|call me)\s+([a-zA-Z][a-zA-Z\s'-]{1,28})/i);
+    if (nameIntro && nameIntro[1]) {
+        const person = nameIntro[1].trim().replace(/[?.!]+$/, '');
+        const script = transliterateRomanToLimbu(person, { isProperNoun: true });
+        return {
+            input,
+            limbu: `\u1900\u1931\u1903\u1920 \u1914\u1921\u1931 ${script}`,
+            latin: `Anga ming ${person}`,
+            translation: `My name is ${person}`,
+            deva: `आङगा मिङ ${person}`,
+            note: `Name "${person}" converted into Sirijonga script.`,
+            breakdown: breakdownLimbuSyllables(script),
+            isExact: true
+        };
+    }
+
+    // 2. Direct Dictionary or Gazetteer match (preserve pronoun when sentence starts with I/My/You/We)
     const matches = searchYakthungKnowledge(cleaned);
     const startsWithPronoun = /^(i|my|you|your|we|our)\s+/.test(cleaned);
     const bestEng = (matches[0] && matches[0].english || '').toLowerCase();
     const pronounLost = startsWithPronoun && !/^(i|my|you|your|we|our)\b/.test(bestEng);
+
     if (matches.length > 0 && matches[0].score >= 62 && !pronounLost) {
         return {
             input,
@@ -624,23 +761,25 @@ function translateYakthungOffline(rawInput, direction = 'auto') {
         };
     }
 
-    // Word-by-word SOV phrase builder + phonetic Sirijonga transliteration fallback
-    const composed = composeLimbuSentence(cleaned);
-    const combinedLimbu = composed ? composed.limbu : transliterateRomanToLimbu(cleaned);
-    const combinedLatin = composed ? composed.latin : cleaned;
+    // 3. Word-by-word SOV phrase builder + proper-noun/phonetic Sirijonga transliteration
+    const composed = composeLimbuSentence(cleanedRaw);
     const anyDictHit = Boolean(composed && composed.matchedCount > 0);
+    const singleProper = !anyDictHit && cleanedRaw.split(/\s+/).length <= 3;
+    const finalLimbu = composed ? composed.limbu : transliterateRomanToLimbu(cleanedRaw, { isProperNoun: singleProper });
+    const finalLatin = composed ? composed.latin : cleanedRaw;
+
     return {
         input,
-        limbu: combinedLimbu,
-        latin: combinedLatin,
+        limbu: finalLimbu,
+        latin: finalLatin,
         translation: anyDictHit
-            ? `Phedape Limbu phrase for "${cleaned}"`
-            : `Phonetic Sirijonga transliteration of "${cleaned}"`,
+            ? `Phedape Limbu translation for "${cleanedRaw}"`
+            : `Sirijonga phonetic spelling for "${cleanedRaw}" (Name / Place / Phonetic)`,
         deva: '',
         note: anyDictHit
-            ? `Built using Limbu SOV grammar (${composed.matchedCount}/${composed.totalWords} dictionary words matched).`
-            : 'Written phonetically in Sirijonga script (best for Limbu/Nepali words or names).',
-        breakdown: breakdownLimbuSyllables(combinedLimbu),
+            ? `Composed using Limbu SOV grammar (${composed.matchedCount}/${composed.totalWords} dictionary words matched).`
+            : 'Names and places are written phonetically in authentic Sirijonga script using Saknam matras & Chuk-sak finals.',
+        breakdown: breakdownLimbuSyllables(finalLimbu),
         isExact: false
     };
 }
@@ -657,7 +796,7 @@ function getLearnerProgressSummary() {
 }
 
 /**
- * Yakthung Mini-AI Conversational Brain (100% Built-in, Context-Aware, Zero Quota).
+ * Yakthung Mini-AI Conversational Brain (100% Built-in, Intent-Aware, Zero Quota).
  */
 function buildOfflineAiReply(userPrompt) {
     const raw = String(userPrompt || '').trim();
@@ -666,7 +805,7 @@ function buildOfflineAiReply(userPrompt) {
 
     // 0. Check if user is answering an active mini-quiz in chat!
     if (aiState.pendingQuiz && !q.includes('quiz') && !q.includes('explain')) {
-        if (/^(skip|stop|cancel|exit|quit)$/i.test(q)) {
+        if (/^(skip|stop|cancel|exit|quit|pass)$/i.test(q)) {
             aiState.pendingQuiz = null;
             return {
                 title: 'Quiz Ended',
@@ -704,37 +843,52 @@ function buildOfflineAiReply(userPrompt) {
     }
 
     // 1. Contextual replies when Mini-AI asked learner's name or well-being
-    if (aiState.context.askedName) {
-        const nameMatch = raw.match(/(?:my name is|i am|i'm|im|name's)\s+([a-zA-Z\u0900-\u097f]{2,20})/i)
-            || (/^[a-zA-Z]{2,16}$/.test(cleanedIcon) && !searchYakthungKnowledge(q).length ? [null, cleanedIcon] : null);
-        if (nameMatch && nameMatch[1]) {
-            aiState.context.askedName = false;
-            const userName = nameMatch[1][0].toUpperCase() + nameMatch[1].slice(1);
-            const nameLimbu = transliterateRomanToLimbu(nameMatch[1]);
-            return {
-                title: `Sewaro, ${userName}!`,
-                text: `Nice to meet you! In Phedape Limbu, "My name is ${userName}" is written as:\nᤀᤱᤃᤠ ᤔᤡᤱ ${nameLimbu} (Anga ming ${userName}).`,
-                limbu: `\u1900\u1931\u1903\u1920 \u1914\u1921\u1931 ${nameLimbu}`,
-                latin: `Anga ming ${userName}`,
-                speakText: `Sewaro ${userName}`,
-                chips: ['💬 Practice Greeting', '❓ Quiz me', '📖 Explain Chuk-sak']
-            };
-        }
-    }
-
-    if (aiState.context.askedWellBeing && /^(good|fine|great|ok|okay|well|i'?m good|i'?m fine|nuba|nubaro)[\s!?.]*$/i.test(q)) {
-        aiState.context.askedWellBeing = false;
+    const nameMatch = raw.match(/(?:my name is|i am called|name's)\s+([a-zA-Z][a-zA-Z\s'-]{1,24})/i)
+        || (aiState.context.askedName && /^[a-zA-Z]{2,18}$/.test(cleanedIcon) && !searchYakthungKnowledge(q).length ? [null, cleanedIcon] : null);
+    if (nameMatch && nameMatch[1]) {
+        aiState.context.askedName = false;
+        const rawPerson = nameMatch[1].trim().replace(/[?.!]+$/, '');
+        const userName = rawPerson.split(/\s+/).map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+        const nameLimbu = transliterateRomanToLimbu(rawPerson, { isProperNoun: true });
         return {
-            title: 'Wonderful to hear! (Nubaro)',
-            text: 'In Limbu you say "ᤏᤢᤒᤠᤖᤥ" (Nubaro — I am well!), then say "ᤏᤥᤃᤣᤴ" (Nogen — Thank you). What would you like to learn today?',
-            limbu: '\u190f\u1922\u1912\u1920\u1916\u1925 • \u190f\u1925\u1903\u1923\u1934',
-            latin: 'Nubaro • Nogen',
-            speakText: 'Nubaro, Nogen',
-            chips: ['❓ Quiz me', '✍️ Write "Yakthung Pan"', '🔢 Count 1 to 10']
+            title: `Sewaro, ${userName}!`,
+            text: `Nice to meet you! Here is your name in Sirijonga script and how to introduce yourself in Phedape Limbu:`,
+            limbu: `\u1900\u1931\u1903\u1920 \u1914\u1921\u1931 ${nameLimbu}`,
+            latin: `Anga ming ${userName} ("My name is ${userName}")`,
+            speakText: `Sewaro ${userName}`,
+            chips: ['💬 Practice Greeting', '❓ Quiz me', '📖 Explain Chuk-sak']
         };
     }
 
-    // 2. Follow-up context ("what about ...", "and ...", "break it down", "how do you pronounce that")
+    if (aiState.context.askedWellBeing && /^(good|fine|great|ok|okay|well|i'?m good|i'?m fine|doing great|nuba|nubaro)[\s!?.]*$/i.test(q)) {
+        aiState.context.askedWellBeing = false;
+        return {
+            title: 'Wonderful to hear! (Nubaro)',
+            text: 'In Limbu you reply "ᤏᤢᤒᤠᤖᤥ" (Nubaro — I am well!), then say "ᤏᤥᤃᤣᤴ" (Nogen — Thank you). What would you like to learn next?',
+            limbu: '\u190f\u1922\u1912\u1920\u1916\u1925 • \u190f\u1925\u1903\u1923\u1934',
+            latin: 'Nubaro • Nogen',
+            speakText: 'Nubaro, Nogen',
+            chips: ['🎓 Teach me a word', '❓ Quiz me', '✍️ Write "Water"']
+        };
+    }
+
+    // 2. Place / Origin recognition ("I am from Dharan", "write Kathmandu", "my village is Phedap")
+    const placeMatch = raw.match(/(?:i am from|i'm from|im from|i live in|come from|from)\s+([a-zA-Z][a-zA-Z\s'-]{1,28})/i);
+    if (placeMatch && placeMatch[1]) {
+        const placeName = placeMatch[1].trim().replace(/[?.!]+$/, '');
+        const nicePlace = placeName.split(/\s+/).map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+        const placeLimbu = transliterateRomanToLimbu(placeName, { isProperNoun: true });
+        return {
+            title: `Beautiful place: ${nicePlace}!`,
+            text: `Here is how to write "${nicePlace}" in Sirijonga script and say "My home/place is ${nicePlace}":`,
+            limbu: `\u1900\u1931\u1903\u1920 \u191c\u1921\u1936 ${placeLimbu}`,
+            latin: `Anga him ${nicePlace} (${placeLimbu})`,
+            speakText: nicePlace,
+            chips: ['💬 Practice Greeting', '🎓 Teach me a word', '❓ Quiz me']
+        };
+    }
+
+    // 3. Follow-up context ("what about ...", "and ...", "break it down")
     const followUpMatch = q.match(/^(?:what about|how about|and)\s+(.+?)[\?\!.]*$/i);
     if (followUpMatch && followUpMatch[1]) {
         const targetQuery = followUpMatch[1].trim();
@@ -765,12 +919,62 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 3. Identity & Conversational AI Questions
+    // 4. Conversational appreciation, help, motivation, & daily lesson intents
+    if (/^(thanks|thank you|thank u|nogen|dhanyabad|nice|awesome|cool|great|wow)[\s!.]*$/i.test(q) || q.includes('thank you')) {
+        if (!q.includes('translate') && !q.includes('say')) {
+            return {
+                title: 'Nogen! You are very welcome 🙏',
+                text: 'In Phedape Limbu, "Thank you" is ᤏᤥᤃᤣᤴ (Nogen)! Keep practicing a little each day — you can ask me to translate any word, spell your name/city, or quiz you.',
+                limbu: '\u190f\u1925\u1903\u1923\u1934',
+                latin: 'Nogen (Thank you)',
+                speakText: 'Nogen',
+                chips: ['🎓 Teach me a word', '❓ Quiz me', '💬 Practice Greeting']
+            };
+        }
+    }
+
+    if (q.includes('help me') || q.includes('what can you do') || q.includes('how do i use') || q.includes('teach me') || q.includes('new word')) {
+        if (q.includes('word') || q.includes('something new') || q.includes('sentence')) {
+            const starterWords = AI_PHRASEBOOK.filter(p => p.cat !== 'number').slice(0, 28);
+            const item = starterWords[aiState.lessonCursor % starterWords.length];
+            aiState.lessonCursor++;
+            aiState.context.lastWord = item;
+            return {
+                title: `Word of the Moment: "${item.english[0].toUpperCase() + item.english.slice(1)}"`,
+                text: `• Sirijonga: ${item.limbu}\n• Sound: ${item.latin} (${item.deva})\n• Nepali: ${item.nepali}\n• Tip: ${item.note}`,
+                limbu: item.limbu,
+                latin: item.latin,
+                speakText: item.latin,
+                chips: ['🎓 Teach me another word', '🔊 Break it down', '❓ Quiz me']
+            };
+        }
+        return {
+            title: 'How Yakthung Mini-AI Helps You Learn',
+            text: 'You can talk to me naturally! Try asking:\n• "Translate water in Limbu"\n• "Write my name: Kiran" or "I am from Phedap"\n• "I drink water" (builds SOV Limbu sentences!)\n• "Explain Chuk-sak" or "Break it down"\n• "Quiz me" or "What level am I on?"',
+            limbu: '\u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934',
+            latin: 'Yakthung Pan',
+            speakText: 'Yakthung Pan',
+            chips: ['🎓 Teach me a word', '💧 Translate "Water"', '❓ Quiz me']
+        };
+    }
+
+    if (q.includes('i want to learn') || q.includes('want to speak limbu') || q.includes('learn limbu') || q.includes('start learning')) {
+        return {
+            title: 'Nuba! Great decision to learn Yakthung Pan! 🏔️',
+            text: 'Start with 3 quick steps:\n1. Learn the first greeting: ᤛᤣᤘᤠᤖᤥ (Sewaro = Hello) & ᤏᤥᤃᤣᤴ (Nogen = Thank you).\n2. Practice tracing Row 1 consonants (ᤁ ᤂ ᤃ ᤅ) on the Trail.\n3. Tap "Teach me a word" right here anytime!',
+            limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u190f\u1925\u1903\u1923\u1934',
+            latin: 'Sewaro • Nogen',
+            speakText: 'Sewaro, Nogen',
+            chips: ['🎓 Teach me a word', '💬 Practice Greeting', '📈 My progress']
+        };
+    }
+
+    // 5. Identity Questions
     if (q.includes('your name') || q.includes('who are you') || q.includes('what are you')) {
         aiState.context.askedName = true;
         return {
             title: 'Sewaro! I am Yakthung Mini-AI 🤖',
-            text: 'My name in Limbu is "ᤕᤰᤌᤢᤱ ᤀᤣᤀᤠᤀᤡ" (Yakthung AI). I live right inside this app — no internet or external quota needed! What is your name? (Tell me like "My name is ...")',
+            text: 'My name in Limbu is "ᤕᤰᤌᤢᤱ ᤀᤣᤀᤠᤀᤡ" (Yakthung AI). I run 100% inside this app — zero quota and works offline! What is your name?',
             limbu: '\u1900\u1931\u1903\u1920 \u1914\u1921\u1931 \u1915\u1930\u190c\u1922\u1931 \u1900\u1923\u1900\u1920\u1900\u1921',
             latin: 'Anga ming Yakthung AI — Khene ming the?',
             speakText: 'Anga ming Yakthung AI. Khene ming the?',
@@ -778,20 +982,21 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
+    // 6. Progress Questions
     if (q.includes('my progress') || q.includes('what level') || q.includes('should i learn') || q.includes('my stats')) {
         const snap = getLearnerProgressSummary();
         return {
             title: 'Your Mountain Trail Progress 🏔️',
-            text: `You are currently unlocked up to Level ${snap.lvlNum} of ${snap.totalLvls} (${snap.curTitle}), with ${snap.xp} XP and ${snap.mastered} mastered script items! Keep practicing tracing & quizzes right on the Trail.`,
+            text: `You are currently unlocked up to Level ${snap.lvlNum} of ${snap.totalLvls} (${snap.curTitle}), with ${snap.xp} XP and ${snap.mastered} mastered script items!`,
             limbu: '\u190f\u1922\u1912\u1920!',
             latin: `Nuba! (Level ${snap.lvlNum}/${snap.totalLvls})`,
             speakText: 'Nuba!',
-            chips: ['❓ Quiz me', '📖 Explain Chuk-sak', '🔢 Count 1 to 10']
+            chips: ['❓ Quiz me', '🎓 Teach me a word', '🔢 Count 1 to 10']
         };
     }
 
-    // 4. Greetings & Roleplay
-    if (/^(hi|hello|hey|sewaro|namaste|good morning|good evening)[\s!?.]*$/iu.test(q) || q.includes('practice greeting') || q.includes('talk in limbu') || q.includes('conversation')) {
+    // 7. Greetings & Roleplay
+    if (/^(hi|hello|hey|sewaro|namaste|good morning|good evening|good afternoon)[\s!?.]*$/iu.test(q) || q.includes('practice greeting') || q.includes('talk in limbu') || q.includes('conversation')) {
         aiState.context.askedWellBeing = true;
         return {
             title: 'Sewaro! Let us practice Phedape Limbu',
@@ -799,11 +1004,11 @@ function buildOfflineAiReply(userPrompt) {
             limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1901\u1922\u191b\u1931 \u190f\u1922\u1912\u1920?',
             latin: 'Sewaro! Kusang nuba?',
             speakText: 'Sewaro! Kusang nuba?',
-            chips: ['💚 Nubaro (I am fine)', '🙏 Translate "Thank you"', '🗣️ Who are you?']
+            chips: ['💚 Nubaro (I am fine)', '💧 Translate "Water"', '🗣️ Who are you?']
         };
     }
 
-    // 5. Grammar / Script topic explanations
+    // 8. Grammar / Script & Culture Topic Explanations
     if (q.includes('chuk') || q.includes('half letter') || q.includes('final')) {
         return {
             title: 'Chuk-sak (Subjoined Half Consonants)',
@@ -876,7 +1081,7 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 6. Limbu Script Input -> Decode + Meaning + Breakdown
+    // 9. Limbu Script Input -> Decode + Meaning + Breakdown
     if (containsLimbuScript(raw)) {
         const tr = translateYakthungOffline(raw, 'lim-to-en');
         aiState.context.lastWord = tr;
@@ -891,7 +1096,7 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 7. Default -> Translate / Knowledge Lookup / Compositional SOV Transliterate
+    // 10. Default -> Translate / Gazetteer Name-Place / SOV Sentence Builder
     const tr = translateYakthungOffline(raw, 'en-to-lim');
     aiState.context.lastWord = tr;
     const breakdownStr = (tr && tr.breakdown ? tr.breakdown : []).slice(0, 8).map(b => `${b.char} (${b.roman})`).join(' · ');
@@ -981,12 +1186,12 @@ function ensureInitialAiGreeting() {
     if (aiState.messages.length === 0) {
         aiState.messages.push({
             role: 'ai',
-            title: 'Sewaro! I am your Yakthung AI Tutor',
-            text: 'Ask me to translate English or Nepali into Phedape Limbu, convert words to Sirijonga script, explain Matras & Chuk-sak finals, or quiz you!',
+            title: 'Sewaro! I am Yakthung Mini-AI',
+            text: 'Ask me anything! I can translate words & sentences into Phedape Limbu, write names/places in Sirijonga script, explain Matras & Chuk-sak finals, or quiz you.',
             limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934',
             latin: 'Sewaro • Yakthung Pan',
             speakText: 'Sewaro, Yakthung Pan',
-            chips: ['🙏 How to say Hello?', '✍️ Write "Yakthung Pan"', '📖 Explain Chuk-sak', '🔢 Count 1 to 10']
+            chips: ['💧 Translate "Water"', '✍️ Write "Phedap"', '💬 Practice Greeting', '❓ Quiz me']
         });
     }
 }
@@ -1015,7 +1220,7 @@ function saveAiApiKeyFromUI() {
     aiState.showSettings = false;
     renderAiWorkspace();
     if (typeof showToast === 'function') {
-        showToast((aiState.proxyUrl || aiState.apiKey) ? 'Live Gemini AI enabled!' : 'Using Built-in Offline AI Engine.', '🤖');
+        showToast((aiState.proxyUrl || aiState.apiKey) ? 'Live Gemini AI enabled!' : 'Using Built-in Yakthung Mini-AI.', '🤖');
     }
 }
 
@@ -1070,7 +1275,7 @@ function runInstantTranslator() {
     aiState.translateInput = inputEl.value;
     const val = inputEl.value.trim();
     if (!val) {
-        outBox.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Type an English phrase (e.g. "Thank you"), Romanized Limbu ("Sewaro"), or Limbu script above.</p>`;
+        outBox.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Type an English phrase (e.g. "Water", "Thank you"), a Name/Place ("Phedap", "Kiran"), or Limbu script above.</p>`;
         return;
     }
 
@@ -1204,10 +1409,10 @@ function renderAiWorkspace() {
                 <button type="button" onclick="toggleAiSettingsPanel()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <p class="text-[11px] text-slate-300 leading-snug">
-                Yakthung AI works <strong>100% offline</strong> out-of-the-box. For live Gemini AI across signed-in Google users without individual API keys, connect a Firebase/Cloud AI proxy URL or set a Gemini API key below.
+                Yakthung Mini-AI works <strong>100% offline</strong> with zero quota. Optionally add a Firebase/Cloud AI proxy URL or Gemini API key below.
             </p>
-            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL (optional, uses Google Sign-In)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Gemini API Key (saved locally)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL (optional)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Gemini API Key (optional)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
             <div class="flex items-center gap-2">
                 <select id="aiGeminiModelSelect" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white">
                     <option value="gemini-2.5-flash" ${aiState.model === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Fast)</option>
@@ -1220,7 +1425,7 @@ function renderAiWorkspace() {
 
     const liveWarningHtml = aiState.lastLiveError ? `
         <div class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 flex items-center justify-between gap-2">
-            <span>⚠️ Live Gemini unavailable (${escapeAiHtml(aiState.lastLiveError)}) — answered with Offline Smart Tutor.</span>
+            <span>⚠️ Live Gemini unavailable (${escapeAiHtml(aiState.lastLiveError)}) — answered with Yakthung Mini-AI.</span>
             <button type="button" onclick="aiState.lastLiveError=''; renderAiWorkspace();" class="text-xs font-bold cursor-pointer">✕</button>
         </div>
     ` : '';
@@ -1228,7 +1433,7 @@ function renderAiWorkspace() {
     let bodyHtml = '';
     if (aiState.mode === 'translate') {
         const dirLabel = aiState.direction === 'en-to-lim'
-            ? 'English / Romanized → Sirijonga Limbu'
+            ? 'English / Name / Place → Sirijonga Limbu'
             : 'Sirijonga Limbu → Pronunciation & Meaning';
         bodyHtml = `
             <div class="bg-[#151d30] rounded-3xl p-4 border border-white/15 space-y-3 shadow-lg">
@@ -1237,10 +1442,10 @@ function renderAiWorkspace() {
                     <button type="button" onclick="swapAiTranslateDirection()" class="tactile-btn px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-amber-300 cursor-pointer">⇄ Swap</button>
                 </div>
 
-                <textarea id="aiTranslateInput" rows="3" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Thank you", "water") or Romanized ("sewaro", "yakthung pan")...' : 'Paste Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu">${escapeAiHtml(aiState.translateInput)}</textarea>
+                <textarea id="aiTranslateInput" rows="3" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Water", "Thank you"), Names/Places ("Kiran", "Phedap", "Kathmandu")...' : 'Paste Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu">${escapeAiHtml(aiState.translateInput)}</textarea>
 
                 <div class="flex flex-wrap gap-1.5">
-                    ${['Sewaro', 'Thank you', 'How are you', 'Yakthung Pan', 'Chyabrung', 'I am fine'].map(w => `
+                    ${['Water', 'Sewaro', 'Thank you', 'Phedap', 'Kathmandu', 'I drink water'].map(w => `
                         <button type="button" data-ai-action="fill-translate" data-ai-text="${escapeAiHtml(w)}" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-bold text-slate-300 cursor-pointer">${escapeAiHtml(w)}</button>
                     `).join('')}
                 </div>
@@ -1308,7 +1513,7 @@ function renderAiWorkspace() {
                 </div>
 
                 <form onsubmit="event.preventDefault(); sendAiChatMessage();" class="bg-[#151d30] rounded-2xl p-2 border border-white/15 flex items-center gap-2 shadow-lg">
-                    <input id="aiChatInput" type="text" autocomplete="off" placeholder="Ask anything or type to translate..." class="no-swipe-capture flex-1 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400 font-limbu" />
+                    <input id="aiChatInput" type="text" autocomplete="off" placeholder="Ask anything, write a name/place, or translate..." class="no-swipe-capture flex-1 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400 font-limbu" />
                     <button type="submit" class="tactile-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:brightness-110 text-white text-xs font-extrabold shadow cursor-pointer shrink-0">
                         Send →
                     </button>
@@ -1323,10 +1528,10 @@ function renderAiWorkspace() {
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-lg shadow-md shrink-0">🤖</div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <h2 class="text-sm font-black text-white truncate">Yakthung AI Tutor</h2>
+                        <h2 class="text-sm font-black text-white truncate">Yakthung Mini-AI</h2>
                         <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isLive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-400/15 text-amber-300 border border-amber-400/30'}">${liveBadgeLabel}</span>
                     </div>
-                    <p class="text-[10px] text-slate-300 truncate">Translate, learn grammar &amp; convert to Sirijonga</p>
+                    <p class="text-[10px] text-slate-300 truncate">Translate, write names/places &amp; learn Sirijonga</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
