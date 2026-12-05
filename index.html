@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Yakthung Pan">
-    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <!-- Load Local Offline Tailwind CSS -->
@@ -66,12 +66,64 @@
     </script>
 
     <!-- Custom App Styles -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="bg-[#050811] text-white font-sans h-screen overflow-hidden flex justify-center selection:bg-amber-400 selection:text-slate-950">
 
     <!-- MOBILE-FIRST APP SHELL (max-w-[460px]) -->
     <div id="appShell" class="theme-shell w-full max-w-[460px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white h-screen flex flex-col shadow-2xl relative overflow-hidden border-x border-white/10">
+
+        <!-- ========================================================= -->
+        <!-- FIRST-TIME OPEN NAMASTE ANIMATION & SOUND GREETING        -->
+        <!-- ========================================================= -->
+        <div id="namasteIntroOverlay" onclick="handleNamasteOverlayTap(event)" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-[#040712]/98 backdrop-blur-xl px-5 transition-opacity duration-500">
+            <div class="w-full max-w-[400px] rounded-3xl bg-gradient-to-b from-[#0b122b] via-[#10193a] to-[#080d20] border border-amber-400/35 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.85)] relative overflow-hidden space-y-5">
+                <!-- Glowing Mandala Halo & Rotating Geometric Ring -->
+                <div class="relative mx-auto w-36 h-36 flex items-center justify-center">
+                    <div class="namaste-halo-anim absolute inset-1 rounded-full bg-gradient-to-tr from-amber-500/30 via-indigo-500/25 to-emerald-400/30 blur-xl"></div>
+                    <svg class="namaste-mandala-ring absolute inset-0 w-full h-full text-amber-400/35" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+                        <polygon points="60,6 114,60 60,114 6,60" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+                        <polygon points="60,16 104,60 60,104 16,60" stroke="#34d399" stroke-width="1" opacity="0.5"/>
+                    </svg>
+                    <div class="relative w-24 h-24 rounded-3xl overflow-hidden border-2 border-amber-300 shadow-[0_10px_32px_rgba(245,158,11,0.35)] bg-[#070b24]">
+                        <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Animated Namaste Hands Badge -->
+                <div class="namaste-hands-anim flex flex-col items-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/15 border border-amber-300/45 shadow-[0_0_28px_rgba(245,158,11,0.35)] text-4xl">
+                        🙏
+                    </div>
+                </div>
+
+                <!-- Greeting Copy -->
+                <div class="space-y-1.5">
+                    <div class="namaste-reveal-1 font-limbu text-3xl text-amber-300 font-bold tracking-wide drop-shadow">
+                        ᤛᤣᤘᤠᤖᤥ • Sewaro
+                    </div>
+                    <h2 class="namaste-reveal-2 text-xl sm:text-2xl font-black text-white tracking-tight uppercase">
+                        Namaste! Welcome to Yakthung Pan
+                    </h2>
+                    <p class="namaste-reveal-3 text-xs text-sky-300 font-semibold">
+                        Learn Sirijonga Script &amp; Authentic Phedape Limbu
+                    </p>
+                </div>
+
+                <!-- Audio & Action Controls -->
+                <div class="namaste-reveal-3 pt-1 flex flex-col gap-2">
+                    <button id="namasteSoundBtn" type="button" onclick="playNamasteGreetingAudio(true); event.stopPropagation();" class="tactile-btn w-full py-2.5 px-4 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 font-extrabold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>🔊</span>
+                        <span id="namasteSoundLabel">Playing Welcome Sound...</span>
+                    </button>
+                    <button id="namasteContinueBtn" type="button" onclick="closeNamasteIntroOverlay(); event.stopPropagation();" class="tactile-btn w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 font-black text-sm shadow-[0_4px_0_#92400e] flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>Continue to Yakthung Pan</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <!-- ========================================================= -->
         <!-- SCREEN 0: 4-STEP SWIPEABLE ONBOARDING & SIGN-IN FLOW      -->
@@ -106,8 +158,8 @@
                 <div id="onboardingStepStart" class="hidden animate-card-in flex-1 flex flex-col justify-between py-4">
                     <div class="my-auto py-6 flex flex-col items-center text-center space-y-5">
                         <!-- Emblem -->
-                        <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-700 border-2 border-amber-300 shadow-[0_14px_40px_rgba(99,102,241,0.35)] flex items-center justify-center shrink-0">
-                            <span class="font-limbu text-6xl text-white font-bold drop-shadow-md">ᤕ</span>
+                        <div class="relative w-24 h-24 rounded-3xl overflow-hidden border-2 border-amber-300 shadow-[0_14px_40px_rgba(99,102,241,0.4)] bg-[#070b24] shrink-0">
+                            <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
                         </div>
 
                         <div>
@@ -174,8 +226,8 @@
                 <!-- ================================================= -->
                 <div id="onboardingStep1" class="animate-card-in flex-1 flex flex-col justify-between py-4 space-y-5">
                     <div class="my-auto py-4 flex flex-col items-center text-center space-y-4">
-                        <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-700 border-2 border-amber-300 shadow-[0_12px_36px_rgba(99,102,241,0.35)] flex items-center justify-center shrink-0">
-                            <span class="font-limbu text-5xl text-white font-bold drop-shadow-md">ᤕ</span>
+                        <div class="relative w-24 h-24 rounded-3xl overflow-hidden border-2 border-amber-300 shadow-[0_12px_36px_rgba(99,102,241,0.4)] bg-[#070b24] shrink-0">
+                            <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
                         </div>
 
                         <div>
@@ -302,8 +354,8 @@
                 <!-- ================================================= -->
                 <div id="onboardingStep4" class="hidden animate-card-in flex-1 flex flex-col justify-between py-2">
                     <div class="my-auto py-4 flex flex-col items-center text-center space-y-3">
-                        <div class="relative w-18 h-18 rounded-3xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-700 border-2 border-amber-300 shadow-[0_12px_36px_rgba(99,102,241,0.35)] flex items-center justify-center shrink-0 p-3">
-                            <span class="font-limbu text-4xl text-white font-bold drop-shadow-md">ᤕ</span>
+                        <div class="relative w-20 h-20 rounded-3xl overflow-hidden border-2 border-amber-300 shadow-[0_12px_36px_rgba(99,102,241,0.4)] bg-[#070b24] shrink-0">
+                            <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
                         </div>
 
                         <div>
@@ -397,9 +449,14 @@
         <!-- MODERN TOP STATUS HUD: STREAK, XP, LANGUAGE & AVATAR      -->
         <!-- ========================================================= -->
         <header class="theme-bar sticky top-0 z-30 w-full bg-[#0b0f19]/95 border-b border-white/10 px-4 py-2.5 flex items-center justify-between shadow-lg shrink-0 select-none">
-            <div class="tactile-btn px-3.5 py-1.5 rounded-full bg-white/10 border border-white/12 shadow-inner flex items-center gap-1.5 transition cursor-pointer" onclick="triggerHaptic('light'); showToast('Daily Streak: Keep practicing daily!', '🔥')" title="Daily Streak">
-                <span class="text-base leading-none">🔥</span>
-                <span id="hudStreak" class="text-xs font-black text-amber-300">1</span>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="triggerHaptic('light'); openNamasteIntroOverlay(true)" class="w-8 h-8 rounded-xl overflow-hidden border border-amber-400/50 shadow-md bg-[#070b24] shrink-0 cursor-pointer" title="Yakthung Pan • Namaste Greeting">
+                    <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
+                </button>
+                <div class="tactile-btn px-3 py-1.5 rounded-full bg-white/10 border border-white/12 shadow-inner flex items-center gap-1.5 transition cursor-pointer" onclick="triggerHaptic('light'); showToast('Daily Streak: Keep practicing daily!', '🔥')" title="Daily Streak">
+                    <span class="text-base leading-none">🔥</span>
+                    <span id="hudStreak" class="text-xs font-black text-amber-300">1</span>
+                </div>
             </div>
 
             <div class="tactile-btn px-3.5 py-1.5 rounded-full bg-white/10 border border-white/12 shadow-inner flex items-center gap-1.5 transition cursor-pointer" onclick="triggerHaptic('light'); showToast('Total Experience Points earned', '⚡')" title="Total XP">
@@ -443,6 +500,9 @@
             </button>
             <button type="button" data-pager-pill="ai" onclick="goToMainPage('ai')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition shrink-0 cursor-pointer flex items-center gap-1">
                 <span>🤖</span><span>AI Tutor</span>
+            </button>
+            <button type="button" id="pillKeyboardStudioBtn" onclick="triggerHaptic('light'); if(typeof openYakthungKeyboardPractice==='function') openYakthungKeyboardPractice();" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-amber-200 border border-amber-400/25 hover:bg-amber-400/15 transition shrink-0 cursor-pointer flex items-center gap-1">
+                <span>⌨️</span><span>Keyboard</span>
             </button>
             <button type="button" data-pager-pill="profile" onclick="goToMainPage('profile')" class="tactile-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition shrink-0 cursor-pointer flex items-center gap-1">
                 <span>👤</span><span>Profile</span>
@@ -499,8 +559,8 @@
                 <!-- Profile Header Card -->
                 <div class="rounded-3xl bg-[#151d30] border border-white/15 px-4 py-3.5 flex items-center justify-between shadow-lg">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-700 border border-indigo-400/35 flex items-center justify-center shadow-md shrink-0">
-                            <span class="font-limbu text-xl text-white font-bold">ᤕ</span>
+                        <div class="w-11 h-11 rounded-2xl overflow-hidden border border-amber-400/45 shadow-md bg-[#070b24] shrink-0">
+                            <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
                         </div>
                         <div>
                             <h2 id="authModalDynamicTitle" class="text-sm font-black tracking-tight text-white leading-none">Account &amp; Progress Sync</h2>
@@ -777,6 +837,18 @@
                             <div class="text-sm">🏠</div>
                             <div class="text-[11px] font-extrabold text-white mt-0.5">Welcome Screen</div>
                             <div class="text-[9px] text-slate-400">Landing &amp; Tour</div>
+                        </button>
+
+                        <button id="profileKeyboardBtn" onclick="triggerHaptic('light'); if(typeof openYakthungKeyboardPractice==='function') openYakthungKeyboardPractice();" class="tactile-btn p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+                            <div class="text-sm">⌨️</div>
+                            <div class="text-[11px] font-extrabold text-amber-200 mt-0.5">Yakthung Keyboard</div>
+                            <div class="text-[9px] text-amber-300/80">Type &amp; Android IME</div>
+                        </button>
+
+                        <button id="profileNamasteBtn" onclick="triggerHaptic('light'); if(typeof openNamasteIntroOverlay==='function') openNamasteIntroOverlay(true);" class="tactile-btn p-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-left transition cursor-pointer">
+                            <div class="text-sm">🙏</div>
+                            <div class="text-[11px] font-extrabold text-indigo-200 mt-0.5">Namaste Greeting</div>
+                            <div class="text-[9px] text-indigo-300/80">Replay Intro Sound</div>
                         </button>
 
                         <!-- Developer / Admin Only Voice Studio Launcher -->
@@ -1526,6 +1598,9 @@
         </div>
     </div>
 
+    <!-- Yakthung Keyboard Drawer & Writing Pad Root -->
+    <div id="yakthungKeyboardRoot"></div>
+
     <!-- ========================================================= -->
     <!-- MODULAR APPLICATION ENGINE                                -->
     <!-- ========================================================= -->
@@ -1542,7 +1617,8 @@
     <script src="js/quiz.js?v=34"></script>
     <script src="js/saknam.js?v=34"></script>
     <script src="js/tiles.js?v=34"></script>
-    <script src="js/ai.js?v=4"></script>
-    <script src="js/app.js?v=35"></script>
+    <script src="js/keyboard.js?v=2"></script>
+    <script src="js/ai.js?v=5"></script>
+    <script src="js/app.js?v=36"></script>
 </body>
 </html>

@@ -1,5 +1,17 @@
 /* Yakthung Pan • Midnight Obsidian-Gold Stylesheet & 60/120fps Swipe Engine */
 
+@font-face {
+    font-family: 'Noto Sans Limbu Local';
+    src: url('../fonts/NotoSansLimbu-Regular.ttf') format('truetype');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+.font-limbu {
+    font-family: 'Noto Sans Limbu', 'Noto Sans Limbu Local', sans-serif !important;
+}
+
 .hidden {
     display: none !important;
 }
@@ -249,4 +261,72 @@ body[data-theme="himalaya"] [data-pager-pill].bg-amber-400 {
 .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+}
+
+/* First-Open Namaste Animation Keyframes */
+@keyframes namasteMandalaSpin {
+    0% { transform: rotate(0deg) scale(0.95); opacity: 0.45; }
+    50% { transform: rotate(180deg) scale(1.04); opacity: 0.85; }
+    100% { transform: rotate(360deg) scale(0.95); opacity: 0.45; }
+}
+
+@keyframes namasteHandsBow {
+    0% { transform: translateY(14px) scale(0.75) rotate(-6deg); opacity: 0; }
+    35% { transform: translateY(0px) scale(1.12) rotate(0deg); opacity: 1; }
+    55% { transform: translateY(4px) scale(1.02) rotate(0deg); }
+    75% { transform: translateY(0px) scale(1.08) rotate(0deg); }
+    100% { transform: translateY(2px) scale(1.04) rotate(0deg); opacity: 1; }
+}
+
+@keyframes namasteHaloPulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.4; }
+    50% { transform: scale(1.18); opacity: 0.88; }
+}
+
+@keyframes namasteTextReveal {
+    0% { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.namaste-mandala-ring {
+    animation: namasteMandalaSpin 16s linear infinite;
+}
+
+.namaste-hands-anim {
+    animation: namasteHandsBow 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: center bottom;
+}
+
+.namaste-halo-anim {
+    animation: namasteHaloPulse 2.4s ease-in-out infinite;
+}
+
+.namaste-reveal-1 {
+    animation: namasteTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.namaste-reveal-2 {
+    animation: namasteTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.namaste-reveal-3 {
+    animation: namasteTextReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+/* In-App Yakthung Keyboard & Writing Pad */
+.yakthung-kb-key {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition: transform 0.08s ease, background-color 0.12s ease;
+}
+
+.yakthung-kb-key:active {
+    transform: translateY(1px) scale(0.95);
+    background-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+#yakthungWritingPadCanvas {
+    touch-action: none;
+    cursor: crosshair;
 }

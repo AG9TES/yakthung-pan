@@ -7,7 +7,10 @@ import android.os.Vibrator;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.provider.Settings;
 import android.view.HapticFeedbackConstants;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -106,6 +109,61 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    public class KeyboardBridge {
+        @JavascriptInterface
+        public boolean isAvailable() {
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean isKeyboardEnabled() {
+            try {
+                InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm == null) return false;
+                List<InputMethodInfo> list = imm.getEnabledInputMethodList();
+                for (InputMethodInfo imi : list) {
+                    if (imi.getPackageName() != null && imi.getPackageName().equals(getPackageName())) {
+                        return true;
+                    }
+                }
+            } catch (Exception ignored) {}
+            return false;
+        }
+
+        @JavascriptInterface
+        public void openKeyboardSettings() {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent intent = new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        Log.e("YakthungPan", "Failed to open IME settings: " + e.getMessage());
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void showKeyboardPicker() {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                        if (imm != null) {
+                            imm.showInputMethodPicker();
+                        }
+                    } catch (Exception e) {
+                        Log.e("YakthungPan", "Failed to show IME picker: " + e.getMessage());
+                    }
+                }
+            });
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -127,10 +185,11 @@ public class MainActivity extends AppCompatActivity {
         webView = new WebView(this);
         setContentView(webView);
 
-        // Native Google Sign-In & Haptics JavaScript Bridge
+        // Native Google Sign-In, Haptics & Android Keyboard Settings JavaScript Bridges
         WebAppInterface bridge = new WebAppInterface();
         webView.addJavascriptInterface(bridge, "AndroidNativeGoogleAuth");
         webView.addJavascriptInterface(bridge, "AndroidNativeHaptics");
+        webView.addJavascriptInterface(new KeyboardBridge(), "AndroidNativeKeyboard");
 
         android.webkit.CookieManager cookieManager = android.webkit.CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
@@ -229,7 +288,7 @@ public class MainActivity extends AppCompatActivity {
             private boolean isBinary(String path) {
                 return path.endsWith(".png") || path.endsWith(".jpg") || path.endsWith(".jpeg") ||
                        path.endsWith(".mp3") || path.endsWith(".wav") || path.endsWith(".ogg") ||
-                       path.endsWith(".ico");
+                       path.endsWith(".ico") || path.endsWith(".ttf") || path.endsWith(".woff2");
             }
 
             private String getMimeType(String path) {
@@ -240,6 +299,9 @@ public class MainActivity extends AppCompatActivity {
                 if (path.endsWith(".png")) return "image/png";
                 if (path.endsWith(".jpg") || path.endsWith(".jpeg")) return "image/jpeg";
                 if (path.endsWith(".svg")) return "image/svg+xml";
+                if (path.endsWith(".ico")) return "image/x-icon";
+                if (path.endsWith(".ttf")) return "font/ttf";
+                if (path.endsWith(".woff2")) return "font/woff2";
                 if (path.endsWith(".mp3")) return "audio/mpeg";
                 if (path.endsWith(".wav")) return "audio/wav";
                 return "application/octet-stream";

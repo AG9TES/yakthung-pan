@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Yakthung Pan</string>
+    <string name="ime_name">Yakthung Pan Keyboard (ᤕᤰᤌᤢᤱ)</string>
+    <string name="subtype_sirijonga">Sirijonga Limbu (ᤁᤂᤃ)</string>
+    <string name="subtype_phonetic">Yakthung Phonetic (English → ᤁ)</string>
 </resources>

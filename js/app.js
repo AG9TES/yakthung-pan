@@ -756,16 +756,133 @@ function updateWelcomeScreenUI() {
     }
 }
 
+let namasteAudioInstance = null;
+let namasteAutoCloseTimer = null;
+let namasteAudioPlayed = false;
+
+function playNamasteGreetingAudio(fromUserGesture = false) {
+    const labelEl = document.getElementById('namasteSoundLabel');
+    const clearAutoTimer = () => {
+        if (namasteAutoCloseTimer) {
+            clearTimeout(namasteAutoCloseTimer);
+            namasteAutoCloseTimer = null;
+        }
+    };
+
+    const speakFallback = () => {
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance('Namaste! Welcome to Yakthung Pan.');
+                utter.lang = 'en-US';
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        } catch (e) {}
+    };
+
+    try {
+        if (!namasteAudioInstance) {
+            namasteAudioInstance = new Audio('audio/welcome_namaste.mp3');
+            namasteAudioInstance.preload = 'auto';
+        }
+        namasteAudioInstance.currentTime = 0;
+        const p = namasteAudioInstance.play();
+        if (p && typeof p.then === 'function') {
+            p.then(() => {
+                namasteAudioPlayed = true;
+                if (labelEl) labelEl.textContent = '🔊 Welcome to Yakthung Pan!';
+                clearAutoTimer();
+                namasteAutoCloseTimer = setTimeout(() => {
+                    closeNamasteIntroOverlay();
+                }, 4700);
+            }).catch(() => {
+                if (fromUserGesture) {
+                    speakFallback();
+                    namasteAudioPlayed = true;
+                    if (labelEl) labelEl.textContent = '🔊 Namaste! Welcome to Yakthung Pan';
+                } else {
+                    if (labelEl) labelEl.textContent = '🔊 Tap anywhere for Namaste Welcome Sound';
+                }
+            });
+        } else {
+            namasteAudioPlayed = true;
+            if (labelEl) labelEl.textContent = '🔊 Welcome to Yakthung Pan!';
+        }
+    } catch (e) {
+        if (fromUserGesture) speakFallback();
+    }
+}
+window.playNamasteGreetingAudio = playNamasteGreetingAudio;
+
+function handleNamasteOverlayTap(e) {
+    const target = e && e.target;
+    if (target && target.closest && target.closest('button')) return;
+    if (!namasteAudioPlayed) {
+        playNamasteGreetingAudio(true);
+    }
+}
+window.handleNamasteOverlayTap = handleNamasteOverlayTap;
+
+function openNamasteIntroOverlay(isReplay = false) {
+    const overlay = document.getElementById('namasteIntroOverlay');
+    if (!overlay) return;
+    namasteAudioPlayed = false;
+    if (namasteAutoCloseTimer) {
+        clearTimeout(namasteAutoCloseTimer);
+        namasteAutoCloseTimer = null;
+    }
+    const labelEl = document.getElementById('namasteSoundLabel');
+    if (labelEl) labelEl.textContent = '🔊 Playing Welcome Sound...';
+
+    overlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+    overlay.style.setProperty('display', 'flex', 'important');
+    overlay.style.setProperty('opacity', '1');
+    overlay.style.setProperty('pointer-events', 'auto');
+
+    try { triggerHaptic('medium'); } catch (e) {}
+    playNamasteGreetingAudio(isReplay);
+}
+window.openNamasteIntroOverlay = openNamasteIntroOverlay;
+
+function closeNamasteIntroOverlay() {
+    if (namasteAutoCloseTimer) {
+        clearTimeout(namasteAutoCloseTimer);
+        namasteAutoCloseTimer = null;
+    }
+    try {
+        if (namasteAudioInstance) {
+            namasteAudioInstance.pause();
+            namasteAudioInstance.currentTime = 0;
+        }
+    } catch (e) {}
+    try { localStorage.setItem('yakthung_namaste_seen', 'true'); } catch (e) {}
+
+    const overlay = document.getElementById('namasteIntroOverlay');
+    if (overlay) {
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+            overlay.style.setProperty('display', 'none', 'important');
+        }, 280);
+    }
+}
+window.closeNamasteIntroOverlay = closeNamasteIntroOverlay;
+
 // Application Bootstrapping
 function applyInitialWelcomeScreenState() {
     try {
         const welcomeEl = document.getElementById('welcomeScreen');
         const welcomeSeen = localStorage.getItem('yakthung_welcome_seen') === 'true';
+        const namasteSeen = localStorage.getItem('yakthung_namaste_seen') === 'true';
         if (welcomeEl) {
             if (welcomeSeen) {
                 goToOnboardingStep('start', true);
             } else {
                 goToOnboardingStep(1, true);
+                if (!namasteSeen) {
+                    openNamasteIntroOverlay(false);
+                }
             }
             updateWelcomeScreenUI();
             welcomeEl.classList.remove('hidden');
@@ -818,6 +935,7 @@ window.onload = async function () {
     try { setupCanvasEvents(); } catch (e) { }
     try { renderWindingMap(); } catch (e) { }
     try { if (typeof renderAllChartPages === 'function') renderAllChartPages(); } catch (e) { }
+    try { if (typeof initYakthungKeyboard === 'function') initYakthungKeyboard(); } catch (e) { }
     try { if (typeof initAiTutor === 'function') initAiTutor(); } catch (e) { }
     try { setupSwipePager(); } catch (e) { }
     try { setupOnboardingSwipe(); } catch (e) { }

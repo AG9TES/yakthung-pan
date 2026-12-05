@@ -1439,10 +1439,13 @@ function renderAiWorkspace() {
             <div class="bg-[#151d30] rounded-3xl p-4 border border-white/15 space-y-3 shadow-lg">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-extrabold text-sky-300">${dirLabel}</span>
-                    <button type="button" onclick="swapAiTranslateDirection()" class="tactile-btn px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-amber-300 cursor-pointer">⇄ Swap</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="aiTransKeyboardBtn" onclick="if(typeof toggleYakthungKeyboardDrawer==='function') toggleYakthungKeyboardDrawer('aiTranslateInput')" class="tactile-btn px-2.5 py-1 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-[11px] font-bold text-amber-200 cursor-pointer" title="Open Yakthung Keyboard & Writing Pad">⌨️ KB</button>
+                        <button type="button" onclick="swapAiTranslateDirection()" class="tactile-btn px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-amber-300 cursor-pointer">⇄ Swap</button>
+                    </div>
                 </div>
 
-                <textarea id="aiTranslateInput" rows="3" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Water", "Thank you"), Names/Places ("Kiran", "Phedap", "Kathmandu")...' : 'Paste Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu">${escapeAiHtml(aiState.translateInput)}</textarea>
+                <textarea id="aiTranslateInput" rows="3" onfocus="if(typeof setKeyboardTarget==='function') setKeyboardTarget('aiTranslateInput')" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Water", "Thank you"), Names/Places ("Kiran", "Phedap", "Kathmandu")...' : 'Paste or type Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu">${escapeAiHtml(aiState.translateInput)}</textarea>
 
                 <div class="flex flex-wrap gap-1.5">
                     ${['Water', 'Sewaro', 'Thank you', 'Phedap', 'Kathmandu', 'I drink water'].map(w => `
@@ -1512,8 +1515,9 @@ function renderAiWorkspace() {
                     ${typingHtml}
                 </div>
 
-                <form onsubmit="event.preventDefault(); sendAiChatMessage();" class="bg-[#151d30] rounded-2xl p-2 border border-white/15 flex items-center gap-2 shadow-lg">
-                    <input id="aiChatInput" type="text" autocomplete="off" placeholder="Ask anything, write a name/place, or translate..." class="no-swipe-capture flex-1 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400 font-limbu" />
+                <form onsubmit="event.preventDefault(); sendAiChatMessage();" class="bg-[#151d30] rounded-2xl p-2 border border-white/15 flex items-center gap-1.5 shadow-lg">
+                    <button type="button" id="aiChatKeyboardBtn" onclick="if(typeof toggleYakthungKeyboardDrawer==='function') toggleYakthungKeyboardDrawer('aiChatInput')" class="tactile-btn w-9 h-9 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-sm flex items-center justify-center shrink-0 cursor-pointer" title="Open Yakthung Keyboard & Writing Pad">⌨️</button>
+                    <input id="aiChatInput" type="text" autocomplete="off" onfocus="if(typeof setKeyboardTarget==='function') setKeyboardTarget('aiChatInput')" placeholder="Ask anything, write a name/place, or translate..." class="no-swipe-capture flex-1 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400 font-limbu" />
                     <button type="submit" class="tactile-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:brightness-110 text-white text-xs font-extrabold shadow cursor-pointer shrink-0">
                         Send →
                     </button>
@@ -1535,6 +1539,7 @@ function renderAiWorkspace() {
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="if(typeof openYakthungKeyboardPractice==='function') openYakthungKeyboardPractice()" class="tactile-btn w-8 h-8 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-xs cursor-pointer" title="Yakthung Keyboard & Writing Studio">⌨️</button>
                 <button type="button" onclick="clearAiChatHistory()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs cursor-pointer" title="Clear Chat">🧹</button>
                 <button type="button" onclick="toggleAiSettingsPanel()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs cursor-pointer" title="AI Settings">⚙️</button>
             </div>
