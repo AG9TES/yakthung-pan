@@ -7700,8 +7700,8 @@ let CHAPTERS = [
     },
     {
         "id": 5,
-        "title": "Chapter 5: Row 1 Syllables (ᤁ–ᤅ)",
-        "subtitle": "8 Matras & ᤁ, ᤂ, ᤃ, ᤅ Combinations",
+        "title": "Chapter 5: Syllables & Vowel Mix",
+        "subtitle": "Matras, 12-Letter Random Mix & Test",
         "badgeColor": "bg-rose-700 text-white"
     },
     {
@@ -8058,51 +8058,91 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 5,
         "type": "trace",
-        "title": "ᤂ + Matras (ᤂᤠ–ᤂᤧ)",
-        "icon": "ᤂᤠ",
+        "title": "Random Mix I (12 Letters)",
+        "icon": "🎲",
+        "dynamicRandom": "consonant_vowel_12",
+        "randomCount": 12,
         "letterIds": [
-            "kha_aa",
-            "kha_i",
-            "kha_u",
-            "kha_e",
-            "kha_ai",
-            "kha_o",
-            "kha_au",
-            "kha_ae"
+            "kha",
+            "ga_aa",
+            "cha_i",
+            "ta_u",
+            "pa_e",
+            "ma_ai",
+            "ya_o",
+            "ra_au",
+            "la_ae",
+            "na_aa",
+            "sa_i",
+            "wa_o"
         ],
         "levelNum": 16
     },
     {
         "chapter": 5,
         "type": "trace",
-        "title": "ᤃ + Matras (ᤃᤠ–ᤃᤧ)",
-        "icon": "ᤃᤠ",
+        "title": "Random Mix II (12 Letters)",
+        "icon": "✨",
+        "dynamicRandom": "consonant_vowel_12",
+        "randomCount": 12,
         "letterIds": [
-            "ga_aa",
-            "ga_i",
-            "ga_u",
+            "ja",
+            "da_aa",
+            "bha_i",
+            "na_u",
+            "kha_e",
+            "ta_ai",
+            "pa_o",
+            "ma_au",
+            "wa_ae",
+            "ka_i",
             "ga_e",
-            "ga_ai",
-            "ga_o",
-            "ga_au",
-            "ga_ae"
+            "sa_u"
         ],
         "levelNum": 17
     },
     {
         "chapter": 5,
-        "type": "trace",
-        "title": "ᤅ + Matras (ᤅᤠ–ᤅᤧ)",
-        "icon": "ᤅᤠ",
-        "letterIds": [
-            "nga_aa",
-            "nga_i",
-            "nga_u",
-            "nga_e",
-            "nga_ai",
-            "nga_o",
-            "nga_au",
-            "nga_ae"
+        "type": "quiz",
+        "title": "Test: Consonant + Vowel Mix",
+        "icon": "📝",
+        "isBoss": true,
+        "quizMode": "forward",
+        "dynamicRandomQuiz": "consonant_vowel_pool",
+        "questionCount": 12,
+        "passThreshold": 70,
+        "xpReward": 95,
+        "poolIds": [
+            "kha",
+            "ga_aa",
+            "cha_i",
+            "ta_u",
+            "pa_e",
+            "ma_ai",
+            "ya_o",
+            "ra_au",
+            "la_ae",
+            "na_aa",
+            "sa_i",
+            "wa_o",
+            "ja",
+            "da_aa",
+            "bha_i",
+            "na_u",
+            "kha_e",
+            "ta_ai",
+            "pa_o",
+            "ma_au",
+            "wa_ae",
+            "ka_i",
+            "ga_e",
+            "sa_u",
+            "nga",
+            "chha_aa",
+            "dha_u",
+            "pha_e",
+            "ba_o",
+            "ha_au"
         ],
         "levelNum": 18
     },
@@ -13614,4 +13654,87 @@ function getCurrentLetterObj() {
     }
     const id = session.activeLevel.letterIds[session.stepIdx];
     return getLetterById(id);
+}
+
+/**
+ * Generates N (default 12) random consonant+vowel syllable IDs guaranteeing
+ * coverage of all 9 vowel sounds (inherent base 'a' + 8 matras: aa, i, u, e, ai, o, au, ae).
+ */
+function buildRandomConsonantVowelIds(count = 12) {
+    const matraSuffixes = ['_aa', '_i', '_u', '_e', '_ai', '_o', '_au', '_ae'];
+    const combos = Array.isArray(CONSONANT_MATRA_COMBOS) ? CONSONANT_MATRA_COMBOS : [];
+    const bases = Array.isArray(SIRIJONGA_25) ? SIRIJONGA_25 : [];
+    const picked = [];
+    const usedIds = new Set();
+    const usedBases = new Set();
+
+    const pickRandomItem = (candidates) => {
+        if (!candidates || candidates.length === 0) return null;
+        const freshBase = candidates.filter(c => !usedIds.has(c.id) && !usedBases.has(c.baseId || c.id));
+        const pool = freshBase.length > 0 ? freshBase : candidates.filter(c => !usedIds.has(c.id));
+        const finalPool = pool.length > 0 ? pool : candidates;
+        return finalPool[Math.floor(Math.random() * finalPool.length)];
+    };
+
+    // 1. One random consonant in its base inherent-'a' form (Vowel sound #1)
+    const basePick = pickRandomItem(bases);
+    if (basePick) {
+        picked.push(basePick.id);
+        usedIds.add(basePick.id);
+        usedBases.add(basePick.id);
+    }
+
+    // 2. One random consonant+matra for each of the 8 matras (Vowel sounds #2-#9)
+    for (const suffix of matraSuffixes) {
+        if (picked.length >= count) break;
+        const candidates = combos.filter(c => c && c.id && c.id.endsWith(suffix));
+        const match = pickRandomItem(candidates);
+        if (match) {
+            picked.push(match.id);
+            usedIds.add(match.id);
+            if (match.baseId) usedBases.add(match.baseId);
+        }
+    }
+
+    // 3. Fill remaining slots (up to 12) with random consonant+vowel/matra combos
+    const mixedPool = [...combos, ...bases];
+    let guard = 0;
+    while (picked.length < count && guard < 100) {
+        guard++;
+        const extra = pickRandomItem(mixedPool);
+        if (extra && !usedIds.has(extra.id)) {
+            picked.push(extra.id);
+            usedIds.add(extra.id);
+            usedBases.add(extra.baseId || extra.id);
+        }
+    }
+
+    // Shuffle via Fisher-Yates
+    for (let i = picked.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [picked[i], picked[j]] = [picked[j], picked[i]];
+    }
+    return picked.slice(0, count);
+}
+
+/**
+ * Generates a fresh balanced pool of consonant+vowel IDs across all 9 vowel sounds
+ * for dynamic Boss Tests (e.g. Level 18 Test).
+ */
+function buildRandomConsonantVowelQuizPool(poolSize = 24) {
+    const first = buildRandomConsonantVowelIds(12);
+    const second = buildRandomConsonantVowelIds(12);
+    const merged = Array.from(new Set([...first, ...second]));
+    if (merged.length < poolSize) {
+        const extra = buildRandomConsonantVowelIds(poolSize - merged.length + 4);
+        for (const id of extra) {
+            if (!merged.includes(id)) merged.push(id);
+            if (merged.length >= poolSize) break;
+        }
+    }
+    return merged.slice(0, poolSize);
+}
+if (typeof window !== 'undefined') {
+    window.buildRandomConsonantVowelIds = buildRandomConsonantVowelIds;
+    window.buildRandomConsonantVowelQuizPool = buildRandomConsonantVowelQuizPool;
 }

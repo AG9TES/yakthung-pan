@@ -5,7 +5,7 @@
 
 function buildQuizQuestionForTarget(target, pool) {
     const distractors = pool
-        .filter(item => item.id !== target.id)
+        .filter(item => item.id !== target.id && item.latin !== target.latin)
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
     const options = [target, ...distractors].sort(() => Math.random() - 0.5);

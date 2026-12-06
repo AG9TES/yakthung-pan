@@ -370,7 +370,14 @@ function closeLessonModal() {
 }
 
 function startAdventureLevel(lvl) {
-    session.activeLevel = lvl;
+    const effectiveLvl = { ...lvl };
+    if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_vowel_12' && typeof buildRandomConsonantVowelIds === 'function') {
+        effectiveLvl.letterIds = buildRandomConsonantVowelIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
+    }
+
+    session.activeLevel = effectiveLvl;
     session.isSinglePractice = false;
     session.stepIdx = 0;
     session.stepAccuracies = [];
@@ -384,18 +391,18 @@ function startAdventureLevel(lvl) {
         modal.style.setProperty('display', 'flex', 'important');
     }
 
-    if (lvl.type === 'trace') {
+    if (effectiveLvl.type === 'trace') {
         showLessonWorkspace('tracingWorkspace');
         loadCurrentTraceCard();
-    } else if (lvl.type === 'quiz') {
+    } else if (effectiveLvl.type === 'quiz') {
         showLessonWorkspace('quizWorkspace');
-        initBossQuiz(lvl);
-    } else if (lvl.type === 'saknam') {
+        initBossQuiz(effectiveLvl);
+    } else if (effectiveLvl.type === 'saknam') {
         showLessonWorkspace('saknamWorkspace');
-        initSaknamBuilder(lvl);
-    } else if (lvl.type === 'tiles') {
+        initSaknamBuilder(effectiveLvl);
+    } else if (effectiveLvl.type === 'tiles') {
         showLessonWorkspace('tileWorkspace');
-        initVillageTiles(lvl);
+        initVillageTiles(effectiveLvl);
     }
 }
 
