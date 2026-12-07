@@ -5951,7 +5951,45 @@ let VOCAB_TRACE_ITEMS = [
     }
 ];
 
-let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...VOCAB_TRACE_ITEMS];
+function buildConsonantChukCombos(consonants, chukLetters) {
+    const out = [];
+    const consList = Array.isArray(consonants) ? consonants : [];
+    const chukList = Array.isArray(chukLetters) ? chukLetters : [];
+    for (const cons of consList) {
+        const baseDeva = cons.devaBase || cons.deva || '';
+        for (const chuk of chukList) {
+            const suffix = String(chuk.latin || '').replace(/^Chuk-/i, '');
+            const joinedChar = `${cons.char}${chuk.char}`;
+            const joinedLatin = `${cons.latin}${suffix}`;
+            const joinedDeva = `${baseDeva}${chuk.deva || ''}`;
+            out.push({
+                id: `cjk_${cons.id}_${chuk.id}`,
+                row: cons.row || 1,
+                baseId: cons.id,
+                baseChar: cons.char,
+                chukId: chuk.id,
+                chukChar: chuk.char,
+                chukLatin: chuk.latin,
+                char: joinedChar,
+                latin: joinedLatin,
+                deva: joinedDeva,
+                category: `${cons.char} (${cons.latin}) + Chuk-sak`,
+                comboFormula: `${cons.char} + ${chuk.char} =`,
+                limbuMatra: `${joinedChar} (${joinedDeva})`,
+                matraName: chuk.matraName || chuk.latin,
+                wordLimbu: joinedChar,
+                wordLatin: joinedLatin,
+                meaning: `${cons.char} (${cons.latin}) + ${chuk.latin} ➔ ${joinedChar}`,
+                emoji: '✍️',
+                freq: cons.freq || 300
+            });
+        }
+    }
+    return out;
+}
+
+let CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
+let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...VOCAB_TRACE_ITEMS];
 let ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
 let NAUKHARI_FORMS = [
@@ -7706,8 +7744,8 @@ let CHAPTERS = [
     },
     {
         "id": 6,
-        "title": "Chapter 6: Rows 2–3 Syllables (ᤆ–ᤎ)",
-        "subtitle": "ᤆ–ᤏ & ᤋ–ᤎ + Matra Combinations",
+        "title": "Chapter 6: Chuk-sak & Syllables",
+        "subtitle": "8 Half Letters, Half-Joined Mix, Test & Rows 2–3",
         "badgeColor": "bg-indigo-700 text-white"
     },
     {
@@ -8241,51 +8279,79 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 6,
         "type": "trace",
-        "title": "ᤆ + Matras (ᤆᤠ–ᤆᤧ)",
-        "icon": "ᤆᤠ",
+        "title": "Chuk-sak: 8 Half Letters",
+        "icon": "ᤰ",
         "letterIds": [
-            "cha_aa",
-            "cha_i",
-            "cha_u",
-            "cha_e",
-            "cha_ai",
-            "cha_o",
-            "cha_au",
-            "cha_ae"
+            "c_k",
+            "c_ng",
+            "c_t",
+            "c_n",
+            "c_p",
+            "c_m",
+            "c_r",
+            "c_l"
         ],
         "levelNum": 21
     },
     {
         "chapter": 6,
         "type": "trace",
-        "title": "ᤇ + Matras (ᤇᤠ–ᤇᤧ)",
-        "icon": "ᤇᤠ",
+        "title": "Random Letter + Half Joined (12)",
+        "icon": "🎲",
+        "dynamicRandom": "consonant_chuk_12",
+        "randomCount": 12,
         "letterIds": [
-            "chha_aa",
-            "chha_i",
-            "chha_u",
-            "chha_e",
-            "chha_ai",
-            "chha_o",
-            "chha_au",
-            "chha_ae"
+            "cjk_ka_c_k",
+            "cjk_kha_c_ng",
+            "cjk_ta_c_t",
+            "cjk_pa_c_n",
+            "cjk_ma_c_p",
+            "cjk_cha_c_m",
+            "cjk_wa_c_r",
+            "cjk_sa_c_l",
+            "cjk_ga_c_k",
+            "cjk_na_c_n",
+            "cjk_ya_c_m",
+            "cjk_ba_c_t"
         ],
         "levelNum": 22
     },
     {
         "chapter": 6,
-        "type": "trace",
-        "title": "ᤈ + Matras (ᤈᤠ–ᤈᤧ)",
-        "icon": "ᤈᤠ",
-        "letterIds": [
-            "ja_aa",
-            "ja_i",
-            "ja_u",
-            "ja_e",
-            "ja_ai",
-            "ja_o",
-            "ja_au",
-            "ja_ae"
+        "type": "quiz",
+        "title": "Test: Consonant + Half Joined",
+        "icon": "📝",
+        "isBoss": true,
+        "quizMode": "forward",
+        "dynamicRandomQuiz": "consonant_chuk_pool",
+        "questionCount": 12,
+        "passThreshold": 70,
+        "xpReward": 100,
+        "poolIds": [
+            "cjk_ka_c_k",
+            "cjk_kha_c_ng",
+            "cjk_ta_c_t",
+            "cjk_pa_c_n",
+            "cjk_ma_c_p",
+            "cjk_cha_c_m",
+            "cjk_wa_c_r",
+            "cjk_sa_c_l",
+            "cjk_ga_c_k",
+            "cjk_na_c_n",
+            "cjk_ya_c_m",
+            "cjk_ba_c_t",
+            "cjk_da_c_k",
+            "cjk_ha_c_ng",
+            "cjk_ja_c_t",
+            "cjk_la_c_n",
+            "cjk_ra_c_p",
+            "cjk_tha_c_m",
+            "cjk_nga_c_r",
+            "cjk_pha_c_l",
+            "cjk_chha_c_k",
+            "cjk_dha_c_ng",
+            "cjk_bha_c_p",
+            "cjk_sha_c_l"
         ],
         "levelNum": 23
     },
@@ -13604,11 +13670,13 @@ function applyCurriculumData(data) {
         ADVENTURE_LEVELS = data.adventureLevels;
     }
 
+    CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
     ALL_TRACEABLE_ITEMS = [
         ...SIRIJONGA_25,
         ...KUBUNG_VOWELS_9,
         ...SAKNAM_8_LETTERS,
         ...CONSONANT_MATRA_COMBOS,
+        ...CONSONANT_CHUK_COMBOS,
         ...CHUK_7_LETTERS,
         ...KHANIN_NUMBERS,
         ...EXTRA_NUMBERS,
@@ -13657,51 +13725,36 @@ function getCurrentLetterObj() {
 }
 
 /**
- * Generates N (default 12) random consonant+vowel syllable IDs guaranteeing
- * coverage of all 9 vowel sounds (inherent base 'a' + 8 matras: aa, i, u, e, ai, o, au, ae).
+ * Shared sampler: picks 1 distinct item per bucket (preferring distinct base consonants),
+ * fills up to `count` from fallbackPool, and shuffles cleanly.
  */
-function buildRandomConsonantVowelIds(count = 12) {
-    const matraSuffixes = ['_aa', '_i', '_u', '_e', '_ai', '_o', '_au', '_ae'];
-    const combos = Array.isArray(CONSONANT_MATRA_COMBOS) ? CONSONANT_MATRA_COMBOS : [];
-    const bases = Array.isArray(SIRIJONGA_25) ? SIRIJONGA_25 : [];
+function pickUniqueRandomComboIds(bucketPools, fallbackPool, count = 12) {
     const picked = [];
     const usedIds = new Set();
     const usedBases = new Set();
 
-    const pickRandomItem = (candidates) => {
+    const pickOne = (candidates) => {
         if (!candidates || candidates.length === 0) return null;
-        const freshBase = candidates.filter(c => !usedIds.has(c.id) && !usedBases.has(c.baseId || c.id));
-        const pool = freshBase.length > 0 ? freshBase : candidates.filter(c => !usedIds.has(c.id));
-        const finalPool = pool.length > 0 ? pool : candidates;
-        return finalPool[Math.floor(Math.random() * finalPool.length)];
+        const freshBase = candidates.filter(c => c && !usedIds.has(c.id) && !usedBases.has(c.baseId || c.id));
+        const unusedId = candidates.filter(c => c && !usedIds.has(c.id));
+        const pool = freshBase.length > 0 ? freshBase : (unusedId.length > 0 ? unusedId : candidates);
+        return pool[Math.floor(Math.random() * pool.length)];
     };
 
-    // 1. One random consonant in its base inherent-'a' form (Vowel sound #1)
-    const basePick = pickRandomItem(bases);
-    if (basePick) {
-        picked.push(basePick.id);
-        usedIds.add(basePick.id);
-        usedBases.add(basePick.id);
-    }
-
-    // 2. One random consonant+matra for each of the 8 matras (Vowel sounds #2-#9)
-    for (const suffix of matraSuffixes) {
+    for (const bucket of bucketPools) {
         if (picked.length >= count) break;
-        const candidates = combos.filter(c => c && c.id && c.id.endsWith(suffix));
-        const match = pickRandomItem(candidates);
-        if (match) {
+        const match = pickOne(bucket);
+        if (match && !usedIds.has(match.id)) {
             picked.push(match.id);
             usedIds.add(match.id);
-            if (match.baseId) usedBases.add(match.baseId);
+            usedBases.add(match.baseId || match.id);
         }
     }
 
-    // 3. Fill remaining slots (up to 12) with random consonant+vowel/matra combos
-    const mixedPool = [...combos, ...bases];
     let guard = 0;
-    while (picked.length < count && guard < 100) {
+    while (picked.length < count && guard < 120) {
         guard++;
-        const extra = pickRandomItem(mixedPool);
+        const extra = pickOne(fallbackPool);
         if (extra && !usedIds.has(extra.id)) {
             picked.push(extra.id);
             usedIds.add(extra.id);
@@ -13709,7 +13762,6 @@ function buildRandomConsonantVowelIds(count = 12) {
         }
     }
 
-    // Shuffle via Fisher-Yates
     for (let i = picked.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [picked[i], picked[j]] = [picked[j], picked[i]];
@@ -13717,24 +13769,53 @@ function buildRandomConsonantVowelIds(count = 12) {
     return picked.slice(0, count);
 }
 
-/**
- * Generates a fresh balanced pool of consonant+vowel IDs across all 9 vowel sounds
- * for dynamic Boss Tests (e.g. Level 18 Test).
- */
-function buildRandomConsonantVowelQuizPool(poolSize = 24) {
-    const first = buildRandomConsonantVowelIds(12);
-    const second = buildRandomConsonantVowelIds(12);
-    const merged = Array.from(new Set([...first, ...second]));
-    if (merged.length < poolSize) {
-        const extra = buildRandomConsonantVowelIds(poolSize - merged.length + 4);
-        for (const id of extra) {
+function buildDynamicQuizPoolFromSampler(samplerFn, poolSize = 24) {
+    const merged = Array.from(new Set([...samplerFn(12), ...samplerFn(12)]));
+    let guard = 0;
+    while (merged.length < poolSize && guard < 10) {
+        guard++;
+        for (const id of samplerFn(12)) {
             if (!merged.includes(id)) merged.push(id);
             if (merged.length >= poolSize) break;
         }
     }
     return merged.slice(0, poolSize);
 }
+
+/**
+ * Generates N (default 12) random consonant+vowel syllable IDs guaranteeing
+ * coverage of all 9 vowel sounds (inherent base 'a' + 8 matras: aa, i, u, e, ai, o, au, ae).
+ */
+function buildRandomConsonantVowelIds(count = 12) {
+    const matraSuffixes = ['_aa', '_i', '_u', '_e', '_ai', '_o', '_au', '_ae'];
+    const combos = Array.isArray(CONSONANT_MATRA_COMBOS) ? CONSONANT_MATRA_COMBOS : [];
+    const bases = Array.isArray(SIRIJONGA_25) ? SIRIJONGA_25 : [];
+    const buckets = [bases, ...matraSuffixes.map(sfx => combos.filter(c => c && c.id && c.id.endsWith(sfx)))];
+    return pickUniqueRandomComboIds(buckets, [...combos, ...bases], count);
+}
+
+function buildRandomConsonantVowelQuizPool(poolSize = 24) {
+    return buildDynamicQuizPoolFromSampler(buildRandomConsonantVowelIds, poolSize);
+}
+
+/**
+ * Generates N (default 12) random consonant + Chuk-sak half-letter syllable IDs
+ * guaranteeing coverage of all 8 Chuk-sak half letters joined to random consonants.
+ */
+function buildRandomConsonantChukIds(count = 12) {
+    const chukIds = (Array.isArray(CHUK_7_LETTERS) ? CHUK_7_LETTERS : []).map(c => c.id);
+    const combos = Array.isArray(CONSONANT_CHUK_COMBOS) ? CONSONANT_CHUK_COMBOS : [];
+    const buckets = chukIds.map(cid => combos.filter(c => c && c.chukId === cid));
+    return pickUniqueRandomComboIds(buckets, combos, count);
+}
+
+function buildRandomConsonantChukQuizPool(poolSize = 24) {
+    return buildDynamicQuizPoolFromSampler(buildRandomConsonantChukIds, poolSize);
+}
+
 if (typeof window !== 'undefined') {
     window.buildRandomConsonantVowelIds = buildRandomConsonantVowelIds;
     window.buildRandomConsonantVowelQuizPool = buildRandomConsonantVowelQuizPool;
+    window.buildRandomConsonantChukIds = buildRandomConsonantChukIds;
+    window.buildRandomConsonantChukQuizPool = buildRandomConsonantChukQuizPool;
 }

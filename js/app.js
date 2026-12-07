@@ -373,8 +373,12 @@ function startAdventureLevel(lvl) {
     const effectiveLvl = { ...lvl };
     if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_vowel_12' && typeof buildRandomConsonantVowelIds === 'function') {
         effectiveLvl.letterIds = buildRandomConsonantVowelIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_chuk_12' && typeof buildRandomConsonantChukIds === 'function') {
+        effectiveLvl.letterIds = buildRandomConsonantChukIds(effectiveLvl.randomCount || 12);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_chuk_pool' && typeof buildRandomConsonantChukQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomConsonantChukQuizPool(24);
     }
 
     session.activeLevel = effectiveLvl;

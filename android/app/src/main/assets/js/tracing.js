@@ -257,7 +257,7 @@ function getTracingFontSize(context, text, w, h) {
         fontSize = Math.min(w * 0.30, h * 0.42, 128);
     }
     try {
-        context.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
+        context.font = `${fontSize}px "Noto Sans Limbu", "Noto Sans Limbu Local", sans-serif`;
         const measured = context.measureText(text || '');
         if (measured && measured.width > w * 0.80) {
             fontSize = Math.max(36, Math.floor(fontSize * ((w * 0.78) / measured.width)));
@@ -291,7 +291,7 @@ function buildTargetGlyphMask(w, h) {
         targetMaskCtx.stroke(path);
         targetMaskCtx.fill(path);
     } else {
-        targetMaskCtx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
+        targetMaskCtx.font = `${fontSize}px "Noto Sans Limbu", "Noto Sans Limbu Local", sans-serif`;
         targetMaskCtx.textAlign = 'center';
         targetMaskCtx.textBaseline = 'middle';
         const pos = getGlyphDrawPos(targetMaskCtx, letter.char, w, h);
@@ -325,7 +325,7 @@ function buildTargetGlyphMask(w, h) {
         targetCoreCtx.stroke(path);
         targetCoreCtx.fill(path);
     } else {
-        targetCoreCtx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
+        targetCoreCtx.font = `${fontSize}px "Noto Sans Limbu", "Noto Sans Limbu Local", sans-serif`;
         targetCoreCtx.textAlign = 'center';
         targetCoreCtx.textBaseline = 'middle';
         const pos = getGlyphDrawPos(targetCoreCtx, letter.char, w, h);
@@ -417,7 +417,7 @@ function drawVisualGuide(w, h) {
             ctx.stroke(path);
         }
     } else {
-        ctx.font = `${fontSize}px "Noto Sans Limbu", sans-serif`;
+        ctx.font = `${fontSize}px "Noto Sans Limbu", "Noto Sans Limbu Local", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
@@ -705,8 +705,13 @@ function loadCurrentTraceCard() {
     if (letter.comboFormula) {
         if (matraBar) matraBar.classList.remove('hidden');
         if (matraNepali) {
-            matraNepali.className = 'font-limbu font-deva text-base sm:text-lg font-extrabold text-amber-200 bg-amber-500/20 px-4 py-1 rounded-xl border border-amber-400/35 whitespace-nowrap';
-            matraNepali.textContent = letter.comboFormula;
+            matraNepali.className = 'font-limbu font-deva text-base sm:text-lg font-extrabold text-amber-200 bg-amber-500/20 px-4 py-1 rounded-xl border border-amber-400/35 whitespace-nowrap inline-flex items-center gap-1.5';
+            const chukSvg = (letter.chukId && typeof CHUK_SVG_PATHS !== 'undefined') ? CHUK_SVG_PATHS[letter.chukId] : null;
+            if (chukSvg) {
+                matraNepali.innerHTML = `<span>${letter.baseChar || ''} +</span><svg viewBox="0 0 ${chukSvg.width} ${chukSvg.height}" class="w-4 h-4 fill-amber-200 inline-block"><path d="${chukSvg.d}" /></svg><span>=</span>`;
+            } else {
+                matraNepali.textContent = letter.comboFormula;
+            }
         }
         if (matraLimbu) {
             matraLimbu.textContent = letter.limbuMatra || `${letter.char} (${letter.deva || ''})`;
