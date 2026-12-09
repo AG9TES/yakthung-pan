@@ -262,7 +262,7 @@ function getTracingFontSize(context, text, w, h) {
         if (measured && measured.width > w * 0.80) {
             fontSize = Math.max(36, Math.floor(fontSize * ((w * 0.78) / measured.width)));
         }
-    } catch (e) {}
+    } catch (e) { }
     return fontSize;
 }
 
@@ -828,7 +828,7 @@ function advanceTraceStep() {
                     levelPct: nextLevelPct
                 });
             }
-        } catch (e) {}
+        } catch (e) { }
         loadCurrentTraceCard();
     } else {
         const avgAcc = session.stepAccuracies.reduce((a, b) => a + b, 0) / Math.max(1, session.stepAccuracies.length);

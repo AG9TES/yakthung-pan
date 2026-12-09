@@ -5988,8 +5988,121 @@ function buildConsonantChukCombos(consonants, chukLetters) {
     return out;
 }
 
+const EKTUM_KUSEK_MARKS_META = [
+    {
+        id: 'e_ya',
+        cardId: 'ektum_kusek_ya',
+        name: 'Ektum-ya',
+        markChar: '\u1929',
+        latinPrefix: 'ya',
+        devaSign: '\u094D\u092F',
+        desc: 'Subjoined -ya cluster (e.g., Kya / Chya)',
+        freq: 310
+    },
+    {
+        id: 'e_ra',
+        cardId: 'ektum_kusek_ra',
+        name: 'Ektum-ra',
+        markChar: '\u192A',
+        latinPrefix: 'ra',
+        devaSign: '\u094D\u0930',
+        desc: 'Subjoined -ra cluster (e.g., Kra / Pra)',
+        freq: 330
+    },
+    {
+        id: 'e_wa',
+        cardId: 'ektum_kusek_wa',
+        name: 'Ektum-wa',
+        markChar: '\u192B',
+        latinPrefix: 'wa',
+        devaSign: '\u094D\u0935',
+        desc: 'Subjoined -wa cluster (e.g., Kwa / Chwa)',
+        freq: 350
+    },
+    {
+        id: 'k_muphreng',
+        cardId: 'ektum_kusek_muphreng',
+        name: 'Muphreng',
+        markChar: '\u1939',
+        latinSuffix: 'ʼ',
+        devaSign: '\u0903',
+        desc: 'Glottal stop / abrupt check sound',
+        freq: 370
+    },
+    {
+        id: 'k_kemphreng',
+        cardId: 'ektum_kusek_kemphreng',
+        name: 'Kemphreng',
+        markChar: '\u193A',
+        latinSuffix: 'ː',
+        devaSign: '\u02D0',
+        desc: 'Vowel lengthening / sustained tone',
+        freq: 390
+    },
+    {
+        id: 'k_sai',
+        cardId: 'ektum_kusek_sai',
+        name: 'Sa-i',
+        markChar: '\u193B',
+        latinSuffix: ' (Halanta)',
+        devaSign: '\u094D',
+        isHalanta: true,
+        desc: 'Halanta / pure consonant killer mark',
+        freq: 410
+    }
+];
+
+function buildEktumKusekEntry(cons, mark, customId) {
+    const baseDeva = cons.devaBase || cons.deva || '';
+    const joinedChar = `${cons.char}${mark.markChar}`;
+    const stemLatin = String(cons.latin || '').replace(/a$/i, '');
+    const joinedLatin = mark.latinPrefix
+        ? `${stemLatin}${mark.latinPrefix}`
+        : (mark.isHalanta ? `${stemLatin} (Halanta)` : `${cons.latin}${mark.latinSuffix || ''}`);
+    const joinedDeva = `${baseDeva}${mark.devaSign}`;
+    return {
+        id: customId || `cek_${cons.id}_${mark.id}`,
+        row: cons.row || 1,
+        baseId: cons.id,
+        baseChar: cons.char,
+        markId: mark.id,
+        markName: mark.name,
+        markChar: mark.markChar,
+        char: joinedChar,
+        latin: joinedLatin,
+        deva: joinedDeva,
+        category: `${mark.name} (${mark.markChar})`,
+        comboFormula: `${cons.char} + ${mark.name} =`,
+        limbuMatra: `${joinedChar} (${joinedDeva})`,
+        matraName: `${mark.name} • ${mark.desc}`,
+        wordLimbu: joinedChar,
+        wordLatin: joinedLatin.replace(/\s*\(Halanta\)/, ''),
+        meaning: mark.desc,
+        emoji: '💫',
+        freq: mark.freq || cons.freq || 320
+    };
+}
+
+function buildEktumKusek6(consonants) {
+    const baseKa = (Array.isArray(consonants) && consonants[0]) ? consonants[0] : { id: 'ka', row: 1, char: '\u1901', latin: 'Ka', deva: 'क', devaBase: 'क', freq: 261.6 };
+    return EKTUM_KUSEK_MARKS_META.map(m => buildEktumKusekEntry(baseKa, m, m.cardId));
+}
+
+function buildConsonantEktumCombos(consonants) {
+    const out = [];
+    const consList = Array.isArray(consonants) ? consonants : [];
+    for (const cons of consList) {
+        for (const m of EKTUM_KUSEK_MARKS_META) {
+            out.push(buildEktumKusekEntry(cons, m));
+        }
+    }
+    return out;
+}
+
 let CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
-let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...VOCAB_TRACE_ITEMS];
+let EKTUM_KUSEK_6 = buildEktumKusek6(SIRIJONGA_25);
+let CONSONANT_EKTUM_COMBOS = buildConsonantEktumCombos(SIRIJONGA_25);
+let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...VOCAB_TRACE_ITEMS];
 let ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
 let NAUKHARI_FORMS = [
@@ -7744,8 +7857,8 @@ let CHAPTERS = [
     },
     {
         "id": 6,
-        "title": "Chapter 6: Chuk-sak & Syllables",
-        "subtitle": "8 Half Letters, Half-Joined Mix, Test & Rows 2–3",
+        "title": "Chapter 6: Chuk-sak, Ektum & Kusek",
+        "subtitle": "Half Letters, Conjuncts, Sound Marks & Tests",
         "badgeColor": "bg-indigo-700 text-white"
     },
     {
@@ -8358,80 +8471,77 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 6,
         "type": "trace",
-        "title": "ᤏ + Matras (ᤏᤠ–ᤏᤧ)",
-        "icon": "ᤏᤠ",
+        "title": "Ektum-sak & Kusek-sak (6 Marks)",
+        "icon": "ᤩ",
         "letterIds": [
-            "na_aa",
-            "na_i",
-            "na_u",
-            "na_e",
-            "na_ai",
-            "na_o",
-            "na_au",
-            "na_ae"
+            "ektum_kusek_ya",
+            "ektum_kusek_ra",
+            "ektum_kusek_wa",
+            "ektum_kusek_muphreng",
+            "ektum_kusek_kemphreng",
+            "ektum_kusek_sai"
         ],
         "levelNum": 24
     },
     {
         "chapter": 6,
-        "type": "quiz",
-        "title": "Boss: Row 2 Syllables",
-        "icon": "👑",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 10,
-        "passThreshold": 70,
-        "xpReward": 95,
-        "poolIds": [
-            "cha_aa",
-            "cha_i",
-            "cha_u",
-            "cha_e",
-            "cha_ai",
-            "cha_o",
-            "cha_au",
-            "cha_ae",
-            "chha_aa",
-            "chha_i",
-            "chha_u",
-            "chha_e",
-            "chha_ai",
-            "chha_o",
-            "chha_au",
-            "chha_ae",
-            "ja_aa",
-            "ja_i",
-            "ja_u",
-            "ja_e",
-            "ja_ai",
-            "ja_o",
-            "ja_au",
-            "ja_ae",
-            "na_aa",
-            "na_i",
-            "na_u",
-            "na_e",
-            "na_ai",
-            "na_o",
-            "na_au",
-            "na_ae"
+        "type": "trace",
+        "title": "Random + Conjuncts & Marks (12)",
+        "icon": "🎲",
+        "dynamicRandom": "consonant_ektum_12",
+        "randomCount": 12,
+        "letterIds": [
+            "cek_ka_e_ya",
+            "cek_pa_e_ra",
+            "cek_cha_e_wa",
+            "cek_ma_k_muphreng",
+            "cek_ta_k_kemphreng",
+            "cek_na_k_sai",
+            "cek_kha_e_ya",
+            "cek_ba_e_ra",
+            "cek_sa_e_wa",
+            "cek_ga_k_muphreng",
+            "cek_la_k_kemphreng",
+            "cek_wa_k_sai"
         ],
         "levelNum": 25
     },
     {
         "chapter": 6,
-        "type": "trace",
-        "title": "ᤋ + Matras (ᤋᤠ–ᤋᤧ)",
-        "icon": "ᤋᤠ",
-        "letterIds": [
-            "ta_aa",
-            "ta_i",
-            "ta_u",
-            "ta_e",
-            "ta_ai",
-            "ta_o",
-            "ta_au",
-            "ta_ae"
+        "type": "quiz",
+        "title": "Test: Conjuncts & Sound Marks",
+        "icon": "📝",
+        "isBoss": true,
+        "quizMode": "forward",
+        "dynamicRandomQuiz": "consonant_ektum_pool",
+        "questionCount": 12,
+        "passThreshold": 70,
+        "xpReward": 100,
+        "poolIds": [
+            "cek_ka_e_ya",
+            "cek_pa_e_ra",
+            "cek_cha_e_wa",
+            "cek_ma_k_muphreng",
+            "cek_ta_k_kemphreng",
+            "cek_na_k_sai",
+            "cek_kha_e_ya",
+            "cek_ba_e_ra",
+            "cek_sa_e_wa",
+            "cek_ga_k_muphreng",
+            "cek_la_k_kemphreng",
+            "cek_wa_k_sai",
+            "cek_cha_e_ya",
+            "cek_ka_e_ra",
+            "cek_tha_e_wa",
+            "cek_da_k_muphreng",
+            "cek_pha_k_kemphreng",
+            "cek_ra_k_sai",
+            "cek_ja_e_ya",
+            "cek_ga_e_ra",
+            "cek_ha_e_wa",
+            "cek_ya_k_muphreng",
+            "cek_sha_k_kemphreng",
+            "cek_bha_k_sai"
         ],
         "levelNum": 26
     },
@@ -13671,12 +13781,16 @@ function applyCurriculumData(data) {
     }
 
     CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
+    EKTUM_KUSEK_6 = buildEktumKusek6(SIRIJONGA_25);
+    CONSONANT_EKTUM_COMBOS = buildConsonantEktumCombos(SIRIJONGA_25);
     ALL_TRACEABLE_ITEMS = [
         ...SIRIJONGA_25,
         ...KUBUNG_VOWELS_9,
         ...SAKNAM_8_LETTERS,
         ...CONSONANT_MATRA_COMBOS,
         ...CONSONANT_CHUK_COMBOS,
+        ...EKTUM_KUSEK_6,
+        ...CONSONANT_EKTUM_COMBOS,
         ...CHUK_7_LETTERS,
         ...KHANIN_NUMBERS,
         ...EXTRA_NUMBERS,
@@ -13813,9 +13927,26 @@ function buildRandomConsonantChukQuizPool(poolSize = 24) {
     return buildDynamicQuizPoolFromSampler(buildRandomConsonantChukIds, poolSize);
 }
 
+/**
+ * Generates N (default 12) random consonant + Ektum-sak / Kusek-sak mark syllable IDs
+ * guaranteeing coverage of all 6 conjuncts & sound marks (ᤩ, ᤪ, ᤫ, ᤹, ᤺, ᤻).
+ */
+function buildRandomConsonantEktumIds(count = 12) {
+    const markIds = EKTUM_KUSEK_MARKS_META.map(m => m.id);
+    const combos = Array.isArray(CONSONANT_EKTUM_COMBOS) ? CONSONANT_EKTUM_COMBOS : [];
+    const buckets = markIds.map(mid => combos.filter(c => c && c.markId === mid));
+    return pickUniqueRandomComboIds(buckets, combos, count);
+}
+
+function buildRandomConsonantEktumQuizPool(poolSize = 24) {
+    return buildDynamicQuizPoolFromSampler(buildRandomConsonantEktumIds, poolSize);
+}
+
 if (typeof window !== 'undefined') {
     window.buildRandomConsonantVowelIds = buildRandomConsonantVowelIds;
     window.buildRandomConsonantVowelQuizPool = buildRandomConsonantVowelQuizPool;
     window.buildRandomConsonantChukIds = buildRandomConsonantChukIds;
     window.buildRandomConsonantChukQuizPool = buildRandomConsonantChukQuizPool;
+    window.buildRandomConsonantEktumIds = buildRandomConsonantEktumIds;
+    window.buildRandomConsonantEktumQuizPool = buildRandomConsonantEktumQuizPool;
 }

@@ -375,10 +375,14 @@ function startAdventureLevel(lvl) {
         effectiveLvl.letterIds = buildRandomConsonantVowelIds(effectiveLvl.randomCount || 12);
     } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_chuk_12' && typeof buildRandomConsonantChukIds === 'function') {
         effectiveLvl.letterIds = buildRandomConsonantChukIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_ektum_12' && typeof buildRandomConsonantEktumIds === 'function') {
+        effectiveLvl.letterIds = buildRandomConsonantEktumIds(effectiveLvl.randomCount || 12);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_chuk_pool' && typeof buildRandomConsonantChukQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantChukQuizPool(24);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_ektum_pool' && typeof buildRandomConsonantEktumQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomConsonantEktumQuizPool(24);
     }
 
     session.activeLevel = effectiveLvl;
