@@ -150,10 +150,11 @@ const AI_PHRASEBOOK = [
     { english: 'limbu language', aliases: ['yakthung language', 'yakthung pan', 'limbu'], limbu: '\u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934', latin: 'Yakthung Pan', deva: 'याक्थुङ पान', nepali: 'लिम्बु भाषा', cat: 'culture', role: 'noun', note: 'Literally the speech/language of the Yakthung (Limbu) people.' },
     { english: 'language', aliases: ['speech', 'word', 'bhasha', 'pan'], limbu: '\u1910\u1920\u1934', latin: 'Pan', deva: 'पान', nepali: 'भाषा / बोली', cat: 'culture', role: 'noun', note: 'Language or spoken word.' },
     { english: 'my friend', aliases: ['anga kam'], limbu: '\u1900\u1931\u1903\u1920 \u1901\u1920\u1936', latin: 'Anga Kam', deva: 'आङगा काम', nepali: 'मेरो साथी', cat: 'family', role: 'noun', note: 'Anga = I/My, Kam = Friend.' },
-    { english: 'drink water', aliases: ['wa thung-e'], limbu: '\u1918\u1920 \u190c\u1922\u1931\u1900\u1923', latin: 'Wa Thung-e', deva: 'वा थुङए', nepali: 'पानी पिउनुहोस्', cat: 'food', note: 'Wa = Water, Thung-e = Drink.' },
+    { english: 'drink water', aliases: ['chwa thung-e', 'cwa thung-e', 'wa thung-e'], limbu: '\u1906\u192b\u1920 \u190c\u1922\u1931\u1900\u1923', latin: 'Chwa Thung-e', deva: 'च्वा थुङए', nepali: 'पानी पिउनुहोस्', cat: 'food', note: 'Phedape: Chwa = Water, Thung-e = Drink.' },
     { english: 'eat food', aliases: ['eat rice', 'eat meal', 'cha cho-e'], limbu: '\u1906\u1920 \u1906\u1925\u1900\u1923', latin: 'Cha Cho-e', deva: 'चा चोए', nepali: 'खाना खानुहोस्', cat: 'food', note: 'Cha = Cooked rice/food, Cho-e = Eat.' },
     { english: 'speak limbu', aliases: ['speak yakthung', 'pan pa-e'], limbu: '\u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934 \u1910\u1920\u1900\u1923', latin: 'Yakthung Pan Pa-e', deva: 'याक्थुङ पान पाए', nepali: 'लिम्बु भाषा बोल्नुहोस्', cat: 'culture', note: 'Pan = Language, Pa-e = Speak.' },
-    { english: 'water', aliases: ['pani', 'wa', 'drinking water', 'stream'], limbu: '\u1918\u1920', latin: 'Wa', deva: 'वा', nepali: 'पानी', cat: 'nature', role: 'noun', note: 'Authentic Phedape Limbu word for water (Wa).' },
+    { english: 'water', aliases: ['pani', 'chwa', 'cwa', 'cwat', 'chwat', 'drinking water', 'phedape water'], limbu: '\u1906\u192b\u1920', latin: 'Chwa', deva: 'च्वा', nepali: 'पानी', cat: 'nature', role: 'noun', note: 'Authentic Phedape Limbu word for water (Chwa — final -t dropped in everyday speech).' },
+    { english: 'water root', aliases: ['wa'], limbu: '\u1918\u1920', latin: 'Wa', deva: 'वा', nepali: 'जल मूल (वा)', cat: 'nature', role: 'noun', note: 'Bound morpheme for fluid/water in compounds (e.g. Wahong = river, Wahit = rain); standalone Phedape water is Chwa (ᤆᤫᤠ).' },
     { english: 'river', aliases: ['khola', 'nadi', 'wahong'], limbu: '\u1918\u1920\u191c\u1925\u1931', latin: 'Wahong', deva: 'वाहोङ', nepali: 'नदी / खोला', cat: 'nature', role: 'noun', note: 'Built from Wa (water) + Hong (channel/river).' },
     { english: 'rain', aliases: ['varsha', 'jharee', 'wahit'], limbu: '\u1918\u1920\u191c\u1921\u1933', latin: 'Wahit', deva: 'वाहित्', nepali: 'वर्षा / पानी पर्नु', cat: 'nature', role: 'noun', note: 'Wa (water) + Hit = Rain.' },
     { english: 'fire', aliases: ['aago', 'flame', 'me'], limbu: '\u1914\u1923', latin: 'Me', deva: 'मे', nepali: 'आगो', cat: 'nature', role: 'noun', note: 'Limbu word for fire / hearth flame.' },
@@ -439,12 +440,24 @@ function transliterateLimbuToRoman(text) {
         const next = chars[i + 1];
         if (LIMBU_CONSONANTS_SET.has(ch)) {
             const base = LIMBU_CHAR_TO_LATIN[ch] || '';
-            if (next && LIMBU_MATRA_SIGNS.has(next)) {
-                const stem = (ch === '\u1900') ? '' : (base.endsWith('a') ? base.slice(0, -1) : base);
+            const stem = (ch === '\u1900') ? '' : (base.endsWith('a') ? base.slice(0, -1) : base);
+            const isSubjoined = next === '\u1929' || next === '\u192a' || next === '\u192b';
+            if (isSubjoined) {
+                const subLatin = LIMBU_CHAR_TO_LATIN[next] || '';
+                const subStem = subLatin.endsWith('a') ? subLatin.slice(0, -1) : subLatin;
+                const afterSub = chars[i + 2];
+                if (afterSub && LIMBU_MATRA_SIGNS.has(afterSub)) {
+                    out += stem + subStem + (LIMBU_CHAR_TO_LATIN[afterSub] || '');
+                    i += 2;
+                } else {
+                    out += stem + subLatin;
+                    i += 1;
+                }
+            } else if (next && LIMBU_MATRA_SIGNS.has(next)) {
                 out += stem + (LIMBU_CHAR_TO_LATIN[next] || '');
                 i++;
             } else if (next === '\u193b') {
-                out += base.endsWith('a') ? base.slice(0, -1) : base;
+                out += stem;
                 i++;
             } else {
                 out += base;

@@ -71,7 +71,7 @@ const YAKTHUNG_KB_NUM_VOWEL_ROWS = [
 const YAKTHUNG_KB_QUICK_WORDS = [
     { limbu: '\u191B\u1923\u1918\u1920\u1916\u1925', hint: 'Sewaro' },
     { limbu: '\u190F\u1925\u1903\u1923\u1934', hint: 'Nogen' },
-    { limbu: '\u1918\u1920', hint: 'Wa' },
+    { limbu: '\u1906\u192B\u1920', hint: 'Chwa' },
     { limbu: '\u190F\u1920\u1936', hint: 'Nam' },
     { limbu: '\u1901\u1920\u1936', hint: 'Kam' },
     { limbu: '\u190C\u1923\u1912\u1920', hint: 'Theba' },

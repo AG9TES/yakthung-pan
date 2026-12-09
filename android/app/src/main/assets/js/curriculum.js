@@ -293,10 +293,10 @@ let SIRIJONGA_25 = [
         "latin": "Wa",
         "deva": "व",
         "devaBase": "व",
-        "wordLimbu": "ᤘᤠ",
-        "wordLatin": "Wa",
-        "meaning": "Water / Stream",
-        "emoji": "💧",
+        "wordLimbu": "ᤘᤠᤜᤡᤳ",
+        "wordLatin": "Wahit",
+        "meaning": "Rain / Water Root",
+        "emoji": "🌧️",
         "freq": 830.6
     },
     {
@@ -5676,12 +5676,12 @@ let VOCAB_TRACE_ITEMS = [
     {
         "id": "v_wa",
         "category": "Nature Vocab",
-        "char": "ᤘᤠ",
-        "latin": "Wa",
-        "deva": "वा",
-        "wordLimbu": "ᤘᤠ",
-        "wordLatin": "Wa",
-        "meaning": "Water / Stream",
+        "char": "ᤆᤫᤠ",
+        "latin": "Chwa",
+        "deva": "च्वा",
+        "wordLimbu": "ᤆᤫᤠ",
+        "wordLatin": "Chwa",
+        "meaning": "Water (Phedape)",
         "emoji": "💧",
         "freq": 400
     },
@@ -7752,11 +7752,11 @@ let VILLAGE_PHRASES = [
         "emoji": "💧",
         "english": "Drink Water (Phedape Imperative)",
         "nepali": "नेपाली: पानी पिउनुहोस्",
-        "pronounce": "Wa Thung-e",
+        "pronounce": "Chwa Thung-e",
         "tiles": [
             {
-                "limbu": "ᤘᤠ",
-                "latin": "Wa"
+                "limbu": "ᤆᤫᤠ",
+                "latin": "Chwa"
             },
             {
                 "limbu": "ᤌᤢᤱᤀᤣ",
@@ -8579,19 +8579,20 @@ let ADVENTURE_LEVELS = [
             {
                 "id": "wb_wa",
                 "emoji": "💧",
-                "english": "Water",
+                "english": "Water (Phedape)",
                 "nepali": "नेपाली: पानी",
-                "wordLimbu": "ᤘᤠ",
-                "wordLatin": "Wa",
-                "latin": "Wa",
+                "wordLimbu": "ᤆᤫᤠ",
+                "wordLatin": "Chwa",
+                "latin": "Chwa",
                 "isWordBuilder": true,
                 "tiles": [
-                    { "limbu": "ᤘ", "latin": "Wa" },
+                    { "limbu": "ᤆ", "latin": "Cha" },
+                    { "limbu": "ᤫ", "latin": "-wa" },
                     { "limbu": "ᤠ", "latin": "-aa", "svgId": "m_aa" }
                 ],
                 "distractors": [
-                    { "limbu": "ᤡ", "latin": "-i", "svgId": "m_i" },
-                    { "limbu": "ᤢ", "latin": "-u", "svgId": "m_u" }
+                    { "limbu": "ᤩ", "latin": "-ya" },
+                    { "limbu": "ᤪ", "latin": "-ra" }
                 ]
             },
             {
