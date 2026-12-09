@@ -45,6 +45,9 @@ function showToast(msg, icon = '✦') {
 }
 
 function showLessonWorkspace(workspaceId) {
+    if (workspaceId !== 'quizWorkspace' && typeof clearQuizQuestionTimer === 'function') {
+        clearQuizQuestionTimer();
+    }
     const list = ['tracingWorkspace', 'quizWorkspace', 'retryWorkspace', 'tileWorkspace', 'saknamWorkspace', 'victoryWorkspace'];
     list.forEach(id => {
         const el = document.getElementById(id);
@@ -357,6 +360,7 @@ function switchNavTab(tabName) {
 window.switchNavTab = switchNavTab;
 
 function closeLessonModal() {
+    if (typeof clearQuizQuestionTimer === 'function') clearQuizQuestionTimer();
     const modal = document.getElementById('lessonModal');
     if (modal) {
         modal.classList.add('hidden');

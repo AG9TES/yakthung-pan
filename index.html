@@ -942,7 +942,7 @@
                     <div class="bg-[#151d30] rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 border border-white/15 shadow-lg flex items-center justify-between gap-2 shrink-0">
                         <!-- Left: Glyph + Phonetics -->
                         <div class="flex items-center gap-2 min-w-0">
-                            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center shrink-0 shadow-inner">
+                            <div id="cardLimbuGlyphBox" class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center shrink-0 shadow-inner">
                                 <span id="cardLimbuGlyph" class="font-limbu text-3xl sm:text-4xl text-amber-300 leading-none">ᤁ</span>
                             </div>
                             <div class="min-w-0">
@@ -1064,6 +1064,17 @@
                                 <span>🔊</span>
                                 <span>Hear Sound</span>
                             </button>
+                        </div>
+
+                        <!-- Speed Quiz 5-7s Countdown Bar (Levels 41-50) -->
+                        <div id="quizTimerBox" class="hidden bg-[#151d30] rounded-2xl px-3 py-2 border border-amber-400/35 shadow-sm space-y-1">
+                            <div class="flex items-center justify-between text-[11px] font-extrabold">
+                                <span id="quizTimerLabel" class="text-amber-300 flex items-center gap-1">⏱️ Speed Timer: Answer before time runs out!</span>
+                                <span id="quizTimerCount" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 tabular-nums">7.0s</span>
+                            </div>
+                            <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                                <div id="quizTimerFill" class="h-full bg-emerald-400 transition-all duration-100" style="width: 100%"></div>
+                            </div>
                         </div>
 
                         <!-- 4 Multiple Choice Options -->
@@ -1605,7 +1616,7 @@
     <!-- MODULAR APPLICATION ENGINE                                -->
     <!-- ========================================================= -->
     <script src="js/i18n.js?v=30"></script>
-    <script src="js/curriculum.js?v=41"></script>
+    <script src="js/curriculum.js?v=42"></script>
     <script src="js/storage.js?v=34"></script>
     <script src="js/custom-audio.js?v=27"></script>
     <script src="js/auth.js?v=34"></script>
@@ -1613,12 +1624,12 @@
     <script src="js/audio.js?v=27"></script>
     <script src="js/map.js?v=34"></script>
     <script src="js/chart.js?v=27"></script>
-    <script src="js/tracing.js?v=36"></script>
-    <script src="js/quiz.js?v=35"></script>
+    <script src="js/tracing.js?v=37"></script>
+    <script src="js/quiz.js?v=36"></script>
     <script src="js/saknam.js?v=34"></script>
-    <script src="js/tiles.js?v=36"></script>
+    <script src="js/tiles.js?v=37"></script>
     <script src="js/keyboard.js?v=3"></script>
     <script src="js/ai.js?v=7"></script>
-    <script src="js/app.js?v=40"></script>
+    <script src="js/app.js?v=41"></script>
 </body>
 </html>

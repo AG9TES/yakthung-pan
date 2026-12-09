@@ -172,7 +172,8 @@ function handleTileAction() {
             const isWordMode = Boolean(item.isWordBuilder || (session.activeLevel && session.activeLevel.mode === 'wordBuilder'));
             const builtStr = isWordMode ? (item.wordLimbu || item.tiles.map(t => t.limbu).join('')) : item.tiles.map(t => t.limbu).join(' ');
             const builtLatin = isWordMode ? (item.wordLatin || expected) : expected;
-            fb.textContent = `✓ Sewaro! "${builtStr}" (${builtLatin}) is right!`;
+            const praise = item.isNepaliPractice ? 'Great!' : 'Sewaro!';
+            fb.textContent = `✓ ${praise} "${builtStr}" (${builtLatin}) is right!`;
             actionBtn.className = 'tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95';
             actionBtn.textContent = (session.stepIdx < phrases.length - 1) ? (isWordMode ? 'Next Word →' : 'Next Phrase →') : 'Complete Stage →';
             renderTileTrays();

@@ -687,11 +687,24 @@ function loadCurrentTraceCard() {
     if (progressEl) progressEl.style.width = `${Math.round(((session.stepIdx + 1) / total) * 100)}%`;
 
     const glyphEl = document.getElementById('cardLimbuGlyph');
+    const glyphBoxEl = document.getElementById('cardLimbuGlyphBox');
     const glyphSvg = getGlyphSvgPath(letter);
+    const charLen = letter.char ? letter.char.length : 1;
+    if (glyphBoxEl) {
+        glyphBoxEl.className = charLen > 2
+            ? 'h-11 sm:h-13 min-w-[2.75rem] max-w-[7.5rem] px-2 rounded-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center shrink-0 shadow-inner'
+            : 'w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-950/70 border border-white/15 flex items-center justify-center shrink-0 shadow-inner';
+    }
     if (glyphEl) {
         if (glyphSvg) {
+            glyphEl.className = 'font-limbu text-3xl sm:text-4xl text-amber-300 leading-none';
             glyphEl.innerHTML = `<svg viewBox="0 0 ${glyphSvg.width} ${glyphSvg.height}" class="w-9 h-9 fill-amber-300 inline-block"><path d="${glyphSvg.d}" /></svg>`;
         } else {
+            glyphEl.className = charLen >= 5
+                ? 'font-limbu text-base sm:text-lg text-amber-300 leading-none whitespace-nowrap'
+                : (charLen >= 3
+                    ? 'font-limbu text-xl sm:text-2xl text-amber-300 leading-none whitespace-nowrap'
+                    : 'font-limbu text-3xl sm:text-4xl text-amber-300 leading-none');
             glyphEl.textContent = letter.char;
         }
     }
@@ -751,6 +764,8 @@ function loadCurrentTraceCard() {
             hintEl.textContent = `Chuk-sak • 8 Half Letters (${letter.matraName || letter.latin})`;
         } else if (letter.nepaliMatra) {
             hintEl.textContent = `Saknam • 8 Matras (${letter.matraName || letter.latin})`;
+        } else if (letter.category && (letter.category.startsWith('Full Words') || letter.category.includes('Nepali → Sirijonga'))) {
+            hintEl.textContent = `${letter.category} • Trace ${letter.deva || ''}`;
         } else {
             hintEl.textContent = `${letter.row ? 'Row ' + letter.row + ' • ' : ''}${letter.category || 'Consonant'}`;
         }

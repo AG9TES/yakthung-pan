@@ -12,8 +12,139 @@ function buildQuizQuestionForTarget(target, pool) {
     return { target, options };
 }
 
+function clearQuizQuestionTimer() {
+    if (session && session.quizTimerInterval) {
+        clearInterval(session.quizTimerInterval);
+        session.quizTimerInterval = null;
+    }
+}
+if (typeof window !== 'undefined') window.clearQuizQuestionTimer = clearQuizQuestionTimer;
+
+function formatQuizTargetMeaning(item) {
+    if (!item) return '';
+    if (item.englishWord) return `${item.englishWord} • ${item.deva} (${item.latin})`;
+    if (item.id && item.id.startsWith('np_')) return `${(item.meaning || '').split('•')[0].trim()} (${item.latin})`;
+    return `${item.latin} (${item.deva})`;
+}
+
+function getQuizGlyphClass(charStr, isReverseOption = false) {
+    const len = (charStr || '').length;
+    if (isReverseOption) {
+        if (len >= 6) return 'font-limbu text-xl sm:text-2xl text-amber-300 leading-tight py-1';
+        if (len >= 4) return 'font-limbu text-2xl sm:text-3xl text-amber-300 leading-tight py-1';
+        return 'font-limbu text-4xl text-amber-300 leading-tight py-1';
+    }
+    if (len >= 6) return 'font-limbu text-3xl sm:text-4xl text-amber-300 py-1.5 select-none leading-tight';
+    if (len >= 4) return 'font-limbu text-4xl sm:text-5xl text-amber-300 py-1 select-none leading-tight';
+    if (len >= 2) return 'font-limbu text-5xl sm:text-6xl text-amber-300 py-1 select-none';
+    return 'font-limbu text-6xl sm:text-7xl text-amber-300 py-1 select-none';
+}
+
+function startQuizQuestionTimer(limitSec, target) {
+    clearQuizQuestionTimer();
+    const timerBox = document.getElementById('quizTimerBox');
+    const timerCount = document.getElementById('quizTimerCount');
+    const timerFill = document.getElementById('quizTimerFill');
+    const timerLabel = document.getElementById('quizTimerLabel');
+
+    if (!limitSec || limitSec <= 0) {
+        if (timerBox) timerBox.classList.add('hidden');
+        return;
+    }
+
+    if (timerBox) {
+        timerBox.classList.remove('hidden');
+        timerBox.className = 'bg-[#151d30] rounded-2xl px-3 py-2 border border-amber-400/35 shadow-sm space-y-1';
+    }
+    if (timerLabel) timerLabel.textContent = `⏱️ Answer within ${limitSec}s!`;
+
+    const totalMs = limitSec * 1000;
+    const deadline = Date.now() + totalMs;
+
+    const updateBar = () => {
+        if (session.quizAnswered) {
+            clearQuizQuestionTimer();
+            return;
+        }
+        const remMs = Math.max(0, deadline - Date.now());
+        const pct = Math.max(0, (remMs / totalMs) * 100);
+        const remSecStr = `${(remMs / 1000).toFixed(1)}s`;
+        if (timerCount) {
+            timerCount.textContent = remSecStr;
+            if (pct <= 32) {
+                timerCount.className = 'px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 border border-rose-400/50 tabular-nums animate-pulse';
+            } else if (pct <= 55) {
+                timerCount.className = 'px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 tabular-nums';
+            } else {
+                timerCount.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 tabular-nums';
+            }
+        }
+        if (timerFill) {
+            timerFill.style.width = `${pct.toFixed(1)}%`;
+            timerFill.className = pct <= 32
+                ? 'h-full bg-rose-500 transition-all duration-75'
+                : (pct <= 55 ? 'h-full bg-amber-400 transition-all duration-75' : 'h-full bg-emerald-400 transition-all duration-75');
+        }
+        if (remMs <= 0) {
+            clearQuizQuestionTimer();
+            handleQuizTimeout(target, limitSec);
+        }
+    };
+
+    updateBar();
+    session.quizTimerInterval = setInterval(updateBar, 80);
+}
+
+function handleQuizTimeout(target, limitSec) {
+    if (session.quizAnswered) return;
+    session.quizAnswered = true;
+    clearQuizQuestionTimer();
+
+    const allBtns = document.querySelectorAll('#quizOptionsGrid button');
+    allBtns.forEach(b => {
+        b.disabled = true;
+        b.classList.remove('active:scale-95', 'hover:bg-white/15');
+        if (b.dataset.optId === target.id) {
+            b.className = 'p-3.5 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 font-bold shadow-lg';
+        } else {
+            b.className = 'p-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-400 opacity-60';
+        }
+    });
+
+    if (typeof triggerHaptic === 'function') triggerHaptic('error');
+    playTone(165, 'error');
+
+    if (!session.quizMissedItems.some(i => i.id === target.id)) {
+        session.quizMissedItems.push(target);
+    }
+    if (!session.quizRequeuedIds.includes(target.id) && session.quizRequeuedIds.length < 2) {
+        session.quizRequeuedIds.push(target.id);
+        const pool = session.activeLevel.poolIds.map(id => getLetterById(id));
+        session.quizQuestions.push(buildQuizQuestionForTarget(target, pool));
+        const stepEl = document.getElementById('lessonStepCounter');
+        if (stepEl) stepEl.textContent = `${session.stepIdx + 1} / ${session.quizQuestions.length}`;
+    }
+
+    const fb = document.getElementById('quizFeedbackBox');
+    if (fb) {
+        fb.classList.remove('hidden');
+        fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-rose-500/20 text-rose-200 border border-rose-400/40';
+        fb.textContent = `⏰ Time's up (${limitSec}s)! ${target.char} is ${formatQuizTargetMeaning(target)}.`;
+    }
+
+    updateQuizPassMeter();
+
+    const nextBtn = document.getElementById('quizNextBtn');
+    if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 text-white shadow-lg transition active:scale-95';
+        nextBtn.textContent = (session.stepIdx < session.quizQuestions.length - 1) ? 'Next Question →' : 'See Boss Quiz Results →';
+    }
+}
+
 function initBossQuiz(lvl) {
-    const pool = lvl.poolIds.map(id => getLetterById(id));
+    clearQuizQuestionTimer();
+    const pool = lvl.poolIds.map(id => getLetterById(id)).filter(Boolean);
     const count = lvl.questionCount || 8;
     const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
 
@@ -46,18 +177,23 @@ function updateQuizPassMeter() {
 }
 
 function renderQuizQuestion() {
+    clearQuizQuestionTimer();
     const lvl = session.activeLevel;
     const total = session.quizQuestions.length;
     const q = session.quizQuestions[session.stepIdx];
     const isReverse = lvl.quizMode === 'reverse';
+    const timeLimitSec = Number(lvl.timeLimitSec) || 0;
+    const isWordItem = Boolean(q && q.target && (q.target.englishWord || (q.target.id && (q.target.id.startsWith('w3') || q.target.id.startsWith('np_')))));
     session.quizAnswered = false;
 
     document.getElementById('lessonHeaderTitle').textContent = `Level ${lvl.levelNum} • ${lvl.title}`;
     document.getElementById('lessonStepCounter').textContent = `${session.stepIdx + 1} / ${total}`;
     document.getElementById('lessonProgressBar').style.width = `${Math.round(((session.stepIdx + 1) / total) * 100)}%`;
-    document.getElementById('quizBossBadge').textContent = isReverse
-        ? `🔥 Reverse Boss • ${lvl.passThreshold || 70}% Goal`
-        : `👑 Boss Quiz • ${lvl.passThreshold || 70}% Goal`;
+    document.getElementById('quizBossBadge').textContent = timeLimitSec > 0
+        ? `⏱️ ${timeLimitSec}s Speed ${isReverse ? 'Reverse' : 'Read'} • ${lvl.passThreshold || 70}% Goal`
+        : (isReverse
+            ? `🔥 Reverse Boss • ${lvl.passThreshold || 70}% Goal`
+            : `👑 Boss Quiz • ${lvl.passThreshold || 70}% Goal`);
 
     updateQuizPassMeter();
 
@@ -67,17 +203,29 @@ function renderQuizQuestion() {
     const promptSubEl = document.getElementById('quizPromptSub');
 
     if (isReverse) {
-        promptSubEl.textContent = 'Select the matching Sirijonga character for:';
+        promptSubEl.textContent = isWordItem
+            ? 'Select the matching Sirijonga word for:'
+            : 'Select the matching Sirijonga character for:';
         bigGlyphEl.classList.add('hidden');
         revDevaEl.classList.remove('hidden');
         revHintEl.classList.remove('hidden');
-        revDevaEl.textContent = `${q.target.latin} (${q.target.deva})`;
-        revHintEl.textContent = `${q.target.emoji || '✦'} As in "${q.target.wordLatin || q.target.latin}" (${(q.target.meaning || '').split('/')[0].trim()})`;
+        if (isWordItem) {
+            revDevaEl.className = 'font-deva text-2xl sm:text-3xl font-extrabold text-emerald-300 py-1 select-none';
+            revDevaEl.textContent = `${q.target.emoji ? q.target.emoji + ' ' : ''}${q.target.englishWord || q.target.wordLatin || q.target.latin} — ${q.target.deva}`;
+            revHintEl.textContent = `Sound / Pronunciation: ${q.target.latin}`;
+        } else {
+            revDevaEl.className = 'font-deva text-4xl font-extrabold text-emerald-300 py-1 select-none';
+            revDevaEl.textContent = `${q.target.latin} (${q.target.deva})`;
+            revHintEl.textContent = `${q.target.emoji || '✦'} As in "${q.target.wordLatin || q.target.latin}" (${(q.target.meaning || '').split('/')[0].trim()})`;
+        }
     } else {
-        promptSubEl.textContent = 'Identify this Sirijonga character:';
+        promptSubEl.textContent = isWordItem
+            ? 'Read this Sirijonga word & pick its meaning:'
+            : 'Identify this Sirijonga character:';
         bigGlyphEl.classList.remove('hidden');
         revDevaEl.classList.add('hidden');
         revHintEl.classList.add('hidden');
+        bigGlyphEl.className = getQuizGlyphClass(q.target.char, false);
         bigGlyphEl.textContent = q.target.char;
     }
 
@@ -95,9 +243,17 @@ function renderQuizQuestion() {
         const btn = document.createElement('button');
         btn.dataset.optId = opt.id;
         btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border border-white/12 text-center shadow-md active:scale-95 transition flex flex-col items-center justify-center gap-0.5 text-white';
+        const optIsWord = Boolean(opt.englishWord || (opt.id && (opt.id.startsWith('w3') || opt.id.startsWith('np_'))));
         if (isReverse) {
             btn.innerHTML = `
-                <span class="font-limbu text-4xl text-amber-300 leading-tight py-1">${opt.char}</span>
+                <span class="${getQuizGlyphClass(opt.char, true)}">${opt.char}</span>
+            `;
+        } else if (optIsWord) {
+            const topWord = opt.englishWord || ((opt.meaning || '').split('(')[0].trim()) || opt.latin;
+            btn.innerHTML = `
+                <span class="text-sm sm:text-base font-extrabold text-white">${opt.emoji ? opt.emoji + ' ' : ''}${topWord}</span>
+                <span class="font-deva text-sm font-bold text-sky-300">${opt.deva}</span>
+                <span class="text-[10px] text-slate-400 font-semibold">${opt.latin}</span>
             `;
         } else {
             btn.innerHTML = `
@@ -109,6 +265,13 @@ function renderQuizQuestion() {
         btn.onclick = () => selectQuizOption(btn, opt.id === q.target.id, q.target);
         grid.appendChild(btn);
     });
+
+    if (timeLimitSec > 0) {
+        startQuizQuestionTimer(timeLimitSec, q.target);
+    } else {
+        const timerBox = document.getElementById('quizTimerBox');
+        if (timerBox) timerBox.classList.add('hidden');
+    }
 }
 
 function playQuizPromptAudio() {
@@ -121,6 +284,7 @@ function playQuizPromptAudio() {
 function selectQuizOption(clickedBtn, isCorrect, target) {
     if (session.quizAnswered) return;
     session.quizAnswered = true;
+    clearQuizQuestionTimer();
 
     const allBtns = document.querySelectorAll('#quizOptionsGrid button');
     allBtns.forEach(b => {
@@ -140,7 +304,7 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
         session.quizCorrectCount++;
         clickedBtn.className = 'p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 border-2 border-emerald-300 text-slate-950 font-black shadow-lg';
         fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
-        fb.textContent = `✓ Correct! ${target.char} represents ${target.latin} (${target.deva}).`;
+        fb.textContent = `✓ Correct! ${target.char} represents ${formatQuizTargetMeaning(target)}.`;
     } else {
         if (typeof triggerHaptic === 'function') triggerHaptic('error');
         playTone(165, 'error');
@@ -152,13 +316,13 @@ function selectQuizOption(clickedBtn, isCorrect, target) {
         // Dynamically re-queue missed letter once during the round
         if (!session.quizRequeuedIds.includes(target.id) && session.quizRequeuedIds.length < 2) {
             session.quizRequeuedIds.push(target.id);
-            const pool = session.activeLevel.poolIds.map(id => getLetterById(id));
+            const pool = session.activeLevel.poolIds.map(id => getLetterById(id)).filter(Boolean);
             session.quizQuestions.push(buildQuizQuestionForTarget(target, pool));
             document.getElementById('lessonStepCounter').textContent = `${session.stepIdx + 1} / ${session.quizQuestions.length}`;
         }
 
         fb.className = 'animate-card-in p-3 rounded-2xl text-xs font-bold text-center bg-rose-500/20 text-rose-200 border border-rose-400/40';
-        fb.textContent = `✗ Not quite! ${target.char} is ${target.latin} (${target.deva}). We'll review it again!`;
+        fb.textContent = `✗ Not quite! ${target.char} is ${formatQuizTargetMeaning(target)}.`;
     }
 
     updateQuizPassMeter();
@@ -191,6 +355,7 @@ function advanceQuizStep() {
 }
 
 function showBossQuizRetry(score, total, pct, threshold) {
+    clearQuizQuestionTimer();
     try { playTone(165, 'error'); } catch (e) {}
     showLessonWorkspace('retryWorkspace');
 
