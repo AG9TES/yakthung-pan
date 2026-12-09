@@ -6099,10 +6099,29 @@ function buildConsonantEktumCombos(consonants) {
     return out;
 }
 
+let NEPALI_READING_PRACTICE_WORDS = [
+    { id: 'np_pani', category: 'Nepali → Sirijonga', char: 'ᤐᤠᤏᤡ', latin: 'Pani', deva: 'पानी', wordLimbu: 'ᤐᤠᤏᤡ', wordLatin: 'Pani', meaning: 'Water (पानी) • Reading Practice', emoji: '💧', freq: 320 },
+    { id: 'np_ghar', category: 'Nepali → Sirijonga', char: 'ᤄᤷ', latin: 'Ghar', deva: 'घर', wordLimbu: 'ᤄᤷ', wordLatin: 'Ghar', meaning: 'House (घर) • Reading Practice', emoji: '🏠', freq: 340 },
+    { id: 'np_gham', category: 'Nepali → Sirijonga', char: 'ᤄᤠᤶ', latin: 'Gham', deva: 'घाम', wordLimbu: 'ᤄᤠᤶ', wordLatin: 'Gham', meaning: 'Sun / Sunshine (घाम) • Reading Practice', emoji: '☀️', freq: 360 },
+    { id: 'np_phul', category: 'Nepali → Sirijonga', char: 'ᤑᤢᤸ', latin: 'Phul', deva: 'फूल', wordLimbu: 'ᤑᤢᤸ', wordLatin: 'Phul', meaning: 'Flower (फूल) • Reading Practice', emoji: '🌸', freq: 380 },
+    { id: 'np_nam', category: 'Nepali → Sirijonga', char: 'ᤏᤠᤶ', latin: 'Nam', deva: 'नाम', wordLimbu: 'ᤏᤠᤶ', wordLatin: 'Nam', meaning: 'Name (नाम) • Reading Practice', emoji: '🏷️', freq: 400 },
+    { id: 'np_kam', category: 'Nepali → Sirijonga', char: 'ᤁᤠᤶ', latin: 'Kam', deva: 'काम', wordLimbu: 'ᤁᤠᤶ', wordLatin: 'Kam', meaning: 'Work (काम) • Reading Practice', emoji: '🛠️', freq: 420 },
+    { id: 'np_hat', category: 'Nepali → Sirijonga', char: 'ᤜᤠᤳ', latin: 'Hat', deva: 'हात', wordLimbu: 'ᤜᤠᤳ', wordLatin: 'Hat', meaning: 'Hand (हात) • Reading Practice', emoji: '✋', freq: 440 },
+    { id: 'np_man', category: 'Nepali → Sirijonga', char: 'ᤔᤴ', latin: 'Man', deva: 'मन', wordLimbu: 'ᤔᤴ', wordLatin: 'Man', meaning: 'Mind / Heart (मन) • Reading Practice', emoji: '💛', freq: 460 },
+    { id: 'np_din', category: 'Nepali → Sirijonga', char: 'ᤍᤡᤴ', latin: 'Din', deva: 'दिन', wordLimbu: 'ᤍᤡᤴ', wordLatin: 'Din', meaning: 'Day (दिन) • Reading Practice', emoji: '🌤️', freq: 480 },
+    { id: 'np_sathi', category: 'Nepali → Sirijonga', char: 'ᤛᤠᤌᤡ', latin: 'Sathi', deva: 'साथी', wordLimbu: 'ᤛᤠᤌᤡ', wordLatin: 'Sathi', meaning: 'Friend (साथी) • Reading Practice', emoji: '🤝', freq: 500 },
+    { id: 'np_bhat', category: 'Nepali → Sirijonga', char: 'ᤓᤠᤳ', latin: 'Bhat', deva: 'भात', wordLimbu: 'ᤓᤠᤳ', wordLatin: 'Bhat', meaning: 'Cooked Rice (भात) • Reading Practice', emoji: '🍚', freq: 520 },
+    { id: 'np_chiya', category: 'Nepali → Sirijonga', char: 'ᤆᤡᤕᤠ', latin: 'Chiya', deva: 'चिया', wordLimbu: 'ᤆᤡᤕᤠ', wordLatin: 'Chiya', meaning: 'Tea (चिया) • Reading Practice', emoji: '🍵', freq: 540 },
+    { id: 'np_jun', category: 'Nepali → Sirijonga', char: 'ᤈᤢᤴ', latin: 'Jun', deva: 'जून', wordLimbu: 'ᤈᤢᤴ', wordLatin: 'Jun', meaning: 'Moon (जून) • Reading Practice', emoji: '🌙', freq: 560 },
+    { id: 'np_tara', category: 'Nepali → Sirijonga', char: 'ᤋᤠᤖᤠ', latin: 'Tara', deva: 'तारा', wordLimbu: 'ᤋᤠᤖᤠ', wordLatin: 'Tara', meaning: 'Star (तारा) • Reading Practice', emoji: '⭐', freq: 580 },
+    { id: 'np_mato', category: 'Nepali → Sirijonga', char: 'ᤔᤠᤋᤥ', latin: 'Mato', deva: 'माटो', wordLimbu: 'ᤔᤠᤋᤥ', wordLatin: 'Mato', meaning: 'Soil / Earth (माटो) • Reading Practice', emoji: '🌱', freq: 600 },
+    { id: 'np_pyar', category: 'Nepali → Sirijonga', char: 'ᤐᤩᤠᤷ', latin: 'Pyar', deva: 'प्यार', wordLimbu: 'ᤐᤩᤠᤷ', wordLatin: 'Pyar', meaning: 'Love / Care (प्यार) • Reading Practice', emoji: '❤️', freq: 620 }
+];
+
 let CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
 let EKTUM_KUSEK_6 = buildEktumKusek6(SIRIJONGA_25);
 let CONSONANT_EKTUM_COMBOS = buildConsonantEktumCombos(SIRIJONGA_25);
-let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...VOCAB_TRACE_ITEMS];
+let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...NEPALI_READING_PRACTICE_WORDS, ...VOCAB_TRACE_ITEMS];
 let ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
 let NAUKHARI_FORMS = [
@@ -7643,8 +7662,8 @@ let VILLAGE_PHRASES = [
                 "latin": "Kam"
             },
             {
-                "limbu": "ᤘᤠ",
-                "latin": "Wa"
+                "limbu": "ᤆᤫᤠ",
+                "latin": "Chwa"
             }
         ]
     },
@@ -7743,8 +7762,8 @@ let VILLAGE_PHRASES = [
                 "latin": "Anga"
             },
             {
-                "limbu": "ᤘᤠ",
-                "latin": "Wa"
+                "limbu": "ᤆᤫᤠ",
+                "latin": "Chwa"
             }
         ]
     },
@@ -7791,8 +7810,8 @@ let VILLAGE_PHRASES = [
         ],
         "distractors": [
             {
-                "limbu": "ᤘᤠ",
-                "latin": "Wa"
+                "limbu": "ᤆᤫᤠ",
+                "latin": "Chwa"
             },
             {
                 "limbu": "ᤐᤠᤴ",
@@ -8548,7 +8567,7 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 6,
         "type": "trace",
-        "title": "Combined Script Mix (12)",
+        "title": "Combined Reading Mix (12)",
         "icon": "🔀",
         "dynamicRandom": "combined_all_12",
         "randomCount": 12,
@@ -8563,8 +8582,8 @@ let ADVENTURE_LEVELS = [
             "cek_cha_e_ya",
             "cek_pa_e_ra",
             "cek_ma_k_muphreng",
-            "w_yak",
-            "w_pan"
+            "np_pani",
+            "np_ghar"
         ],
         "levelNum": 27
     },
@@ -8572,40 +8591,63 @@ let ADVENTURE_LEVELS = [
         "chapter": 6,
         "type": "tiles",
         "mode": "wordBuilder",
-        "title": "Making Words I: Build Words",
+        "isNepaliPractice": true,
+        "title": "Reading Words I: Nepali → Sirijonga",
         "icon": "🔤",
         "xpReward": 105,
         "items": [
             {
-                "id": "wb_wa",
+                "id": "wb_pani",
                 "emoji": "💧",
-                "english": "Water (Phedape)",
-                "nepali": "नेपाली: पानी",
-                "wordLimbu": "ᤆᤫᤠ",
-                "wordLatin": "Chwa",
-                "latin": "Chwa",
+                "english": "Water → पानी (Pani)",
+                "nepali": "नेपाली: पानी (प + ा + न + ि)",
+                "wordLimbu": "ᤐᤠᤏᤡ",
+                "wordLatin": "Pani",
+                "latin": "Pani",
                 "isWordBuilder": true,
+                "isNepaliPractice": true,
                 "tiles": [
-                    { "limbu": "ᤆ", "latin": "Cha" },
-                    { "limbu": "ᤫ", "latin": "-wa" },
-                    { "limbu": "ᤠ", "latin": "-aa", "svgId": "m_aa" }
+                    { "limbu": "ᤐ", "latin": "Pa" },
+                    { "limbu": "ᤠ", "latin": "-aa", "svgId": "m_aa" },
+                    { "limbu": "ᤏ", "latin": "Na" },
+                    { "limbu": "ᤡ", "latin": "-i", "svgId": "m_i" }
                 ],
                 "distractors": [
-                    { "limbu": "ᤩ", "latin": "-ya" },
-                    { "limbu": "ᤪ", "latin": "-ra" }
+                    { "limbu": "ᤢ", "latin": "-u", "svgId": "m_u" },
+                    { "limbu": "ᤔ", "latin": "Ma" }
                 ]
             },
             {
-                "id": "wb_nam",
-                "emoji": "☀️",
-                "english": "Sun / Sunshine",
-                "nepali": "नेपाली: घाम / सूर्य",
-                "wordLimbu": "ᤏᤠᤶ",
-                "wordLatin": "Nam",
-                "latin": "Nam",
+                "id": "wb_ghar",
+                "emoji": "🏠",
+                "english": "House → घर (Ghar)",
+                "nepali": "नेपाली: घर (घ + र्)",
+                "wordLimbu": "ᤄᤷ",
+                "wordLatin": "Ghar",
+                "latin": "Ghar",
                 "isWordBuilder": true,
+                "isNepaliPractice": true,
                 "tiles": [
-                    { "limbu": "ᤏᤠ", "latin": "Naa" },
+                    { "limbu": "ᤄ", "latin": "Gha" },
+                    { "limbu": "ᤷ", "latin": "-r", "svgId": "c_r" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤸ", "latin": "-l", "svgId": "c_l" },
+                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
+                ]
+            },
+            {
+                "id": "wb_gham",
+                "emoji": "☀️",
+                "english": "Sun → घाम (Gham)",
+                "nepali": "नेपाली: घाम (घा + म्)",
+                "wordLimbu": "ᤄᤠᤶ",
+                "wordLatin": "Gham",
+                "latin": "Gham",
+                "isWordBuilder": true,
+                "isNepaliPractice": true,
+                "tiles": [
+                    { "limbu": "ᤄᤠ", "latin": "Ghaa" },
                     { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
                 ],
                 "distractors": [
@@ -8614,16 +8656,55 @@ let ADVENTURE_LEVELS = [
                 ]
             },
             {
-                "id": "wb_pan",
-                "emoji": "🗣️",
-                "english": "Language / Word",
-                "nepali": "नेपाली: भाषा / बोली",
-                "wordLimbu": "ᤐᤠᤴ",
-                "wordLatin": "Pan",
-                "latin": "Pan",
+                "id": "wb_phul",
+                "emoji": "🌸",
+                "english": "Flower → फूल (Phul)",
+                "nepali": "नेपाली: फूल (फु + ल्)",
+                "wordLimbu": "ᤑᤢᤸ",
+                "wordLatin": "Phul",
+                "latin": "Phul",
                 "isWordBuilder": true,
+                "isNepaliPractice": true,
                 "tiles": [
-                    { "limbu": "ᤐᤠ", "latin": "Paa" },
+                    { "limbu": "ᤑᤢ", "latin": "Phu" },
+                    { "limbu": "ᤸ", "latin": "-l", "svgId": "c_l" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤷ", "latin": "-r", "svgId": "c_r" },
+                    { "limbu": "ᤵ", "latin": "-p", "svgId": "c_p" }
+                ]
+            },
+            {
+                "id": "wb_hat",
+                "emoji": "✋",
+                "english": "Hand → हात (Hat)",
+                "nepali": "नेपाली: हात (हा + त्)",
+                "wordLimbu": "ᤜᤠᤳ",
+                "wordLatin": "Hat",
+                "latin": "Hat",
+                "isWordBuilder": true,
+                "isNepaliPractice": true,
+                "tiles": [
+                    { "limbu": "ᤜᤠ", "latin": "Haa" },
+                    { "limbu": "ᤳ", "latin": "-t", "svgId": "c_t" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤴ", "latin": "-n", "svgId": "c_n" },
+                    { "limbu": "ᤰ", "latin": "-k", "svgId": "c_k" }
+                ]
+            },
+            {
+                "id": "wb_din",
+                "emoji": "🌤️",
+                "english": "Day → दिन (Din)",
+                "nepali": "नेपाली: दिन (दि + न्)",
+                "wordLimbu": "ᤍᤡᤴ",
+                "wordLatin": "Din",
+                "latin": "Din",
+                "isWordBuilder": true,
+                "isNepaliPractice": true,
+                "tiles": [
+                    { "limbu": "ᤍᤡ", "latin": "Di" },
                     { "limbu": "ᤴ", "latin": "-n", "svgId": "c_n" }
                 ],
                 "distractors": [
@@ -8632,96 +8713,43 @@ let ADVENTURE_LEVELS = [
                 ]
             },
             {
-                "id": "wb_him",
-                "emoji": "🏠",
-                "english": "House / Home",
-                "nepali": "नेपाली: घर",
-                "wordLimbu": "ᤜᤡᤶ",
-                "wordLatin": "Him",
-                "latin": "Him",
+                "id": "wb_chiya",
+                "emoji": "🍵",
+                "english": "Tea → चिया (Chiya)",
+                "nepali": "नेपाली: चिया (चि + या)",
+                "wordLimbu": "ᤆᤡᤕᤠ",
+                "wordLatin": "Chiya",
+                "latin": "Chiya",
                 "isWordBuilder": true,
+                "isNepaliPractice": true,
                 "tiles": [
-                    { "limbu": "ᤜᤡ", "latin": "Hi" },
-                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
+                    { "limbu": "ᤆᤡ", "latin": "Chi" },
+                    { "limbu": "ᤕᤠ", "latin": "Yaa" }
                 ],
                 "distractors": [
-                    { "limbu": "ᤱ", "latin": "-ng", "svgId": "c_ng" },
-                    { "limbu": "ᤵ", "latin": "-p", "svgId": "c_p" }
+                    { "limbu": "ᤖᤠ", "latin": "Raa" },
+                    { "limbu": "ᤏᤡ", "latin": "Ni" }
                 ]
             },
             {
-                "id": "wb_phung",
-                "emoji": "🌸",
-                "english": "Flower / Blossom",
-                "nepali": "नेपाली: फूल",
-                "wordLimbu": "ᤑᤢᤱ",
-                "wordLatin": "Phung",
-                "latin": "Phung",
+                "id": "wb_pyar",
+                "emoji": "❤️",
+                "english": "Love → प्यार (Pyar)",
+                "nepali": "नेपाली: प्यार (प् + य + ा + र्)",
+                "wordLimbu": "ᤐᤩᤠᤷ",
+                "wordLatin": "Pyar",
+                "latin": "Pyar",
                 "isWordBuilder": true,
+                "isNepaliPractice": true,
                 "tiles": [
-                    { "limbu": "ᤑᤢ", "latin": "Phu" },
-                    { "limbu": "ᤱ", "latin": "-ng", "svgId": "c_ng" }
+                    { "limbu": "ᤐ", "latin": "Pa" },
+                    { "limbu": "ᤩ", "latin": "-ya" },
+                    { "limbu": "ᤠ", "latin": "-aa", "svgId": "m_aa" },
+                    { "limbu": "ᤷ", "latin": "-r", "svgId": "c_r" }
                 ],
                 "distractors": [
-                    { "limbu": "ᤰ", "latin": "-k", "svgId": "c_k" },
-                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
-                ]
-            },
-            {
-                "id": "wb_yakthung",
-                "emoji": "🏔️",
-                "english": "Yakthung (Limbu)",
-                "nepali": "नेपाली: याक्थुङ / लिम्बू",
-                "wordLimbu": "ᤕᤰᤌᤢᤱ",
-                "wordLatin": "Yakthung",
-                "latin": "Yakthung",
-                "isWordBuilder": true,
-                "tiles": [
-                    { "limbu": "ᤕ", "latin": "Ya" },
-                    { "limbu": "ᤰ", "latin": "-k", "svgId": "c_k" },
-                    { "limbu": "ᤌᤢ", "latin": "Thu" },
-                    { "limbu": "ᤱ", "latin": "-ng", "svgId": "c_ng" }
-                ],
-                "distractors": [
-                    { "limbu": "ᤴ", "latin": "-n", "svgId": "c_n" },
-                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
-                ]
-            },
-            {
-                "id": "wb_laba",
-                "emoji": "🌙",
-                "english": "Moon",
-                "nepali": "नेपाली: चन्द्रमा / जून",
-                "wordLimbu": "ᤗᤠᤒᤠ",
-                "wordLatin": "Laba",
-                "latin": "Laba",
-                "isWordBuilder": true,
-                "tiles": [
-                    { "limbu": "ᤗᤠ", "latin": "Laa" },
-                    { "limbu": "ᤒᤠ", "latin": "Baa" }
-                ],
-                "distractors": [
-                    { "limbu": "ᤔᤠ", "latin": "Maa" },
-                    { "limbu": "ᤏᤠ", "latin": "Naa" }
-                ]
-            },
-            {
-                "id": "wb_sewaro",
-                "emoji": "🙏",
-                "english": "Respectful Greeting (Namaste)",
-                "nepali": "नेपाली: नमस्कार / सेवारो",
-                "wordLimbu": "ᤛᤣᤘᤠᤖᤥ",
-                "wordLatin": "Sewaro",
-                "latin": "Sewaro",
-                "isWordBuilder": true,
-                "tiles": [
-                    { "limbu": "ᤛᤣ", "latin": "Se" },
-                    { "limbu": "ᤘᤠ", "latin": "Waa" },
-                    { "limbu": "ᤖᤥ", "latin": "Ro" }
-                ],
-                "distractors": [
-                    { "limbu": "ᤐᤠ", "latin": "Paa" },
-                    { "limbu": "ᤏᤥ", "latin": "No" }
+                    { "limbu": "ᤪ", "latin": "-ra" },
+                    { "limbu": "ᤸ", "latin": "-l", "svgId": "c_l" }
                 ]
             }
         ],
@@ -8730,30 +8758,30 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 6,
         "type": "trace",
-        "title": "Making Words II: Real Words (12)",
+        "title": "Reading Words II: Write Script (12)",
         "icon": "✍️",
         "dynamicRandom": "words_combined_12",
         "randomCount": 12,
         "letterIds": [
-            "w_yak",
-            "w_pan",
-            "w_kam",
-            "w_thung",
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_him",
-            "v_sewaro",
-            "v_nogen",
-            "v_yakthung"
+            "np_pani",
+            "np_ghar",
+            "np_gham",
+            "np_phul",
+            "np_nam",
+            "np_kam",
+            "np_hat",
+            "np_man",
+            "np_din",
+            "np_sathi",
+            "np_bhat",
+            "np_chiya"
         ],
         "levelNum": 29
     },
     {
         "chapter": 6,
         "type": "quiz",
-        "title": "Grand Test: Combined & Words",
+        "title": "Grand Test: Reading & Words (1–30)",
         "icon": "👑",
         "isBoss": true,
         "quizMode": "forward",
@@ -8774,18 +8802,18 @@ let ADVENTURE_LEVELS = [
             "cek_pa_e_ra",
             "cek_ma_k_muphreng",
             "cek_na_k_sai",
-            "w_yak",
-            "w_pan",
-            "w_kam",
-            "w_thung",
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_him",
-            "v_sewaro",
-            "v_nogen",
-            "v_yakthung"
+            "np_pani",
+            "np_ghar",
+            "np_gham",
+            "np_phul",
+            "np_nam",
+            "np_kam",
+            "np_hat",
+            "np_man",
+            "np_din",
+            "np_sathi",
+            "np_bhat",
+            "np_chiya"
         ],
         "levelNum": 30
     },
@@ -11003,8 +11031,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Kam"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -11051,8 +11079,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Anga"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -11157,8 +11185,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤐᤠᤴ",
@@ -11206,11 +11234,11 @@ let ADVENTURE_LEVELS = [
                 "emoji": "💧",
                 "english": "Drink Water (Phedape Imperative)",
                 "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Wa Thung-e",
+                "pronounce": "Chwa Thung-e",
                 "tiles": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤌᤢᤱᤀᤣ",
@@ -11245,8 +11273,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤐᤠᤴ",
@@ -11275,8 +11303,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤏᤥᤃᤣᤴ",
@@ -11324,15 +11352,15 @@ let ADVENTURE_LEVELS = [
                 "emoji": "🌺",
                 "english": "Flower & Water (Nature Pair)",
                 "nepali": "नेपाली: फूल र पानी",
-                "pronounce": "Phung Wa",
+                "pronounce": "Phung Chwa",
                 "tiles": [
                     {
                         "limbu": "ᤑᤢᤱ",
                         "latin": "Phung"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ],
                 "distractors": [
@@ -11363,8 +11391,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Kam"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -11470,7 +11498,7 @@ let ADVENTURE_LEVELS = [
                         "label": "Limbu Language"
                     },
                     {
-                        "limbu": "ᤘᤠ ᤌᤢᤱᤀᤣ",
+                        "limbu": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
                         "label": "Drink Water"
                     },
                     {
@@ -11541,14 +11569,14 @@ let ADVENTURE_LEVELS = [
                 "badge": "💬 Reading Check • 6/6",
                 "instruction": "Which phrase means \"Drink Water\"?",
                 "targetDeva": "पानी पिउनुहोस्",
-                "targetLatin": "Wa Thung-e",
-                "ruleTitle": "Wa Thung-e (ᤘᤠ ᤌᤢᤱᤀᤣ)",
-                "ruleDesc": "Wa = Water, Thung-e = Drink.",
-                "answer": "ᤘᤠ ᤌᤢᤱᤀᤣ",
+                "targetLatin": "Chwa Thung-e",
+                "ruleTitle": "Chwa Thung-e (ᤆᤫᤠ ᤌᤢᤱᤀᤣ)",
+                "ruleDesc": "Chwa = Water (Phedape), Thung-e = Drink.",
+                "answer": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
                 "options": [
                     {
-                        "limbu": "ᤘᤠ ᤌᤢᤱᤀᤣ",
-                        "label": "Wa Thung-e"
+                        "limbu": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
+                        "label": "Chwa Thung-e"
                     },
                     {
                         "limbu": "ᤆᤠ ᤆᤥᤀᤣ",
@@ -11630,8 +11658,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Kam"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -11730,8 +11758,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Anga"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -11739,11 +11767,11 @@ let ADVENTURE_LEVELS = [
                 "emoji": "💧",
                 "english": "Drink Water (Phedape Imperative)",
                 "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Wa Thung-e",
+                "pronounce": "Chwa Thung-e",
                 "tiles": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤌᤢᤱᤀᤣ",
@@ -11778,8 +11806,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤐᤠᤴ",
@@ -13012,8 +13040,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤏᤠᤶ",
@@ -13101,8 +13129,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Kam"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -13149,8 +13177,8 @@ let ADVENTURE_LEVELS = [
                         "latin": "Anga"
                     },
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
@@ -13180,11 +13208,11 @@ let ADVENTURE_LEVELS = [
                 "emoji": "💧",
                 "english": "Drink Water (Phedape Imperative)",
                 "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Wa Thung-e",
+                "pronounce": "Chwa Thung-e",
                 "tiles": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤌᤢᤱᤀᤣ",
@@ -13219,8 +13247,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤐᤠᤴ",
@@ -13249,8 +13277,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤘᤠ",
-                        "latin": "Wa"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
                         "limbu": "ᤏᤥᤃᤣᤴ",
@@ -13908,6 +13936,7 @@ function applyCurriculumData(data) {
     if (data.kaMatraCombos8 && Array.isArray(data.kaMatraCombos8)) KA_MATRA_COMBOS_8 = data.kaMatraCombos8;
     if (data.consonantMatraCombos && Array.isArray(data.consonantMatraCombos)) CONSONANT_MATRA_COMBOS = data.consonantMatraCombos;
     if (data.vocabTraceItems && Array.isArray(data.vocabTraceItems)) VOCAB_TRACE_ITEMS = data.vocabTraceItems;
+    if (data.nepaliReadingPracticeWords && Array.isArray(data.nepaliReadingPracticeWords)) NEPALI_READING_PRACTICE_WORDS = data.nepaliReadingPracticeWords;
 
     if (data.saknamLevel14Items && Array.isArray(data.saknamLevel14Items)) SAKNAM_LEVEL_14_ITEMS = data.saknamLevel14Items;
     if (data.chukLevel15Items && Array.isArray(data.chukLevel15Items)) CHUK_LEVEL_15_ITEMS = data.chukLevel15Items;
@@ -13941,7 +13970,8 @@ function applyCurriculumData(data) {
         ...CHUK_7_LETTERS,
         ...KHANIN_NUMBERS,
         ...EXTRA_NUMBERS,
-        ...VOCAB_TRACE_ITEMS
+        ...VOCAB_TRACE_ITEMS,
+        ...NEPALI_READING_PRACTICE_WORDS
     ];
     ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
@@ -14098,21 +14128,25 @@ function buildRandomCombinedAllIds(count = 12) {
     const matraCombos = Array.isArray(CONSONANT_MATRA_COMBOS) ? CONSONANT_MATRA_COMBOS : [];
     const chukCombos = Array.isArray(CONSONANT_CHUK_COMBOS) ? CONSONANT_CHUK_COMBOS : [];
     const ektumCombos = Array.isArray(CONSONANT_EKTUM_COMBOS) ? CONSONANT_EKTUM_COMBOS : [];
-    const vocabWords = Array.isArray(VOCAB_TRACE_ITEMS) ? VOCAB_TRACE_ITEMS : [];
+    const practiceWords = (Array.isArray(NEPALI_READING_PRACTICE_WORDS) && NEPALI_READING_PRACTICE_WORDS.length > 0)
+        ? NEPALI_READING_PRACTICE_WORDS
+        : (Array.isArray(VOCAB_TRACE_ITEMS) ? VOCAB_TRACE_ITEMS : []);
     const buckets = [
         basesAndVowels,
         matraCombos, chukCombos, ektumCombos,
-        vocabWords, matraCombos, chukCombos, ektumCombos,
-        vocabWords, matraCombos, chukCombos, ektumCombos
+        practiceWords, matraCombos, chukCombos, ektumCombos,
+        practiceWords, matraCombos, chukCombos, ektumCombos
     ];
-    return pickUniqueRandomComboIds(buckets, [...vocabWords, ...chukCombos, ...ektumCombos, ...matraCombos], count);
+    return pickUniqueRandomComboIds(buckets, [...practiceWords, ...chukCombos, ...ektumCombos, ...matraCombos], count);
 }
 
 /**
- * Generates 12 random real Yakthung word IDs from VOCAB_TRACE_ITEMS (for Level 29 word tracing).
+ * Generates 12 random Nepali reading-practice word IDs in Sirijonga script (for Level 29 word tracing).
  */
 function buildRandomCombinedWordsIds(count = 12) {
-    const words = Array.isArray(VOCAB_TRACE_ITEMS) ? VOCAB_TRACE_ITEMS : [];
+    const words = (Array.isArray(NEPALI_READING_PRACTICE_WORDS) && NEPALI_READING_PRACTICE_WORDS.length > 0)
+        ? NEPALI_READING_PRACTICE_WORDS
+        : (Array.isArray(VOCAB_TRACE_ITEMS) ? VOCAB_TRACE_ITEMS : []);
     const buckets = new Array(count).fill(words);
     return pickUniqueRandomComboIds(buckets, words, count);
 }

@@ -31,12 +31,21 @@ function loadVillagePhraseStep() {
     document.getElementById('tileFeedbackBox').classList.add('hidden');
 
     const isWordMode = Boolean((item && item.isWordBuilder) || (session.activeLevel && session.activeLevel.mode === 'wordBuilder'));
+    const isNepaliPractice = Boolean((item && item.isNepaliPractice) || (session.activeLevel && session.activeLevel.isNepaliPractice));
     const ws = document.getElementById('tileWorkspace');
     if (ws) {
         const badge = ws.querySelector('span.rounded-full');
-        if (badge) badge.textContent = isWordMode ? '🔤 Make Yakthung Words' : '🏔️ Village Phrase Builder';
+        if (badge) {
+            badge.textContent = isWordMode
+                ? (isNepaliPractice ? '🔤 Reading Practice: Nepali → Sirijonga' : '🔤 Make Yakthung Words')
+                : '🏔️ Village Phrase Builder';
+        }
         const promptEyebrow = ws.querySelector('span.text-emerald-300:not(.rounded-full)');
-        if (promptEyebrow) promptEyebrow.textContent = isWordMode ? 'Make This Limbu Word From Script Pieces' : 'Translate into Limbu (Yakthung Pan)';
+        if (promptEyebrow) {
+            promptEyebrow.textContent = isWordMode
+                ? (isNepaliPractice ? 'Practice Reading & Building Nepali Word in Sirijonga Script' : 'Make This Limbu Word From Script Pieces')
+                : 'Translate into Limbu (Yakthung Pan)';
+        }
         const trayLbl = document.getElementById('tileAnswerTray') && document.getElementById('tileAnswerTray').previousElementSibling;
         if (trayLbl) trayLbl.textContent = isWordMode ? 'Your Built Word:' : 'Your Limbu Phrase:';
         const bankLbl = document.getElementById('tileBankTray') && document.getElementById('tileBankTray').previousElementSibling;
