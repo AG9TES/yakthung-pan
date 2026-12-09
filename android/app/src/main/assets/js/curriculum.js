@@ -7857,8 +7857,8 @@ let CHAPTERS = [
     },
     {
         "id": 6,
-        "title": "Chapter 6: Chuk-sak, Ektum & Kusek",
-        "subtitle": "Half Letters, Conjuncts, Sound Marks & Tests",
+        "title": "Chapter 6: Marks, Combined & Words",
+        "subtitle": "Half Letters, Conjuncts, Combined Mix & Word Building",
         "badgeColor": "bg-indigo-700 text-white"
     },
     {
@@ -8548,97 +8548,243 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 6,
         "type": "trace",
-        "title": "ᤌ + Matras (ᤌᤠ–ᤌᤧ)",
-        "icon": "ᤌᤠ",
+        "title": "Combined Script Mix (12)",
+        "icon": "🔀",
+        "dynamicRandom": "combined_all_12",
+        "randomCount": 12,
         "letterIds": [
-            "tha_aa",
-            "tha_i",
-            "tha_u",
-            "tha_e",
-            "tha_ai",
-            "tha_o",
-            "tha_au",
-            "tha_ae"
+            "ka",
+            "v_a",
+            "cha_i",
+            "pa_o",
+            "cjk_ka_c_k",
+            "cjk_pa_c_n",
+            "cjk_ma_c_p",
+            "cek_cha_e_ya",
+            "cek_pa_e_ra",
+            "cek_ma_k_muphreng",
+            "w_yak",
+            "w_pan"
         ],
         "levelNum": 27
     },
     {
         "chapter": 6,
-        "type": "trace",
-        "title": "ᤍ + Matras (ᤍᤠ–ᤍᤧ)",
-        "icon": "ᤍᤠ",
-        "letterIds": [
-            "da_aa",
-            "da_i",
-            "da_u",
-            "da_e",
-            "da_ai",
-            "da_o",
-            "da_au",
-            "da_ae"
+        "type": "tiles",
+        "mode": "wordBuilder",
+        "title": "Making Words I: Build Words",
+        "icon": "🔤",
+        "xpReward": 105,
+        "items": [
+            {
+                "id": "wb_wa",
+                "emoji": "💧",
+                "english": "Water",
+                "nepali": "नेपाली: पानी",
+                "wordLimbu": "ᤘᤠ",
+                "wordLatin": "Wa",
+                "latin": "Wa",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤘ", "latin": "Wa" },
+                    { "limbu": "ᤠ", "latin": "-aa", "svgId": "m_aa" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤡ", "latin": "-i", "svgId": "m_i" },
+                    { "limbu": "ᤢ", "latin": "-u", "svgId": "m_u" }
+                ]
+            },
+            {
+                "id": "wb_nam",
+                "emoji": "☀️",
+                "english": "Sun / Sunshine",
+                "nepali": "नेपाली: घाम / सूर्य",
+                "wordLimbu": "ᤏᤠᤶ",
+                "wordLatin": "Nam",
+                "latin": "Nam",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤏᤠ", "latin": "Naa" },
+                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤴ", "latin": "-n", "svgId": "c_n" },
+                    { "limbu": "ᤰ", "latin": "-k", "svgId": "c_k" }
+                ]
+            },
+            {
+                "id": "wb_pan",
+                "emoji": "🗣️",
+                "english": "Language / Word",
+                "nepali": "नेपाली: भाषा / बोली",
+                "wordLimbu": "ᤐᤠᤴ",
+                "wordLatin": "Pan",
+                "latin": "Pan",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤐᤠ", "latin": "Paa" },
+                    { "limbu": "ᤴ", "latin": "-n", "svgId": "c_n" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" },
+                    { "limbu": "ᤳ", "latin": "-t", "svgId": "c_t" }
+                ]
+            },
+            {
+                "id": "wb_him",
+                "emoji": "🏠",
+                "english": "House / Home",
+                "nepali": "नेपाली: घर",
+                "wordLimbu": "ᤜᤡᤶ",
+                "wordLatin": "Him",
+                "latin": "Him",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤜᤡ", "latin": "Hi" },
+                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤱ", "latin": "-ng", "svgId": "c_ng" },
+                    { "limbu": "ᤵ", "latin": "-p", "svgId": "c_p" }
+                ]
+            },
+            {
+                "id": "wb_phung",
+                "emoji": "🌸",
+                "english": "Flower / Blossom",
+                "nepali": "नेपाली: फूल",
+                "wordLimbu": "ᤑᤢᤱ",
+                "wordLatin": "Phung",
+                "latin": "Phung",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤑᤢ", "latin": "Phu" },
+                    { "limbu": "ᤱ", "latin": "-ng", "svgId": "c_ng" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤰ", "latin": "-k", "svgId": "c_k" },
+                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
+                ]
+            },
+            {
+                "id": "wb_yakthung",
+                "emoji": "🏔️",
+                "english": "Yakthung (Limbu)",
+                "nepali": "नेपाली: याक्थुङ / लिम्बू",
+                "wordLimbu": "ᤕᤰᤌᤢᤱ",
+                "wordLatin": "Yakthung",
+                "latin": "Yakthung",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤕ", "latin": "Ya" },
+                    { "limbu": "ᤰ", "latin": "-k", "svgId": "c_k" },
+                    { "limbu": "ᤌᤢ", "latin": "Thu" },
+                    { "limbu": "ᤱ", "latin": "-ng", "svgId": "c_ng" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤴ", "latin": "-n", "svgId": "c_n" },
+                    { "limbu": "ᤶ", "latin": "-m", "svgId": "c_m" }
+                ]
+            },
+            {
+                "id": "wb_laba",
+                "emoji": "🌙",
+                "english": "Moon",
+                "nepali": "नेपाली: चन्द्रमा / जून",
+                "wordLimbu": "ᤗᤠᤒᤠ",
+                "wordLatin": "Laba",
+                "latin": "Laba",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤗᤠ", "latin": "Laa" },
+                    { "limbu": "ᤒᤠ", "latin": "Baa" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤔᤠ", "latin": "Maa" },
+                    { "limbu": "ᤏᤠ", "latin": "Naa" }
+                ]
+            },
+            {
+                "id": "wb_sewaro",
+                "emoji": "🙏",
+                "english": "Respectful Greeting (Namaste)",
+                "nepali": "नेपाली: नमस्कार / सेवारो",
+                "wordLimbu": "ᤛᤣᤘᤠᤖᤥ",
+                "wordLatin": "Sewaro",
+                "latin": "Sewaro",
+                "isWordBuilder": true,
+                "tiles": [
+                    { "limbu": "ᤛᤣ", "latin": "Se" },
+                    { "limbu": "ᤘᤠ", "latin": "Waa" },
+                    { "limbu": "ᤖᤥ", "latin": "Ro" }
+                ],
+                "distractors": [
+                    { "limbu": "ᤐᤠ", "latin": "Paa" },
+                    { "limbu": "ᤏᤥ", "latin": "No" }
+                ]
+            }
         ],
         "levelNum": 28
     },
     {
         "chapter": 6,
         "type": "trace",
-        "title": "ᤎ + Matras (ᤎᤠ–ᤎᤧ)",
-        "icon": "ᤎᤠ",
+        "title": "Making Words II: Real Words (12)",
+        "icon": "✍️",
+        "dynamicRandom": "words_combined_12",
+        "randomCount": 12,
         "letterIds": [
-            "dha_aa",
-            "dha_i",
-            "dha_u",
-            "dha_e",
-            "dha_ai",
-            "dha_o",
-            "dha_au",
-            "dha_ae"
+            "w_yak",
+            "w_pan",
+            "w_kam",
+            "w_thung",
+            "v_nam",
+            "v_laba",
+            "v_wa",
+            "v_phung",
+            "v_him",
+            "v_sewaro",
+            "v_nogen",
+            "v_yakthung"
         ],
         "levelNum": 29
     },
     {
         "chapter": 6,
         "type": "quiz",
-        "title": "Boss: Row 3 Syllables",
+        "title": "Grand Test: Combined & Words",
         "icon": "👑",
         "isBoss": true,
         "quizMode": "forward",
-        "questionCount": 10,
+        "dynamicRandomQuiz": "combined_all_pool",
+        "questionCount": 12,
         "passThreshold": 70,
-        "xpReward": 95,
+        "xpReward": 120,
         "poolIds": [
-            "ta_aa",
-            "ta_i",
-            "ta_u",
-            "ta_e",
-            "ta_ai",
-            "ta_o",
-            "ta_au",
-            "ta_ae",
-            "tha_aa",
-            "tha_i",
-            "tha_u",
-            "tha_e",
-            "tha_ai",
-            "tha_o",
-            "tha_au",
-            "tha_ae",
-            "da_aa",
-            "da_i",
-            "da_u",
-            "da_e",
-            "da_ai",
-            "da_o",
-            "da_au",
-            "da_ae",
-            "dha_aa",
-            "dha_i",
-            "dha_u",
-            "dha_e",
-            "dha_ai",
-            "dha_o",
-            "dha_au",
-            "dha_ae"
+            "ka_aa",
+            "cha_i",
+            "pa_o",
+            "ma_u",
+            "cjk_ka_c_k",
+            "cjk_pa_c_n",
+            "cjk_ma_c_p",
+            "cjk_sa_c_l",
+            "cek_cha_e_ya",
+            "cek_pa_e_ra",
+            "cek_ma_k_muphreng",
+            "cek_na_k_sai",
+            "w_yak",
+            "w_pan",
+            "w_kam",
+            "w_thung",
+            "v_nam",
+            "v_laba",
+            "v_wa",
+            "v_phung",
+            "v_him",
+            "v_sewaro",
+            "v_nogen",
+            "v_yakthung"
         ],
         "levelNum": 30
     },
@@ -13942,6 +14088,47 @@ function buildRandomConsonantEktumQuizPool(poolSize = 24) {
     return buildDynamicQuizPoolFromSampler(buildRandomConsonantEktumIds, poolSize);
 }
 
+/**
+ * Generates 12 combined practice IDs spanning Consonants/Vowels, Consonant+Matra,
+ * Consonant+Chuk-sak, and Consonant+Ektum/Kusek Marks + real words.
+ */
+function buildRandomCombinedAllIds(count = 12) {
+    const basesAndVowels = [...(SIRIJONGA_25 || []), ...(KUBUNG_VOWELS_9 || [])];
+    const matraCombos = Array.isArray(CONSONANT_MATRA_COMBOS) ? CONSONANT_MATRA_COMBOS : [];
+    const chukCombos = Array.isArray(CONSONANT_CHUK_COMBOS) ? CONSONANT_CHUK_COMBOS : [];
+    const ektumCombos = Array.isArray(CONSONANT_EKTUM_COMBOS) ? CONSONANT_EKTUM_COMBOS : [];
+    const vocabWords = Array.isArray(VOCAB_TRACE_ITEMS) ? VOCAB_TRACE_ITEMS : [];
+    const buckets = [
+        basesAndVowels,
+        matraCombos, chukCombos, ektumCombos,
+        vocabWords, matraCombos, chukCombos, ektumCombos,
+        vocabWords, matraCombos, chukCombos, ektumCombos
+    ];
+    return pickUniqueRandomComboIds(buckets, [...vocabWords, ...chukCombos, ...ektumCombos, ...matraCombos], count);
+}
+
+/**
+ * Generates 12 random real Yakthung word IDs from VOCAB_TRACE_ITEMS (for Level 29 word tracing).
+ */
+function buildRandomCombinedWordsIds(count = 12) {
+    const words = Array.isArray(VOCAB_TRACE_ITEMS) ? VOCAB_TRACE_ITEMS : [];
+    const buckets = new Array(count).fill(words);
+    return pickUniqueRandomComboIds(buckets, words, count);
+}
+
+function buildRandomCombinedAllQuizPool(poolSize = 24) {
+    const merged = Array.from(new Set([...buildRandomCombinedWordsIds(10), ...buildRandomCombinedAllIds(12)]));
+    let guard = 0;
+    while (merged.length < poolSize && guard < 12) {
+        guard++;
+        for (const id of buildRandomCombinedAllIds(12)) {
+            if (!merged.includes(id)) merged.push(id);
+            if (merged.length >= poolSize) break;
+        }
+    }
+    return merged.slice(0, poolSize);
+}
+
 if (typeof window !== 'undefined') {
     window.buildRandomConsonantVowelIds = buildRandomConsonantVowelIds;
     window.buildRandomConsonantVowelQuizPool = buildRandomConsonantVowelQuizPool;
@@ -13949,4 +14136,7 @@ if (typeof window !== 'undefined') {
     window.buildRandomConsonantChukQuizPool = buildRandomConsonantChukQuizPool;
     window.buildRandomConsonantEktumIds = buildRandomConsonantEktumIds;
     window.buildRandomConsonantEktumQuizPool = buildRandomConsonantEktumQuizPool;
+    window.buildRandomCombinedAllIds = buildRandomCombinedAllIds;
+    window.buildRandomCombinedWordsIds = buildRandomCombinedWordsIds;
+    window.buildRandomCombinedAllQuizPool = buildRandomCombinedAllQuizPool;
 }

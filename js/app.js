@@ -377,12 +377,18 @@ function startAdventureLevel(lvl) {
         effectiveLvl.letterIds = buildRandomConsonantChukIds(effectiveLvl.randomCount || 12);
     } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_ektum_12' && typeof buildRandomConsonantEktumIds === 'function') {
         effectiveLvl.letterIds = buildRandomConsonantEktumIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'combined_all_12' && typeof buildRandomCombinedAllIds === 'function') {
+        effectiveLvl.letterIds = buildRandomCombinedAllIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'words_combined_12' && typeof buildRandomCombinedWordsIds === 'function') {
+        effectiveLvl.letterIds = buildRandomCombinedWordsIds(effectiveLvl.randomCount || 12);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_chuk_pool' && typeof buildRandomConsonantChukQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantChukQuizPool(24);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_ektum_pool' && typeof buildRandomConsonantEktumQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantEktumQuizPool(24);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'combined_all_pool' && typeof buildRandomCombinedAllQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomCombinedAllQuizPool(24);
     }
 
     session.activeLevel = effectiveLvl;
