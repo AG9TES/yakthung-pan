@@ -2456,14 +2456,14 @@
     },
     {
       "id": 7,
-      "title": "Chapter 7: Full Words (Fruits, Animals & Life)",
-      "subtitle": "Apple, Banana, Ball, Elephant & 7s Speed Read I",
+      "title": "Chapter 7: Nepali People Names (L32–42)",
+      "subtitle": "Ram, Sita, Kiran, Anita… in Sirijonga & 7s Speed Read",
       "badgeColor": "bg-cyan-700 text-white"
     },
     {
       "id": 8,
-      "title": "Chapter 8: 5–7s Timed Speed Reading",
-      "subtitle": "Rapid Full-Word Recognition Through Level 50",
+      "title": "Chapter 8: 5–7s Timed Name Speed Read",
+      "subtitle": "Rapid Name & Script Reading Mastery Through Level 50",
       "badgeColor": "bg-teal-700 text-white"
     },
     {
@@ -3600,51 +3600,51 @@
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words I: Fruits (Apple, Banana…)",
-      "icon": "🍎",
+      "title": "People Names I: Ram, Sita, Hari…",
+      "icon": "👨",
       "letterIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina"
       ],
       "levelNum": 32
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words II: Animals (Elephant, Tiger…)",
-      "icon": "🐘",
+      "title": "People Names II: Ramesh, Mohan…",
+      "icon": "🧑",
       "letterIds": [
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish"
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj"
       ],
       "levelNum": 33
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words III: Objects (Ball, Book…)",
-      "icon": "⚽",
+      "title": "People Names III: Kiran, Suman…",
+      "icon": "✨",
       "letterIds": [
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock"
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan"
       ],
       "levelNum": 34
     },
@@ -3653,67 +3653,21 @@
       "type": "tiles",
       "mode": "wordBuilder",
       "isNepaliPractice": true,
-      "title": "Build Full Words: Fruits, Animals & Ball",
+      "title": "Build Names I: Ram, Sita, Kiran…",
       "icon": "🧩",
       "xpReward": 115,
       "items": [
         {
-          "id": "wb35_apple",
-          "emoji": "🍎",
-          "english": "Apple → स्याउ (Syau)",
-          "nepali": "नेपाली: स्याउ (स्या + उ)",
-          "wordLimbu": "ᤛᤩᤠᤀᤢ",
-          "wordLatin": "Apple (Syau)",
-          "latin": "Syau",
+          "id": "wb35_ram",
+          "emoji": "👨",
+          "english": "Name → राम (Ram)",
+          "nepali": "नेपाली नाम: राम (र + ा + म्)",
+          "wordLimbu": "ᤖᤠᤶ",
+          "wordLatin": "Ram",
+          "latin": "Ram",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
-            {
-              "limbu": "ᤛᤩᤠ",
-              "latin": "Syaa"
-            },
-            {
-              "limbu": "ᤀ",
-              "latin": "A"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            }
-          ]
-        },
-        {
-          "id": "wb35_banana",
-          "emoji": "🍌",
-          "english": "Banana → केरा (Kera)",
-          "nepali": "नेपाली: केरा (क + े + र + ा)",
-          "wordLimbu": "ᤁᤣᤖᤠ",
-          "wordLatin": "Banana (Kera)",
-          "latin": "Kera",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤣ",
-              "latin": "-e",
-              "svgId": "m_e"
-            },
             {
               "limbu": "ᤖ",
               "latin": "Ra"
@@ -3722,53 +3676,11 @@
               "limbu": "ᤠ",
               "latin": "-aa",
               "svgId": "m_aa"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤐ",
-              "latin": "Pa"
             },
             {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
-            }
-          ]
-        },
-        {
-          "id": "wb35_elephant",
-          "emoji": "🐘",
-          "english": "Elephant → हात्ती (Hatti)",
-          "nepali": "नेपाली: हात्ती (हा + त् + ती)",
-          "wordLimbu": "ᤜᤠᤳᤋᤡ",
-          "wordLatin": "Elephant (Hatti)",
-          "latin": "Hatti",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤜ",
-              "latin": "Ha"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤳ",
-              "latin": "-t",
-              "svgId": "c_t"
-            },
-            {
-              "limbu": "ᤋ",
-              "latin": "Ta"
-            },
-            {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
+              "limbu": "ᤶ",
+              "latin": "-m",
+              "svgId": "c_m"
             }
           ],
           "distractors": [
@@ -3784,145 +3696,65 @@
           ]
         },
         {
-          "id": "wb35_ball",
-          "emoji": "⚽",
-          "english": "Ball → बल (Bal)",
-          "nepali": "नेपाली: बल (ब + ल्)",
-          "wordLimbu": "ᤒᤸ",
-          "wordLatin": "Ball (Bal)",
-          "latin": "Bal",
+          "id": "wb35_sita",
+          "emoji": "👩",
+          "english": "Name → सीता (Sita)",
+          "nepali": "नेपाली नाम: सीता (स + ि + त + ा)",
+          "wordLimbu": "ᤛᤡᤋᤠ",
+          "wordLatin": "Sita",
+          "latin": "Sita",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤒ",
-              "latin": "Ba"
+              "limbu": "ᤛ",
+              "latin": "Sa"
             },
             {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤷ",
-              "latin": "-r",
-              "svgId": "c_r"
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
             },
             {
-              "limbu": "ᤐ",
-              "latin": "Pa"
-            }
-          ]
-        },
-        {
-          "id": "wb35_tiger",
-          "emoji": "🐯",
-          "english": "Tiger → बाघ (Bagh)",
-          "nepali": "नेपाली: बाघ (ब + ा + घ)",
-          "wordLimbu": "ᤒᤠᤄ",
-          "wordLatin": "Tiger (Bagh)",
-          "latin": "Bagh",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤒ",
-              "latin": "Ba"
+              "limbu": "ᤋ",
+              "latin": "Ta"
             },
             {
               "limbu": "ᤠ",
               "latin": "-aa",
               "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤄ",
-              "latin": "Gha"
             }
           ],
           "distractors": [
-            {
-              "limbu": "ᤃ",
-              "latin": "Ga"
-            },
-            {
-              "limbu": "ᤥ",
-              "latin": "-o",
-              "svgId": "m_o"
-            }
-          ]
-        },
-        {
-          "id": "wb35_dog",
-          "emoji": "🐶",
-          "english": "Dog → कुकुर (Kukur)",
-          "nepali": "नेपाली: कुकुर (कु + कु + र्)",
-          "wordLimbu": "ᤁᤢᤁᤢᤷ",
-          "wordLatin": "Dog (Kukur)",
-          "latin": "Kukur",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            },
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            },
-            {
-              "limbu": "ᤷ",
-              "latin": "-r",
-              "svgId": "c_r"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
-            },
             {
               "limbu": "ᤏ",
               "latin": "Na"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
             }
           ]
         },
         {
-          "id": "wb35_cow",
-          "emoji": "🐄",
-          "english": "Cow → गाई (Gai)",
-          "nepali": "नेपाली: गाई (ग + ा + अ + ि)",
-          "wordLimbu": "ᤃᤠᤀᤡ",
-          "wordLatin": "Cow (Gai)",
-          "latin": "Gai",
+          "id": "wb35_hari",
+          "emoji": "👨",
+          "english": "Name → हरि (Hari)",
+          "nepali": "नेपाली नाम: हरि (ह + र + ि)",
+          "wordLimbu": "ᤜᤖᤡ",
+          "wordLatin": "Hari",
+          "latin": "Hari",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤃ",
-              "latin": "Ga"
+              "limbu": "ᤜ",
+              "latin": "Ha"
             },
             {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤀ",
-              "latin": "A"
+              "limbu": "ᤖ",
+              "latin": "Ra"
             },
             {
               "limbu": "ᤡ",
@@ -3932,40 +3764,128 @@
           ],
           "distractors": [
             {
-              "limbu": "ᤄ",
-              "latin": "Gha"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            }
-          ]
-        },
-        {
-          "id": "wb35_mango",
-          "emoji": "🥭",
-          "english": "Mango → आँप (Aap)",
-          "nepali": "नेपाली: आँप (आ + प्)",
-          "wordLimbu": "ᤀᤠᤵ",
-          "wordLatin": "Mango (Aap)",
-          "latin": "Aap",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤀ",
-              "latin": "A"
+              "limbu": "ᤗ",
+              "latin": "La"
             },
             {
               "limbu": "ᤠ",
               "latin": "-aa",
               "svgId": "m_aa"
+            }
+          ]
+        },
+        {
+          "id": "wb35_gita",
+          "emoji": "👩",
+          "english": "Name → गीता (Gita)",
+          "nepali": "नेपाली नाम: गीता (ग + ि + त + ा)",
+          "wordLimbu": "ᤃᤡᤋᤠ",
+          "wordLatin": "Gita",
+          "latin": "Gita",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤃ",
+              "latin": "Ga"
             },
             {
-              "limbu": "ᤵ",
-              "latin": "-p",
-              "svgId": "c_p"
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤋ",
+              "latin": "Ta"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤣ",
+              "latin": "-e",
+              "svgId": "m_e"
+            }
+          ]
+        },
+        {
+          "id": "wb35_kiran",
+          "emoji": "🧑",
+          "english": "Name → किरण (Kiran)",
+          "nepali": "नेपाली नाम: किरण (क + ि + र + न्)",
+          "wordLimbu": "ᤁᤡᤖᤴ",
+          "wordLatin": "Kiran",
+          "latin": "Kiran",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤖ",
+              "latin": "Ra"
+            },
+            {
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤷ",
+              "latin": "-r",
+              "svgId": "c_r"
+            },
+            {
+              "limbu": "ᤐ",
+              "latin": "Pa"
+            }
+          ]
+        },
+        {
+          "id": "wb35_suman",
+          "emoji": "🧑",
+          "english": "Name → सुमन (Suman)",
+          "nepali": "नेपाली नाम: सुमन (स + ु + म + न्)",
+          "wordLimbu": "ᤛᤢᤔᤴ",
+          "wordLatin": "Suman",
+          "latin": "Suman",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
+            },
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
+            },
+            {
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
             }
           ],
           "distractors": [
@@ -3975,8 +3895,87 @@
               "svgId": "c_m"
             },
             {
-              "limbu": "ᤐ",
-              "latin": "Pa"
+              "limbu": "ᤏ",
+              "latin": "Na"
+            }
+          ]
+        },
+        {
+          "id": "wb35_kamal",
+          "emoji": "👨",
+          "english": "Name → कमल (Kamal)",
+          "nepali": "नेपाली नाम: कमल (क + म + ल्)",
+          "wordLimbu": "ᤁᤔᤸ",
+          "wordLatin": "Kamal",
+          "latin": "Kamal",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
+            },
+            {
+              "limbu": "ᤸ",
+              "latin": "-l",
+              "svgId": "c_l"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤷ",
+              "latin": "-r",
+              "svgId": "c_r"
+            },
+            {
+              "limbu": "ᤗ",
+              "latin": "La"
+            }
+          ]
+        },
+        {
+          "id": "wb35_nisha",
+          "emoji": "👩",
+          "english": "Name → निशा (Nisha)",
+          "nepali": "नेपाली नाम: निशा (न + ि + श + ा)",
+          "wordLimbu": "ᤏᤡᤙᤠ",
+          "wordLatin": "Nisha",
+          "latin": "Nisha",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤏ",
+              "latin": "Na"
+            },
+            {
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤙ",
+              "latin": "Sha"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤥ",
+              "latin": "-o",
+              "svgId": "m_o"
             }
           ]
         }
@@ -3986,51 +3985,51 @@
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words IV: Nature & Sky",
-      "icon": "🏔️",
+      "title": "People Names IV: Anita, Sunita…",
+      "icon": "👩",
       "letterIds": [
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone"
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja"
       ],
       "levelNum": 36
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words V: Food & Kitchen",
-      "icon": "🥛",
+      "title": "People Names V: Deepa, Bikash…",
+      "icon": "🌟",
       "letterIds": [
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari"
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish"
       ],
       "levelNum": 37
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words VI: Family, Body & Birds",
-      "icon": "🦚",
+      "title": "People Names VI: Prakash, Prem…",
+      "icon": "📜",
       "letterIds": [
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 38
     },
@@ -4039,30 +4038,21 @@
       "type": "tiles",
       "mode": "wordBuilder",
       "isNepaliPractice": true,
-      "title": "Build Full Words: Nature, Food & Home",
+      "title": "Build Names II: Maya, Ramesh, Prem",
       "icon": "🛠️",
       "xpReward": 120,
       "items": [
         {
-          "id": "wb39_himal",
-          "emoji": "🏔️",
-          "english": "Mountain → हिमाल (Himal)",
-          "nepali": "नेपाली: हिमाल (हि + मा + ल्)",
-          "wordLimbu": "ᤜᤡᤔᤠᤸ",
-          "wordLatin": "Mountain (Himal)",
-          "latin": "Himal",
+          "id": "wb39_maya",
+          "emoji": "👩",
+          "english": "Name → माया (Maya)",
+          "nepali": "नेपाली नाम: माया (म + ा + य + ा)",
+          "wordLimbu": "ᤔᤠᤕᤠ",
+          "wordLatin": "Maya",
+          "latin": "Maya",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
-            {
-              "limbu": "ᤜ",
-              "latin": "Ha"
-            },
-            {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
-            },
             {
               "limbu": "ᤔ",
               "latin": "Ma"
@@ -4073,116 +4063,82 @@
               "svgId": "m_aa"
             },
             {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
+              "limbu": "ᤕ",
+              "latin": "Ya"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
             }
           ],
           "distractors": [
-            {
-              "limbu": "ᤷ",
-              "latin": "-r",
-              "svgId": "c_r"
-            },
             {
               "limbu": "ᤖ",
               "latin": "Ra"
+            },
+            {
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
             }
           ]
         },
         {
-          "id": "wb39_cloud",
-          "emoji": "☁️",
-          "english": "Cloud → बादल (Badal)",
-          "nepali": "नेपाली: बादल (बा + द + ल्)",
-          "wordLimbu": "ᤒᤠᤍᤸ",
-          "wordLatin": "Cloud (Badal)",
-          "latin": "Badal",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤒ",
-              "latin": "Ba"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤍ",
-              "latin": "Da"
-            },
-            {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤴ",
-              "latin": "-n",
-              "svgId": "c_n"
-            },
-            {
-              "limbu": "ᤋ",
-              "latin": "Ta"
-            }
-          ]
-        },
-        {
-          "id": "wb39_milk",
-          "emoji": "🥛",
-          "english": "Milk → दूध (Dudh)",
-          "nepali": "नेपाली: दूध (द + ु + ध)",
-          "wordLimbu": "ᤍᤢᤎ",
-          "wordLatin": "Milk (Dudh)",
-          "latin": "Dudh",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤍ",
-              "latin": "Da"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            },
-            {
-              "limbu": "ᤎ",
-              "latin": "Dha"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤌ",
-              "latin": "Tha"
-            }
-          ]
-        },
-        {
-          "id": "wb39_roti",
-          "emoji": "🍞",
-          "english": "Bread → रोटी (Roti)",
-          "nepali": "नेपाली: रोटी (र + ो + ट + ि)",
-          "wordLimbu": "ᤖᤥᤋᤡ",
-          "wordLatin": "Bread (Roti)",
-          "latin": "Roti",
+          "id": "wb39_ramesh",
+          "emoji": "👨",
+          "english": "Name → रमेश (Ramesh)",
+          "nepali": "नेपाली नाम: रमेश (र + म + े + श)",
+          "wordLimbu": "ᤖᤔᤣᤙ",
+          "wordLatin": "Ramesh",
+          "latin": "Ramesh",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
               "limbu": "ᤖ",
               "latin": "Ra"
+            },
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
+            },
+            {
+              "limbu": "ᤣ",
+              "latin": "-e",
+              "svgId": "m_e"
+            },
+            {
+              "limbu": "ᤙ",
+              "latin": "Sha"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤥ",
+              "latin": "-o",
+              "svgId": "m_o"
+            }
+          ]
+        },
+        {
+          "id": "wb39_mohan",
+          "emoji": "👨",
+          "english": "Name → मोहन (Mohan)",
+          "nepali": "नेपाली नाम: मोहन (म + ो + ह + न्)",
+          "wordLimbu": "ᤔᤥᤜᤴ",
+          "wordLatin": "Mohan",
+          "latin": "Mohan",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
             },
             {
               "limbu": "ᤥ",
@@ -4190,67 +4146,36 @@
               "svgId": "m_o"
             },
             {
-              "limbu": "ᤋ",
-              "latin": "Ta"
+              "limbu": "ᤜ",
+              "latin": "Ha"
             },
             {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
             }
           ],
           "distractors": [
+            {
+              "limbu": "ᤶ",
+              "latin": "-m",
+              "svgId": "c_m"
+            },
             {
               "limbu": "ᤣ",
               "latin": "-e",
               "svgId": "m_e"
-            },
-            {
-              "limbu": "ᤗ",
-              "latin": "La"
             }
           ]
         },
         {
-          "id": "wb39_honey",
-          "emoji": "🍯",
-          "english": "Honey → मह (Maha)",
-          "nepali": "नेपाली: मह (म + ह)",
-          "wordLimbu": "ᤔᤜ",
-          "wordLatin": "Honey (Maha)",
-          "latin": "Maha",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤔ",
-              "latin": "Ma"
-            },
-            {
-              "limbu": "ᤜ",
-              "latin": "Ha"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤏ",
-              "latin": "Na"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            }
-          ]
-        },
-        {
-          "id": "wb39_mother",
+          "id": "wb39_anita",
           "emoji": "👩",
-          "english": "Mother → आमा (Aama)",
-          "nepali": "नेपाली: आमा (आ + म + ा)",
-          "wordLimbu": "ᤀᤠᤔᤠ",
-          "wordLatin": "Mother (Aama)",
-          "latin": "Aama",
+          "english": "Name → अनिता (Anita)",
+          "nepali": "नेपाली नाम: अनिता (अ + न + ि + त + ा)",
+          "wordLimbu": "ᤀᤏᤡᤋᤠ",
+          "wordLatin": "Anita",
+          "latin": "Anita",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
@@ -4259,13 +4184,17 @@
               "latin": "A"
             },
             {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
+              "limbu": "ᤏ",
+              "latin": "Na"
             },
             {
-              "limbu": "ᤔ",
-              "latin": "Ma"
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤋ",
+              "latin": "Ta"
             },
             {
               "limbu": "ᤠ",
@@ -4275,8 +4204,50 @@
           ],
           "distractors": [
             {
-              "limbu": "ᤒ",
-              "latin": "Ba"
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
+            }
+          ]
+        },
+        {
+          "id": "wb39_puja",
+          "emoji": "👩",
+          "english": "Name → पुजा (Puja)",
+          "nepali": "नेपाली नाम: पुजा (प + ु + ज + ा)",
+          "wordLimbu": "ᤐᤢᤈᤠ",
+          "wordLatin": "Puja",
+          "latin": "Puja",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤐ",
+              "latin": "Pa"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
+            },
+            {
+              "limbu": "ᤈ",
+              "latin": "Ja"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤆ",
+              "latin": "Cha"
             },
             {
               "limbu": "ᤡ",
@@ -4286,19 +4257,19 @@
           ]
         },
         {
-          "id": "wb39_ear",
-          "emoji": "👂",
-          "english": "Ear → कान (Kan)",
-          "nepali": "नेपाली: कान (क + ा + न्)",
-          "wordLimbu": "ᤁᤠᤴ",
-          "wordLatin": "Ear (Kan)",
-          "latin": "Kan",
+          "id": "wb39_sagar",
+          "emoji": "👨",
+          "english": "Name → सागर (Sagar)",
+          "nepali": "नेपाली नाम: सागर (स + ा + ग + र्)",
+          "wordLimbu": "ᤛᤠᤃᤷ",
+          "wordLatin": "Sagar",
+          "latin": "Sagar",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤁ",
-              "latin": "Ka"
+              "limbu": "ᤛ",
+              "latin": "Sa"
             },
             {
               "limbu": "ᤠ",
@@ -4306,41 +4277,46 @@
               "svgId": "m_aa"
             },
             {
-              "limbu": "ᤴ",
-              "latin": "-n",
-              "svgId": "c_n"
+              "limbu": "ᤃ",
+              "latin": "Ga"
+            },
+            {
+              "limbu": "ᤷ",
+              "latin": "-r",
+              "svgId": "c_r"
             }
           ],
           "distractors": [
             {
-              "limbu": "ᤰ",
-              "latin": "-k",
-              "svgId": "c_k"
+              "limbu": "ᤸ",
+              "latin": "-l",
+              "svgId": "c_l"
             },
             {
-              "limbu": "ᤏ",
-              "latin": "Na"
+              "limbu": "ᤄ",
+              "latin": "Gha"
             }
           ]
         },
         {
-          "id": "wb39_kalam",
-          "emoji": "🖊️",
-          "english": "Pen → कलम (Kalam)",
-          "nepali": "नेपाली: कलम (क + ल + म्)",
-          "wordLimbu": "ᤁᤗᤶ",
-          "wordLatin": "Pen (Kalam)",
-          "latin": "Kalam",
+          "id": "wb39_prem",
+          "emoji": "👨",
+          "english": "Name → प्रेम (Prem)",
+          "nepali": "नेपाली नाम: प्रेम (प्र + े + म्)",
+          "wordLimbu": "ᤐᤪᤣᤶ",
+          "wordLatin": "Prem",
+          "latin": "Prem",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤁ",
-              "latin": "Ka"
+              "limbu": "ᤐᤪ",
+              "latin": "Pra"
             },
             {
-              "limbu": "ᤗ",
-              "latin": "La"
+              "limbu": "ᤣ",
+              "latin": "-e",
+              "svgId": "m_e"
             },
             {
               "limbu": "ᤶ",
@@ -4350,13 +4326,53 @@
           ],
           "distractors": [
             {
-              "limbu": "ᤵ",
-              "latin": "-p",
-              "svgId": "c_p"
+              "limbu": "ᤐ",
+              "latin": "Pa"
             },
             {
-              "limbu": "ᤔ",
-              "latin": "Ma"
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
+            }
+          ]
+        },
+        {
+          "id": "wb39_prakash",
+          "emoji": "👨",
+          "english": "Name → प्रकाश (Prakash)",
+          "nepali": "नेपाली नाम: प्रकाश (प्र + क + ा + श)",
+          "wordLimbu": "ᤐᤪᤁᤠᤙ",
+          "wordLatin": "Prakash",
+          "latin": "Prakash",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤐᤪ",
+              "latin": "Pra"
+            },
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            },
+            {
+              "limbu": "ᤙ",
+              "latin": "Sha"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤖ",
+              "latin": "Ra"
+            },
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
             }
           ]
         }
@@ -4366,7 +4382,7 @@
     {
       "chapter": 7,
       "type": "quiz",
-      "title": "Full Words Test: Fruits, Animals & All",
+      "title": "Full Names Test: Read All 48 Names",
       "icon": "👑",
       "isBoss": true,
       "quizMode": "forward",
@@ -4375,61 +4391,61 @@
       "passThreshold": 70,
       "xpReward": 130,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 40
     },
     {
       "chapter": 7,
       "type": "quiz",
-      "title": "7s Speed Read: Fruits & Food",
+      "title": "7s Speed Read: Everyday Names I",
       "icon": "⏱️",
       "isBoss": true,
       "quizMode": "forward",
@@ -4439,30 +4455,30 @@
       "passThreshold": 70,
       "xpReward": 125,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj"
       ],
       "levelNum": 41
     },
     {
       "chapter": 7,
       "type": "quiz",
-      "title": "7s Speed Read: Animals, Birds & Objects",
-      "icon": "🐆",
+      "title": "7s Speed Read: Everyday Names II",
+      "icon": "⏱️",
       "isBoss": true,
       "quizMode": "forward",
       "isWordQuiz": true,
@@ -4471,31 +4487,29 @@
       "passThreshold": 70,
       "xpReward": 130,
       "poolIds": [
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w38_peacock",
-        "w38_crow"
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja"
       ],
       "levelNum": 42
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "7s Speed Reverse: Fruits, Animals & Ball",
+      "title": "7s Speed Reverse: Match Nepali Names",
       "icon": "🔥",
       "isBoss": true,
       "quizMode": "reverse",
@@ -4505,33 +4519,33 @@
       "passThreshold": 70,
       "xpReward": 135,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_bag",
-        "w34_hat"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita"
       ],
       "levelNum": 43
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Speed Read: Daily Things & Home",
+      "title": "6s Speed Read: Chuk-sak Ending Names",
       "icon": "⚡",
       "isBoss": true,
       "quizMode": "forward",
@@ -4541,30 +4555,30 @@
       "passThreshold": 70,
       "xpReward": 140,
       "poolIds": [
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "np_pani",
-        "np_ghar",
-        "np_gham",
-        "np_phul",
-        "np_nam",
-        "np_kam",
-        "np_hat",
-        "np_man"
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan"
       ],
       "levelNum": 44
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Speed Read: Nature, Sky & Family",
-      "icon": "🏔️",
+      "title": "6s Speed Read: Cultural & Ektum Names",
+      "icon": "⚡",
       "isBoss": true,
       "quizMode": "forward",
       "isWordQuiz": true,
@@ -4573,30 +4587,30 @@
       "passThreshold": 70,
       "xpReward": 145,
       "poolIds": [
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 45
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Speed Reverse: Full Words Mix",
-      "icon": "⚡",
+      "title": "6s Speed Reverse: All Names Mix",
+      "icon": "🔥",
       "isBoss": true,
       "quizMode": "reverse",
       "isWordQuiz": true,
@@ -4605,49 +4619,48 @@
       "passThreshold": 70,
       "xpReward": 150,
       "poolIds": [
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 46
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Blitz: Syllables & Marks",
+      "title": "6s Blitz: Syllables, Marks & Names",
       "icon": "🌀",
       "isBoss": true,
       "quizMode": "forward",
-      "dynamicRandomQuiz": "combined_all_pool",
       "timeLimitSec": 6,
       "questionCount": 12,
       "passThreshold": 70,
@@ -4669,21 +4682,21 @@
         "cek_pa_e_ra",
         "cek_ma_k_muphreng",
         "cek_na_k_sai",
-        "np_pani",
-        "np_ghar",
-        "np_gham",
-        "np_phul",
-        "np_nam",
-        "np_kam",
-        "np_hat",
-        "np_man"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina"
       ],
       "levelNum": 47
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "5s Lightning: Animals, Fruits & Life",
+      "title": "5s Lightning: All 48 Nepali Names",
       "icon": "⚡",
       "isBoss": true,
       "quizMode": "forward",
@@ -4693,61 +4706,61 @@
       "passThreshold": 70,
       "xpReward": 165,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 48
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "5s Lightning Reverse: All Full Words",
+      "title": "5s Lightning Reverse: All Nepali Names",
       "icon": "🔥",
       "isBoss": true,
       "quizMode": "reverse",
@@ -4757,61 +4770,61 @@
       "passThreshold": 70,
       "xpReward": 175,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 49
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "Milestone 50: 5s Master Speed Read",
+      "title": "Milestone 50: 5s Master Name Reader",
       "icon": "🏆",
       "isBoss": true,
       "quizMode": "forward",
@@ -4821,54 +4834,54 @@
       "passThreshold": 70,
       "xpReward": 220,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow",
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika",
         "np_pani",
         "np_ghar",
         "np_gham",
@@ -10294,51 +10307,51 @@
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words I: Fruits (Apple, Banana…)",
-      "icon": "🍎",
+      "title": "People Names I: Ram, Sita, Hari…",
+      "icon": "👨",
       "letterIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina"
       ],
       "levelNum": 32
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words II: Animals (Elephant, Tiger…)",
-      "icon": "🐘",
+      "title": "People Names II: Ramesh, Mohan…",
+      "icon": "🧑",
       "letterIds": [
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish"
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj"
       ],
       "levelNum": 33
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words III: Objects (Ball, Book…)",
-      "icon": "⚽",
+      "title": "People Names III: Kiran, Suman…",
+      "icon": "✨",
       "letterIds": [
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock"
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan"
       ],
       "levelNum": 34
     },
@@ -10347,67 +10360,21 @@
       "type": "tiles",
       "mode": "wordBuilder",
       "isNepaliPractice": true,
-      "title": "Build Full Words: Fruits, Animals & Ball",
+      "title": "Build Names I: Ram, Sita, Kiran…",
       "icon": "🧩",
       "xpReward": 115,
       "items": [
         {
-          "id": "wb35_apple",
-          "emoji": "🍎",
-          "english": "Apple → स्याउ (Syau)",
-          "nepali": "नेपाली: स्याउ (स्या + उ)",
-          "wordLimbu": "ᤛᤩᤠᤀᤢ",
-          "wordLatin": "Apple (Syau)",
-          "latin": "Syau",
+          "id": "wb35_ram",
+          "emoji": "👨",
+          "english": "Name → राम (Ram)",
+          "nepali": "नेपाली नाम: राम (र + ा + म्)",
+          "wordLimbu": "ᤖᤠᤶ",
+          "wordLatin": "Ram",
+          "latin": "Ram",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
-            {
-              "limbu": "ᤛᤩᤠ",
-              "latin": "Syaa"
-            },
-            {
-              "limbu": "ᤀ",
-              "latin": "A"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            }
-          ]
-        },
-        {
-          "id": "wb35_banana",
-          "emoji": "🍌",
-          "english": "Banana → केरा (Kera)",
-          "nepali": "नेपाली: केरा (क + े + र + ा)",
-          "wordLimbu": "ᤁᤣᤖᤠ",
-          "wordLatin": "Banana (Kera)",
-          "latin": "Kera",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤣ",
-              "latin": "-e",
-              "svgId": "m_e"
-            },
             {
               "limbu": "ᤖ",
               "latin": "Ra"
@@ -10416,53 +10383,11 @@
               "limbu": "ᤠ",
               "latin": "-aa",
               "svgId": "m_aa"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤐ",
-              "latin": "Pa"
             },
             {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
-            }
-          ]
-        },
-        {
-          "id": "wb35_elephant",
-          "emoji": "🐘",
-          "english": "Elephant → हात्ती (Hatti)",
-          "nepali": "नेपाली: हात्ती (हा + त् + ती)",
-          "wordLimbu": "ᤜᤠᤳᤋᤡ",
-          "wordLatin": "Elephant (Hatti)",
-          "latin": "Hatti",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤜ",
-              "latin": "Ha"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤳ",
-              "latin": "-t",
-              "svgId": "c_t"
-            },
-            {
-              "limbu": "ᤋ",
-              "latin": "Ta"
-            },
-            {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
+              "limbu": "ᤶ",
+              "latin": "-m",
+              "svgId": "c_m"
             }
           ],
           "distractors": [
@@ -10478,145 +10403,65 @@
           ]
         },
         {
-          "id": "wb35_ball",
-          "emoji": "⚽",
-          "english": "Ball → बल (Bal)",
-          "nepali": "नेपाली: बल (ब + ल्)",
-          "wordLimbu": "ᤒᤸ",
-          "wordLatin": "Ball (Bal)",
-          "latin": "Bal",
+          "id": "wb35_sita",
+          "emoji": "👩",
+          "english": "Name → सीता (Sita)",
+          "nepali": "नेपाली नाम: सीता (स + ि + त + ा)",
+          "wordLimbu": "ᤛᤡᤋᤠ",
+          "wordLatin": "Sita",
+          "latin": "Sita",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤒ",
-              "latin": "Ba"
+              "limbu": "ᤛ",
+              "latin": "Sa"
             },
             {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤷ",
-              "latin": "-r",
-              "svgId": "c_r"
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
             },
             {
-              "limbu": "ᤐ",
-              "latin": "Pa"
-            }
-          ]
-        },
-        {
-          "id": "wb35_tiger",
-          "emoji": "🐯",
-          "english": "Tiger → बाघ (Bagh)",
-          "nepali": "नेपाली: बाघ (ब + ा + घ)",
-          "wordLimbu": "ᤒᤠᤄ",
-          "wordLatin": "Tiger (Bagh)",
-          "latin": "Bagh",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤒ",
-              "latin": "Ba"
+              "limbu": "ᤋ",
+              "latin": "Ta"
             },
             {
               "limbu": "ᤠ",
               "latin": "-aa",
               "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤄ",
-              "latin": "Gha"
             }
           ],
           "distractors": [
-            {
-              "limbu": "ᤃ",
-              "latin": "Ga"
-            },
-            {
-              "limbu": "ᤥ",
-              "latin": "-o",
-              "svgId": "m_o"
-            }
-          ]
-        },
-        {
-          "id": "wb35_dog",
-          "emoji": "🐶",
-          "english": "Dog → कुकुर (Kukur)",
-          "nepali": "नेपाली: कुकुर (कु + कु + र्)",
-          "wordLimbu": "ᤁᤢᤁᤢᤷ",
-          "wordLatin": "Dog (Kukur)",
-          "latin": "Kukur",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            },
-            {
-              "limbu": "ᤁ",
-              "latin": "Ka"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            },
-            {
-              "limbu": "ᤷ",
-              "latin": "-r",
-              "svgId": "c_r"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
-            },
             {
               "limbu": "ᤏ",
               "latin": "Na"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
             }
           ]
         },
         {
-          "id": "wb35_cow",
-          "emoji": "🐄",
-          "english": "Cow → गाई (Gai)",
-          "nepali": "नेपाली: गाई (ग + ा + अ + ि)",
-          "wordLimbu": "ᤃᤠᤀᤡ",
-          "wordLatin": "Cow (Gai)",
-          "latin": "Gai",
+          "id": "wb35_hari",
+          "emoji": "👨",
+          "english": "Name → हरि (Hari)",
+          "nepali": "नेपाली नाम: हरि (ह + र + ि)",
+          "wordLimbu": "ᤜᤖᤡ",
+          "wordLatin": "Hari",
+          "latin": "Hari",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤃ",
-              "latin": "Ga"
+              "limbu": "ᤜ",
+              "latin": "Ha"
             },
             {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤀ",
-              "latin": "A"
+              "limbu": "ᤖ",
+              "latin": "Ra"
             },
             {
               "limbu": "ᤡ",
@@ -10626,40 +10471,128 @@
           ],
           "distractors": [
             {
-              "limbu": "ᤄ",
-              "latin": "Gha"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            }
-          ]
-        },
-        {
-          "id": "wb35_mango",
-          "emoji": "🥭",
-          "english": "Mango → आँप (Aap)",
-          "nepali": "नेपाली: आँप (आ + प्)",
-          "wordLimbu": "ᤀᤠᤵ",
-          "wordLatin": "Mango (Aap)",
-          "latin": "Aap",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤀ",
-              "latin": "A"
+              "limbu": "ᤗ",
+              "latin": "La"
             },
             {
               "limbu": "ᤠ",
               "latin": "-aa",
               "svgId": "m_aa"
+            }
+          ]
+        },
+        {
+          "id": "wb35_gita",
+          "emoji": "👩",
+          "english": "Name → गीता (Gita)",
+          "nepali": "नेपाली नाम: गीता (ग + ि + त + ा)",
+          "wordLimbu": "ᤃᤡᤋᤠ",
+          "wordLatin": "Gita",
+          "latin": "Gita",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤃ",
+              "latin": "Ga"
             },
             {
-              "limbu": "ᤵ",
-              "latin": "-p",
-              "svgId": "c_p"
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤋ",
+              "latin": "Ta"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤣ",
+              "latin": "-e",
+              "svgId": "m_e"
+            }
+          ]
+        },
+        {
+          "id": "wb35_kiran",
+          "emoji": "🧑",
+          "english": "Name → किरण (Kiran)",
+          "nepali": "नेपाली नाम: किरण (क + ि + र + न्)",
+          "wordLimbu": "ᤁᤡᤖᤴ",
+          "wordLatin": "Kiran",
+          "latin": "Kiran",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤖ",
+              "latin": "Ra"
+            },
+            {
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤷ",
+              "latin": "-r",
+              "svgId": "c_r"
+            },
+            {
+              "limbu": "ᤐ",
+              "latin": "Pa"
+            }
+          ]
+        },
+        {
+          "id": "wb35_suman",
+          "emoji": "🧑",
+          "english": "Name → सुमन (Suman)",
+          "nepali": "नेपाली नाम: सुमन (स + ु + म + न्)",
+          "wordLimbu": "ᤛᤢᤔᤴ",
+          "wordLatin": "Suman",
+          "latin": "Suman",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
+            },
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
+            },
+            {
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
             }
           ],
           "distractors": [
@@ -10669,8 +10602,87 @@
               "svgId": "c_m"
             },
             {
-              "limbu": "ᤐ",
-              "latin": "Pa"
+              "limbu": "ᤏ",
+              "latin": "Na"
+            }
+          ]
+        },
+        {
+          "id": "wb35_kamal",
+          "emoji": "👨",
+          "english": "Name → कमल (Kamal)",
+          "nepali": "नेपाली नाम: कमल (क + म + ल्)",
+          "wordLimbu": "ᤁᤔᤸ",
+          "wordLatin": "Kamal",
+          "latin": "Kamal",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
+            },
+            {
+              "limbu": "ᤸ",
+              "latin": "-l",
+              "svgId": "c_l"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤷ",
+              "latin": "-r",
+              "svgId": "c_r"
+            },
+            {
+              "limbu": "ᤗ",
+              "latin": "La"
+            }
+          ]
+        },
+        {
+          "id": "wb35_nisha",
+          "emoji": "👩",
+          "english": "Name → निशा (Nisha)",
+          "nepali": "नेपाली नाम: निशा (न + ि + श + ा)",
+          "wordLimbu": "ᤏᤡᤙᤠ",
+          "wordLatin": "Nisha",
+          "latin": "Nisha",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤏ",
+              "latin": "Na"
+            },
+            {
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤙ",
+              "latin": "Sha"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤥ",
+              "latin": "-o",
+              "svgId": "m_o"
             }
           ]
         }
@@ -10680,51 +10692,51 @@
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words IV: Nature & Sky",
-      "icon": "🏔️",
+      "title": "People Names IV: Anita, Sunita…",
+      "icon": "👩",
       "letterIds": [
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone"
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja"
       ],
       "levelNum": 36
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words V: Food & Kitchen",
-      "icon": "🥛",
+      "title": "People Names V: Deepa, Bikash…",
+      "icon": "🌟",
       "letterIds": [
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari"
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish"
       ],
       "levelNum": 37
     },
     {
       "chapter": 7,
       "type": "trace",
-      "title": "Full Words VI: Family, Body & Birds",
-      "icon": "🦚",
+      "title": "People Names VI: Prakash, Prem…",
+      "icon": "📜",
       "letterIds": [
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 38
     },
@@ -10733,30 +10745,21 @@
       "type": "tiles",
       "mode": "wordBuilder",
       "isNepaliPractice": true,
-      "title": "Build Full Words: Nature, Food & Home",
+      "title": "Build Names II: Maya, Ramesh, Prem",
       "icon": "🛠️",
       "xpReward": 120,
       "items": [
         {
-          "id": "wb39_himal",
-          "emoji": "🏔️",
-          "english": "Mountain → हिमाल (Himal)",
-          "nepali": "नेपाली: हिमाल (हि + मा + ल्)",
-          "wordLimbu": "ᤜᤡᤔᤠᤸ",
-          "wordLatin": "Mountain (Himal)",
-          "latin": "Himal",
+          "id": "wb39_maya",
+          "emoji": "👩",
+          "english": "Name → माया (Maya)",
+          "nepali": "नेपाली नाम: माया (म + ा + य + ा)",
+          "wordLimbu": "ᤔᤠᤕᤠ",
+          "wordLatin": "Maya",
+          "latin": "Maya",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
-            {
-              "limbu": "ᤜ",
-              "latin": "Ha"
-            },
-            {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
-            },
             {
               "limbu": "ᤔ",
               "latin": "Ma"
@@ -10767,116 +10770,82 @@
               "svgId": "m_aa"
             },
             {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
+              "limbu": "ᤕ",
+              "latin": "Ya"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
             }
           ],
           "distractors": [
-            {
-              "limbu": "ᤷ",
-              "latin": "-r",
-              "svgId": "c_r"
-            },
             {
               "limbu": "ᤖ",
               "latin": "Ra"
+            },
+            {
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
             }
           ]
         },
         {
-          "id": "wb39_cloud",
-          "emoji": "☁️",
-          "english": "Cloud → बादल (Badal)",
-          "nepali": "नेपाली: बादल (बा + द + ल्)",
-          "wordLimbu": "ᤒᤠᤍᤸ",
-          "wordLatin": "Cloud (Badal)",
-          "latin": "Badal",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤒ",
-              "latin": "Ba"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤍ",
-              "latin": "Da"
-            },
-            {
-              "limbu": "ᤸ",
-              "latin": "-l",
-              "svgId": "c_l"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤴ",
-              "latin": "-n",
-              "svgId": "c_n"
-            },
-            {
-              "limbu": "ᤋ",
-              "latin": "Ta"
-            }
-          ]
-        },
-        {
-          "id": "wb39_milk",
-          "emoji": "🥛",
-          "english": "Milk → दूध (Dudh)",
-          "nepali": "नेपाली: दूध (द + ु + ध)",
-          "wordLimbu": "ᤍᤢᤎ",
-          "wordLatin": "Milk (Dudh)",
-          "latin": "Dudh",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤍ",
-              "latin": "Da"
-            },
-            {
-              "limbu": "ᤢ",
-              "latin": "-u",
-              "svgId": "m_u"
-            },
-            {
-              "limbu": "ᤎ",
-              "latin": "Dha"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            },
-            {
-              "limbu": "ᤌ",
-              "latin": "Tha"
-            }
-          ]
-        },
-        {
-          "id": "wb39_roti",
-          "emoji": "🍞",
-          "english": "Bread → रोटी (Roti)",
-          "nepali": "नेपाली: रोटी (र + ो + ट + ि)",
-          "wordLimbu": "ᤖᤥᤋᤡ",
-          "wordLatin": "Bread (Roti)",
-          "latin": "Roti",
+          "id": "wb39_ramesh",
+          "emoji": "👨",
+          "english": "Name → रमेश (Ramesh)",
+          "nepali": "नेपाली नाम: रमेश (र + म + े + श)",
+          "wordLimbu": "ᤖᤔᤣᤙ",
+          "wordLatin": "Ramesh",
+          "latin": "Ramesh",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
               "limbu": "ᤖ",
               "latin": "Ra"
+            },
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
+            },
+            {
+              "limbu": "ᤣ",
+              "latin": "-e",
+              "svgId": "m_e"
+            },
+            {
+              "limbu": "ᤙ",
+              "latin": "Sha"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤥ",
+              "latin": "-o",
+              "svgId": "m_o"
+            }
+          ]
+        },
+        {
+          "id": "wb39_mohan",
+          "emoji": "👨",
+          "english": "Name → मोहन (Mohan)",
+          "nepali": "नेपाली नाम: मोहन (म + ो + ह + न्)",
+          "wordLimbu": "ᤔᤥᤜᤴ",
+          "wordLatin": "Mohan",
+          "latin": "Mohan",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤔ",
+              "latin": "Ma"
             },
             {
               "limbu": "ᤥ",
@@ -10884,67 +10853,36 @@
               "svgId": "m_o"
             },
             {
-              "limbu": "ᤋ",
-              "latin": "Ta"
+              "limbu": "ᤜ",
+              "latin": "Ha"
             },
             {
-              "limbu": "ᤡ",
-              "latin": "-i",
-              "svgId": "m_i"
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
             }
           ],
           "distractors": [
+            {
+              "limbu": "ᤶ",
+              "latin": "-m",
+              "svgId": "c_m"
+            },
             {
               "limbu": "ᤣ",
               "latin": "-e",
               "svgId": "m_e"
-            },
-            {
-              "limbu": "ᤗ",
-              "latin": "La"
             }
           ]
         },
         {
-          "id": "wb39_honey",
-          "emoji": "🍯",
-          "english": "Honey → मह (Maha)",
-          "nepali": "नेपाली: मह (म + ह)",
-          "wordLimbu": "ᤔᤜ",
-          "wordLatin": "Honey (Maha)",
-          "latin": "Maha",
-          "isWordBuilder": true,
-          "isNepaliPractice": true,
-          "tiles": [
-            {
-              "limbu": "ᤔ",
-              "latin": "Ma"
-            },
-            {
-              "limbu": "ᤜ",
-              "latin": "Ha"
-            }
-          ],
-          "distractors": [
-            {
-              "limbu": "ᤏ",
-              "latin": "Na"
-            },
-            {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
-            }
-          ]
-        },
-        {
-          "id": "wb39_mother",
+          "id": "wb39_anita",
           "emoji": "👩",
-          "english": "Mother → आमा (Aama)",
-          "nepali": "नेपाली: आमा (आ + म + ा)",
-          "wordLimbu": "ᤀᤠᤔᤠ",
-          "wordLatin": "Mother (Aama)",
-          "latin": "Aama",
+          "english": "Name → अनिता (Anita)",
+          "nepali": "नेपाली नाम: अनिता (अ + न + ि + त + ा)",
+          "wordLimbu": "ᤀᤏᤡᤋᤠ",
+          "wordLatin": "Anita",
+          "latin": "Anita",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
@@ -10953,13 +10891,17 @@
               "latin": "A"
             },
             {
-              "limbu": "ᤠ",
-              "latin": "-aa",
-              "svgId": "m_aa"
+              "limbu": "ᤏ",
+              "latin": "Na"
             },
             {
-              "limbu": "ᤔ",
-              "latin": "Ma"
+              "limbu": "ᤡ",
+              "latin": "-i",
+              "svgId": "m_i"
+            },
+            {
+              "limbu": "ᤋ",
+              "latin": "Ta"
             },
             {
               "limbu": "ᤠ",
@@ -10969,8 +10911,50 @@
           ],
           "distractors": [
             {
-              "limbu": "ᤒ",
-              "latin": "Ba"
+              "limbu": "ᤛ",
+              "latin": "Sa"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
+            }
+          ]
+        },
+        {
+          "id": "wb39_puja",
+          "emoji": "👩",
+          "english": "Name → पुजा (Puja)",
+          "nepali": "नेपाली नाम: पुजा (प + ु + ज + ा)",
+          "wordLimbu": "ᤐᤢᤈᤠ",
+          "wordLatin": "Puja",
+          "latin": "Puja",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤐ",
+              "latin": "Pa"
+            },
+            {
+              "limbu": "ᤢ",
+              "latin": "-u",
+              "svgId": "m_u"
+            },
+            {
+              "limbu": "ᤈ",
+              "latin": "Ja"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤆ",
+              "latin": "Cha"
             },
             {
               "limbu": "ᤡ",
@@ -10980,19 +10964,19 @@
           ]
         },
         {
-          "id": "wb39_ear",
-          "emoji": "👂",
-          "english": "Ear → कान (Kan)",
-          "nepali": "नेपाली: कान (क + ा + न्)",
-          "wordLimbu": "ᤁᤠᤴ",
-          "wordLatin": "Ear (Kan)",
-          "latin": "Kan",
+          "id": "wb39_sagar",
+          "emoji": "👨",
+          "english": "Name → सागर (Sagar)",
+          "nepali": "नेपाली नाम: सागर (स + ा + ग + र्)",
+          "wordLimbu": "ᤛᤠᤃᤷ",
+          "wordLatin": "Sagar",
+          "latin": "Sagar",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤁ",
-              "latin": "Ka"
+              "limbu": "ᤛ",
+              "latin": "Sa"
             },
             {
               "limbu": "ᤠ",
@@ -11000,41 +10984,46 @@
               "svgId": "m_aa"
             },
             {
-              "limbu": "ᤴ",
-              "latin": "-n",
-              "svgId": "c_n"
+              "limbu": "ᤃ",
+              "latin": "Ga"
+            },
+            {
+              "limbu": "ᤷ",
+              "latin": "-r",
+              "svgId": "c_r"
             }
           ],
           "distractors": [
             {
-              "limbu": "ᤰ",
-              "latin": "-k",
-              "svgId": "c_k"
+              "limbu": "ᤸ",
+              "latin": "-l",
+              "svgId": "c_l"
             },
             {
-              "limbu": "ᤏ",
-              "latin": "Na"
+              "limbu": "ᤄ",
+              "latin": "Gha"
             }
           ]
         },
         {
-          "id": "wb39_kalam",
-          "emoji": "🖊️",
-          "english": "Pen → कलम (Kalam)",
-          "nepali": "नेपाली: कलम (क + ल + म्)",
-          "wordLimbu": "ᤁᤗᤶ",
-          "wordLatin": "Pen (Kalam)",
-          "latin": "Kalam",
+          "id": "wb39_prem",
+          "emoji": "👨",
+          "english": "Name → प्रेम (Prem)",
+          "nepali": "नेपाली नाम: प्रेम (प्र + े + म्)",
+          "wordLimbu": "ᤐᤪᤣᤶ",
+          "wordLatin": "Prem",
+          "latin": "Prem",
           "isWordBuilder": true,
           "isNepaliPractice": true,
           "tiles": [
             {
-              "limbu": "ᤁ",
-              "latin": "Ka"
+              "limbu": "ᤐᤪ",
+              "latin": "Pra"
             },
             {
-              "limbu": "ᤗ",
-              "latin": "La"
+              "limbu": "ᤣ",
+              "latin": "-e",
+              "svgId": "m_e"
             },
             {
               "limbu": "ᤶ",
@@ -11044,13 +11033,53 @@
           ],
           "distractors": [
             {
-              "limbu": "ᤵ",
-              "latin": "-p",
-              "svgId": "c_p"
+              "limbu": "ᤐ",
+              "latin": "Pa"
             },
             {
-              "limbu": "ᤔ",
-              "latin": "Ma"
+              "limbu": "ᤴ",
+              "latin": "-n",
+              "svgId": "c_n"
+            }
+          ]
+        },
+        {
+          "id": "wb39_prakash",
+          "emoji": "👨",
+          "english": "Name → प्रकाश (Prakash)",
+          "nepali": "नेपाली नाम: प्रकाश (प्र + क + ा + श)",
+          "wordLimbu": "ᤐᤪᤁᤠᤙ",
+          "wordLatin": "Prakash",
+          "latin": "Prakash",
+          "isWordBuilder": true,
+          "isNepaliPractice": true,
+          "tiles": [
+            {
+              "limbu": "ᤐᤪ",
+              "latin": "Pra"
+            },
+            {
+              "limbu": "ᤁ",
+              "latin": "Ka"
+            },
+            {
+              "limbu": "ᤠ",
+              "latin": "-aa",
+              "svgId": "m_aa"
+            },
+            {
+              "limbu": "ᤙ",
+              "latin": "Sha"
+            }
+          ],
+          "distractors": [
+            {
+              "limbu": "ᤖ",
+              "latin": "Ra"
+            },
+            {
+              "limbu": "ᤛ",
+              "latin": "Sa"
             }
           ]
         }
@@ -11060,7 +11089,7 @@
     {
       "chapter": 7,
       "type": "quiz",
-      "title": "Full Words Test: Fruits, Animals & All",
+      "title": "Full Names Test: Read All 48 Names",
       "icon": "👑",
       "isBoss": true,
       "quizMode": "forward",
@@ -11069,61 +11098,61 @@
       "passThreshold": 70,
       "xpReward": 130,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 40
     },
     {
       "chapter": 7,
       "type": "quiz",
-      "title": "7s Speed Read: Fruits & Food",
+      "title": "7s Speed Read: Everyday Names I",
       "icon": "⏱️",
       "isBoss": true,
       "quizMode": "forward",
@@ -11133,30 +11162,30 @@
       "passThreshold": 70,
       "xpReward": 125,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj"
       ],
       "levelNum": 41
     },
     {
       "chapter": 7,
       "type": "quiz",
-      "title": "7s Speed Read: Animals, Birds & Objects",
-      "icon": "🐆",
+      "title": "7s Speed Read: Everyday Names II",
+      "icon": "⏱️",
       "isBoss": true,
       "quizMode": "forward",
       "isWordQuiz": true,
@@ -11165,31 +11194,29 @@
       "passThreshold": 70,
       "xpReward": 130,
       "poolIds": [
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w38_peacock",
-        "w38_crow"
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja"
       ],
       "levelNum": 42
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "7s Speed Reverse: Fruits, Animals & Ball",
+      "title": "7s Speed Reverse: Match Nepali Names",
       "icon": "🔥",
       "isBoss": true,
       "quizMode": "reverse",
@@ -11199,33 +11226,33 @@
       "passThreshold": 70,
       "xpReward": 135,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_bag",
-        "w34_hat"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita"
       ],
       "levelNum": 43
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Speed Read: Daily Things & Home",
+      "title": "6s Speed Read: Chuk-sak Ending Names",
       "icon": "⚡",
       "isBoss": true,
       "quizMode": "forward",
@@ -11235,30 +11262,30 @@
       "passThreshold": 70,
       "xpReward": 140,
       "poolIds": [
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "np_pani",
-        "np_ghar",
-        "np_gham",
-        "np_phul",
-        "np_nam",
-        "np_kam",
-        "np_hat",
-        "np_man"
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan"
       ],
       "levelNum": 44
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Speed Read: Nature, Sky & Family",
-      "icon": "🏔️",
+      "title": "6s Speed Read: Cultural & Ektum Names",
+      "icon": "⚡",
       "isBoss": true,
       "quizMode": "forward",
       "isWordQuiz": true,
@@ -11267,30 +11294,30 @@
       "passThreshold": 70,
       "xpReward": 145,
       "poolIds": [
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 45
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Speed Reverse: Full Words Mix",
-      "icon": "⚡",
+      "title": "6s Speed Reverse: All Names Mix",
+      "icon": "🔥",
       "isBoss": true,
       "quizMode": "reverse",
       "isWordQuiz": true,
@@ -11299,49 +11326,48 @@
       "passThreshold": 70,
       "xpReward": 150,
       "poolIds": [
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 46
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "6s Blitz: Syllables & Marks",
+      "title": "6s Blitz: Syllables, Marks & Names",
       "icon": "🌀",
       "isBoss": true,
       "quizMode": "forward",
-      "dynamicRandomQuiz": "combined_all_pool",
       "timeLimitSec": 6,
       "questionCount": 12,
       "passThreshold": 70,
@@ -11363,21 +11389,21 @@
         "cek_pa_e_ra",
         "cek_ma_k_muphreng",
         "cek_na_k_sai",
-        "np_pani",
-        "np_ghar",
-        "np_gham",
-        "np_phul",
-        "np_nam",
-        "np_kam",
-        "np_hat",
-        "np_man"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina"
       ],
       "levelNum": 47
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "5s Lightning: Animals, Fruits & Life",
+      "title": "5s Lightning: All 48 Nepali Names",
       "icon": "⚡",
       "isBoss": true,
       "quizMode": "forward",
@@ -11387,61 +11413,61 @@
       "passThreshold": 70,
       "xpReward": 165,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 48
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "5s Lightning Reverse: All Full Words",
+      "title": "5s Lightning Reverse: All Nepali Names",
       "icon": "🔥",
       "isBoss": true,
       "quizMode": "reverse",
@@ -11451,61 +11477,61 @@
       "passThreshold": 70,
       "xpReward": 175,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow"
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika"
       ],
       "levelNum": 49
     },
     {
       "chapter": 8,
       "type": "quiz",
-      "title": "Milestone 50: 5s Master Speed Read",
+      "title": "Milestone 50: 5s Master Name Reader",
       "icon": "🏆",
       "isBoss": true,
       "quizMode": "forward",
@@ -11515,54 +11541,54 @@
       "passThreshold": 70,
       "xpReward": 220,
       "poolIds": [
-        "w32_apple",
-        "w32_banana",
-        "w32_mango",
-        "w32_orange",
-        "w32_grapes",
-        "w32_lemon",
-        "w32_papaya",
-        "w32_anar",
-        "w33_elephant",
-        "w33_tiger",
-        "w33_cow",
-        "w33_dog",
-        "w33_cat",
-        "w33_goat",
-        "w33_horse",
-        "w33_fish",
-        "w34_ball",
-        "w34_pen",
-        "w34_notebook",
-        "w34_bag",
-        "w34_umbrella",
-        "w34_hat",
-        "w34_shoe",
-        "w34_clock",
-        "w36_himal",
-        "w36_river",
-        "w36_forest",
-        "w36_cloud",
-        "w36_rain",
-        "w36_fire",
-        "w36_wind",
-        "w36_stone",
-        "w37_milk",
-        "w37_roti",
-        "w37_honey",
-        "w37_salt",
-        "w37_sugar",
-        "w37_potato",
-        "w37_dal",
-        "w37_tarkari",
-        "w38_eye",
-        "w38_ear",
-        "w38_nose",
-        "w38_foot",
-        "w38_mother",
-        "w38_father",
-        "w38_peacock",
-        "w38_crow",
+        "w32_ram",
+        "w32_sita",
+        "w32_hari",
+        "w32_gita",
+        "w32_maya",
+        "w32_raju",
+        "w32_rita",
+        "w32_mina",
+        "w33_ramesh",
+        "w33_mahesh",
+        "w33_suresh",
+        "w33_ganesh",
+        "w33_mohan",
+        "w33_gopal",
+        "w33_kailash",
+        "w33_saroj",
+        "w34_kiran",
+        "w34_suman",
+        "w34_nabin",
+        "w34_kamal",
+        "w34_bimal",
+        "w34_dipak",
+        "w34_sagar",
+        "w34_rajan",
+        "w36_anita",
+        "w36_sunita",
+        "w36_sarita",
+        "w36_kabita",
+        "w36_sabita",
+        "w36_bimala",
+        "w36_nisha",
+        "w36_puja",
+        "w37_aasha",
+        "w37_deepa",
+        "w37_rekha",
+        "w37_manisha",
+        "w37_sharmila",
+        "w37_sujan",
+        "w37_bikash",
+        "w37_manish",
+        "w38_prakash",
+        "w38_prem",
+        "w38_prativa",
+        "w38_khem",
+        "w38_bhim",
+        "w38_dhan",
+        "w38_srijana",
+        "w38_tika",
         "np_pani",
         "np_ghar",
         "np_gham",
@@ -21933,627 +21959,627 @@
   ],
   "nepaliFullWords": [
     {
-      "id": "w32_apple",
-      "category": "Full Words • Fruits",
-      "char": "ᤛᤩᤠᤀᤢ",
-      "latin": "Syau",
-      "deva": "स्याउ",
-      "wordLimbu": "ᤛᤩᤠᤀᤢ",
-      "wordLatin": "Apple",
-      "englishWord": "Apple",
-      "meaning": "Apple (स्याउ) • Fruits",
-      "emoji": "🍎",
+      "id": "w32_ram",
+      "category": "Nepali Names I",
+      "char": "ᤖᤠᤶ",
+      "latin": "Ram",
+      "deva": "राम",
+      "wordLimbu": "ᤖᤠᤶ",
+      "wordLatin": "Ram",
+      "englishWord": "Ram",
+      "meaning": "Ram (राम) • Nepali Name",
+      "emoji": "👨",
       "freq": 320
     },
     {
-      "id": "w32_banana",
-      "category": "Full Words • Fruits",
-      "char": "ᤁᤣᤖᤠ",
-      "latin": "Kera",
-      "deva": "केरा",
-      "wordLimbu": "ᤁᤣᤖᤠ",
-      "wordLatin": "Banana",
-      "englishWord": "Banana",
-      "meaning": "Banana (केरा) • Fruits",
-      "emoji": "🍌",
+      "id": "w32_sita",
+      "category": "Nepali Names I",
+      "char": "ᤛᤡᤋᤠ",
+      "latin": "Sita",
+      "deva": "सीता",
+      "wordLimbu": "ᤛᤡᤋᤠ",
+      "wordLatin": "Sita",
+      "englishWord": "Sita",
+      "meaning": "Sita (सीता) • Nepali Name",
+      "emoji": "👩",
       "freq": 340
     },
     {
-      "id": "w32_mango",
-      "category": "Full Words • Fruits",
-      "char": "ᤀᤠᤵ",
-      "latin": "Aap",
-      "deva": "आँप",
-      "wordLimbu": "ᤀᤠᤵ",
-      "wordLatin": "Mango",
-      "englishWord": "Mango",
-      "meaning": "Mango (आँप) • Fruits",
-      "emoji": "🥭",
+      "id": "w32_hari",
+      "category": "Nepali Names I",
+      "char": "ᤜᤖᤡ",
+      "latin": "Hari",
+      "deva": "हरि",
+      "wordLimbu": "ᤜᤖᤡ",
+      "wordLatin": "Hari",
+      "englishWord": "Hari",
+      "meaning": "Hari (हरि) • Nepali Name",
+      "emoji": "👨",
       "freq": 360
     },
     {
-      "id": "w32_orange",
-      "category": "Full Words • Fruits",
-      "char": "ᤛᤢᤴᤋᤗᤠ",
-      "latin": "Suntala",
-      "deva": "सुन्तला",
-      "wordLimbu": "ᤛᤢᤴᤋᤗᤠ",
-      "wordLatin": "Orange",
-      "englishWord": "Orange",
-      "meaning": "Orange (सुन्तला) • Fruits",
-      "emoji": "🍊",
+      "id": "w32_gita",
+      "category": "Nepali Names I",
+      "char": "ᤃᤡᤋᤠ",
+      "latin": "Gita",
+      "deva": "गीता",
+      "wordLimbu": "ᤃᤡᤋᤠ",
+      "wordLatin": "Gita",
+      "englishWord": "Gita",
+      "meaning": "Gita (गीता) • Nepali Name",
+      "emoji": "👩",
       "freq": 380
     },
     {
-      "id": "w32_grapes",
-      "category": "Full Words • Fruits",
-      "char": "ᤀᤱᤃᤢᤷ",
-      "latin": "Angur",
-      "deva": "अङ्गुर",
-      "wordLimbu": "ᤀᤱᤃᤢᤷ",
-      "wordLatin": "Grapes",
-      "englishWord": "Grapes",
-      "meaning": "Grapes (अङ्गुर) • Fruits",
-      "emoji": "🍇",
-      "freq": 400
-    },
-    {
-      "id": "w32_lemon",
-      "category": "Full Words • Fruits",
-      "char": "ᤁᤠᤃᤋᤡ",
-      "latin": "Kagati",
-      "deva": "कागती",
-      "wordLimbu": "ᤁᤠᤃᤋᤡ",
-      "wordLatin": "Lemon",
-      "englishWord": "Lemon",
-      "meaning": "Lemon (कागती) • Fruits",
-      "emoji": "🍋",
-      "freq": 420
-    },
-    {
-      "id": "w32_papaya",
-      "category": "Full Words • Fruits",
-      "char": "ᤔᤣᤘᤠ",
-      "latin": "Mewa",
-      "deva": "मेवा",
-      "wordLimbu": "ᤔᤣᤘᤠ",
-      "wordLatin": "Papaya",
-      "englishWord": "Papaya",
-      "meaning": "Papaya (मेवा) • Fruits",
-      "emoji": "🍈",
-      "freq": 440
-    },
-    {
-      "id": "w32_anar",
-      "category": "Full Words • Fruits",
-      "char": "ᤀᤏᤠᤷ",
-      "latin": "Anar",
-      "deva": "अनार",
-      "wordLimbu": "ᤀᤏᤠᤷ",
-      "wordLatin": "Pomegranate",
-      "englishWord": "Pomegranate",
-      "meaning": "Pomegranate (अनार) • Fruits",
-      "emoji": "🍎",
-      "freq": 460
-    },
-    {
-      "id": "w33_elephant",
-      "category": "Full Words • Animals",
-      "char": "ᤜᤠᤳᤋᤡ",
-      "latin": "Hatti",
-      "deva": "हात्ती",
-      "wordLimbu": "ᤜᤠᤳᤋᤡ",
-      "wordLatin": "Elephant",
-      "englishWord": "Elephant",
-      "meaning": "Elephant (हात्ती) • Animals",
-      "emoji": "🐘",
-      "freq": 320
-    },
-    {
-      "id": "w33_tiger",
-      "category": "Full Words • Animals",
-      "char": "ᤒᤠᤄ",
-      "latin": "Bagh",
-      "deva": "बाघ",
-      "wordLimbu": "ᤒᤠᤄ",
-      "wordLatin": "Tiger",
-      "englishWord": "Tiger",
-      "meaning": "Tiger (बाघ) • Animals",
-      "emoji": "🐯",
-      "freq": 340
-    },
-    {
-      "id": "w33_cow",
-      "category": "Full Words • Animals",
-      "char": "ᤃᤠᤀᤡ",
-      "latin": "Gai",
-      "deva": "गाई",
-      "wordLimbu": "ᤃᤠᤀᤡ",
-      "wordLatin": "Cow",
-      "englishWord": "Cow",
-      "meaning": "Cow (गाई) • Animals",
-      "emoji": "🐄",
-      "freq": 360
-    },
-    {
-      "id": "w33_dog",
-      "category": "Full Words • Animals",
-      "char": "ᤁᤢᤁᤢᤷ",
-      "latin": "Kukur",
-      "deva": "कुकुर",
-      "wordLimbu": "ᤁᤢᤁᤢᤷ",
-      "wordLatin": "Dog",
-      "englishWord": "Dog",
-      "meaning": "Dog (कुकुर) • Animals",
-      "emoji": "🐶",
-      "freq": 380
-    },
-    {
-      "id": "w33_cat",
-      "category": "Full Words • Animals",
-      "char": "ᤒᤡᤖᤠᤗᤥ",
-      "latin": "Biralo",
-      "deva": "बिरालो",
-      "wordLimbu": "ᤒᤡᤖᤠᤗᤥ",
-      "wordLatin": "Cat",
-      "englishWord": "Cat",
-      "meaning": "Cat (बिरालो) • Animals",
-      "emoji": "🐱",
-      "freq": 400
-    },
-    {
-      "id": "w33_goat",
-      "category": "Full Words • Animals",
-      "char": "ᤒᤠᤂᤪᤠ",
-      "latin": "Bakhra",
-      "deva": "बाख्रा",
-      "wordLimbu": "ᤒᤠᤂᤪᤠ",
-      "wordLatin": "Goat",
-      "englishWord": "Goat",
-      "meaning": "Goat (बाख्रा) • Animals",
-      "emoji": "🐐",
-      "freq": 420
-    },
-    {
-      "id": "w33_horse",
-      "category": "Full Words • Animals",
-      "char": "ᤄᤥᤍᤠ",
-      "latin": "Ghoda",
-      "deva": "घोडा",
-      "wordLimbu": "ᤄᤥᤍᤠ",
-      "wordLatin": "Horse",
-      "englishWord": "Horse",
-      "meaning": "Horse (घोडा) • Animals",
-      "emoji": "🐴",
-      "freq": 440
-    },
-    {
-      "id": "w33_fish",
-      "category": "Full Words • Animals",
-      "char": "ᤔᤠᤇᤠ",
-      "latin": "Machha",
-      "deva": "माछा",
-      "wordLimbu": "ᤔᤠᤇᤠ",
-      "wordLatin": "Fish",
-      "englishWord": "Fish",
-      "meaning": "Fish (माछा) • Animals",
-      "emoji": "🐟",
-      "freq": 460
-    },
-    {
-      "id": "w34_ball",
-      "category": "Full Words • Objects",
-      "char": "ᤒᤸ",
-      "latin": "Bal",
-      "deva": "बल",
-      "wordLimbu": "ᤒᤸ",
-      "wordLatin": "Ball",
-      "englishWord": "Ball",
-      "meaning": "Ball (बल) • Things & Play",
-      "emoji": "⚽",
-      "freq": 320
-    },
-    {
-      "id": "w34_pen",
-      "category": "Full Words • Objects",
-      "char": "ᤁᤗᤶ",
-      "latin": "Kalam",
-      "deva": "कलम",
-      "wordLimbu": "ᤁᤗᤶ",
-      "wordLatin": "Pen",
-      "englishWord": "Pen",
-      "meaning": "Pen (कलम) • Study & Daily",
-      "emoji": "🖊️",
-      "freq": 340
-    },
-    {
-      "id": "w34_notebook",
-      "category": "Full Words • Objects",
-      "char": "ᤁᤠᤐᤡ",
-      "latin": "Kapi",
-      "deva": "कापी",
-      "wordLimbu": "ᤁᤠᤐᤡ",
-      "wordLatin": "Notebook",
-      "englishWord": "Notebook",
-      "meaning": "Notebook (कापी) • Study & Daily",
-      "emoji": "📓",
-      "freq": 360
-    },
-    {
-      "id": "w34_bag",
-      "category": "Full Words • Objects",
-      "char": "ᤉᤥᤗᤠ",
-      "latin": "Jhola",
-      "deva": "झोला",
-      "wordLimbu": "ᤉᤥᤗᤠ",
-      "wordLatin": "Bag",
-      "englishWord": "Bag",
-      "meaning": "Bag (झोला) • Things & Play",
-      "emoji": "🎒",
-      "freq": 380
-    },
-    {
-      "id": "w34_umbrella",
-      "category": "Full Words • Objects",
-      "char": "ᤇᤠᤋᤠ",
-      "latin": "Chhata",
-      "deva": "छाता",
-      "wordLimbu": "ᤇᤠᤋᤠ",
-      "wordLatin": "Umbrella",
-      "englishWord": "Umbrella",
-      "meaning": "Umbrella (छाता) • Things",
-      "emoji": "☂️",
-      "freq": 400
-    },
-    {
-      "id": "w34_hat",
-      "category": "Full Words • Objects",
-      "char": "ᤋᤥᤐᤡ",
-      "latin": "Topi",
-      "deva": "टोपी",
-      "wordLimbu": "ᤋᤥᤐᤡ",
-      "wordLatin": "Cap / Hat",
-      "englishWord": "Cap / Hat",
-      "meaning": "Cap / Hat (टोपी) • Clothes",
-      "emoji": "🧢",
-      "freq": 420
-    },
-    {
-      "id": "w34_shoe",
-      "category": "Full Words • Objects",
-      "char": "ᤈᤢᤳᤋᤠ",
-      "latin": "Jutta",
-      "deva": "जुत्ता",
-      "wordLimbu": "ᤈᤢᤳᤋᤠ",
-      "wordLatin": "Shoe",
-      "englishWord": "Shoe",
-      "meaning": "Shoe (जुत्ता) • Clothes",
-      "emoji": "👟",
-      "freq": 440
-    },
-    {
-      "id": "w34_clock",
-      "category": "Full Words • Objects",
-      "char": "ᤄᤍᤡ",
-      "latin": "Ghadi",
-      "deva": "घडी",
-      "wordLimbu": "ᤄᤍᤡ",
-      "wordLatin": "Clock / Watch",
-      "englishWord": "Clock",
-      "meaning": "Clock / Watch (घडी) • Things",
-      "emoji": "⏰",
-      "freq": 460
-    },
-    {
-      "id": "w36_himal",
-      "category": "Full Words • Nature",
-      "char": "ᤜᤡᤔᤠᤸ",
-      "latin": "Himal",
-      "deva": "हिमाल",
-      "wordLimbu": "ᤜᤡᤔᤠᤸ",
-      "wordLatin": "Mountain",
-      "englishWord": "Mountain",
-      "meaning": "Mountain (हिमाल) • Nature",
-      "emoji": "🏔️",
-      "freq": 320
-    },
-    {
-      "id": "w36_river",
-      "category": "Full Words • Nature",
-      "char": "ᤂᤥᤗᤠ",
-      "latin": "Khola",
-      "deva": "खोला",
-      "wordLimbu": "ᤂᤥᤗᤠ",
-      "wordLatin": "River",
-      "englishWord": "River",
-      "meaning": "River (खोला) • Nature",
-      "emoji": "🌊",
-      "freq": 340
-    },
-    {
-      "id": "w36_forest",
-      "category": "Full Words • Nature",
-      "char": "ᤒᤴ",
-      "latin": "Ban",
-      "deva": "वन",
-      "wordLimbu": "ᤒᤴ",
-      "wordLatin": "Forest",
-      "englishWord": "Forest",
-      "meaning": "Forest (वन) • Nature",
-      "emoji": "🌲",
-      "freq": 360
-    },
-    {
-      "id": "w36_cloud",
-      "category": "Full Words • Nature",
-      "char": "ᤒᤠᤍᤸ",
-      "latin": "Badal",
-      "deva": "बादल",
-      "wordLimbu": "ᤒᤠᤍᤸ",
-      "wordLatin": "Cloud",
-      "englishWord": "Cloud",
-      "meaning": "Cloud (बादल) • Sky",
-      "emoji": "☁️",
-      "freq": 380
-    },
-    {
-      "id": "w36_rain",
-      "category": "Full Words • Nature",
-      "char": "ᤉᤖᤡ",
-      "latin": "Jhari",
-      "deva": "झरी",
-      "wordLimbu": "ᤉᤖᤡ",
-      "wordLatin": "Rain",
-      "englishWord": "Rain",
-      "meaning": "Rain (झरी) • Weather",
-      "emoji": "🌧️",
-      "freq": 400
-    },
-    {
-      "id": "w36_fire",
-      "category": "Full Words • Nature",
-      "char": "ᤀᤠᤃᤥ",
-      "latin": "Ago",
-      "deva": "आगो",
-      "wordLimbu": "ᤀᤠᤃᤥ",
-      "wordLatin": "Fire",
-      "englishWord": "Fire",
-      "meaning": "Fire (आगो) • Nature",
-      "emoji": "🔥",
-      "freq": 420
-    },
-    {
-      "id": "w36_wind",
-      "category": "Full Words • Nature",
-      "char": "ᤜᤠᤘᤠ",
-      "latin": "Hawa",
-      "deva": "हावा",
-      "wordLimbu": "ᤜᤠᤘᤠ",
-      "wordLatin": "Wind",
-      "englishWord": "Wind",
-      "meaning": "Wind (हावा) • Weather",
-      "emoji": "🌬️",
-      "freq": 440
-    },
-    {
-      "id": "w36_stone",
-      "category": "Full Words • Nature",
-      "char": "ᤎᤢᤱᤃᤠ",
-      "latin": "Dhunga",
-      "deva": "ढुङ्गा",
-      "wordLimbu": "ᤎᤢᤱᤃᤠ",
-      "wordLatin": "Stone",
-      "englishWord": "Stone",
-      "meaning": "Stone (ढुङ्गा) • Nature",
-      "emoji": "🪨",
-      "freq": 460
-    },
-    {
-      "id": "w37_milk",
-      "category": "Full Words • Food",
-      "char": "ᤍᤢᤎ",
-      "latin": "Dudh",
-      "deva": "दूध",
-      "wordLimbu": "ᤍᤢᤎ",
-      "wordLatin": "Milk",
-      "englishWord": "Milk",
-      "meaning": "Milk (दूध) • Food & Drink",
-      "emoji": "🥛",
-      "freq": 320
-    },
-    {
-      "id": "w37_roti",
-      "category": "Full Words • Food",
-      "char": "ᤖᤥᤋᤡ",
-      "latin": "Roti",
-      "deva": "रोटी",
-      "wordLimbu": "ᤖᤥᤋᤡ",
-      "wordLatin": "Roti / Bread",
-      "englishWord": "Bread (Roti)",
-      "meaning": "Roti / Bread (रोटी) • Food",
-      "emoji": "🍞",
-      "freq": 340
-    },
-    {
-      "id": "w37_honey",
-      "category": "Full Words • Food",
-      "char": "ᤔᤜ",
-      "latin": "Maha",
-      "deva": "मह",
-      "wordLimbu": "ᤔᤜ",
-      "wordLatin": "Honey",
-      "englishWord": "Honey",
-      "meaning": "Honey (मह) • Food",
-      "emoji": "🍯",
-      "freq": 360
-    },
-    {
-      "id": "w37_salt",
-      "category": "Full Words • Food",
-      "char": "ᤏᤢᤴ",
-      "latin": "Nun",
-      "deva": "नुन",
-      "wordLimbu": "ᤏᤢᤴ",
-      "wordLatin": "Salt",
-      "englishWord": "Salt",
-      "meaning": "Salt (नुन) • Kitchen",
-      "emoji": "🧂",
-      "freq": 380
-    },
-    {
-      "id": "w37_sugar",
-      "category": "Full Words • Food",
-      "char": "ᤆᤡᤏᤡ",
-      "latin": "Chini",
-      "deva": "चिनी",
-      "wordLimbu": "ᤆᤡᤏᤡ",
-      "wordLatin": "Sugar",
-      "englishWord": "Sugar",
-      "meaning": "Sugar (चिनी) • Kitchen",
-      "emoji": "🍬",
-      "freq": 400
-    },
-    {
-      "id": "w37_potato",
-      "category": "Full Words • Food",
-      "char": "ᤀᤠᤗᤢ",
-      "latin": "Alu",
-      "deva": "आलु",
-      "wordLimbu": "ᤀᤠᤗᤢ",
-      "wordLatin": "Potato",
-      "englishWord": "Potato",
-      "meaning": "Potato (आलु) • Food",
-      "emoji": "🥔",
-      "freq": 420
-    },
-    {
-      "id": "w37_dal",
-      "category": "Full Words • Food",
-      "char": "ᤍᤠᤸ",
-      "latin": "Dal",
-      "deva": "दाल",
-      "wordLimbu": "ᤍᤠᤸ",
-      "wordLatin": "Lentils (Dal)",
-      "englishWord": "Lentils (Dal)",
-      "meaning": "Dal / Lentils (दाल) • Food",
-      "emoji": "🥣",
-      "freq": 440
-    },
-    {
-      "id": "w37_tarkari",
-      "category": "Full Words • Food",
-      "char": "ᤋᤷᤁᤠᤖᤡ",
-      "latin": "Tarkari",
-      "deva": "तरकारी",
-      "wordLimbu": "ᤋᤷᤁᤠᤖᤡ",
-      "wordLatin": "Curry",
-      "englishWord": "Vegetable Curry",
-      "meaning": "Vegetable Curry (तरकारी) • Food",
-      "emoji": "🍲",
-      "freq": 460
-    },
-    {
-      "id": "w38_eye",
-      "category": "Full Words • Body",
-      "char": "ᤀᤠᤂᤠ",
-      "latin": "Ankha",
-      "deva": "आँखा",
-      "wordLimbu": "ᤀᤠᤂᤠ",
-      "wordLatin": "Eye",
-      "englishWord": "Eye",
-      "meaning": "Eye (आँखा) • Body",
-      "emoji": "👁️",
-      "freq": 320
-    },
-    {
-      "id": "w38_ear",
-      "category": "Full Words • Body",
-      "char": "ᤁᤠᤴ",
-      "latin": "Kan",
-      "deva": "कान",
-      "wordLimbu": "ᤁᤠᤴ",
-      "wordLatin": "Ear",
-      "englishWord": "Ear",
-      "meaning": "Ear (कान) • Body",
-      "emoji": "👂",
-      "freq": 340
-    },
-    {
-      "id": "w38_nose",
-      "category": "Full Words • Body",
-      "char": "ᤏᤠᤰ",
-      "latin": "Nak",
-      "deva": "नाक",
-      "wordLimbu": "ᤏᤠᤰ",
-      "wordLatin": "Nose",
-      "englishWord": "Nose",
-      "meaning": "Nose (नाक) • Body",
-      "emoji": "👃",
-      "freq": 360
-    },
-    {
-      "id": "w38_foot",
-      "category": "Full Words • Body",
-      "char": "ᤂᤢᤳᤋᤠ",
-      "latin": "Khutta",
-      "deva": "खुट्टा",
-      "wordLimbu": "ᤂᤢᤳᤋᤠ",
-      "wordLatin": "Foot",
-      "englishWord": "Foot",
-      "meaning": "Foot (खुट्टा) • Body",
-      "emoji": "🦶",
-      "freq": 380
-    },
-    {
-      "id": "w38_mother",
-      "category": "Full Words • Family",
-      "char": "ᤀᤠᤔᤠ",
-      "latin": "Aama",
-      "deva": "आमा",
-      "wordLimbu": "ᤀᤠᤔᤠ",
-      "wordLatin": "Mother",
-      "englishWord": "Mother",
-      "meaning": "Mother (आमा) • Family",
+      "id": "w32_maya",
+      "category": "Nepali Names I",
+      "char": "ᤔᤠᤕᤠ",
+      "latin": "Maya",
+      "deva": "माया",
+      "wordLimbu": "ᤔᤠᤕᤠ",
+      "wordLatin": "Maya",
+      "englishWord": "Maya",
+      "meaning": "Maya (माया) • Nepali Name",
       "emoji": "👩",
       "freq": 400
     },
     {
-      "id": "w38_father",
-      "category": "Full Words • Family",
-      "char": "ᤒᤢᤒᤠ",
-      "latin": "Buba",
-      "deva": "बुबा",
-      "wordLimbu": "ᤒᤢᤒᤠ",
-      "wordLatin": "Father",
-      "englishWord": "Father",
-      "meaning": "Father (बुबा) • Family",
+      "id": "w32_raju",
+      "category": "Nepali Names I",
+      "char": "ᤖᤠᤈᤢ",
+      "latin": "Raju",
+      "deva": "राजु",
+      "wordLimbu": "ᤖᤠᤈᤢ",
+      "wordLatin": "Raju",
+      "englishWord": "Raju",
+      "meaning": "Raju (राजु) • Nepali Name",
       "emoji": "👨",
       "freq": 420
     },
     {
-      "id": "w38_peacock",
-      "category": "Full Words • Birds",
-      "char": "ᤔᤢᤈᤢᤷ",
-      "latin": "Mujur",
-      "deva": "मुजुर",
-      "wordLimbu": "ᤔᤢᤈᤢᤷ",
-      "wordLatin": "Peacock",
-      "englishWord": "Peacock",
-      "meaning": "Peacock (मुजुर) • Birds",
-      "emoji": "🦚",
+      "id": "w32_rita",
+      "category": "Nepali Names I",
+      "char": "ᤖᤡᤋᤠ",
+      "latin": "Rita",
+      "deva": "रीता",
+      "wordLimbu": "ᤖᤡᤋᤠ",
+      "wordLatin": "Rita",
+      "englishWord": "Rita",
+      "meaning": "Rita (रीता) • Nepali Name",
+      "emoji": "👩",
       "freq": 440
     },
     {
-      "id": "w38_crow",
-      "category": "Full Words • Birds",
-      "char": "ᤁᤠᤃ",
-      "latin": "Kag",
-      "deva": "काग",
-      "wordLimbu": "ᤁᤠᤃ",
-      "wordLatin": "Crow",
-      "englishWord": "Crow",
-      "meaning": "Crow (काग) • Birds",
-      "emoji": "🐦",
+      "id": "w32_mina",
+      "category": "Nepali Names I",
+      "char": "ᤔᤡᤏᤠ",
+      "latin": "Mina",
+      "deva": "मीना",
+      "wordLimbu": "ᤔᤡᤏᤠ",
+      "wordLatin": "Mina",
+      "englishWord": "Mina",
+      "meaning": "Mina (मीना) • Nepali Name",
+      "emoji": "👩",
+      "freq": 460
+    },
+    {
+      "id": "w33_ramesh",
+      "category": "Nepali Names II",
+      "char": "ᤖᤔᤣᤙ",
+      "latin": "Ramesh",
+      "deva": "रमेश",
+      "wordLimbu": "ᤖᤔᤣᤙ",
+      "wordLatin": "Ramesh",
+      "englishWord": "Ramesh",
+      "meaning": "Ramesh (रमेश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 320
+    },
+    {
+      "id": "w33_mahesh",
+      "category": "Nepali Names II",
+      "char": "ᤔᤜᤣᤙ",
+      "latin": "Mahesh",
+      "deva": "महेश",
+      "wordLimbu": "ᤔᤜᤣᤙ",
+      "wordLatin": "Mahesh",
+      "englishWord": "Mahesh",
+      "meaning": "Mahesh (महेश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 340
+    },
+    {
+      "id": "w33_suresh",
+      "category": "Nepali Names II",
+      "char": "ᤛᤢᤖᤣᤙ",
+      "latin": "Suresh",
+      "deva": "सुरेश",
+      "wordLimbu": "ᤛᤢᤖᤣᤙ",
+      "wordLatin": "Suresh",
+      "englishWord": "Suresh",
+      "meaning": "Suresh (सुरेश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 360
+    },
+    {
+      "id": "w33_ganesh",
+      "category": "Nepali Names II",
+      "char": "ᤃᤏᤣᤙ",
+      "latin": "Ganesh",
+      "deva": "गणेश",
+      "wordLimbu": "ᤃᤏᤣᤙ",
+      "wordLatin": "Ganesh",
+      "englishWord": "Ganesh",
+      "meaning": "Ganesh (गणेश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 380
+    },
+    {
+      "id": "w33_mohan",
+      "category": "Nepali Names II",
+      "char": "ᤔᤥᤜᤴ",
+      "latin": "Mohan",
+      "deva": "मोहन",
+      "wordLimbu": "ᤔᤥᤜᤴ",
+      "wordLatin": "Mohan",
+      "englishWord": "Mohan",
+      "meaning": "Mohan (मोहन) • Nepali Name",
+      "emoji": "👨",
+      "freq": 400
+    },
+    {
+      "id": "w33_gopal",
+      "category": "Nepali Names II",
+      "char": "ᤃᤥᤐᤠᤸ",
+      "latin": "Gopal",
+      "deva": "गोपाल",
+      "wordLimbu": "ᤃᤥᤐᤠᤸ",
+      "wordLatin": "Gopal",
+      "englishWord": "Gopal",
+      "meaning": "Gopal (गोपाल) • Nepali Name",
+      "emoji": "👨",
+      "freq": 420
+    },
+    {
+      "id": "w33_kailash",
+      "category": "Nepali Names II",
+      "char": "ᤁᤤᤗᤠᤙ",
+      "latin": "Kailash",
+      "deva": "कैलाश",
+      "wordLimbu": "ᤁᤤᤗᤠᤙ",
+      "wordLatin": "Kailash",
+      "englishWord": "Kailash",
+      "meaning": "Kailash (कैलाश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 440
+    },
+    {
+      "id": "w33_saroj",
+      "category": "Nepali Names II",
+      "char": "ᤛᤖᤥᤈ",
+      "latin": "Saroj",
+      "deva": "सरोज",
+      "wordLimbu": "ᤛᤖᤥᤈ",
+      "wordLatin": "Saroj",
+      "englishWord": "Saroj",
+      "meaning": "Saroj (सरोज) • Nepali Name",
+      "emoji": "👨",
+      "freq": 460
+    },
+    {
+      "id": "w34_kiran",
+      "category": "Nepali Names III",
+      "char": "ᤁᤡᤖᤴ",
+      "latin": "Kiran",
+      "deva": "किरण",
+      "wordLimbu": "ᤁᤡᤖᤴ",
+      "wordLatin": "Kiran",
+      "englishWord": "Kiran",
+      "meaning": "Kiran (किरण) • Nepali Name",
+      "emoji": "🧑",
+      "freq": 320
+    },
+    {
+      "id": "w34_suman",
+      "category": "Nepali Names III",
+      "char": "ᤛᤢᤔᤴ",
+      "latin": "Suman",
+      "deva": "सुमन",
+      "wordLimbu": "ᤛᤢᤔᤴ",
+      "wordLatin": "Suman",
+      "englishWord": "Suman",
+      "meaning": "Suman (सुमन) • Nepali Name",
+      "emoji": "🧑",
+      "freq": 340
+    },
+    {
+      "id": "w34_nabin",
+      "category": "Nepali Names III",
+      "char": "ᤏᤒᤡᤴ",
+      "latin": "Nabin",
+      "deva": "नवीन",
+      "wordLimbu": "ᤏᤒᤡᤴ",
+      "wordLatin": "Nabin",
+      "englishWord": "Nabin",
+      "meaning": "Nabin (नवीन) • Nepali Name",
+      "emoji": "👨",
+      "freq": 360
+    },
+    {
+      "id": "w34_kamal",
+      "category": "Nepali Names III",
+      "char": "ᤁᤔᤸ",
+      "latin": "Kamal",
+      "deva": "कमल",
+      "wordLimbu": "ᤁᤔᤸ",
+      "wordLatin": "Kamal",
+      "englishWord": "Kamal",
+      "meaning": "Kamal (कमल) • Nepali Name",
+      "emoji": "👨",
+      "freq": 380
+    },
+    {
+      "id": "w34_bimal",
+      "category": "Nepali Names III",
+      "char": "ᤒᤡᤔᤸ",
+      "latin": "Bimal",
+      "deva": "बिमल",
+      "wordLimbu": "ᤒᤡᤔᤸ",
+      "wordLatin": "Bimal",
+      "englishWord": "Bimal",
+      "meaning": "Bimal (बिमल) • Nepali Name",
+      "emoji": "👨",
+      "freq": 400
+    },
+    {
+      "id": "w34_dipak",
+      "category": "Nepali Names III",
+      "char": "ᤍᤡᤐᤰ",
+      "latin": "Dipak",
+      "deva": "दिपक",
+      "wordLimbu": "ᤍᤡᤐᤰ",
+      "wordLatin": "Dipak",
+      "englishWord": "Dipak",
+      "meaning": "Dipak (दिपक) • Nepali Name",
+      "emoji": "👨",
+      "freq": 420
+    },
+    {
+      "id": "w34_sagar",
+      "category": "Nepali Names III",
+      "char": "ᤛᤠᤃᤷ",
+      "latin": "Sagar",
+      "deva": "सागर",
+      "wordLimbu": "ᤛᤠᤃᤷ",
+      "wordLatin": "Sagar",
+      "englishWord": "Sagar",
+      "meaning": "Sagar (सागर) • Nepali Name",
+      "emoji": "👨",
+      "freq": 440
+    },
+    {
+      "id": "w34_rajan",
+      "category": "Nepali Names III",
+      "char": "ᤖᤠᤈᤴ",
+      "latin": "Rajan",
+      "deva": "राजन",
+      "wordLimbu": "ᤖᤠᤈᤴ",
+      "wordLatin": "Rajan",
+      "englishWord": "Rajan",
+      "meaning": "Rajan (राजन) • Nepali Name",
+      "emoji": "👨",
+      "freq": 460
+    },
+    {
+      "id": "w36_anita",
+      "category": "Nepali Names IV",
+      "char": "ᤀᤏᤡᤋᤠ",
+      "latin": "Anita",
+      "deva": "अनिता",
+      "wordLimbu": "ᤀᤏᤡᤋᤠ",
+      "wordLatin": "Anita",
+      "englishWord": "Anita",
+      "meaning": "Anita (अनिता) • Nepali Name",
+      "emoji": "👩",
+      "freq": 320
+    },
+    {
+      "id": "w36_sunita",
+      "category": "Nepali Names IV",
+      "char": "ᤛᤢᤏᤡᤋᤠ",
+      "latin": "Sunita",
+      "deva": "सुनिता",
+      "wordLimbu": "ᤛᤢᤏᤡᤋᤠ",
+      "wordLatin": "Sunita",
+      "englishWord": "Sunita",
+      "meaning": "Sunita (सुनिता) • Nepali Name",
+      "emoji": "👩",
+      "freq": 340
+    },
+    {
+      "id": "w36_sarita",
+      "category": "Nepali Names IV",
+      "char": "ᤛᤖᤡᤋᤠ",
+      "latin": "Sarita",
+      "deva": "सरिता",
+      "wordLimbu": "ᤛᤖᤡᤋᤠ",
+      "wordLatin": "Sarita",
+      "englishWord": "Sarita",
+      "meaning": "Sarita (सरिता) • Nepali Name",
+      "emoji": "👩",
+      "freq": 360
+    },
+    {
+      "id": "w36_kabita",
+      "category": "Nepali Names IV",
+      "char": "ᤁᤒᤡᤋᤠ",
+      "latin": "Kabita",
+      "deva": "कबिता",
+      "wordLimbu": "ᤁᤒᤡᤋᤠ",
+      "wordLatin": "Kabita",
+      "englishWord": "Kabita",
+      "meaning": "Kabita (कबिता) • Nepali Name",
+      "emoji": "👩",
+      "freq": 380
+    },
+    {
+      "id": "w36_sabita",
+      "category": "Nepali Names IV",
+      "char": "ᤛᤒᤡᤋᤠ",
+      "latin": "Sabita",
+      "deva": "सबिता",
+      "wordLimbu": "ᤛᤒᤡᤋᤠ",
+      "wordLatin": "Sabita",
+      "englishWord": "Sabita",
+      "meaning": "Sabita (सबिता) • Nepali Name",
+      "emoji": "👩",
+      "freq": 400
+    },
+    {
+      "id": "w36_bimala",
+      "category": "Nepali Names IV",
+      "char": "ᤒᤡᤔᤗᤠ",
+      "latin": "Bimala",
+      "deva": "बिमला",
+      "wordLimbu": "ᤒᤡᤔᤗᤠ",
+      "wordLatin": "Bimala",
+      "englishWord": "Bimala",
+      "meaning": "Bimala (बिमला) • Nepali Name",
+      "emoji": "👩",
+      "freq": 420
+    },
+    {
+      "id": "w36_nisha",
+      "category": "Nepali Names IV",
+      "char": "ᤏᤡᤙᤠ",
+      "latin": "Nisha",
+      "deva": "निशा",
+      "wordLimbu": "ᤏᤡᤙᤠ",
+      "wordLatin": "Nisha",
+      "englishWord": "Nisha",
+      "meaning": "Nisha (निशा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 440
+    },
+    {
+      "id": "w36_puja",
+      "category": "Nepali Names IV",
+      "char": "ᤐᤢᤈᤠ",
+      "latin": "Puja",
+      "deva": "पुजा",
+      "wordLimbu": "ᤐᤢᤈᤠ",
+      "wordLatin": "Puja",
+      "englishWord": "Puja",
+      "meaning": "Puja (पुजा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 460
+    },
+    {
+      "id": "w37_aasha",
+      "category": "Nepali Names V",
+      "char": "ᤀᤠᤙᤠ",
+      "latin": "Aasha",
+      "deva": "आशा",
+      "wordLimbu": "ᤀᤠᤙᤠ",
+      "wordLatin": "Aasha",
+      "englishWord": "Aasha",
+      "meaning": "Aasha (आशा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 320
+    },
+    {
+      "id": "w37_deepa",
+      "category": "Nepali Names V",
+      "char": "ᤍᤡᤐᤠ",
+      "latin": "Deepa",
+      "deva": "दिपा",
+      "wordLimbu": "ᤍᤡᤐᤠ",
+      "wordLatin": "Deepa",
+      "englishWord": "Deepa",
+      "meaning": "Deepa (दिपा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 340
+    },
+    {
+      "id": "w37_rekha",
+      "category": "Nepali Names V",
+      "char": "ᤖᤣᤂᤠ",
+      "latin": "Rekha",
+      "deva": "रेखा",
+      "wordLimbu": "ᤖᤣᤂᤠ",
+      "wordLatin": "Rekha",
+      "englishWord": "Rekha",
+      "meaning": "Rekha (रेखा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 360
+    },
+    {
+      "id": "w37_manisha",
+      "category": "Nepali Names V",
+      "char": "ᤔᤏᤡᤙᤠ",
+      "latin": "Manisha",
+      "deva": "मनिषा",
+      "wordLimbu": "ᤔᤏᤡᤙᤠ",
+      "wordLatin": "Manisha",
+      "englishWord": "Manisha",
+      "meaning": "Manisha (मनिषा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 380
+    },
+    {
+      "id": "w37_sharmila",
+      "category": "Nepali Names V",
+      "char": "ᤙᤷᤔᤡᤗᤠ",
+      "latin": "Sharmila",
+      "deva": "शर्मिला",
+      "wordLimbu": "ᤙᤷᤔᤡᤗᤠ",
+      "wordLatin": "Sharmila",
+      "englishWord": "Sharmila",
+      "meaning": "Sharmila (शर्मिला) • Nepali Name",
+      "emoji": "👩",
+      "freq": 400
+    },
+    {
+      "id": "w37_sujan",
+      "category": "Nepali Names V",
+      "char": "ᤛᤢᤈᤴ",
+      "latin": "Sujan",
+      "deva": "सुजन",
+      "wordLimbu": "ᤛᤢᤈᤴ",
+      "wordLatin": "Sujan",
+      "englishWord": "Sujan",
+      "meaning": "Sujan (सुजन) • Nepali Name",
+      "emoji": "👨",
+      "freq": 420
+    },
+    {
+      "id": "w37_bikash",
+      "category": "Nepali Names V",
+      "char": "ᤒᤡᤁᤠᤙ",
+      "latin": "Bikash",
+      "deva": "बिकाश",
+      "wordLimbu": "ᤒᤡᤁᤠᤙ",
+      "wordLatin": "Bikash",
+      "englishWord": "Bikash",
+      "meaning": "Bikash (बिकाश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 440
+    },
+    {
+      "id": "w37_manish",
+      "category": "Nepali Names V",
+      "char": "ᤔᤏᤡᤙ",
+      "latin": "Manish",
+      "deva": "मनिष",
+      "wordLimbu": "ᤔᤏᤡᤙ",
+      "wordLatin": "Manish",
+      "englishWord": "Manish",
+      "meaning": "Manish (मनिष) • Nepali Name",
+      "emoji": "👨",
+      "freq": 460
+    },
+    {
+      "id": "w38_prakash",
+      "category": "Nepali Names VI",
+      "char": "ᤐᤪᤁᤠᤙ",
+      "latin": "Prakash",
+      "deva": "प्रकाश",
+      "wordLimbu": "ᤐᤪᤁᤠᤙ",
+      "wordLatin": "Prakash",
+      "englishWord": "Prakash",
+      "meaning": "Prakash (प्रकाश) • Nepali Name",
+      "emoji": "👨",
+      "freq": 320
+    },
+    {
+      "id": "w38_prem",
+      "category": "Nepali Names VI",
+      "char": "ᤐᤪᤣᤶ",
+      "latin": "Prem",
+      "deva": "प्रेम",
+      "wordLimbu": "ᤐᤪᤣᤶ",
+      "wordLatin": "Prem",
+      "englishWord": "Prem",
+      "meaning": "Prem (प्रेम) • Nepali Name",
+      "emoji": "👨",
+      "freq": 340
+    },
+    {
+      "id": "w38_prativa",
+      "category": "Nepali Names VI",
+      "char": "ᤐᤪᤋᤡᤓᤠ",
+      "latin": "Prativa",
+      "deva": "प्रतिभा",
+      "wordLimbu": "ᤐᤪᤋᤡᤓᤠ",
+      "wordLatin": "Prativa",
+      "englishWord": "Prativa",
+      "meaning": "Prativa (प्रतिभा) • Nepali Name",
+      "emoji": "👩",
+      "freq": 360
+    },
+    {
+      "id": "w38_khem",
+      "category": "Nepali Names VI",
+      "char": "ᤂᤣᤶ",
+      "latin": "Khem",
+      "deva": "खेम",
+      "wordLimbu": "ᤂᤣᤶ",
+      "wordLatin": "Khem",
+      "englishWord": "Khem",
+      "meaning": "Khem (खेम) • Nepali Name",
+      "emoji": "👨",
+      "freq": 380
+    },
+    {
+      "id": "w38_bhim",
+      "category": "Nepali Names VI",
+      "char": "ᤓᤡᤶ",
+      "latin": "Bhim",
+      "deva": "भीम",
+      "wordLimbu": "ᤓᤡᤶ",
+      "wordLatin": "Bhim",
+      "englishWord": "Bhim",
+      "meaning": "Bhim (भीम) • Nepali Name",
+      "emoji": "👨",
+      "freq": 400
+    },
+    {
+      "id": "w38_dhan",
+      "category": "Nepali Names VI",
+      "char": "ᤎᤴ",
+      "latin": "Dhan",
+      "deva": "धन",
+      "wordLimbu": "ᤎᤴ",
+      "wordLatin": "Dhan",
+      "englishWord": "Dhan",
+      "meaning": "Dhan (धन) • Nepali Name",
+      "emoji": "👨",
+      "freq": 420
+    },
+    {
+      "id": "w38_srijana",
+      "category": "Nepali Names VI",
+      "char": "ᤛᤡᤷᤈᤏᤠ",
+      "latin": "Srijana",
+      "deva": "सिर्जना",
+      "wordLimbu": "ᤛᤡᤷᤈᤏᤠ",
+      "wordLatin": "Srijana",
+      "englishWord": "Srijana",
+      "meaning": "Srijana (सिर्जना) • Nepali Name",
+      "emoji": "👩",
+      "freq": 440
+    },
+    {
+      "id": "w38_tika",
+      "category": "Nepali Names VI",
+      "char": "ᤋᤡᤁᤠ",
+      "latin": "Tika",
+      "deva": "टीका",
+      "wordLimbu": "ᤋᤡᤁᤠ",
+      "wordLatin": "Tika",
+      "englishWord": "Tika",
+      "meaning": "Tika (टीका) • Nepali Name",
+      "emoji": "🧑",
       "freq": 460
     }
   ]

@@ -22,7 +22,12 @@ if (typeof window !== 'undefined') window.clearQuizQuestionTimer = clearQuizQues
 
 function formatQuizTargetMeaning(item) {
     if (!item) return '';
-    if (item.englishWord) return `${item.englishWord} • ${item.deva} (${item.latin})`;
+    if (item.englishWord) {
+        if ((item.latin || '').toLowerCase() === item.englishWord.toLowerCase()) {
+            return `${item.englishWord} (${item.deva})`;
+        }
+        return `${item.englishWord} • ${item.deva} (${item.latin})`;
+    }
     if (item.id && item.id.startsWith('np_')) return `${(item.meaning || '').split('•')[0].trim()} (${item.latin})`;
     return `${item.latin} (${item.deva})`;
 }
@@ -210,9 +215,11 @@ function renderQuizQuestion() {
         revDevaEl.classList.remove('hidden');
         revHintEl.classList.remove('hidden');
         if (isWordItem) {
+            const engTitle = q.target.englishWord || q.target.wordLatin || q.target.latin;
+            const samePron = (engTitle || '').toLowerCase() === (q.target.latin || '').toLowerCase();
             revDevaEl.className = 'font-deva text-2xl sm:text-3xl font-extrabold text-emerald-300 py-1 select-none';
-            revDevaEl.textContent = `${q.target.emoji ? q.target.emoji + ' ' : ''}${q.target.englishWord || q.target.wordLatin || q.target.latin} — ${q.target.deva}`;
-            revHintEl.textContent = `Sound / Pronunciation: ${q.target.latin}`;
+            revDevaEl.textContent = `${q.target.emoji ? q.target.emoji + ' ' : ''}${engTitle} — ${q.target.deva}`;
+            revHintEl.textContent = samePron ? 'Match this Nepali name in Sirijonga script' : `Sound / Pronunciation: ${q.target.latin}`;
         } else {
             revDevaEl.className = 'font-deva text-4xl font-extrabold text-emerald-300 py-1 select-none';
             revDevaEl.textContent = `${q.target.latin} (${q.target.deva})`;
@@ -220,7 +227,7 @@ function renderQuizQuestion() {
         }
     } else {
         promptSubEl.textContent = isWordItem
-            ? 'Read this Sirijonga word & pick its meaning:'
+            ? ((q.target.category || '').includes('Names') ? 'Read this Sirijonga name & pick who it is:' : 'Read this Sirijonga word & pick its meaning:')
             : 'Identify this Sirijonga character:';
         bigGlyphEl.classList.remove('hidden');
         revDevaEl.classList.add('hidden');
@@ -250,10 +257,12 @@ function renderQuizQuestion() {
             `;
         } else if (optIsWord) {
             const topWord = opt.englishWord || ((opt.meaning || '').split('(')[0].trim()) || opt.latin;
+            const samePron = (topWord || '').toLowerCase() === (opt.latin || '').toLowerCase();
+            const subTag = samePron ? 'Nepali Name' : opt.latin;
             btn.innerHTML = `
                 <span class="text-sm sm:text-base font-extrabold text-white">${opt.emoji ? opt.emoji + ' ' : ''}${topWord}</span>
                 <span class="font-deva text-sm font-bold text-sky-300">${opt.deva}</span>
-                <span class="text-[10px] text-slate-400 font-semibold">${opt.latin}</span>
+                <span class="text-[10px] text-slate-400 font-semibold">${subTag}</span>
             `;
         } else {
             btn.innerHTML = `
