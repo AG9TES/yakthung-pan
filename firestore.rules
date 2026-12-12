@@ -53,8 +53,14 @@ service cloud.firestore {
           'createdAt',
           'specialUnlocks',
           'activePasses',
-          'shortTermUnlockExpiresAt'
-        ])
+          'shortTermUnlockExpiresAt',
+          'aiTier',
+          'aiCreditsLimit',
+          'aiCreditsResetAt'
+        ]) &&
+        (!('aiCreditsUsed' in request.resource.data) ||
+          !('aiCreditsUsed' in resource.data) ||
+          request.resource.data.aiCreditsUsed >= resource.data.aiCreditsUsed)
       );
 
       // 4. Only Admins can delete user documents

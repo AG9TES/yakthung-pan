@@ -228,6 +228,7 @@ let aiState = {
     messages: [],
     isBusy: false,
     showSettings: false,
+    showUpgradeCard: false,
     apiKey: '',
     proxyUrl: '',
     model: 'gemini-2.5-flash',
@@ -1123,12 +1124,60 @@ function buildOfflineAiReply(userPrompt) {
     };
 }
 
+function getEffectiveAiQuota() {
+    if (typeof getAiSubscriptionStatus === 'function') {
+        return getAiSubscriptionStatus();
+    }
+    return {
+        tier: 'free',
+        isAdminBypass: false,
+        label: 'Free Plan',
+        badge: 'Free',
+        limit: 0,
+        used: 0,
+        remaining: 0,
+        canUseAi: false,
+        allowProModel: false
+    };
+}
+
+function toggleAiPlansCard() {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    aiState.showUpgradeCard = !aiState.showUpgradeCard;
+    renderAiWorkspace();
+}
+
+function copyAiActivationUid() {
+    let uidText = 'Sign in with Google or Email first to get your Account ID.';
+    try {
+        const fbUser = window.firebase && window.firebase.auth && window.firebase.auth().currentUser;
+        if (fbUser && fbUser.uid) {
+            uidText = `${fbUser.displayName || fbUser.email || 'Learner'} | UID: ${fbUser.uid}`;
+        }
+    } catch (e) {}
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(uidText).catch(() => {});
+    }
+    if (typeof showToast === 'function') {
+        showToast('Account ID copied! Send it to Admin after subscribing to unlock your AI Pass.', '👑');
+    }
+}
+
 /**
  * Optional Live Gemini AI Call (via Firebase-authenticated Proxy URL or direct Gemini API Key).
  * Always grounded with local lexicon matches so Sirijonga script stays accurate.
  */
 async function callGeminiTutor(userPrompt) {
     if (!aiState.proxyUrl && !aiState.apiKey) throw new Error('NO_AI_BACKEND');
+    const quota = getEffectiveAiQuota();
+    if (!quota.canUseAi) {
+        throw new Error(quota.tier === 'free' ? 'SUBSCRIPTION_REQUIRED' : 'CREDITS_EXHAUSTED');
+    }
+
+    const effectiveModel = (aiState.model === 'gemini-2.5-pro' && !quota.allowProModel)
+        ? 'gemini-2.5-flash'
+        : (aiState.model || 'gemini-2.5-flash');
+
     const lexiconHints = searchYakthungKnowledge(userPrompt)
         .map(m => `- "${m.meaning}": Sirijonga=${m.limbu}, Roman=${m.latin}`)
         .join('\n');
@@ -1158,14 +1207,15 @@ async function callGeminiTutor(userPrompt) {
             body: JSON.stringify({
                 prompt: userPrompt,
                 systemPrompt,
-                model: aiState.model || 'gemini-2.5-flash'
+                model: effectiveModel,
+                aiTier: quota.tier
             })
         });
         if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
         const payload = await res.json();
         replyText = payload?.text || payload?.reply || payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
     } else {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiState.model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(aiState.apiKey)}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(effectiveModel)}:generateContent?key=${encodeURIComponent(aiState.apiKey)}`;
         const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1354,6 +1404,25 @@ async function sendAiChatMessage(presetText = null) {
     const text = (presetText !== null ? String(presetText) : (inputEl ? inputEl.value : '')).trim();
     if (!text) return;
 
+    const quota = getEffectiveAiQuota();
+    if (!quota.canUseAi) {
+        if (typeof triggerHaptic === 'function') triggerHaptic('error');
+        aiState.showUpgradeCard = true;
+        const needUpgradeMsg = quota.tier === 'free'
+            ? 'An active Normal AI Pass (50 credits) or Deluxe AI Pass (300 credits) is required to chat with Yakthung AI.'
+            : 'Your Normal AI Pass credits (0 left) are used up! Upgrade to Deluxe AI Pass for 300 credits.';
+        if (typeof showToast === 'function') showToast(needUpgradeMsg, '🔒');
+        aiState.messages.push({ role: 'user', text });
+        aiState.messages.push({
+            role: 'ai',
+            title: 'AI Subscription & Credits Required',
+            text: needUpgradeMsg + '\n\nTap "Upgrade Plan" above to compare Normal Pass (50 credits) and Deluxe Pass (300 credits), or copy your Account ID to activate your pass.'
+        });
+        saveAiHistory();
+        renderAiWorkspace();
+        return;
+    }
+
     if (inputEl && presetText === null) inputEl.value = '';
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
 
@@ -1374,6 +1443,10 @@ async function sendAiChatMessage(presetText = null) {
 
     if (!reply) {
         reply = buildOfflineAiReply(text);
+    }
+
+    if (typeof consumeAiCredit === 'function' && !quota.isAdminBypass) {
+        await consumeAiCredit(1);
     }
 
     aiState.messages.push({ role: 'ai', ...reply });
@@ -1412,24 +1485,94 @@ function renderAiWorkspace() {
     bindAiDelegatedEvents(container);
 
     ensureInitialAiGreeting();
+    const quota = getEffectiveAiQuota();
     const isLive = Boolean(aiState.proxyUrl || aiState.apiKey);
-    const liveBadgeLabel = aiState.proxyUrl ? 'Google + Gemini' : (aiState.apiKey ? 'Gemini Live' : 'Built-in Mini-AI');
+    const liveBadgeLabel = quota.isAdminBypass
+        ? 'Admin Unlimited'
+        : (quota.tier === 'deluxe'
+            ? `👑 Deluxe • ${quota.remaining}/${quota.limit}`
+            : (quota.tier === 'normal'
+                ? `⚡ Normal • ${quota.remaining}/${quota.limit}`
+                : '🔒 Free • 0 Credits'));
+    const liveBadgeClass = quota.tier === 'deluxe'
+        ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+        : (quota.tier === 'normal'
+            ? 'bg-sky-500/20 text-sky-300 border border-sky-400/35'
+            : 'bg-rose-500/15 text-rose-300 border border-rose-400/30');
+
+    const pctUsed = quota.limit > 0 ? Math.min(100, Math.round((quota.remaining / quota.limit) * 100)) : 0;
+    const barColor = quota.tier === 'deluxe'
+        ? 'bg-gradient-to-r from-amber-400 to-yellow-300'
+        : (quota.remaining > 10 ? 'bg-gradient-to-r from-sky-400 to-emerald-400' : 'bg-rose-500');
+
+    const creditStripHtml = `
+        <div class="rounded-2xl bg-[#151d30] border ${quota.tier === 'deluxe' ? 'border-amber-400/35' : (quota.tier === 'normal' ? 'border-sky-400/30' : 'border-rose-400/30')} p-3 space-y-2 shadow">
+            <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                    <span>${quota.isAdminBypass ? '🛡️' : (quota.tier === 'deluxe' ? '👑' : (quota.tier === 'normal' ? '⚡' : '🔒'))}</span>
+                    <span>${quota.label}</span>
+                    <span class="text-[11px] font-bold ${quota.canUseAi ? 'text-emerald-300' : 'text-rose-300'}">
+                        (${quota.isAdminBypass ? 'Unlimited' : `${quota.remaining} / ${quota.limit} API Credits Left`})
+                    </span>
+                </div>
+                <button type="button" onclick="toggleAiPlansCard()" class="tactile-btn px-2.5 py-1 rounded-xl text-[10px] font-extrabold cursor-pointer ${quota.tier === 'deluxe' ? 'bg-amber-400/15 text-amber-200 border border-amber-400/35' : 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow'}">
+                    ${quota.tier === 'deluxe' ? 'View Pass' : (quota.tier === 'normal' ? 'Upgrade to Deluxe' : 'Unlock AI Pass')}
+                </button>
+            </div>
+            ${!quota.isAdminBypass ? `
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div class="h-full ${barColor} transition-all duration-300" style="width: ${pctUsed}%"></div>
+                </div>
+            ` : ''}
+        </div>
+    `;
+
+    const plansCardHtml = aiState.showUpgradeCard ? `
+        <div class="bg-[#151d30] rounded-2xl p-3.5 border border-amber-400/40 space-y-3 shadow-lg animate-card-in">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-amber-300 uppercase tracking-wider">✨ Choose Your AI Pass</span>
+                <button type="button" onclick="toggleAiPlansCard()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-2xl bg-slate-950/70 border ${quota.tier === 'normal' ? 'border-sky-400 ring-1 ring-sky-400/40' : 'border-white/12'} space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-sky-300">⚡ Normal AI Pass</span>
+                        ${quota.tier === 'normal' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">ACTIVE</span>' : ''}
+                    </div>
+                    <div class="text-lg font-black text-white">50 Credits <span class="text-[11px] font-semibold text-slate-400">/ pass</span></div>
+                    <p class="text-[10px] text-slate-300">Limited API credits • Gemini Flash tutor + full Phedape chat access.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-500/15 to-indigo-500/15 border ${quota.tier === 'deluxe' ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-amber-400/35'} space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-300">👑 Deluxe AI Pass</span>
+                        ${quota.tier === 'deluxe' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 font-bold">ACTIVE</span>' : '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">6× CREDITS</span>'}
+                    </div>
+                    <div class="text-lg font-black text-amber-300">300 Credits <span class="text-[11px] font-semibold text-slate-300">/ pass</span></div>
+                    <p class="text-[10px] text-slate-200">Higher credit limit • Unlocks Gemini Pro detailed tutor &amp; priority support.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+                <span class="text-[10px] text-slate-300">Subscribe &amp; send your Account ID to activate your pass immediately:</span>
+                <button type="button" onclick="copyAiActivationUid()" class="tactile-btn px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black cursor-pointer">📋 Copy Account ID</button>
+            </div>
+        </div>
+    ` : '';
 
     const settingsHtml = aiState.showSettings ? `
         <div class="bg-[#151d30] rounded-2xl p-3.5 border border-indigo-400/35 space-y-2.5 shadow-lg animate-card-in">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-white">⚙️ Optional Live Gemini AI Upgrade</span>
+                <span class="text-xs font-extrabold text-white">⚙️ Live Gemini API Settings</span>
                 <button type="button" onclick="toggleAiSettingsPanel()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <p class="text-[11px] text-slate-300 leading-snug">
-                Yakthung Mini-AI works <strong>100% offline</strong> with zero quota. Optionally add a Firebase/Cloud AI proxy URL or Gemini API key below.
+                Connect a Firebase-authenticated Cloud AI proxy or Gemini API key. Normal Pass gives 50 credits; Deluxe Pass gives 300 credits &amp; Pro model access.
             </p>
-            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL (optional)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Gemini API Key (optional)..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
+            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Gemini API Key..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
             <div class="flex items-center gap-2">
                 <select id="aiGeminiModelSelect" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white">
-                    <option value="gemini-2.5-flash" ${aiState.model === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Fast)</option>
-                    <option value="gemini-2.5-pro" ${aiState.model === 'gemini-2.5-pro' ? 'selected' : ''}>gemini-2.5-pro (Detailed)</option>
+                    <option value="gemini-2.5-flash" ${aiState.model === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Normal &amp; Deluxe)</option>
+                    <option value="gemini-2.5-pro" ${aiState.model === 'gemini-2.5-pro' ? 'selected' : ''}>gemini-2.5-pro (Deluxe Pass Only)</option>
                 </select>
                 <button type="button" onclick="saveAiApiKeyFromUI()" class="tactile-btn px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold cursor-pointer">Save</button>
             </div>
@@ -1546,7 +1689,7 @@ function renderAiWorkspace() {
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <h2 class="text-sm font-black text-white truncate">Yakthung Mini-AI</h2>
-                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isLive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-400/15 text-amber-300 border border-amber-400/30'}">${liveBadgeLabel}</span>
+                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${liveBadgeClass}">${liveBadgeLabel}</span>
                     </div>
                     <p class="text-[10px] text-slate-300 truncate">Translate, write names/places &amp; learn Sirijonga</p>
                 </div>
@@ -1558,6 +1701,8 @@ function renderAiWorkspace() {
             </div>
         </div>
 
+        ${creditStripHtml}
+        ${plansCardHtml}
         ${settingsHtml}
         ${liveWarningHtml}
 
@@ -1586,6 +1731,8 @@ function renderAiWorkspace() {
 if (typeof window !== 'undefined') {
     window.initAiTutor = () => { loadAiSettings(); renderAiWorkspace(); };
     window.setAiMode = setAiMode;
+    window.toggleAiPlansCard = toggleAiPlansCard;
+    window.copyAiActivationUid = copyAiActivationUid;
     window.toggleAiSettingsPanel = toggleAiSettingsPanel;
     window.saveAiApiKeyFromUI = saveAiApiKeyFromUI;
     window.clearAiChatHistory = clearAiChatHistory;

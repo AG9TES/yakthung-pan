@@ -284,7 +284,11 @@ async function syncUserSession(user, onOverridesUpdated = null) {
                 levelCompletionMap: { level_1: 0 },
                 specialUnlocks: {},
                 activePasses: [],
-                shortTermUnlockExpiresAt: null
+                shortTermUnlockExpiresAt: null,
+                aiTier: 'free',
+                aiCreditsLimit: 0,
+                aiCreditsUsed: 0,
+                aiCreditsResetAt: null
             });
             pendingSignupUsername = null;
         } else if (justSignedUpUid === user.uid) {
@@ -377,7 +381,8 @@ async function recordUserProgress(uid, {
     progressPct = null,
     levelKey = null,
     levelPct = null,
-    unlockedLevels = null
+    unlockedLevels = null,
+    aiCreditsUsedDelta = 0
 } = {}) {
     const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
     if (!db || !uid) return;
@@ -392,6 +397,9 @@ async function recordUserProgress(uid, {
     }
     if (widgetsToAdd > 0) {
         payload.widgetsEarned = FieldValue.increment(widgetsToAdd);
+    }
+    if (aiCreditsUsedDelta > 0) {
+        payload.aiCreditsUsed = FieldValue.increment(aiCreditsUsedDelta);
     }
     if (newLevel !== null) payload.currentLevel = Number(newLevel) || 1;
     if (progressPct !== null) payload.levelProgress = Number(progressPct) || 0;
@@ -424,6 +432,15 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
         if (prev.accountStatus !== 'suspended' && overrides.accountStatus === 'suspended') {
             showToast('Notice: Your account status is currently suspended.', '⚠️');
         }
+        if ((prev.aiTier || 'free') !== (overrides.aiTier || 'free')) {
+            if (overrides.aiTier === 'deluxe') {
+                showToast(`👑 Deluxe AI Pass activated! ${Number(overrides.aiCreditsLimit) || 300} AI credits ready!`, '👑');
+            } else if (overrides.aiTier === 'normal') {
+                showToast(`⚡ Normal AI Pass activated! ${Number(overrides.aiCreditsLimit) || 50} AI credits ready!`, '🤖');
+            } else {
+                showToast('AI Subscription plan updated to Free tier.', '🔒');
+            }
+        }
     }
 
     const nextLevel = Number(overrides.currentLevel) || 1;
@@ -437,6 +454,10 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
     progress.activePasses = Array.isArray(overrides.activePasses) ? overrides.activePasses : [];
     progress.shortTermUnlockExpiresAt = overrides.shortTermUnlockExpiresAt || null;
     progress.hasActiveShortTermPass = Boolean(overrides.hasActiveShortTermPass);
+    progress.aiTier = overrides.aiTier || 'free';
+    progress.aiCreditsLimit = Number(overrides.aiCreditsLimit) || 0;
+    progress.aiCreditsUsed = Number(overrides.aiCreditsUsed) || 0;
+    progress.aiCreditsResetAt = overrides.aiCreditsResetAt || null;
     progress.accountStatus = overrides.accountStatus || 'active';
     progress.role = overrides.role || 'user';
 
@@ -473,6 +494,9 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
         saveLocalProgressOnly();
     } else if (typeof updateHudDisplay === 'function') {
         updateHudDisplay();
+    }
+    if (typeof renderAiWorkspace === 'function') {
+        try { renderAiWorkspace(); } catch (e) {}
     }
 
     updateAuthHUD();
@@ -987,7 +1011,11 @@ async function signUpWithEmailPassword(username = null, email = null, password =
                             levelCompletionMap: { level_1: 0 },
                             specialUnlocks: {},
                             activePasses: [],
-                            shortTermUnlockExpiresAt: null
+                            shortTermUnlockExpiresAt: null,
+                            aiTier: 'free',
+                            aiCreditsLimit: 0,
+                            aiCreditsUsed: 0,
+                            aiCreditsResetAt: null
                         });
                         console.log('[Firestore] User document created in users/' + res.user.uid);
                     } catch (fsErr) {

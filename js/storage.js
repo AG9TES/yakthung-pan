@@ -31,6 +31,10 @@ function getDefaultProgress() {
         activePasses: [],
         shortTermUnlockExpiresAt: null,
         hasActiveShortTermPass: false,
+        aiTier: 'free',
+        aiCreditsLimit: 0,
+        aiCreditsUsed: 0,
+        aiCreditsResetAt: null,
         accountStatus: 'active',
         role: 'user',
         theme: 'obsidian'
@@ -211,6 +215,119 @@ function hasActiveDoubleXpBooster() {
     const booster = progress.specialUnlocks.double_xp_booster;
     if (!booster || !booster.active) return false;
     return booster.expiresAt === 'permanent' || (typeof booster.expiresAt === 'number' && booster.expiresAt > Date.now());
+}
+
+const AI_PASS_PLANS = {
+    free: { id: 'free', label: 'Free Plan', badge: 'Free', credits: 0, maxModel: 'none' },
+    normal: { id: 'normal', label: 'Normal AI Pass', badge: 'Normal Pass', credits: 50, maxModel: 'gemini-2.5-flash' },
+    deluxe: { id: 'deluxe', label: 'Deluxe AI Pass', badge: 'Deluxe Pass', credits: 300, maxModel: 'gemini-2.5-pro' }
+};
+
+function isPassUnlockActive(entry) {
+    if (!entry || !entry.active) return false;
+    return entry.expiresAt === 'permanent' || (typeof entry.expiresAt === 'number' && entry.expiresAt > Date.now());
+}
+
+function getAiSubscriptionStatus() {
+    const isAdminOrDev = Boolean(
+        (typeof devMode !== 'undefined' && devMode) ||
+        (typeof progress !== 'undefined' && progress && progress.role === 'admin')
+    );
+    if (isAdminOrDev) {
+        return {
+            tier: 'deluxe',
+            isAdminBypass: true,
+            label: 'Admin Unlimited',
+            badge: 'Admin Pass',
+            limit: 9999,
+            used: 0,
+            remaining: 9999,
+            canUseAi: true,
+            allowProModel: true,
+            expiresAt: 'permanent'
+        };
+    }
+
+    const p = (typeof progress !== 'undefined' && progress) ? progress : getDefaultProgress();
+    const unlocks = p.specialUnlocks || {};
+    const deluxeEntry = unlocks.ai_deluxe_pass;
+    const normalEntry = unlocks.ai_normal_pass;
+
+    let tier = 'free';
+    let expiresAt = null;
+    const hasExpiredExplicitPass = Boolean(
+        (deluxeEntry && deluxeEntry.active && !isPassUnlockActive(deluxeEntry)) ||
+        (normalEntry && normalEntry.active && !isPassUnlockActive(normalEntry))
+    );
+    if (isPassUnlockActive(deluxeEntry)) {
+        tier = 'deluxe';
+        expiresAt = deluxeEntry.expiresAt;
+    } else if (isPassUnlockActive(normalEntry)) {
+        tier = 'normal';
+        expiresAt = normalEntry.expiresAt;
+    } else if (!hasExpiredExplicitPass && (p.aiTier === 'deluxe' || p.aiTier === 'normal')) {
+        tier = p.aiTier;
+    }
+
+    const plan = AI_PASS_PLANS[tier] || AI_PASS_PLANS.free;
+    const limit = tier === 'free'
+        ? 0
+        : (Number(p.aiCreditsLimit) > 0 ? Number(p.aiCreditsLimit) : plan.credits);
+    const used = Math.max(0, Number(p.aiCreditsUsed) || 0);
+    const remaining = tier === 'free' ? 0 : Math.max(0, limit - used);
+
+    return {
+        tier,
+        isAdminBypass: false,
+        label: plan.label,
+        badge: plan.badge,
+        limit,
+        used,
+        remaining,
+        canUseAi: tier !== 'free' && remaining > 0,
+        allowProModel: tier === 'deluxe',
+        expiresAt
+    };
+}
+
+async function consumeAiCredit(amount = 1) {
+    const status = getAiSubscriptionStatus();
+    if (status.isAdminBypass) {
+        return { ok: true, tier: status.tier, remaining: 9999, limit: 9999, isAdminBypass: true };
+    }
+    if (!status.canUseAi) {
+        return {
+            ok: false,
+            reason: status.tier === 'free' ? 'SUBSCRIPTION_REQUIRED' : 'CREDITS_EXHAUSTED',
+            status
+        };
+    }
+
+    const delta = Math.max(1, Number(amount) || 1);
+    progress.aiCreditsUsed = status.used + delta;
+    if (typeof saveLocalProgressOnly === 'function') {
+        saveLocalProgressOnly();
+    } else if (typeof saveProgress === 'function') {
+        saveProgress();
+    }
+
+    try {
+        const authUid = (typeof window !== 'undefined' && window.firebase && window.firebase.auth && window.firebase.auth().currentUser && window.firebase.auth().currentUser.uid) || null;
+        if (authUid && typeof recordUserProgress === 'function') {
+            await recordUserProgress(authUid, { aiCreditsUsedDelta: delta });
+        }
+    } catch (e) {
+        console.warn('[AI Credits] Cloud sync notice:', e);
+    }
+
+    const next = getAiSubscriptionStatus();
+    return { ok: true, tier: next.tier, remaining: next.remaining, limit: next.limit, isAdminBypass: false };
+}
+
+if (typeof window !== 'undefined') {
+    window.AI_PASS_PLANS = AI_PASS_PLANS;
+    window.getAiSubscriptionStatus = getAiSubscriptionStatus;
+    window.consumeAiCredit = consumeAiCredit;
 }
 
 function getProgressStorageKey() {
