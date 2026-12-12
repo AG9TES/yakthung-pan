@@ -186,6 +186,10 @@ function renderSaknamStep() {
         btn.onclick = () => selectSaknamOption(btn, opt.limbu === item.answer, item);
         grid.appendChild(btn);
     });
+
+    if (typeof scheduleAutoPronounceItem === 'function') {
+        scheduleAutoPronounceItem(item, 150);
+    }
 }
 
 function playCurrentSaknamAudio() {

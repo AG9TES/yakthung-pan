@@ -249,3 +249,28 @@ function speakCurrentCharacter() {
     }
 }
 
+function cancelAutoPronounceItem() {
+    if (typeof session !== 'undefined' && session && session.autoSpeakTimer) {
+        clearTimeout(session.autoSpeakTimer);
+        session.autoSpeakTimer = null;
+    }
+}
+
+function scheduleAutoPronounceItem(item, delayMs = 140) {
+    cancelAutoPronounceItem();
+    if (!item || typeof AudioSystem === 'undefined' || typeof AudioSystem.playItem !== 'function') return;
+    if (typeof session === 'undefined' || !session) return;
+    session.autoSpeakTimer = setTimeout(() => {
+        session.autoSpeakTimer = null;
+        try {
+            const modal = typeof document !== 'undefined' ? document.getElementById('lessonModal') : null;
+            if (modal && modal.classList && modal.classList.contains('hidden')) return;
+        } catch (e) {}
+        AudioSystem.playItem(item, 440);
+    }, delayMs);
+}
+if (typeof window !== 'undefined') {
+    window.cancelAutoPronounceItem = cancelAutoPronounceItem;
+    window.scheduleAutoPronounceItem = scheduleAutoPronounceItem;
+}
+

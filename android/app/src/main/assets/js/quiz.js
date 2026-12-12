@@ -281,6 +281,10 @@ function renderQuizQuestion() {
         const timerBox = document.getElementById('quizTimerBox');
         if (timerBox) timerBox.classList.add('hidden');
     }
+
+    if (isReverse && typeof scheduleAutoPronounceItem === 'function') {
+        scheduleAutoPronounceItem(q.target, 150);
+    }
 }
 
 function playQuizPromptAudio() {

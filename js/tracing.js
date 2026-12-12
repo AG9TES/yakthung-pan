@@ -803,6 +803,10 @@ function loadCurrentTraceCard() {
             initTracingBuffers();
         }
     }, 25);
+
+    if (typeof scheduleAutoPronounceItem === 'function') {
+        scheduleAutoPronounceItem(letter, 140);
+    }
 }
 
 function advanceTraceStep() {
@@ -825,7 +829,6 @@ function advanceTraceStep() {
 
     const total = session.activeLevel.letterIds.length;
     if (session.stepIdx < total - 1) {
-        playTone(587.33, 'note');
         session.stepIdx++;
         const stepPct = Math.round((session.stepIdx / total) * 100);
         const lvlNum = Number(session.activeLevel && session.activeLevel.levelNum) || 1;

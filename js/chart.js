@@ -75,7 +75,6 @@ function renderChartSection(tabName, customBody = null) {
             `;
             btn.onclick = () => {
                 if (typeof triggerHaptic === 'function') triggerHaptic('light');
-                AudioSystem.playItem(item);
                 startSingleLetterPractice(item);
             };
             grid.appendChild(btn);
@@ -117,7 +116,6 @@ function renderChartSection(tabName, customBody = null) {
             `;
             btn.onclick = () => {
                 if (typeof triggerHaptic === 'function') triggerHaptic('light');
-                AudioSystem.playItem(item);
                 startSingleLetterPractice(item);
             };
             grid.appendChild(btn);
@@ -322,7 +320,6 @@ function renderChartSection(tabName, customBody = null) {
             `;
             btn.onclick = () => {
                 if (typeof triggerHaptic === 'function') triggerHaptic('light');
-                AudioSystem.playItem(item);
                 startSingleLetterPractice(item);
             };
             grid.appendChild(btn);

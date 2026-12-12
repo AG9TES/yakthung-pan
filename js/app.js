@@ -361,6 +361,7 @@ window.switchNavTab = switchNavTab;
 
 function closeLessonModal() {
     if (typeof clearQuizQuestionTimer === 'function') clearQuizQuestionTimer();
+    if (typeof cancelAutoPronounceItem === 'function') cancelAutoPronounceItem();
     const modal = document.getElementById('lessonModal');
     if (modal) {
         modal.classList.add('hidden');

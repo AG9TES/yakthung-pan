@@ -59,6 +59,10 @@ function loadVillagePhraseStep() {
 
     session.tileBank = combined;
     renderTileTrays();
+
+    if (typeof scheduleAutoPronounceItem === 'function') {
+        scheduleAutoPronounceItem(item, 150);
+    }
 }
 
 function playCurrentTileAudio() {
