@@ -812,27 +812,70 @@ function getLearnerProgressSummary() {
     return { lvlNum, xp, mastered, totalLvls, curTitle: curLvlObj ? curLvlObj.title : `Level ${lvlNum}` };
 }
 
+function getLiveAiRuntimeStatus() {
+    const quota = getEffectiveAiQuota();
+    const backend = resolveRankAiBackend(quota);
+    const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+    const hasEndpoint = Boolean(backend.proxyUrl || backend.apiKey);
+    return {
+        quota,
+        backend,
+        isOnline,
+        hasEndpoint,
+        isLiveReady: Boolean(quota.canUseAi && hasEndpoint && isOnline),
+        modeName: backend.proxyUrl ? 'Rank Cloudflare Proxy + Gemini API' : (backend.apiKey ? 'Direct Gemini API (Rank Vault)' : 'Offline Mini-AI')
+    };
+}
+
+function isExplicitTranslationRequest(rawInput) {
+    const q = String(rawInput || '').trim().toLowerCase();
+    if (!q) return false;
+    if (containsLimbuScript(rawInput)) return true;
+    return /\b(translate|convert|transliterate|spell|write my name|write the name|how do (?:you|i|we) say|how (?:do|can) (?:i|you) write|how to say|how to write|what is .* in (?:limbu|yakthung|sirijonga)|in limbu|into limbu|in yakthung|in sirijonga|to sirijonga|sirijonga for)\b/i.test(q);
+}
+
+function isExplainOrMeaningRequest(rawInput) {
+    const q = String(rawInput || '').trim().toLowerCase();
+    if (!q) return false;
+    return /\b(what is the meaning|what's the meaning|whats the meaning|meaning of|what does .+ mean|what do .+ mean|explain|tell me about|difference between|why is|why does|how does .+ work|define)\b/i.test(q);
+}
+
+function extractExplainTarget(rawInput) {
+    return String(rawInput || '')
+        .trim()
+        .replace(/^[^\p{L}\p{N}\u1900-\u194f]+/u, '')
+        .replace(/^(?:please\s+|can you\s+|could you\s+|tell me\s+|help me\s+)*/i, '')
+        .replace(/^(?:what\s+is\s+the\s+meaning\s+of|what(?:'s|s)?\s+the\s+meaning\s+of|meaning\s+of|what\s+does|what\s+do|explain\s+(?:the\s+(?:word|meaning\s+of|term)\s+)?|tell\s+me\s+about|define)\s+/i, '')
+        .replace(/\s+(?:mean|means|meaning)(?:\s+in\s+(?:english|nepali|yakthung|limbu|sirijonga))?[\?\!.]*$/i, '')
+        .replace(/\s+(?:in\s+(?:english|nepali|yakthung|limbu|sirijonga))[\?\!.]*$/i, '')
+        .replace(/["'“”‘’\?\!\.]+/g, '')
+        .trim();
+}
+
 /**
  * Yakthung Mini-AI Conversational Brain (100% Built-in, Intent-Aware, Zero Quota).
+ * Replies naturally in Chat Tutor mode instead of mechanically translating every English sentence.
  */
 function buildOfflineAiReply(userPrompt) {
     const raw = String(userPrompt || '').trim();
     const cleanedIcon = raw.replace(/^[^\p{L}\p{N}\u1900-\u194f]+/u, '').trim();
     const q = cleanedIcon.toLowerCase();
+    const qNoLeadGreeting = q.replace(/^(?:hi|hii+|hello|helo|hey|heyy+|sewaro|namaste|namaskar)[,\s!]+(?=\S)/i, '').trim();
+    const qActive = qNoLeadGreeting || q;
 
     // 0. Check if user is answering an active mini-quiz in chat!
-    if (aiState.pendingQuiz && !q.includes('quiz') && !q.includes('explain')) {
-        if (/^(skip|stop|cancel|exit|quit|pass)$/i.test(q)) {
+    if (aiState.pendingQuiz && !qActive.includes('quiz') && !qActive.includes('explain')) {
+        if (/^(skip|stop|cancel|exit|quit|pass)$/i.test(qActive)) {
             aiState.pendingQuiz = null;
             return {
                 title: 'Quiz Ended',
-                text: 'No problem! Ask me any Limbu word, grammar question, or type "quiz me" anytime.',
-                chips: ['💬 Practice Greeting', '✍️ Write "Yakthung Pan"']
+                text: 'No problem! Ask me any question, word meaning, or type "quiz me" anytime.',
+                chips: ['💬 Practice Greeting', '🎓 Teach me a word']
             };
         }
         const target = aiState.pendingQuiz;
         aiState.pendingQuiz = null;
-        const cleanAns = q.replace(/["'?!.]/g, '').trim();
+        const cleanAns = qActive.replace(/["'?!.]/g, '').trim();
         const isCorrect =
             cleanAns === target.latin.toLowerCase() ||
             cleanAns === target.char.toLowerCase() ||
@@ -877,27 +920,100 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (aiState.context.askedWellBeing && /^(good|fine|great|ok|okay|well|i'?m good|i'?m fine|doing great|nuba|nubaro)[\s!?.]*$/i.test(q)) {
+    if (aiState.context.askedWellBeing && /^(good|fine|great|ok|okay|well|i'?m good|i'?m fine|doing great|doing well|nuba|nubaro)[\s!?.]*$/i.test(qActive)) {
         aiState.context.askedWellBeing = false;
         return {
             title: 'Wonderful to hear! (Nubaro)',
-            text: 'In Limbu you reply "ᤏᤢᤒᤠᤖᤥ" (Nubaro — I am well!), then say "ᤏᤥᤃᤣᤴ" (Nogen — Thank you). What would you like to learn next?',
+            text: 'Glad you are doing well! In Limbu you can reply "ᤏᤢᤒᤠᤖᤥ" (Nubaro — I am well!), and "ᤏᤥᤃᤣᤴ" (Nogen — Thank you). What would you like to ask or learn next?',
             limbu: '\u190f\u1922\u1912\u1920\u1916\u1925 • \u190f\u1925\u1903\u1923\u1934',
             latin: 'Nubaro • Nogen',
             speakText: 'Nubaro, Nogen',
-            chips: ['🎓 Teach me a word', '❓ Quiz me', '✍️ Write "Water"']
+            chips: ['🎓 Teach me a word', '❓ Quiz me', '🙏 Meaning of Sewaro']
         };
     }
 
-    // 2. Place / Origin recognition ("I am from Dharan", "write Kathmandu", "my village is Phedap")
-    const placeMatch = raw.match(/(?:i am from|i'm from|im from|i live in|come from|from)\s+([a-zA-Z][a-zA-Z\s'-]{1,28})/i);
+    // 2. API / Model / Connection / Quota Status Questions (e.g. "are you working on API?")
+    if (/\b(api|gemini|live ai|offline|online|working on|connected|powered by|which model|what model|proxy|vault|credits? left|how many credits)\b/i.test(qActive)) {
+        const st = getLiveAiRuntimeStatus();
+        const tierLine = st.quota.isAdminBypass ? 'Admin Unlimited' : `${st.quota.label} (${st.quota.remaining}/${st.quota.limit} credits left)`;
+        if (st.isLiveReady) {
+            return {
+                title: 'Live Gemini API Status ✅',
+                text: `Yes! I am connected to live Google Gemini API (${st.backend.model}) via ${st.modeName}.\n• Active Rank: ${tierLine}\n• Ask me anything naturally — meanings, grammar, conversation, or cultural context!`,
+                chips: ['💬 Practice Greeting', '🎓 Teach me a word', '❓ Quiz me']
+            };
+        }
+        const reason = !st.quota.canUseAi
+            ? 'Your account does not have active Rank AI credits yet.'
+            : (!st.isOnline
+                ? 'Your device appears to be offline right now.'
+                : (aiState.lastLiveError
+                    ? `Live Gemini call fell back due to: ${aiState.lastLiveError}`
+                    : 'No Live Gemini API key or proxy URL is saved for this session yet.'));
+        return {
+            title: 'AI Engine Status: Built-in Mini-AI 🤖',
+            text: `Right now I am replying using the built-in Offline Yakthung Mini-AI engine (not live Gemini API).\n• Why: ${reason}\n• Rank Status: ${tierLine}\n• To enable live Gemini API (${st.backend.model}): save your key in Admin → Rank AI Key Vault (and publish Firestore rules) or paste a key in ⚙️ Settings.`,
+            chips: ['🎓 Teach me a word', '📖 Explain Chuk-sak', '❓ Quiz me']
+        };
+    }
+
+    // 3. Identity Questions ("Who are you?", "What are you?")
+    if (/\b(your name|who are you|what are you|who made you|tell me about yourself|are you (?:a |an )?(?:ai|bot|robot|real|human))\b/i.test(qActive)) {
+        const st = getLiveAiRuntimeStatus();
+        aiState.context.askedName = true;
+        const engineDesc = st.isLiveReady
+            ? `I'm powered live by Gemini API (${st.backend.model}) and grounded in authentic Phedape Limbu script rules.`
+            : `Right now I'm running on the built-in Offline Yakthung Mini-AI brain (always available without using external API calls).`;
+        return {
+            title: 'Sewaro! I am Yakthung Pan AI 🤖',
+            text: `Hello! I am your Yakthung Pan AI Companion and Phedape Limbu Tutor.\n${engineDesc}\n\nYou can chat with me naturally, ask what Limbu words mean, practice greetings, or ask me to quiz you. What is your name?`,
+            chips: ['💬 Practice Greeting', '❓ Quiz me', '🎓 Teach me a word']
+        };
+    }
+
+    // 4. Casual Small-Talk ("How are you?", "What's up?", "Bye", "Nice to meet you")
+    if (/^(?:how are (?:you|u)|how's it going|hows it going|how r u|what'?s up|whats up|are you ok(?:ay)?|nice to meet you|good night|bye|goodbye|see you|have a good day|how do you do)[\s!?.]*$/i.test(qActive)) {
+        if (/bye|goodbye|see you|good night/i.test(qActive)) {
+            return {
+                title: 'Khema! See you soon 👋',
+                text: 'Goodbye and happy learning! Come back anytime to practice Yakthung Pan and Sirijonga script.',
+                limbu: '\u190f\u1925\u1903\u1923\u1934',
+                latin: 'Nogen! (Thank you)',
+                speakText: 'Nogen',
+                chips: ['💬 Practice Greeting', '🎓 Teach me a word']
+            };
+        }
+        aiState.context.askedWellBeing = true;
+        return {
+            title: 'Nubaro! Doing great, thank you 😊',
+            text: 'Hello! I am doing well ("ᤏᤢᤒᤠᤖᤥ" Nubaro) and ready to help you learn Phedape Limbu! How are you doing today, or what would you like to explore?',
+            chips: ['💚 Nubaro (I am fine)', '🎓 Teach me a word', '❓ Quiz me']
+        };
+    }
+
+    // 5. Greetings ("Hi", "Hello", "Hey there", "Sewaro", "Good morning", etc.)
+    const pureGreetingPattern = /^(?:hi|hii+|hello|helo|hey|heyy+|sewaro|sewaroo|namaste|namaskar|good morning|good afternoon|good evening|good day|greetings|yo)[\s,!.]*(?:there|friend|ai|tutor|bot|buddy|bro|sir|ma'am|everyone)?[\s!?.]*$/i;
+    if (pureGreetingPattern.test(q) || (!isExplicitTranslationRequest(q) && !isExplainOrMeaningRequest(q) && /^(?:hi|hello|hey|sewaro|namaste)\b/i.test(q) && q.split(/\s+/).length <= 4 && !searchYakthungKnowledge(q).some(m => m.score >= 85 && q !== 'sewaro' && q !== 'namaste'))) {
+        aiState.context.askedWellBeing = true;
+        return {
+            title: 'Sewaro! Hello & Greetings 🙏',
+            text: 'Hello! Warm Yakthung greetings — "Sewaro!" (ᤛᤣᤘᤠᤖᤥ).\nHow can I help you today? You can ask me what a word means, chat with me, practice conversation, or take a quick quiz!',
+            limbu: '\u191b\u1923\u1918\u1920\u1916\u1925',
+            latin: 'Sewaro! (Hello / Greetings)',
+            speakText: 'Sewaro',
+            chips: ['🗣️ Who are you?', '🎓 Teach me a word', '❓ Quiz me', '💚 I am fine']
+        };
+    }
+
+    // 6. Place / Origin recognition ("I am from Dharan", "my village is Phedap")
+    const placeMatch = raw.match(/(?:i am from|i'm from|im from|i live in|come from|my village is|my city is)\s+([a-zA-Z][a-zA-Z\s'-]{1,28})/i);
     if (placeMatch && placeMatch[1]) {
         const placeName = placeMatch[1].trim().replace(/[?.!]+$/, '');
         const nicePlace = placeName.split(/\s+/).map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
         const placeLimbu = transliterateRomanToLimbu(placeName, { isProperNoun: true });
         return {
             title: `Beautiful place: ${nicePlace}!`,
-            text: `Here is how to write "${nicePlace}" in Sirijonga script and say "My home/place is ${nicePlace}":`,
+            text: `How nice! Here is how to write "${nicePlace}" in Sirijonga script and say "My home/place is ${nicePlace}":`,
             limbu: `\u1900\u1931\u1903\u1920 \u191c\u1921\u1936 ${placeLimbu}`,
             latin: `Anga him ${nicePlace} (${placeLimbu})`,
             speakText: nicePlace,
@@ -905,25 +1021,8 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 3. Follow-up context ("what about ...", "and ...", "break it down")
-    const followUpMatch = q.match(/^(?:what about|how about|and)\s+(.+?)[\?\!.]*$/i);
-    if (followUpMatch && followUpMatch[1]) {
-        const targetQuery = followUpMatch[1].trim();
-        const tr = translateYakthungOffline(targetQuery, 'en-to-lim');
-        if (tr) {
-            aiState.context.lastWord = tr;
-            return {
-                title: `Yakthung Mini-AI • "${targetQuery}"`,
-                text: `${tr.translation}${tr.deva ? `\nDevanagari: ${tr.deva}` : ''}${tr.note ? `\nNote: ${tr.note}` : ''}`,
-                limbu: tr.limbu,
-                latin: tr.latin,
-                speakText: tr.latin,
-                chips: ['🔊 Break it down', '❓ Quiz me', '🙏 Translate "Thank you"']
-            };
-        }
-    }
-
-    if ((q.includes('break it down') || q.includes('spell it') || q.includes('which letters')) && aiState.context.lastWord) {
+    // 7. Follow-up context ("break it down", "spell it", "what about <word>")
+    if ((qActive.includes('break it down') || qActive.includes('spell it') || qActive.includes('which letters')) && aiState.context.lastWord) {
         const lw = aiState.context.lastWord;
         const parts = breakdownLimbuSyllables(lw.limbu).map(b => `${b.char} → ${b.roman} (${b.role})`).join('\n• ');
         return {
@@ -936,29 +1035,45 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 4. Conversational appreciation, help, motivation, & daily lesson intents
-    if (/^(thanks|thank you|thank u|nogen|dhanyabad|nice|awesome|cool|great|wow)[\s!.]*$/i.test(q) || q.includes('thank you')) {
-        if (!q.includes('translate') && !q.includes('say')) {
+    const followUpMatch = qActive.match(/^(?:what about|how about)\s+([a-zA-Z\s]{1,28})[\?\!.]*$/i);
+    if (followUpMatch && followUpMatch[1]) {
+        const targetQuery = followUpMatch[1].trim();
+        const hits = searchYakthungKnowledge(targetQuery);
+        if (hits.length && hits[0].score >= 65) {
+            const tr = translateYakthungOffline(targetQuery, 'en-to-lim');
+            aiState.context.lastWord = tr;
             return {
-                title: 'Nogen! You are very welcome 🙏',
-                text: 'In Phedape Limbu, "Thank you" is ᤏᤥᤃᤣᤴ (Nogen)! Keep practicing a little each day — you can ask me to translate any word, spell your name/city, or quiz you.',
-                limbu: '\u190f\u1925\u1903\u1923\u1934',
-                latin: 'Nogen (Thank you)',
-                speakText: 'Nogen',
-                chips: ['🎓 Teach me a word', '❓ Quiz me', '💬 Practice Greeting']
+                title: `Yakthung Mini-AI • "${targetQuery}"`,
+                text: `${tr.translation}${tr.deva ? `\nDevanagari: ${tr.deva}` : ''}${tr.note ? `\nNote: ${tr.note}` : ''}`,
+                limbu: tr.limbu,
+                latin: tr.latin,
+                speakText: tr.latin,
+                chips: ['🔊 Break it down', '❓ Quiz me', '🙏 Meaning of Nogen']
             };
         }
     }
 
-    if (q.includes('help me') || q.includes('what can you do') || q.includes('how do i use') || q.includes('teach me') || q.includes('new word')) {
-        if (q.includes('word') || q.includes('something new') || q.includes('sentence')) {
+    // 8. Conversational appreciation, help, motivation, & daily lesson intents
+    if (/^(thanks|thank you|thank u|nogen|dhanyabad|nice|awesome|cool|great|wow|ok|okay)[\s!.]*$/i.test(qActive) || (qActive.includes('thank you') && !isExplicitTranslationRequest(qActive) && !isExplainOrMeaningRequest(qActive))) {
+        return {
+            title: 'Nogen! You are very welcome 🙏',
+            text: 'Happy to help! In Phedape Limbu, "Thank you" is ᤏᤥᤃᤣᤴ (Nogen). Ask me any meaning, grammar rule, or word whenever you want.',
+            limbu: '\u190f\u1925\u1903\u1923\u1934',
+            latin: 'Nogen (Thank you)',
+            speakText: 'Nogen',
+            chips: ['🎓 Teach me a word', '❓ Quiz me', '💬 Practice Greeting']
+        };
+    }
+
+    if (qActive.includes('help me') || qActive.includes('what can you do') || qActive.includes('how do i use') || qActive.includes('teach me') || qActive.includes('new word')) {
+        if (qActive.includes('word') || qActive.includes('something new') || qActive.includes('sentence')) {
             const starterWords = AI_PHRASEBOOK.filter(p => p.cat !== 'number').slice(0, 28);
             const item = starterWords[aiState.lessonCursor % starterWords.length];
             aiState.lessonCursor++;
             aiState.context.lastWord = item;
             return {
                 title: `Word of the Moment: "${item.english[0].toUpperCase() + item.english.slice(1)}"`,
-                text: `• Sirijonga: ${item.limbu}\n• Sound: ${item.latin} (${item.deva})\n• Nepali: ${item.nepali}\n• Tip: ${item.note}`,
+                text: `• Meaning: ${item.english[0].toUpperCase() + item.english.slice(1)} (${item.nepali})\n• Sirijonga: ${item.limbu}\n• Sound: ${item.latin} (${item.deva})\n• Tip: ${item.note}`,
                 limbu: item.limbu,
                 latin: item.latin,
                 speakText: item.latin,
@@ -966,16 +1081,13 @@ function buildOfflineAiReply(userPrompt) {
             };
         }
         return {
-            title: 'How Yakthung Mini-AI Helps You Learn',
-            text: 'You can talk to me naturally! Try asking:\n• "Translate water in Limbu"\n• "Write my name: Kiran" or "I am from Phedap"\n• "I drink water" (builds SOV Limbu sentences!)\n• "Explain Chuk-sak" or "Break it down"\n• "Quiz me" or "What level am I on?"',
-            limbu: '\u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934',
-            latin: 'Yakthung Pan',
-            speakText: 'Yakthung Pan',
-            chips: ['🎓 Teach me a word', '💧 Translate "Water"', '❓ Quiz me']
+            title: 'How I Can Help You Learn 🤖',
+            text: 'Chat with me just like a tutor! You can ask:\n• "What is the meaning of Sewaro?" or "Explain Chuk-sak"\n• "Translate water in Limbu" or "How do you say Thank you?"\n• "Are you working on API?" or "What level am I on?"\n• "Teach me a word" or "Quiz me"\n\nTip: For quick word-by-word script conversion, you can also tap the 🔄 Instant Translator tab above!',
+            chips: ['🎓 Teach me a word', '💧 Meaning of Water', '❓ Quiz me']
         };
     }
 
-    if (q.includes('i want to learn') || q.includes('want to speak limbu') || q.includes('learn limbu') || q.includes('start learning')) {
+    if (qActive.includes('i want to learn') || qActive.includes('want to speak limbu') || qActive.includes('learn limbu') || qActive.includes('start learning')) {
         return {
             title: 'Nuba! Great decision to learn Yakthung Pan! 🏔️',
             text: 'Start with 3 quick steps:\n1. Learn the first greeting: ᤛᤣᤘᤠᤖᤥ (Sewaro = Hello) & ᤏᤥᤃᤣᤴ (Nogen = Thank you).\n2. Practice tracing Row 1 consonants (ᤁ ᤂ ᤃ ᤅ) on the Trail.\n3. Tap "Teach me a word" right here anytime!',
@@ -986,21 +1098,8 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 5. Identity Questions
-    if (q.includes('your name') || q.includes('who are you') || q.includes('what are you')) {
-        aiState.context.askedName = true;
-        return {
-            title: 'Sewaro! I am Yakthung Mini-AI 🤖',
-            text: 'My name in Limbu is "ᤕᤰᤌᤢᤱ ᤀᤣᤀᤠᤀᤡ" (Yakthung AI). I run 100% inside this app — zero quota and works offline! What is your name?',
-            limbu: '\u1900\u1931\u1903\u1920 \u1914\u1921\u1931 \u1915\u1930\u190c\u1922\u1931 \u1900\u1923\u1900\u1920\u1900\u1921',
-            latin: 'Anga ming Yakthung AI — Khene ming the?',
-            speakText: 'Anga ming Yakthung AI. Khene ming the?',
-            chips: ['🙏 How to say Hello?', '💬 Practice Greeting', '📈 My progress']
-        };
-    }
-
-    // 6. Progress Questions
-    if (q.includes('my progress') || q.includes('what level') || q.includes('should i learn') || q.includes('my stats')) {
+    // 9. Progress Questions
+    if (qActive.includes('my progress') || qActive.includes('what level') || qActive.includes('should i learn') || qActive.includes('my stats')) {
         const snap = getLearnerProgressSummary();
         return {
             title: 'Your Mountain Trail Progress 🏔️',
@@ -1012,21 +1111,21 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 7. Greetings & Roleplay
-    if (/^(hi|hello|hey|sewaro|namaste|good morning|good evening|good afternoon)[\s!?.]*$/iu.test(q) || q.includes('practice greeting') || q.includes('talk in limbu') || q.includes('conversation')) {
+    // 10. Conversation Roleplay trigger
+    if (qActive.includes('practice greeting') || qActive.includes('talk in limbu') || qActive.includes('conversation')) {
         aiState.context.askedWellBeing = true;
         return {
-            title: 'Sewaro! Let us practice Phedape Limbu',
+            title: 'Let Us Practice Phedape Limbu! 💬',
             text: '• Greeting: ᤛᤣᤘᤠᤖᤥ (Sewaro — Hello)\n• I ask you: ᤁᤢᤛᤱ ᤏᤢᤒᤠ? (Kusang nuba? — How are you?)\nTry replying "Nubaro" or "I am fine"!',
             limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1901\u1922\u191b\u1931 \u190f\u1922\u1912\u1920?',
             latin: 'Sewaro! Kusang nuba?',
             speakText: 'Sewaro! Kusang nuba?',
-            chips: ['💚 Nubaro (I am fine)', '💧 Translate "Water"', '🗣️ Who are you?']
+            chips: ['💚 Nubaro (I am fine)', '🙏 Translate "Thank you"', '🗣️ Who are you?']
         };
     }
 
-    // 8. Grammar / Script & Culture Topic Explanations
-    if (q.includes('chuk') || q.includes('half letter') || q.includes('final')) {
+    // 11. Grammar / Script & Culture Topic Explanations
+    if (qActive.includes('chuk') || qActive.includes('half letter') || qActive.includes('final consonant')) {
         return {
             title: 'Chuk-sak (Subjoined Half Consonants)',
             text: 'Chuk-sak are 8 small subjoined final consonants placed at the end of a syllable without a vowel:\n• ᤁ ➔ ᤰ (-k) as in ᤕᤰ (Yak)\n• ᤅ ➔ ᤱ (-ng) as in ᤌᤢᤱ (Thung)\n• ᤋ ➔ ᤳ (-t) as in ᤕᤳ (Yat)\n• ᤏ ➔ ᤴ (-n) as in ᤐᤠᤴ (Pan)\n• ᤐ ➔ ᤵ (-p), ᤔ ➔ ᤶ (-m), ᤖ ➔ ᤷ (-r), ᤗ ➔ ᤸ (-l).',
@@ -1037,7 +1136,7 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (q.includes('matra') || q.includes('saknam') || q.includes('amma') || q.includes('pechwa')) {
+    if (qActive.includes('matra') || qActive.includes('saknam') || qActive.includes('amma') || qActive.includes('pechwa')) {
         return {
             title: 'Saknam-sak (8 Vowel Matras)',
             text: 'Saknam-sak attach to any of the 25 base consonants (example with ᤁ Ka):\n• ᤁ + ᤠ = ᤁᤠ (Kaa)\n• ᤁ + ᤡ = ᤁᤡ (Ki)\n• ᤁ + ᤢ = ᤁᤢ (Ku)\n• ᤁ + ᤣ = ᤁᤣ (Ke)\n• ᤁ + ᤤ = ᤁᤤ (Kai)\n• ᤁ + ᤥ = ᤁᤥ (Ko)\n• ᤁ + ᤦ = ᤁᤦ (Kau)\n• ᤁ + ᤧ = ᤁᤧ (Kae)',
@@ -1048,8 +1147,8 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (q.includes('vowel') || q.includes('kubung') || q.includes('consonant')) {
-        const isVow = q.includes('vowel') || q.includes('kubung');
+    if (qActive.includes('vowel') || qActive.includes('kubung') || qActive.includes('consonant')) {
+        const isVow = qActive.includes('vowel') || qActive.includes('kubung');
         return {
             title: isVow ? 'Kubung-sak (9 Pure Vowels)' : 'Sirijonga 25 Consonants',
             text: isVow
@@ -1062,7 +1161,7 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (q.includes('kusek') || q.includes('ektum') || q.includes('muphreng') || q.includes('kemphreng') || q.includes('sa-i')) {
+    if (qActive.includes('kusek') || qActive.includes('ektum') || qActive.includes('muphreng') || qActive.includes('kemphreng') || qActive.includes('sa-i')) {
         return {
             title: 'Ektum Conjuncts & Kusek Sound Marks',
             text: '• Ektum-sak adds subjoined medial glides: -ya (ᤩ) as in ᤆᤩᤠ (Chya), -ra (ᤪ) as in ᤒᤪᤢ (Bru), -wa (ᤫ) as in ᤁᤫᤠ (Kwa).\n• Muphreng (᤹) marks an abrupt glottal stop.\n• Kemphreng (᤺) sustains/lengthens the vowel tone.\n• Sa-i (᤻) cancels the inherent "a" sound (like Halanta).',
@@ -1073,7 +1172,7 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (q.includes('count') || q.includes('number') || q.includes('khanin')) {
+    if (qActive.includes('count') || qActive.includes('number') || qActive.includes('khanin')) {
         return {
             title: 'Khanin Numbers 0–10',
             text: '0 Thip (᥆), 1 Thik (᥇), 2 Net (᥈), 3 Sum (᥉), 4 Li (᥊), 5 Nga (᥋), 6 Tuk (᥌), 7 Nut (᥍), 8 Yet (᥎), 9 Phang (᥏), 10 Thiboong (᥇᥆).',
@@ -1084,7 +1183,7 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (q.includes('quiz') || q.includes('test me') || q.includes('challenge me')) {
+    if (qActive.includes('quiz') || qActive.includes('test me') || qActive.includes('challenge me')) {
         const pool = [...(typeof SIRIJONGA_25 !== 'undefined' ? SIRIJONGA_25 : []), ...(typeof KUBUNG_VOWELS_9 !== 'undefined' ? KUBUNG_VOWELS_9 : [])];
         const sample = pool.length ? pool[Math.floor(Math.random() * pool.length)] : { char: '\u1901', latin: 'Ka', deva: 'क', wordLimbu: '\u1901\u1920\u1936', wordLatin: 'Kam', meaning: 'Friend' };
         aiState.pendingQuiz = sample;
@@ -1098,32 +1197,78 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    // 9. Limbu Script Input -> Decode + Meaning + Breakdown
+    // 12. Limbu Script Input -> Decode + Meaning + Breakdown
     if (containsLimbuScript(raw)) {
-        const tr = translateYakthungOffline(raw, 'lim-to-en');
+        const targetLimbu = extractExplainTarget(raw) || raw;
+        const limbuOnly = (targetLimbu.match(/[\u1900-\u194f\s]+/g) || [raw]).join(' ').trim();
+        const tr = translateYakthungOffline(limbuOnly, 'lim-to-en');
         aiState.context.lastWord = tr;
         const breakdownStr = (tr.breakdown || []).map(b => `${b.char} (${b.roman})`).join(' · ');
         return {
-            title: 'Sirijonga Script Analysis',
+            title: isExplainOrMeaningRequest(qActive) ? `Meaning & Script Analysis` : 'Sirijonga Script Analysis',
             text: `${tr.translation}\nPronunciation: ${tr.latin}${tr.note ? '\n' + tr.note : ''}${breakdownStr ? '\nLetters: ' + breakdownStr : ''}`,
             limbu: tr.limbu,
             latin: tr.latin,
             speakText: tr.latin,
-            chips: ['📖 Explain Matras', '🙏 How to say Hello?']
+            chips: ['📖 Explain Matras', '🙏 Meaning of Sewaro']
         };
     }
 
-    // 10. Default -> Translate / Gazetteer Name-Place / SOV Sentence Builder
-    const tr = translateYakthungOffline(raw, 'en-to-lim');
-    aiState.context.lastWord = tr;
-    const breakdownStr = (tr && tr.breakdown ? tr.breakdown : []).slice(0, 8).map(b => `${b.char} (${b.roman})`).join(' · ');
+    // 13. Meaning / Explanation Requests ("what is the meaning of X", "explain X", "what does X mean")
+    if (isExplainOrMeaningRequest(qActive)) {
+        const target = extractExplainTarget(qActive);
+        if (target && target.toLowerCase() !== qActive) {
+            const hits = searchYakthungKnowledge(target);
+            if (hits.length > 0 && hits[0].score >= 65) {
+                const hit = hits[0];
+                aiState.context.lastWord = hit;
+                return {
+                    title: `Meaning of "${target}"`,
+                    text: `• Meaning: ${hit.meaning}\n• Phedape Limbu: ${hit.latin} (${hit.limbu})${hit.deva ? `\n• Nepali / Devanagari: ${hit.deva}` : ''}${hit.note ? `\n• Explanation: ${hit.note}` : ''}`,
+                    limbu: hit.limbu,
+                    latin: hit.latin,
+                    speakText: hit.latin,
+                    chips: ['🔊 Break it down', '🎓 Teach me a word', '❓ Quiz me']
+                };
+            }
+        }
+        return {
+            title: `Explanation (${target ? `"${target}"` : 'AI Tutor'})`,
+            text: `In offline Mini-AI mode I only have verified Phedape Limbu dictionary entries and grammar rules stored locally — I don't have a dictionary explanation for "${target || cleanedIcon}" offline.\n\n• For general explanations in English/Limbu, connect Live Gemini API in Admin → Rank AI Key Vault.\n• If you wanted phonetic Sirijonga script spelling instead, tap the 🔄 Instant Translator tab above!`,
+            chips: ['🎓 Teach me a word', '📖 Explain Chuk-sak', '❓ Quiz me']
+        };
+    }
+
+    // 14. Explicit Translation Requests OR Clear Short Vocabulary/Name/Place Lookups
+    const isShortLookup = !isExplainOrMeaningRequest(qActive)
+        && !/\b(why|who|what|when|where|which|are|is|am|were|was|do|does|did|can|could|would|should|will|have|has|had|not)\b/i.test(qActive)
+        && qActive.split(/\s+/).filter(Boolean).length <= 2
+        && (searchYakthungKnowledge(qActive).some(h => h.score >= 70) || /^[A-Z]/.test(cleanedIcon));
+
+    if (isExplicitTranslationRequest(qActive) || isShortLookup) {
+        const tr = translateYakthungOffline(raw, 'en-to-lim');
+        if (tr) {
+            aiState.context.lastWord = tr;
+            const breakdownStr = (tr.breakdown || []).slice(0, 8).map(b => `${b.char} (${b.roman})`).join(' · ');
+            return {
+                title: tr.isExact ? 'Phedape Limbu Translation' : 'Yakthung Script Spelling',
+                text: `${tr.translation}${tr.deva ? `\nDevanagari: ${tr.deva}` : ''}${tr.note ? `\nNote: ${tr.note}` : ''}${breakdownStr ? `\nBreakdown: ${breakdownStr}` : ''}`,
+                limbu: tr.limbu,
+                latin: tr.latin,
+                speakText: tr.latin,
+                chips: ['🔊 Break it down', '💬 Practice Greeting', '❓ Quiz me']
+            };
+        }
+    }
+
+    // 15. General Conversational Fallback (DO NOT word-translate English chat sentences!)
+    const st = getLiveAiRuntimeStatus();
     return {
-        title: tr && tr.isExact ? 'Phedape Limbu Translation' : 'Yakthung Mini-AI Translation',
-        text: `${tr ? tr.translation : ''}${tr && tr.deva ? `\nDevanagari: ${tr.deva}` : ''}${tr && tr.note ? `\nNote: ${tr.note}` : ''}${breakdownStr ? `\nBreakdown: ${breakdownStr}` : ''}`,
-        limbu: tr ? tr.limbu : '',
-        latin: tr ? tr.latin : raw,
-        speakText: tr ? tr.latin : raw,
-        chips: ['🔊 Break it down', '💬 Practice Greeting', '❓ Quiz me']
+        title: 'Yakthung AI Chat Tutor 🤖',
+        text: st.isLiveReady
+            ? `I heard you! Could you clarify what you'd like help with? You can ask me anything in conversation, ask what a Limbu word means, or say "Translate ..." to convert a phrase.`
+            : `I'm listening! Right now I'm running on Offline Mini-AI, so I handle Phedape Limbu tutoring, word meanings, script breakdowns, greetings, and quizzes (while full open-ended chat activates automatically once your Live Gemini API key is saved in Admin → Rank AI Key Vault).\n\nWant to translate "${cleanedIcon.slice(0, 40)}" phonetically? Try saying "Translate ${cleanedIcon.slice(0, 30)}" or use the 🔄 Instant Translator tab!`,
+        chips: ['🎓 Teach me a word', '💬 Practice Greeting', '❓ Quiz me', '🗣️ Are you working on API?']
     };
 }
 
@@ -1194,17 +1339,35 @@ async function callGeminiTutor(userPrompt) {
     const backend = resolveRankAiBackend(quota);
     if (!backend.proxyUrl && !backend.apiKey) throw new Error('NO_AI_BACKEND');
 
-    const lexiconHints = searchYakthungKnowledge(userPrompt)
+    const wantsTranslation = isExplicitTranslationRequest(userPrompt);
+    const lexiconHints = searchYakthungKnowledge(wantsTranslation ? extractTranslationTarget(userPrompt) : userPrompt)
         .map(m => `- "${m.meaning}": Sirijonga=${m.limbu}, Roman=${m.latin}`)
         .join('\n');
 
     const systemPrompt = [
-        'You are the Yakthung Pan AI Tutor specializing in the Phedape Limbu language and authentic Unicode Sirijonga script (U+1900 to U+194F).',
-        'Be concise, friendly, accurate, and encouraging.',
-        'Always provide: (1) Sirijonga Unicode script when showing Limbu words, (2) Romanized pronunciation, (3) English/Nepali meaning.',
-        'Use 8 Saknam matras (Amma, Iksu, Uksu, Ettu, Ainu, Tumo, Tumbo, Pechwa) and 8 Chuk-sak finals (k, ng, t, n, p, m, r, l).',
-        lexiconHints ? `Verified dictionary references for this query:\n${lexiconHints}` : ''
+        'You are Yakthung Pan AI, a warm, intelligent conversational companion and tutor specializing in the Phedape Limbu language and authentic Unicode Sirijonga script (U+1900 to U+194F).',
+        `Runtime info: You are currently running LIVE via ${backend.proxyUrl ? 'Rank Proxy + Gemini API' : 'Google Gemini API'} using model "${backend.model}" (Active Rank: ${quota.label}).`,
+        'CRITICAL CONVERSATION RULES:',
+        '1. Reply naturally and conversationally to what the user actually said or asked.',
+        '2. NEVER mechanically translate greetings ("hi", "hello"), casual chat ("how are you"), or questions about you ("who are you?", "are you working on API?") into Limbu word-by-word.',
+        '   - On "hi"/"hello": greet back warmly (e.g., "Hello! Sewaro (ᤛᤣᤘᤠᤖᤥ)!") and ask how you can help.',
+        '   - On "are you working on API?" / "which model?": directly confirm yes, you are running live on Gemini API and state your model name.',
+        '3. When the user asks "what is the meaning of X" or "explain X", focus on explaining the meaning, usage, and pronunciation clearly in plain English — do NOT re-translate their English question.',
+        '4. Only provide full English-to-Limbu translations (with Sirijonga Unicode script, pronunciation, and Phedape dialect accuracy such as Water = ᤆᤫᤠ Chwa) when the user explicitly asks to translate, spell, or say something in Limbu.',
+        lexiconHints ? `Verified dictionary references if helpful:\n${lexiconHints}` : ''
     ].filter(Boolean).join('\n');
+
+    const historyTurns = (aiState.messages || [])
+        .filter(m => m && m.text && !String(m.title || '').includes('Subscription & Credits Required'))
+        .slice(-8)
+        .map(m => ({
+            role: m.role === 'user' ? 'user' : 'model',
+            parts: [{ text: String(m.text).slice(0, 600) }]
+        }));
+    const lastTurn = historyTurns[historyTurns.length - 1];
+    const contents = (lastTurn && lastTurn.role === 'user' && lastTurn.parts[0].text === userPrompt)
+        ? historyTurns
+        : [...historyTurns, { role: 'user', parts: [{ text: userPrompt }] }];
 
     let replyText = '';
     if (backend.proxyUrl) {
@@ -1222,6 +1385,7 @@ async function callGeminiTutor(userPrompt) {
             headers,
             body: JSON.stringify({
                 prompt: userPrompt,
+                contents,
                 systemPrompt,
                 model: backend.model,
                 aiTier: quota.tier
@@ -1242,8 +1406,8 @@ async function callGeminiTutor(userPrompt) {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     systemInstruction: { parts: [{ text: systemPrompt }] },
-                    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-                    generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
+                    contents,
+                    generationConfig: { temperature: 0.55, maxOutputTokens: 650 }
                 })
             });
             if (res.ok) {
@@ -1259,13 +1423,16 @@ async function callGeminiTutor(userPrompt) {
 
     if (!replyText) throw new Error('Empty Gemini response');
 
-    const offlineFallback = translateYakthungOffline(userPrompt, 'auto');
+    const spotlight = wantsTranslation ? translateYakthungOffline(userPrompt, 'auto') : null;
+    const limbuMatches = replyText.match(/[\u1900-\u194f]+(?:\s+[\u1900-\u194f]+)*/g);
+    const extractedLimbu = limbuMatches && limbuMatches.length ? limbuMatches.slice(0, 3).join(' • ') : '';
+
     return {
         title: quota.tier === 'deluxe' ? 'Sewa Hang Deluxe • Gemini AI' : 'Ningwa Scholar • Gemini AI',
         text: replyText.trim(),
-        limbu: containsLimbuScript(replyText) ? '' : (offlineFallback ? offlineFallback.limbu : ''),
-        latin: offlineFallback ? offlineFallback.latin : '',
-        speakText: (offlineFallback && offlineFallback.latin) || replyText.slice(0, 80),
+        limbu: wantsTranslation ? (extractedLimbu ? '' : (spotlight ? spotlight.limbu : '')) : '',
+        latin: wantsTranslation && spotlight ? spotlight.latin : '',
+        speakText: wantsTranslation && spotlight ? spotlight.latin : '',
         isLive: true
     };
 }
@@ -1274,12 +1441,12 @@ function ensureInitialAiGreeting() {
     if (aiState.messages.length === 0) {
         aiState.messages.push({
             role: 'ai',
-            title: 'Sewaro! I am Yakthung Mini-AI',
-            text: 'Ask me anything! I can translate words & sentences into Phedape Limbu, write names/places in Sirijonga script, explain Matras & Chuk-sak finals, or quiz you.',
+            title: 'Sewaro! Welcome to Yakthung AI Chat',
+            text: 'Hello! I am your Phedape Limbu AI Tutor. Chat with me naturally — greet me, ask what a Limbu word means, ask about my API status, or tap "Instant Translator" whenever you want quick word-by-word script translation.',
             limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934',
             latin: 'Sewaro • Yakthung Pan',
             speakText: 'Sewaro, Yakthung Pan',
-            chips: ['💧 Translate "Water"', '✍️ Write "Phedap"', '💬 Practice Greeting', '❓ Quiz me']
+            chips: ['👋 Hi! Who are you?', '🔌 Are you working on API?', '💧 Meaning of "Water"', '❓ Quiz me']
         });
     }
 }

@@ -79,13 +79,16 @@ export default {
                 : 'gemini-3.5-flash-lite';
 
             const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const contents = Array.isArray(payload.contents) && payload.contents.length
+                ? payload.contents
+                : [{ role: 'user', parts: [{ text: prompt }] }];
             const gRes = await fetch(geminiUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     systemInstruction: systemPrompt ? { parts: [{ text: systemPrompt }] } : undefined,
-                    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                    generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
+                    contents,
+                    generationConfig: { temperature: 0.55, maxOutputTokens: 650 }
                 })
             });
 
