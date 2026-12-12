@@ -60,17 +60,74 @@ function playTone(freq = 330, mode = 'note') {
     }
 }
 
-function speakText(text, lang = 'hi-IN', freq = 380) {
-    playTone(freq, 'note');
+function audioSlugify(str) {
+    return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 60);
+}
+
+const SPEAK_PHRASE_MP3_MAP = {
+    'sewaro': 'speak_sewaro',
+    'nogen': 'speak_nogen',
+    'nubaro, nogen': 'speak_nubaro_nogen',
+    'nubaro nogen': 'speak_nubaro_nogen',
+    'yakthung pan': 'speak_yakthung_pan',
+    'chwa': 'speak_chwa',
+    'chwa thung-e': 'speak_chwa_thung_e',
+    'chwa thung e': 'speak_chwa_thung_e',
+    'chwa pi-e': 'speak_chwa_pi_e',
+    'chyabrung': 'speak_chyabrung',
+    'kusang nuba': 'speak_kusang_nuba',
+    'kusang nuba?': 'speak_kusang_nuba',
+    'sewaro! kusang nuba?': 'speak_sewaro_kusang_nuba',
+    'sewaro, kusang nuba': 'speak_sewaro_kusang_nuba',
+    'nuba!': 'speak_nuba',
+    'nuba': 'speak_nuba',
+    'anga ming yakthung ai. khene ming the?': 'speak_anga_ming_yakthung_ai'
+};
+
+function speakViaNativeOrBrowser(text, lang = 'ne-NP', freq = 380, skipChime = false) {
+    const cleanText = String(text || '').trim();
+    if (!cleanText) {
+        if (!skipChime) playTone(freq, 'note');
+        return;
+    }
+
+    // Native Android TextToSpeech bridge (works reliably inside Android APK WebView!)
+    if (typeof window !== 'undefined' && window.AndroidNativeTTS && typeof window.AndroidNativeTTS.speak === 'function') {
+        try {
+            window.AndroidNativeTTS.speak(cleanText, lang || 'ne-NP');
+            return;
+        } catch (e) {}
+    }
+
+    if (!skipChime) playTone(freq, 'note');
     try {
-        if ('speechSynthesis' in window) {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
             window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = lang;
-            utter.rate = 0.85;
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+            const preferred = voices.find(v => /ne[-_]NP/i.test(v.lang))
+                || voices.find(v => /hi[-_]IN/i.test(v.lang))
+                || null;
+            if (preferred) utter.voice = preferred;
+            utter.lang = preferred ? preferred.lang : (lang || 'ne-NP');
+            utter.rate = 0.88;
             window.speechSynthesis.speak(utter);
         }
     } catch (e) {}
+}
+
+function speakText(text, lang = 'ne-NP', freq = 380) {
+    const raw = String(text || '').trim();
+    const mappedId = SPEAK_PHRASE_MP3_MAP[raw.toLowerCase()];
+    if (mappedId && typeof AudioSystem !== 'undefined' && !AudioSystem.missingSet.has(mappedId)) {
+        AudioSystem.playAudioFileId(mappedId, () => speakViaNativeOrBrowser(raw, lang, freq, false));
+        return;
+    }
+    speakViaNativeOrBrowser(raw, lang, freq, false);
 }
 
 var AudioSystem = {
@@ -78,6 +135,54 @@ var AudioSystem = {
     activeAudio: null,
     audioCache: new Map(),
     missingSet: new Set(),
+    playTone: playTone,
+
+    resolveAudioId(item) {
+        if (!item || typeof item !== 'object') return '';
+        if (item.id) return String(item.id);
+        if (item.targetLatin || item.targetDeva || (item.ruleTitle && item.answer)) {
+            return 'sak_' + audioSlugify(item.targetLatin || item.targetDeva || item.answer);
+        }
+        if (item.pronounce || item.wordLatin || item.latin || item.english) {
+            return 'phrase_' + audioSlugify(item.pronounce || item.wordLatin || item.latin || item.english);
+        }
+        return '';
+    },
+
+    playAudioFileId(id, onFailure) {
+        if (!id || this.missingSet.has(id)) {
+            if (onFailure) onFailure();
+            return;
+        }
+        if (this.activeAudio) {
+            try {
+                this.activeAudio.pause();
+                this.activeAudio.currentTime = 0;
+            } catch (e) {}
+        }
+        let audio = this.audioCache.get(id);
+        if (!audio) {
+            audio = new Audio(`${this.audioFolder}${id}.mp3`);
+            this.audioCache.set(id, audio);
+        }
+        this.activeAudio = audio;
+        try { audio.currentTime = 0; } catch (e) {}
+
+        let handled = false;
+        const triggerFail = () => {
+            if (handled) return;
+            handled = true;
+            this.missingSet.add(id);
+            this.audioCache.delete(id);
+            if (onFailure) onFailure();
+        };
+
+        audio.onerror = triggerFail;
+        const p = audio.play();
+        if (p !== undefined) {
+            p.catch(() => triggerFail());
+        }
+    },
 
     playItem(itemOrId, fallbackFreq) {
         let id = '';
@@ -87,29 +192,20 @@ var AudioSystem = {
 
         if (typeof itemOrId === 'string') {
             id = itemOrId;
-            item = getLetterById(id);
+            item = (typeof getLetterById === 'function') ? getLetterById(id) : null;
             if (item) {
                 freq = item.freq || freq;
                 textFallback = item.devaBase || item.deva || item.latin || '';
             }
         } else if (itemOrId && typeof itemOrId === 'object') {
             item = itemOrId;
-            id = item.id || '';
+            id = this.resolveAudioId(item);
             freq = item.freq || freq;
             textFallback = item.devaBase || item.deva || item.pronounce || item.targetDeva || item.latin || '';
         }
 
         const fallbackChime = () => {
-            playTone(freq, 'note');
-            if (textFallback && 'speechSynthesis' in window) {
-                try {
-                    window.speechSynthesis.cancel();
-                    const utter = new SpeechSynthesisUtterance(textFallback);
-                    utter.lang = 'hi-IN';
-                    utter.rate = 0.85;
-                    window.speechSynthesis.speak(utter);
-                } catch (e) {}
-            }
+            speakViaNativeOrBrowser(textFallback, 'ne-NP', freq, false);
         };
 
         if (!id) {
@@ -141,47 +237,8 @@ var AudioSystem = {
             }
         }
 
-        // 2. SECOND PRIORITY: Static MP3 file from audio/<id>.mp3
-        // If known to be missing from audio folder, immediately chime
-        if (this.missingSet.has(id)) {
-            fallbackChime();
-            return;
-        }
-
-        // Stop current audio if playing
-        if (this.activeAudio) {
-            try {
-                this.activeAudio.pause();
-                this.activeAudio.currentTime = 0;
-            } catch (e) {}
-        }
-
-        let audio = this.audioCache.get(id);
-        if (!audio) {
-            audio = new Audio(`${this.audioFolder}${id}.mp3`);
-            this.audioCache.set(id, audio);
-        }
-
-        this.activeAudio = audio;
-        audio.currentTime = 0;
-
-        let triggered = false;
-        const triggerFallback = () => {
-            if (triggered) return;
-            triggered = true;
-            this.missingSet.add(id);
-            this.audioCache.delete(id);
-            fallbackChime();
-        };
-
-        audio.onerror = triggerFallback;
-
-        const playPromise = audio.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(() => {
-                triggerFallback();
-            });
-        }
+        // 2. SECOND PRIORITY: Neural Voice MP3 file from audio/<id>.mp3
+        this.playAudioFileId(id, fallbackChime);
     }
 };
 

@@ -8,7 +8,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
 import android.view.HapticFeedbackConstants;
+import java.util.Locale;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebSettings;
@@ -44,6 +46,48 @@ public class MainActivity extends AppCompatActivity {
     private static final int PERMISSION_REQ_CODE = 2001;
     private static final int RC_GOOGLE_SIGN_IN = 9001;
     private GoogleSignInClient mGoogleSignInClient;
+    private TextToSpeech nativeTts;
+    private boolean ttsReady = false;
+
+    public class TtsBridge {
+        @JavascriptInterface
+        public void speak(final String text, final String lang) {
+            if (text == null || text.trim().isEmpty()) return;
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (nativeTts != null && ttsReady) {
+                            if (lang != null && !lang.isEmpty()) {
+                                String[] parts = lang.replace('_', '-').split("-");
+                                Locale loc = parts.length >= 2 ? new Locale(parts[0], parts[1]) : new Locale(parts[0]);
+                                int res = nativeTts.isLanguageAvailable(loc);
+                                if (res >= TextToSpeech.LANG_AVAILABLE) {
+                                    nativeTts.setLanguage(loc);
+                                }
+                            }
+                            nativeTts.setSpeechRate(0.92f);
+                            nativeTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "yp_tts_" + System.currentTimeMillis());
+                        }
+                    } catch (Exception e) {
+                        Log.w("YakthungPanTTS", "TTS speak error: " + e.getMessage());
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (nativeTts != null) nativeTts.stop();
+                    } catch (Exception ignored) {}
+                }
+            });
+        }
+    }
 
     public class WebAppInterface {
         @JavascriptInterface
@@ -185,11 +229,34 @@ public class MainActivity extends AppCompatActivity {
         webView = new WebView(this);
         setContentView(webView);
 
-        // Native Google Sign-In, Haptics & Android Keyboard Settings JavaScript Bridges
+        // Native Google Sign-In, Haptics, TTS & Android Keyboard Settings JavaScript Bridges
         WebAppInterface bridge = new WebAppInterface();
         webView.addJavascriptInterface(bridge, "AndroidNativeGoogleAuth");
         webView.addJavascriptInterface(bridge, "AndroidNativeHaptics");
         webView.addJavascriptInterface(new KeyboardBridge(), "AndroidNativeKeyboard");
+        webView.addJavascriptInterface(new TtsBridge(), "AndroidNativeTTS");
+
+        try {
+            nativeTts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+                @Override
+                public void onInit(int status) {
+                    if (status == TextToSpeech.SUCCESS && nativeTts != null) {
+                        Locale neLoc = new Locale("ne", "NP");
+                        Locale hiLoc = new Locale("hi", "IN");
+                        if (nativeTts.isLanguageAvailable(neLoc) >= TextToSpeech.LANG_AVAILABLE) {
+                            nativeTts.setLanguage(neLoc);
+                        } else if (nativeTts.isLanguageAvailable(hiLoc) >= TextToSpeech.LANG_AVAILABLE) {
+                            nativeTts.setLanguage(hiLoc);
+                        } else {
+                            nativeTts.setLanguage(Locale.ENGLISH);
+                        }
+                        ttsReady = true;
+                    }
+                }
+            });
+        } catch (Exception e) {
+            Log.w("YakthungPanTTS", "TTS init skipped: " + e.getMessage());
+        }
 
         android.webkit.CookieManager cookieManager = android.webkit.CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
@@ -397,6 +464,18 @@ public class MainActivity extends AppCompatActivity {
                 requestPermissions(permissions.toArray(new String[0]), PERMISSION_REQ_CODE);
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        try {
+            if (nativeTts != null) {
+                nativeTts.stop();
+                nativeTts.shutdown();
+                nativeTts = null;
+            }
+        } catch (Exception ignored) {}
+        super.onDestroy();
     }
 
     @Override

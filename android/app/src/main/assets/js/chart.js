@@ -189,7 +189,14 @@ function renderChartSection(tabName, customBody = null) {
             `;
             cell.onclick = () => {
                 if (typeof triggerHaptic === 'function') triggerHaptic('light');
-                speakText(combinedDeva, 'hi-IN', noteFreq);
+                const comboId = form.latinSuffix === 'a'
+                    ? selectedCons.id
+                    : `${selectedCons.id}_${form.latinSuffix}`;
+                if (typeof AudioSystem !== 'undefined' && AudioSystem.playItem) {
+                    AudioSystem.playItem(comboId, noteFreq);
+                } else {
+                    speakText(combinedDeva, 'ne-NP', noteFreq);
+                }
             };
             matrixGrid.appendChild(cell);
         });
@@ -208,7 +215,7 @@ function renderChartSection(tabName, customBody = null) {
         `;
         const matraGrid = document.createElement('div');
         matraGrid.className = 'grid grid-cols-2 gap-2';
-        SAKNAM_MATRAS.forEach(m => {
+        SAKNAM_MATRAS.forEach((m, mIdx) => {
             const b = document.createElement('button');
             b.className = 'tactile-btn p-2.5 rounded-2xl bg-white/5 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 flex items-center justify-between text-left cursor-pointer';
             b.innerHTML = `
@@ -223,7 +230,12 @@ function renderChartSection(tabName, customBody = null) {
             `;
             b.onclick = () => {
                 if (typeof triggerHaptic === 'function') triggerHaptic('light');
-                speakText(m.deva, 'hi-IN', 420);
+                const sakItem = (typeof SAKNAM_8_LETTERS !== 'undefined' && SAKNAM_8_LETTERS[mIdx]) ? SAKNAM_8_LETTERS[mIdx] : null;
+                if (sakItem && typeof AudioSystem !== 'undefined') {
+                    AudioSystem.playItem(sakItem, 420);
+                } else {
+                    speakText(m.deva, 'ne-NP', 420);
+                }
             };
             matraGrid.appendChild(b);
         });
@@ -235,13 +247,19 @@ function renderChartSection(tabName, customBody = null) {
         chukCard.innerHTML = `<div class="text-xs font-black text-white">Chuk-sak • 8 Half / Subjoined Final Consonants</div>`;
         const chukGrid = document.createElement('div');
         chukGrid.className = 'grid grid-cols-4 gap-1.5';
-        CHUK_FINALS.forEach(c => {
-            const div = document.createElement('div');
-            div.className = 'p-2 rounded-xl bg-white/5 border border-white/10 text-center';
+        CHUK_FINALS.forEach((c, cIdx) => {
+            const div = document.createElement('button');
+            div.type = 'button';
+            div.className = 'tactile-btn p-2 rounded-xl bg-white/5 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 text-center cursor-pointer';
             div.innerHTML = `
                 <div class="font-limbu text-xl text-amber-300">${c.demo}</div>
                 <div class="font-deva text-[10px] font-bold text-sky-300">${c.sound}</div>
             `;
+            div.onclick = () => {
+                if (typeof triggerHaptic === 'function') triggerHaptic('light');
+                const chItem = (typeof CHUK_7_LETTERS !== 'undefined' && CHUK_7_LETTERS[cIdx]) ? CHUK_7_LETTERS[cIdx] : null;
+                if (chItem && typeof AudioSystem !== 'undefined') AudioSystem.playItem(chItem, 440);
+            };
             chukGrid.appendChild(div);
         });
         chukCard.appendChild(chukGrid);
@@ -252,9 +270,10 @@ function renderChartSection(tabName, customBody = null) {
         ekCard.innerHTML = `<div class="text-xs font-black text-white">Ektum-sak (Conjuncts) &amp; Kusek-sak (Sound Marks)</div>`;
         const list = document.createElement('div');
         list.className = 'space-y-1.5';
-        [...EKTUM_CONJUNCTS, ...KUSEK_MARKS].forEach(item => {
-            const row = document.createElement('div');
-            row.className = 'p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between';
+        [...EKTUM_CONJUNCTS, ...KUSEK_MARKS].forEach((item, eIdx) => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'tactile-btn w-full p-2.5 rounded-xl bg-white/5 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400/40 flex items-center justify-between text-left cursor-pointer';
             row.innerHTML = `
                 <div>
                     <div class="text-xs font-extrabold text-white">${item.name}</div>
@@ -262,6 +281,11 @@ function renderChartSection(tabName, customBody = null) {
                 </div>
                 <span class="font-limbu text-xl text-amber-300 font-bold">${item.demo}</span>
             `;
+            row.onclick = () => {
+                if (typeof triggerHaptic === 'function') triggerHaptic('light');
+                const ekItem = (typeof EKTUM_KUSEK_6 !== 'undefined' && EKTUM_KUSEK_6[eIdx]) ? EKTUM_KUSEK_6[eIdx] : null;
+                if (ekItem && typeof AudioSystem !== 'undefined') AudioSystem.playItem(ekItem, 460);
+            };
             list.appendChild(row);
         });
         ekCard.appendChild(list);
