@@ -343,6 +343,9 @@ async function syncUserSession(user, onOverridesUpdated = null) {
             onOverridesUpdated(enriched, { isFirstSnapshot, prevSnapState });
         }
 
+        // Load Rank-only AI runtime key/proxy from Firestore app_config/ai_runtime (blocked by rules for non-rank users)
+        syncRankAiRuntimeConfig(db, enriched).catch(() => {});
+
         prevSnapState = enriched;
         isFirstSnapshot = false;
     }, (err) => {
@@ -353,6 +356,46 @@ async function syncUserSession(user, onOverridesUpdated = null) {
     const heartbeat = setInterval(() => {
         userRef.update({ lastActiveAt: FieldValue.serverTimestamp() }).catch(() => {});
     }, 120000);
+
+    async function syncRankAiRuntimeConfig(db, enriched) {
+        if (typeof window === 'undefined') return;
+        const unlocks = (enriched && enriched.specialUnlocks) || {};
+        const now = Date.now();
+        const isUnlockLive = (e) => Boolean(e && e.active && (e.expiresAt === 'permanent' || Number(e.expiresAt) > now));
+        const hasRank = Boolean(
+            enriched && (
+                enriched.role === 'admin' ||
+                isUnlockLive(unlocks.ai_deluxe_pass) ||
+                isUnlockLive(unlocks.ai_normal_pass) ||
+                enriched.aiTier === 'deluxe' ||
+                enriched.aiTier === 'normal'
+            )
+        );
+
+        if (!hasRank || !db) {
+            window.__rankAiRuntimeConfig = null;
+            return;
+        }
+        try {
+            const snap = await db.collection('app_config').doc('ai_runtime').get();
+            if (snap && snap.exists) {
+                const cfg = snap.data() || {};
+                window.__rankAiRuntimeConfig = {
+                    geminiApiKey: String(cfg.geminiApiKey || '').trim(),
+                    proxyUrl: String(cfg.proxyUrl || '').trim(),
+                    normalModel: cfg.normalModel || 'gemini-3.5-flash-lite',
+                    deluxeModel: cfg.deluxeModel || 'gemini-3-flash-preview'
+                };
+            } else {
+                window.__rankAiRuntimeConfig = null;
+            }
+        } catch (err) {
+            window.__rankAiRuntimeConfig = null;
+        }
+        if (typeof renderAiWorkspace === 'function') {
+            try { renderAiWorkspace(); } catch (e) {}
+        }
+    }
 
     const controls = {
         stopAll: () => {
@@ -434,11 +477,11 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
         }
         if ((prev.aiTier || 'free') !== (overrides.aiTier || 'free')) {
             if (overrides.aiTier === 'deluxe') {
-                showToast(`👑 Deluxe AI Pass activated! ${Number(overrides.aiCreditsLimit) || 300} AI credits ready!`, '👑');
+                showToast(`👑 Sewa Hang Deluxe Rank activated! ${Number(overrides.aiCreditsLimit) || 300} AI credits ready!`, '👑');
             } else if (overrides.aiTier === 'normal') {
-                showToast(`⚡ Normal AI Pass activated! ${Number(overrides.aiCreditsLimit) || 50} AI credits ready!`, '🤖');
+                showToast(`⚡ Ningwa Scholar Rank activated! ${Number(overrides.aiCreditsLimit) || 50} AI credits ready!`, '🤖');
             } else {
-                showToast('AI Subscription plan updated to Free tier.', '🔒');
+                showToast('AI Rank changed to Free Visitor tier.', '🔒');
             }
         }
     }

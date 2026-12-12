@@ -218,9 +218,33 @@ function hasActiveDoubleXpBooster() {
 }
 
 const AI_PASS_PLANS = {
-    free: { id: 'free', label: 'Free Plan', badge: 'Free', credits: 0, maxModel: 'none' },
-    normal: { id: 'normal', label: 'Normal AI Pass', badge: 'Normal Pass', credits: 50, maxModel: 'gemini-2.5-flash' },
-    deluxe: { id: 'deluxe', label: 'Deluxe AI Pass', badge: 'Deluxe Pass', credits: 300, maxModel: 'gemini-2.5-pro' }
+    free: {
+        id: 'free',
+        label: 'Free Learner',
+        badge: 'Free',
+        rankTitle: 'Visitor (No Rank)',
+        credits: 0,
+        maxModel: 'none',
+        perks: ['Levels 1–100 lessons & neural audio', 'Instant script transliterator']
+    },
+    normal: {
+        id: 'normal',
+        label: 'Ningwa Scholar (Rank 1)',
+        badge: 'Ningwa Scholar',
+        rankTitle: 'Ningwa Scholar',
+        credits: 50,
+        maxModel: 'gemini-3.5-flash-lite',
+        perks: ['50 Gemini AI API Credits', 'Fast gemini-3.5-flash-lite tutor', 'Scholar badge & bilingual Phedape help']
+    },
+    deluxe: {
+        id: 'deluxe',
+        label: 'Sewa Hang Deluxe (Rank 2)',
+        badge: 'Sewa Hang Deluxe',
+        rankTitle: 'Sewa Hang Deluxe',
+        credits: 300,
+        maxModel: 'gemini-3-flash-preview',
+        perks: ['300 Gemini AI API Credits (6x)', 'Gemini 3 Flash detailed grammar tutor', 'Golden Crown Rank & 2x XP eligibility']
+    }
 };
 
 function isPassUnlockActive(entry) {

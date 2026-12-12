@@ -231,7 +231,7 @@ let aiState = {
     showUpgradeCard: false,
     apiKey: '',
     proxyUrl: '',
-    model: 'gemini-2.5-flash',
+    model: '',
     lastLiveError: '',
     pendingQuiz: null,
     lessonCursor: 0,
@@ -261,7 +261,10 @@ function loadAiSettings() {
             const parsed = JSON.parse(raw);
             aiState.apiKey = String(parsed.apiKey || '').trim();
             aiState.proxyUrl = String(parsed.proxyUrl || '').trim();
-            aiState.model = parsed.model || 'gemini-2.5-flash';
+            const savedModel = String(parsed.model || '').trim();
+            aiState.model = (savedModel === 'gemini-2.5-flash' || !savedModel)
+                ? ''
+                : (savedModel === 'gemini-2.5-pro' ? 'gemini-3-flash-preview' : savedModel);
         }
         const histRaw = localStorage.getItem(AI_HISTORY_KEY);
         if (histRaw) {
@@ -1163,20 +1166,33 @@ function copyAiActivationUid() {
     }
 }
 
+function resolveRankAiBackend(quota) {
+    if (!quota || !quota.canUseAi) {
+        return { proxyUrl: '', apiKey: '', model: 'gemini-3.5-flash-lite' };
+    }
+    const vault = (typeof window !== 'undefined' && window.__rankAiRuntimeConfig) ? window.__rankAiRuntimeConfig : {};
+    const proxyUrl = String(vault.proxyUrl || aiState.proxyUrl || '').trim();
+    const apiKey = String(vault.geminiApiKey || aiState.apiKey || '').trim();
+    const deluxeDefault = vault.deluxeModel || 'gemini-3-flash-preview';
+    const normalDefault = vault.normalModel || 'gemini-3.5-flash-lite';
+    const chosen = aiState.model || '';
+    const model = quota.allowProModel
+        ? (chosen === 'gemini-2.5-pro' || !chosen ? deluxeDefault : (chosen === 'gemini-2.5-flash' ? normalDefault : chosen))
+        : normalDefault;
+    return { proxyUrl, apiKey, model };
+}
+
 /**
- * Optional Live Gemini AI Call (via Firebase-authenticated Proxy URL or direct Gemini API Key).
+ * Live Gemini AI Call (Restricted strictly to active Rank Members: Ningwa Scholar / Sewa Hang Deluxe, or Admin).
  * Always grounded with local lexicon matches so Sirijonga script stays accurate.
  */
 async function callGeminiTutor(userPrompt) {
-    if (!aiState.proxyUrl && !aiState.apiKey) throw new Error('NO_AI_BACKEND');
     const quota = getEffectiveAiQuota();
     if (!quota.canUseAi) {
         throw new Error(quota.tier === 'free' ? 'SUBSCRIPTION_REQUIRED' : 'CREDITS_EXHAUSTED');
     }
-
-    const effectiveModel = (aiState.model === 'gemini-2.5-pro' && !quota.allowProModel)
-        ? 'gemini-2.5-flash'
-        : (aiState.model || 'gemini-2.5-flash');
+    const backend = resolveRankAiBackend(quota);
+    if (!backend.proxyUrl && !backend.apiKey) throw new Error('NO_AI_BACKEND');
 
     const lexiconHints = searchYakthungKnowledge(userPrompt)
         .map(m => `- "${m.meaning}": Sirijonga=${m.limbu}, Roman=${m.latin}`)
@@ -1191,7 +1207,7 @@ async function callGeminiTutor(userPrompt) {
     ].filter(Boolean).join('\n');
 
     let replyText = '';
-    if (aiState.proxyUrl) {
+    if (backend.proxyUrl) {
         let idToken = '';
         try {
             const fbUser = window.firebase && window.firebase.auth && window.firebase.auth().currentUser;
@@ -1201,13 +1217,13 @@ async function callGeminiTutor(userPrompt) {
         } catch (e) {}
         const headers = { 'Content-Type': 'application/json' };
         if (idToken) headers['Authorization'] = `Bearer ${idToken}`;
-        const res = await fetch(aiState.proxyUrl, {
+        const res = await fetch(backend.proxyUrl, {
             method: 'POST',
             headers,
             body: JSON.stringify({
                 prompt: userPrompt,
                 systemPrompt,
-                model: effectiveModel,
+                model: backend.model,
                 aiTier: quota.tier
             })
         });
@@ -1215,28 +1231,37 @@ async function callGeminiTutor(userPrompt) {
         const payload = await res.json();
         replyText = payload?.text || payload?.reply || payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
     } else {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(effectiveModel)}:generateContent?key=${encodeURIComponent(aiState.apiKey)}`;
-        const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-                generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
-            })
-        });
-        if (!res.ok) {
-            throw new Error(`Gemini HTTP ${res.status}`);
+        const modelsToTry = backend.model === 'gemini-3.5-flash-lite'
+            ? ['gemini-3.5-flash-lite']
+            : [backend.model, 'gemini-3.5-flash-lite'];
+        let lastErr = null;
+        for (const mdl of modelsToTry) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(backend.apiKey)}`;
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                    generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
+                })
+            });
+            if (res.ok) {
+                const payload = await res.json();
+                replyText = payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+                if (replyText) break;
+            } else {
+                lastErr = new Error(`Gemini HTTP ${res.status}`);
+            }
         }
-        const payload = await res.json();
-        replyText = payload?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+        if (!replyText && lastErr) throw lastErr;
     }
 
     if (!replyText) throw new Error('Empty Gemini response');
 
     const offlineFallback = translateYakthungOffline(userPrompt, 'auto');
     return {
-        title: 'Gemini AI Tutor (Live)',
+        title: quota.tier === 'deluxe' ? 'Sewa Hang Deluxe • Gemini AI' : 'Ningwa Scholar • Gemini AI',
         text: replyText.trim(),
         limbu: containsLimbuScript(replyText) ? '' : (offlineFallback ? offlineFallback.limbu : ''),
         latin: offlineFallback ? offlineFallback.latin : '',
@@ -1277,7 +1302,7 @@ function saveAiApiKeyFromUI() {
     const modelSelect = document.getElementById('aiGeminiModelSelect');
     if (keyInput) aiState.apiKey = keyInput.value.trim();
     if (proxyInput) aiState.proxyUrl = proxyInput.value.trim();
-    if (modelSelect) aiState.model = modelSelect.value || 'gemini-2.5-flash';
+    if (modelSelect) aiState.model = modelSelect.value || '';
     aiState.lastLiveError = '';
     saveAiSettingsLocal();
     aiState.showSettings = false;
@@ -1432,7 +1457,8 @@ async function sendAiChatMessage(presetText = null) {
     renderAiWorkspace();
 
     let reply = null;
-    if ((aiState.proxyUrl || aiState.apiKey) && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+    const rankBackend = resolveRankAiBackend(quota);
+    if ((rankBackend.proxyUrl || rankBackend.apiKey) && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
         try {
             reply = await callGeminiTutor(text);
         } catch (err) {
@@ -1486,14 +1512,15 @@ function renderAiWorkspace() {
 
     ensureInitialAiGreeting();
     const quota = getEffectiveAiQuota();
-    const isLive = Boolean(aiState.proxyUrl || aiState.apiKey);
+    const rankBackend = resolveRankAiBackend(quota);
+    const isLive = Boolean(quota.canUseAi && (rankBackend.proxyUrl || rankBackend.apiKey));
     const liveBadgeLabel = quota.isAdminBypass
         ? 'Admin Unlimited'
         : (quota.tier === 'deluxe'
-            ? `👑 Deluxe • ${quota.remaining}/${quota.limit}`
+            ? `👑 Sewa Hang Deluxe • ${quota.remaining}/${quota.limit}`
             : (quota.tier === 'normal'
-                ? `⚡ Normal • ${quota.remaining}/${quota.limit}`
-                : '🔒 Free • 0 Credits'));
+                ? `⚡ Ningwa Scholar • ${quota.remaining}/${quota.limit}`
+                : '🔒 Visitor • 0 Credits'));
     const liveBadgeClass = quota.tier === 'deluxe'
         ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
         : (quota.tier === 'normal'
@@ -1516,7 +1543,7 @@ function renderAiWorkspace() {
                     </span>
                 </div>
                 <button type="button" onclick="toggleAiPlansCard()" class="tactile-btn px-2.5 py-1 rounded-xl text-[10px] font-extrabold cursor-pointer ${quota.tier === 'deluxe' ? 'bg-amber-400/15 text-amber-200 border border-amber-400/35' : 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow'}">
-                    ${quota.tier === 'deluxe' ? 'View Pass' : (quota.tier === 'normal' ? 'Upgrade to Deluxe' : 'Unlock AI Pass')}
+                    ${quota.tier === 'deluxe' ? 'View Rank Perks' : (quota.tier === 'normal' ? 'Upgrade: Sewa Hang Deluxe' : 'Unlock Rank AI')}
                 </button>
             </div>
             ${!quota.isAdminBypass ? `
@@ -1530,29 +1557,37 @@ function renderAiWorkspace() {
     const plansCardHtml = aiState.showUpgradeCard ? `
         <div class="bg-[#151d30] rounded-2xl p-3.5 border border-amber-400/40 space-y-3 shadow-lg animate-card-in">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-amber-300 uppercase tracking-wider">✨ Choose Your AI Pass</span>
+                <span class="text-xs font-black text-amber-300 uppercase tracking-wider">✨ Choose Your Yakthung AI Rank</span>
                 <button type="button" onclick="toggleAiPlansCard()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="p-3 rounded-2xl bg-slate-950/70 border ${quota.tier === 'normal' ? 'border-sky-400 ring-1 ring-sky-400/40' : 'border-white/12'} space-y-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-sky-300">⚡ Normal AI Pass</span>
+                        <span class="text-xs font-extrabold text-sky-300">⚡ Ningwa Scholar (Rank 1)</span>
                         ${quota.tier === 'normal' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">ACTIVE</span>' : ''}
                     </div>
                     <div class="text-lg font-black text-white">50 Credits <span class="text-[11px] font-semibold text-slate-400">/ pass</span></div>
-                    <p class="text-[10px] text-slate-300">Limited API credits • Gemini Flash tutor + full Phedape chat access.</p>
+                    <ul class="text-[10px] text-slate-300 space-y-0.5 list-disc list-inside">
+                        <li>Live Gemini Flash-Lite AI Tutor</li>
+                        <li>Bilingual Phedape &amp; Sirijonga chat help</li>
+                        <li>Ningwa Scholar profile rank badge</li>
+                    </ul>
                 </div>
                 <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-500/15 to-indigo-500/15 border ${quota.tier === 'deluxe' ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-amber-400/35'} space-y-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-amber-300">👑 Deluxe AI Pass</span>
+                        <span class="text-xs font-extrabold text-amber-300">👑 Sewa Hang Deluxe (Rank 2)</span>
                         ${quota.tier === 'deluxe' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 font-bold">ACTIVE</span>' : '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">6× CREDITS</span>'}
                     </div>
                     <div class="text-lg font-black text-amber-300">300 Credits <span class="text-[11px] font-semibold text-slate-300">/ pass</span></div>
-                    <p class="text-[10px] text-slate-200">Higher credit limit • Unlocks Gemini Pro detailed tutor &amp; priority support.</p>
+                    <ul class="text-[10px] text-slate-200 space-y-0.5 list-disc list-inside">
+                        <li>Flagship Gemini 3 Flash detailed AI tutor</li>
+                        <li>Golden Crown badge + 2× XP Booster eligible</li>
+                        <li>Priority Voice Studio &amp; VIP pass perks</li>
+                    </ul>
                 </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
-                <span class="text-[10px] text-slate-300">Subscribe &amp; send your Account ID to activate your pass immediately:</span>
+                <span class="text-[10px] text-slate-300">Shared Rank API key unlocks automatically once your Rank is active:</span>
                 <button type="button" onclick="copyAiActivationUid()" class="tactile-btn px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black cursor-pointer">📋 Copy Account ID</button>
             </div>
         </div>
@@ -1565,14 +1600,15 @@ function renderAiWorkspace() {
                 <button type="button" onclick="toggleAiSettingsPanel()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <p class="text-[11px] text-slate-300 leading-snug">
-                Connect a Firebase-authenticated Cloud AI proxy or Gemini API key. Normal Pass gives 50 credits; Deluxe Pass gives 300 credits &amp; Pro model access.
+                Rank Members automatically receive the app's Live AI backend when signed in. Optional overrides below work for Admin/Rank sessions only.
             </p>
             <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Gemini API Key..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Rank Gemini API Key..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
             <div class="flex items-center gap-2">
                 <select id="aiGeminiModelSelect" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white">
-                    <option value="gemini-2.5-flash" ${aiState.model === 'gemini-2.5-flash' ? 'selected' : ''}>gemini-2.5-flash (Normal &amp; Deluxe)</option>
-                    <option value="gemini-2.5-pro" ${aiState.model === 'gemini-2.5-pro' ? 'selected' : ''}>gemini-2.5-pro (Deluxe Pass Only)</option>
+                    <option value="" ${!aiState.model ? 'selected' : ''}>Auto by Rank Tier (Scholar: 3.5-lite / Deluxe: 3-flash)</option>
+                    <option value="gemini-3.5-flash-lite" ${aiState.model === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (Ningwa Scholar &amp; Deluxe)</option>
+                    <option value="gemini-3-flash-preview" ${aiState.model === 'gemini-3-flash-preview' ? 'selected' : ''}>gemini-3-flash-preview (Sewa Hang Deluxe Only)</option>
                 </select>
                 <button type="button" onclick="saveAiApiKeyFromUI()" class="tactile-btn px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold cursor-pointer">Save</button>
             </div>

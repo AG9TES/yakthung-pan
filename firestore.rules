@@ -76,6 +76,19 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // Helper function to check if the requesting user holds an active AI Rank
+    function hasActiveAiRank() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.aiTier in ['normal', 'deluxe']);
+    }
+
+    // Rank-Only Runtime AI Key / Proxy Vault (NEVER readable by Free/Anonymous users)
+    match /app_config/ai_runtime {
+      allow read: if isAdmin() || hasActiveAiRank();
+      allow write: if isAdmin();
+    }
+
     // Legacy progress fallback collection
     match /user_progress/{docId} {
       allow read, write: if request.auth != null;

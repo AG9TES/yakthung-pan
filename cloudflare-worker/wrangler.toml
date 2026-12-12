@@ -1,0 +1,6 @@
+name = "yakthung-pan-ai-proxy"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "yakthung-pan"
