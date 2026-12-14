@@ -175,10 +175,8 @@ function setAppTheme(themeId) {
 }
 
 function renderThemeSelector() {
-    const grid = document.getElementById('profileThemeGrid');
-    if (!grid) return;
     const activeId = getActiveAppThemeId();
-    grid.innerHTML = Object.values(APP_THEMES).map(th => {
+    const markup = Object.values(APP_THEMES).map(th => {
         const isSelected = th.id === activeId;
         return `
             <button type="button" onclick="setAppTheme('${th.id}')" class="tactile-btn p-2.5 rounded-2xl text-left transition cursor-pointer flex items-center gap-2.5 border ${
@@ -200,6 +198,23 @@ function renderThemeSelector() {
             </button>
         `;
     }).join('');
+
+    ['profileThemeGrid', 'themePickerGrid'].forEach(gridId => {
+        const grid = typeof document !== 'undefined' ? document.getElementById(gridId) : null;
+        if (grid) grid.innerHTML = markup;
+    });
+}
+
+function openThemePickerModal() {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    renderThemeSelector();
+    const m = typeof document !== 'undefined' ? document.getElementById('themePickerModal') : null;
+    if (m) m.classList.remove('hidden');
+}
+
+function closeThemePickerModal() {
+    const m = typeof document !== 'undefined' ? document.getElementById('themePickerModal') : null;
+    if (m) m.classList.add('hidden');
 }
 
 if (typeof window !== 'undefined') {
@@ -208,6 +223,8 @@ if (typeof window !== 'undefined') {
     window.applyAppTheme = applyAppTheme;
     window.setAppTheme = setAppTheme;
     window.renderThemeSelector = renderThemeSelector;
+    window.openThemePickerModal = openThemePickerModal;
+    window.closeThemePickerModal = closeThemePickerModal;
 }
 
 function isShortTermVipActive() {

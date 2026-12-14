@@ -614,6 +614,7 @@ function goToOnboardingStep(stepNum, silent = false) {
     const startView = document.getElementById('onboardingStepStart');
     const dotsEl = document.getElementById('onboardingStepDots');
     const skipBtn = document.getElementById('onboardingSkipBtn');
+    const themeBtn = document.getElementById('startThemeBtn');
 
     if (stepNum === 'start') {
         currentOnboardingStep = 'start';
@@ -622,8 +623,9 @@ function goToOnboardingStep(stepNum, silent = false) {
             const stepEl = document.getElementById('onboardingStep' + i);
             if (stepEl) stepEl.classList.add('hidden');
         }
-        if (dotsEl) dotsEl.classList.add('invisible', 'pointer-events-none');
-        if (skipBtn) skipBtn.classList.add('invisible', 'pointer-events-none');
+        if (dotsEl) dotsEl.classList.add('hidden');
+        if (skipBtn) skipBtn.classList.add('hidden');
+        if (themeBtn) themeBtn.classList.remove('hidden');
         updateReturningStartScreen();
         const welcome = document.getElementById('welcomeScreen');
         if (welcome) welcome.scrollTop = 0;
@@ -631,7 +633,9 @@ function goToOnboardingStep(stepNum, silent = false) {
     }
 
     if (startView) startView.classList.add('hidden');
-    if (dotsEl) dotsEl.classList.remove('invisible', 'pointer-events-none');
+    if (themeBtn) themeBtn.classList.add('hidden');
+    if (dotsEl) dotsEl.classList.remove('hidden', 'invisible', 'pointer-events-none');
+    if (skipBtn) skipBtn.classList.remove('hidden');
 
     const target = Math.min(4, Math.max(1, Number(stepNum) || 1));
     currentOnboardingStep = target;
