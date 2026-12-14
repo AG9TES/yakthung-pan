@@ -745,6 +745,15 @@ function dismissWelcomeScreen(skipScrollToTrail = false) {
         if (typeof renderAllChartPages === 'function') renderAllChartPages();
         if (!skipScrollToTrail) {
             goToMainPage('trail', true);
+            if (typeof getDailyStreakStatus === 'function' && typeof openDailyStreakModal === 'function') {
+                const st = getDailyStreakStatus();
+                if (st && !st.claimedToday && !session.streakModalAutoShown) {
+                    session.streakModalAutoShown = true;
+                    setTimeout(() => {
+                        try { openDailyStreakModal(); } catch (e) {}
+                    }, 350);
+                }
+            }
         }
     } catch (e) {
         console.warn('[Welcome] renderWindingMap error:', e);

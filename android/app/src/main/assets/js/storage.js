@@ -26,7 +26,13 @@ function getDefaultProgress() {
         widgetsEarned: 0,
         levelProgress: 0,
         streak: 1,
+        longestStreak: 1,
+        streakShields: 1,
         lastActiveDate: new Date().toDateString(),
+        lastCheckInDate: '',
+        lastCheckInRewardDay: 0,
+        streakBrokenFrom: 0,
+        lastFreezeSavedDate: '',
         specialUnlocks: {},
         activePasses: [],
         shortTermUnlockExpiresAt: null,
@@ -421,10 +427,36 @@ function loadProgress() {
             const parsed = JSON.parse(raw);
             progress = { ...getDefaultProgress(), ...parsed };
 
-            const today = new Date().toDateString();
+            const todayDate = new Date();
+            const today = todayDate.toDateString();
+            const todayMidnight = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate()).getTime();
+            if (!progress.longestStreak || progress.longestStreak < progress.streak) {
+                progress.longestStreak = Number(progress.streak) || 1;
+            }
             if (progress.lastActiveDate !== today) {
-                const yesterday = new Date(Date.now() - 86400000).toDateString();
-                progress.streak = (progress.lastActiveDate === yesterday) ? (progress.streak + 1) : 1;
+                const prevParsed = Date.parse(progress.lastActiveDate || '');
+                const prevMid = isNaN(prevParsed)
+                    ? todayMidnight - 86400000
+                    : new Date(new Date(prevParsed).getFullYear(), new Date(prevParsed).getMonth(), new Date(prevParsed).getDate()).getTime();
+                const gapDays = Math.round((todayMidnight - prevMid) / 86400000);
+
+                if (gapDays === 1) {
+                    progress.streak = (Number(progress.streak) || 1) + 1;
+                    progress.streakBrokenFrom = 0;
+                    progress.lastFreezeSavedDate = '';
+                } else if (gapDays >= 2) {
+                    const shields = Number(progress.streakShields) || 0;
+                    if (shields > 0 && (Number(progress.streak) || 1) >= 2) {
+                        progress.streakShields = shields - 1;
+                        progress.lastFreezeSavedDate = today;
+                        progress.streakBrokenFrom = 0;
+                    } else {
+                        progress.streakBrokenFrom = (Number(progress.streak) || 1) >= 2 ? Number(progress.streak) : 0;
+                        progress.streak = 1;
+                        progress.lastFreezeSavedDate = '';
+                    }
+                }
+                progress.longestStreak = Math.max(Number(progress.longestStreak) || 1, Number(progress.streak) || 1);
                 progress.lastActiveDate = today;
                 saveProgress();
             }
@@ -482,7 +514,183 @@ function switchUserProgress(newProfile) {
     if (typeof updateWelcomeScreenUI === 'function') updateWelcomeScreenUI();
 }
 
+const DAILY_STREAK_REWARDS = [
+    { day: 1, xp: 15, widgets: 0, shields: 0, xpBoostHours: 0, icon: '⚡', label: '+15 XP' },
+    { day: 2, xp: 25, widgets: 0, shields: 0, xpBoostHours: 0, icon: '✨', label: '+25 XP' },
+    { day: 3, xp: 40, widgets: 1, shields: 0, xpBoostHours: 0, icon: '🎁', label: '+40 XP • +1 Widget' },
+    { day: 4, xp: 60, widgets: 0, shields: 0, xpBoostHours: 0, icon: '⚡', label: '+60 XP' },
+    { day: 5, xp: 80, widgets: 0, shields: 1, xpBoostHours: 0, icon: '❄️', label: '+80 XP • +1 Streak Freeze' },
+    { day: 6, xp: 110, widgets: 1, shields: 0, xpBoostHours: 0, icon: '💎', label: '+110 XP • +1 Widget' },
+    { day: 7, xp: 150, widgets: 1, shields: 1, xpBoostHours: 2, icon: '👑', label: '+150 XP • 2× Boost & Freeze' }
+];
+
+function getDailyStreakStatus() {
+    if (typeof progress === 'undefined' || !progress) {
+        return {
+            streak: 1,
+            longestStreak: 1,
+            shields: 1,
+            claimedToday: false,
+            todayRewardDay: 1,
+            todayReward: DAILY_STREAK_REWARDS[0],
+            streakBrokenFrom: 0,
+            freezeSavedToday: false
+        };
+    }
+    const today = new Date().toDateString();
+    const curStreak = Math.max(1, Number(progress.streak) || 1);
+    const cycleIdx = (curStreak - 1) % DAILY_STREAK_REWARDS.length;
+    return {
+        streak: curStreak,
+        longestStreak: Math.max(curStreak, Number(progress.longestStreak) || curStreak),
+        shields: Math.max(0, Number(progress.streakShields) || 0),
+        claimedToday: progress.lastCheckInDate === today,
+        todayRewardDay: cycleIdx + 1,
+        todayReward: DAILY_STREAK_REWARDS[cycleIdx],
+        streakBrokenFrom: Math.max(0, Number(progress.streakBrokenFrom) || 0),
+        freezeSavedToday: progress.lastFreezeSavedDate === today
+    };
+}
+
+function claimDailyStreakReward() {
+    if (typeof progress === 'undefined' || !progress) return { ok: false, reason: 'NO_PROGRESS' };
+    const today = new Date().toDateString();
+    if (progress.lastCheckInDate === today) {
+        return { ok: false, reason: 'ALREADY_CLAIMED', status: getDailyStreakStatus() };
+    }
+    const st = getDailyStreakStatus();
+    const rw = st.todayReward;
+    const bonusMult = hasActiveDoubleXpBooster() ? 2 : 1;
+    const earnedXp = rw.xp * bonusMult;
+
+    progress.xp = (Number(progress.xp) || 0) + earnedXp;
+    if (rw.widgets > 0) progress.widgetsEarned = (Number(progress.widgetsEarned) || 0) + rw.widgets;
+    if (rw.shields > 0) progress.streakShields = (Number(progress.streakShields) || 0) + rw.shields;
+    if (rw.xpBoostHours > 0) {
+        progress.specialUnlocks = progress.specialUnlocks || {};
+        const curBoost = progress.specialUnlocks.double_xp_booster;
+        if (!curBoost || curBoost.expiresAt !== 'permanent') {
+            progress.specialUnlocks.double_xp_booster = {
+                active: true,
+                expiresAt: Date.now() + rw.xpBoostHours * 3600000
+            };
+        }
+    }
+    progress.lastCheckInDate = today;
+    progress.lastCheckInRewardDay = st.todayRewardDay;
+    progress.longestStreak = Math.max(Number(progress.longestStreak) || 1, Number(progress.streak) || 1);
+    saveProgress();
+
+    return { ok: true, dayNum: st.todayRewardDay, earnedXp, reward: rw, status: getDailyStreakStatus() };
+}
+
+function recoverBrokenStreakWithAd() {
+    if (typeof progress === 'undefined' || !progress) return { ok: false };
+    const prev = Math.max(0, Number(progress.streakBrokenFrom) || 0);
+    if (prev <= 1) return { ok: false, reason: 'NO_BROKEN_STREAK' };
+    progress.streak = prev;
+    progress.streakBrokenFrom = 0;
+    progress.longestStreak = Math.max(Number(progress.longestStreak) || 1, prev);
+    saveProgress();
+    return { ok: true, restoredStreak: prev, status: getDailyStreakStatus() };
+}
+
+function renderDailyStreakModal() {
+    const st = getDailyStreakStatus();
+    const numEl = document.getElementById('streakModalCount');
+    const bestEl = document.getElementById('streakModalBest');
+    const shieldEl = document.getElementById('streakModalShields');
+    const bannerEl = document.getElementById('streakModalBanner');
+    const gridEl = document.getElementById('streakCalendarGrid');
+    const claimBtn = document.getElementById('streakClaimBtn');
+
+    if (numEl) numEl.textContent = `${st.streak} Day${st.streak === 1 ? '' : 's'}`;
+    if (bestEl) bestEl.textContent = `${st.longestStreak}d Best`;
+    if (shieldEl) shieldEl.textContent = `${st.shields} ❄️`;
+
+    if (bannerEl) {
+        if (st.freezeSavedToday) {
+            bannerEl.className = 'p-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs text-sky-200 font-bold text-center';
+            bannerEl.textContent = '❄️ Streak Freeze protected your streak while you were away!';
+            bannerEl.classList.remove('hidden');
+        } else if (st.streakBrokenFrom > 1) {
+            bannerEl.className = 'p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/35 text-xs text-rose-200 font-bold text-center';
+            bannerEl.textContent = `💔 Missed a day (previous streak: ${st.streakBrokenFrom} days). Earn Streak Freeze shields on Day 5 & Day 7 (or via Rewarded Ads)!`;
+            bannerEl.classList.remove('hidden');
+        } else {
+            bannerEl.classList.add('hidden');
+        }
+    }
+
+    if (gridEl) {
+        gridEl.innerHTML = DAILY_STREAK_REWARDS.map(rw => {
+            const isToday = rw.day === st.todayRewardDay;
+            const isPast = rw.day < st.todayRewardDay || (isToday && st.claimedToday);
+            const cls = isToday && !st.claimedToday
+                ? 'bg-gradient-to-br from-amber-500/25 to-orange-500/20 border-2 border-amber-400 ring-2 ring-amber-400/30 text-white'
+                : (isPast
+                    ? 'bg-emerald-500/15 border border-emerald-400/35 text-emerald-200'
+                    : 'bg-slate-950/60 border border-white/10 text-slate-300');
+            return `
+                <div class="p-2 rounded-2xl ${cls} text-center flex flex-col items-center justify-between gap-0.5">
+                    <span class="text-[9px] font-extrabold uppercase tracking-wider ${isToday ? 'text-amber-300' : 'text-slate-400'}">Day ${rw.day}</span>
+                    <span class="text-lg leading-tight">${isPast ? '✅' : rw.icon}</span>
+                    <span class="text-[10px] font-extrabold leading-tight">+${rw.xp} XP</span>
+                    ${(rw.widgets || rw.shields || rw.xpBoostHours) ? `<span class="text-[9px] text-amber-300 font-bold leading-tight">${rw.shields ? '+❄️ ' : ''}${rw.widgets ? '+🎁 ' : ''}${rw.xpBoostHours ? '2×XP' : ''}</span>` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+
+    if (claimBtn) {
+        if (st.claimedToday) {
+            claimBtn.disabled = true;
+            claimBtn.className = 'w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 cursor-not-allowed';
+            claimBtn.textContent = `✅ Today's Reward Claimed (Come Back Tomorrow!)`;
+        } else {
+            claimBtn.disabled = false;
+            claimBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 shadow-lg cursor-pointer';
+            claimBtn.textContent = `🎁 Claim Day ${st.todayRewardDay} Reward (${st.todayReward.label})`;
+        }
+    }
+}
+
+function openDailyStreakModal() {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    renderDailyStreakModal();
+    const modal = document.getElementById('streakModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeDailyStreakModal() {
+    const modal = document.getElementById('streakModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function handleClaimDailyStreak() {
+    const res = claimDailyStreakReward();
+    if (res.ok) {
+        if (typeof triggerHaptic === 'function') triggerHaptic('success');
+        if (typeof playTone === 'function') playTone(587.33, 'success');
+        renderDailyStreakModal();
+        if (typeof showToast === 'function') {
+            showToast(`🔥 Day ${res.dayNum} Claimed! +${res.earnedXp} XP${res.reward.widgets ? ' +1 🎁' : ''}${res.reward.shields ? ' +1 ❄️' : ''}`, '🔥');
+        }
+    } else {
+        renderDailyStreakModal();
+        if (typeof showToast === 'function') showToast('Already claimed today! Keep your streak alive tomorrow.', '🔥');
+    }
+}
+
 if (typeof window !== 'undefined') {
+    window.DAILY_STREAK_REWARDS = DAILY_STREAK_REWARDS;
+    window.getDailyStreakStatus = getDailyStreakStatus;
+    window.claimDailyStreakReward = claimDailyStreakReward;
+    window.recoverBrokenStreakWithAd = recoverBrokenStreakWithAd;
+    window.openDailyStreakModal = openDailyStreakModal;
+    window.closeDailyStreakModal = closeDailyStreakModal;
+    window.renderDailyStreakModal = renderDailyStreakModal;
+    window.handleClaimDailyStreak = handleClaimDailyStreak;
     window.getDefaultProgress = getDefaultProgress;
     window.getProgressStorageKey = getProgressStorageKey;
     window.loadProgress = loadProgress;
@@ -495,12 +703,18 @@ if (typeof window !== 'undefined') {
 
 function updateHudDisplay() {
     const streakEl = document.getElementById('hudStreak');
+    const streakDot = document.getElementById('hudStreakClaimDot');
     const xpEl = document.getElementById('hudXp');
     const masteredEl = document.getElementById('hudMastered');
     const summaryEl = document.getElementById('modalStatsSummary');
     const widgetsEl = document.getElementById('authProfileWidgets');
 
     if (streakEl) streakEl.textContent = progress.streak;
+    if (streakDot) {
+        const unclaimed = progress.lastCheckInDate !== new Date().toDateString();
+        if (unclaimed) streakDot.classList.remove('hidden');
+        else streakDot.classList.add('hidden');
+    }
     if (xpEl) xpEl.textContent = progress.xp;
     if (widgetsEl) widgetsEl.textContent = `${Number(progress.widgetsEarned) || 0} 🎁`;
     const totalChars = (typeof ALL_TRACEABLE_ITEMS !== 'undefined' && ALL_TRACEABLE_ITEMS.length) ? ALL_TRACEABLE_ITEMS.length : 45;
