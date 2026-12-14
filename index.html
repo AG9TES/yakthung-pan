@@ -1031,6 +1031,80 @@
                 </div>
 
                 <!-- ================================================= -->
+                <!-- MODE G: 3-LANGUAGE SPOKEN LESSON (L51-100, NO DRAW) -->
+                <!-- ================================================= -->
+                <div id="speakWorkspace" class="hidden flex-1 overflow-y-auto p-3 sm:p-4 flex flex-col justify-between gap-3 no-scrollbar">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="speakCategoryBadge" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                                🗣️ 3-Language Flow • English ➔ Nepali ➔ Limbu
+                            </span>
+                            <button type="button" onclick="if(typeof triggerHaptic==='function') triggerHaptic('light'); speakCurrentSpeakCard()" class="tactile-btn text-xs font-bold px-3 py-1 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white shadow active:scale-95 flex items-center gap-1 cursor-pointer">
+                                <span>🔊</span>
+                                <span>Listen</span>
+                            </button>
+                        </div>
+
+                        <!-- 3-Language Progression Card: English -> Nepali -> Limbu -->
+                        <div class="bg-[#151d30] rounded-3xl p-4 border border-white/15 shadow-lg space-y-2.5 text-center">
+                            <!-- 1. English -->
+                            <div class="rounded-2xl bg-slate-950/60 border border-sky-400/25 px-3.5 py-2.5">
+                                <div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">1. English</div>
+                                <div class="flex items-center justify-center gap-2 mt-0.5">
+                                    <span id="speakEmoji" class="text-2xl">🗣️</span>
+                                    <h3 id="speakEnglishText" class="text-base sm:text-lg font-extrabold text-white">Respectful Hello</h3>
+                                </div>
+                            </div>
+
+                            <div class="text-xs font-black text-amber-300 leading-none">⬇</div>
+
+                            <!-- 2. Nepali -->
+                            <div class="rounded-2xl bg-slate-950/60 border border-emerald-400/25 px-3.5 py-2.5">
+                                <div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">2. Nepali (नेपाली)</div>
+                                <div id="speakNepaliText" class="font-deva text-base sm:text-lg font-extrabold text-emerald-200 mt-0.5">नमस्कार / सेवारो</div>
+                            </div>
+
+                            <div class="text-xs font-black text-amber-300 leading-none">⬇</div>
+
+                            <!-- 3. Phedape Limbu -->
+                            <div class="rounded-2xl bg-gradient-to-br from-amber-500/15 to-indigo-500/15 border border-amber-400/40 px-3.5 py-3 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">3. Phedape Limbu (फेदापे याक्थुङ)</div>
+                                <div id="speakLimbuScript" class="font-limbu text-4xl sm:text-5xl text-amber-300 font-bold leading-tight">ᤛᤣᤘᤠᤖᤥ</div>
+                                <div class="flex items-center justify-center gap-2 pt-0.5 flex-wrap">
+                                    <span id="speakLimbuSay" class="text-sm font-black text-white">Say: "Sewaro"</span>
+                                    <span id="speakLimbuDeva" class="font-deva text-xs font-bold text-slate-300">(सेवारो)</span>
+                                </div>
+                                <button type="button" onclick="speakCurrentSpeakCard()" class="tactile-btn mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-xs font-extrabold text-emerald-200 cursor-pointer">
+                                    <span>🔊</span>
+                                    <span>Tap to Hear &amp; Repeat Aloud</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Usage in Conversation (3 Languages) -->
+                        <div id="speakExampleBox" class="bg-[#151d30] rounded-2xl p-3 border border-white/12 space-y-1 text-center">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">💬 Speak in Real Conversation</div>
+                            <div class="text-xs font-bold text-sky-200" id="speakExampleEn">How are you?</div>
+                            <div class="font-deva text-xs font-semibold text-emerald-300" id="speakExampleNe">कस्तो छ?</div>
+                            <div class="pt-0.5 flex items-center justify-center gap-2 flex-wrap">
+                                <span id="speakExampleLimbu" class="font-limbu text-lg text-amber-300 font-bold">ᤁᤢᤛᤱ ᤏᤢᤒᤠ?</span>
+                                <span id="speakExampleLatin" class="text-xs font-extrabold text-white">Kusang nuba?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls (No Canvas Required) -->
+                    <div class="flex items-center gap-2 pt-1 shrink-0">
+                        <button id="speakPrevBtn" type="button" onclick="prevSpeakStep()" class="px-4 py-3.5 rounded-2xl font-bold text-xs bg-white/10 border border-white/15 text-slate-200 cursor-pointer">
+                            ← Back
+                        </button>
+                        <button id="speakNextBtn" type="button" onclick="advanceSpeakStep()" class="tactile-btn flex-1 py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 shadow-lg transition active:scale-95 cursor-pointer">
+                            <span id="speakNextLabel">I Said It • Next Word →</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
                 <!-- MODE B: BOSS RECOGNITION QUIZ (70% PASS GATE)     -->
                 <!-- ================================================= -->
                 <div id="quizWorkspace" class="hidden flex-1 overflow-hidden p-3 sm:p-4 flex flex-col justify-between gap-2.5">
@@ -1616,7 +1690,7 @@
     <!-- MODULAR APPLICATION ENGINE                                -->
     <!-- ========================================================= -->
     <script src="js/i18n.js?v=30"></script>
-    <script src="js/curriculum.js?v=44"></script>
+    <script src="js/curriculum.js?v=45"></script>
     <script src="js/storage.js?v=36"></script>
     <script src="js/custom-audio.js?v=27"></script>
     <script src="js/auth.js?v=36"></script>
@@ -1628,8 +1702,9 @@
     <script src="js/quiz.js?v=39"></script>
     <script src="js/saknam.js?v=35"></script>
     <script src="js/tiles.js?v=39"></script>
+    <script src="js/speak.js?v=1"></script>
     <script src="js/keyboard.js?v=3"></script>
     <script src="js/ai.js?v=10"></script>
-    <script src="js/app.js?v=42"></script>
+    <script src="js/app.js?v=43"></script>
 </body>
 </html>

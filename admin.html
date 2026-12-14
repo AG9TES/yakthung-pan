@@ -19,7 +19,7 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- App Curriculum (100 Levels: L1-50 Reading + L51-100 Spoken Phedape) -->
-  <script src="js/curriculum.js?v=44"></script>
+  <script src="js/curriculum.js?v=45"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -913,6 +913,7 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
       }
       if (l.type === 'saknam') return l.levelNum >= 51 ? '🎭 Dialogue Exam' : '🔤 Marks Check';
       if (l.type === 'tiles') return l.mode === 'dialogue' ? '💬 Dialogue Builder' : (l.mode === 'wordBuilder' ? '🧩 Word Builder' : '🏔️ Phrase Builder');
+      if (l.type === 'speak') return '🗣️ 3-Lang Speak';
       return l.speakMode ? '🗣️ Speak & Trace' : '✍️ Script Trace';
     };
 

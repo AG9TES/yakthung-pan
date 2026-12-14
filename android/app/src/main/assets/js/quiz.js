@@ -225,7 +225,7 @@ function renderQuizQuestion() {
         revHintEl.textContent = 'Tap "Hear Sound" below to replay the spoken phrase';
     } else if (isReverse) {
         promptSubEl.textContent = isLanguageQuiz
-            ? 'How do you say & write this in Phedape Limbu?'
+            ? '1. English ➔ 2. Nepali ➔ 3. Pick Phedape Limbu:'
             : (isWordItem ? 'Select the matching Sirijonga word for:' : 'Select the matching Sirijonga character for:');
         bigGlyphEl.classList.add('hidden');
         revDevaEl.classList.remove('hidden');
@@ -235,7 +235,7 @@ function renderQuizQuestion() {
             const nep = q.target.nepaliMeaning || q.target.deva || '';
             revDevaEl.className = 'font-deva text-2xl sm:text-3xl font-extrabold text-emerald-300 py-1 select-none';
             revDevaEl.textContent = `${q.target.emoji ? q.target.emoji + ' ' : ''}${engTitle}`;
-            revHintEl.textContent = `${nep ? nep + ' • ' : ''}Say: "${q.target.latin}" (${q.target.deva})`;
+            revHintEl.textContent = `${nep ? 'नेपाली: ' + nep + ' ➔ ' : ''}Limbu: "${q.target.latin}" (${q.target.deva})`;
         } else if (isWordItem) {
             const engTitle = q.target.englishWord || q.target.wordLatin || q.target.latin;
             const samePron = (engTitle || '').toLowerCase() === (q.target.latin || '').toLowerCase();

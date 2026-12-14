@@ -45,7 +45,7 @@ function loadVillagePhraseStep() {
         if (promptEyebrow) {
             promptEyebrow.textContent = isWordMode
                 ? (isNepaliPractice ? 'Practice Reading & Building Nepali Word in Sirijonga Script' : 'Make This Limbu Word From Script Pieces')
-                : (isDialogueMode ? 'Speak & Reply in Natural Phedape Limbu' : 'Translate into Limbu (Yakthung Pan)');
+                : (isDialogueMode ? '1. English ➔ 2. Nepali ➔ 3. Speak in Phedape Limbu' : 'Translate into Limbu (Yakthung Pan)');
         }
         const trayLbl = document.getElementById('tileAnswerTray') && document.getElementById('tileAnswerTray').previousElementSibling;
         if (trayLbl) trayLbl.textContent = isWordMode ? 'Your Built Word:' : 'Your Spoken Limbu Sentence:';

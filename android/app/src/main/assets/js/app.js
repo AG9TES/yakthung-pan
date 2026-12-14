@@ -48,7 +48,7 @@ function showLessonWorkspace(workspaceId) {
     if (workspaceId !== 'quizWorkspace' && typeof clearQuizQuestionTimer === 'function') {
         clearQuizQuestionTimer();
     }
-    const list = ['tracingWorkspace', 'quizWorkspace', 'retryWorkspace', 'tileWorkspace', 'saknamWorkspace', 'victoryWorkspace'];
+    const list = ['tracingWorkspace', 'speakWorkspace', 'quizWorkspace', 'retryWorkspace', 'tileWorkspace', 'saknamWorkspace', 'victoryWorkspace'];
     list.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -65,7 +65,7 @@ function showLessonWorkspace(workspaceId) {
 window.showLessonWorkspace = showLessonWorkspace;
 
 function hideAllLessonWorkspaces() {
-    ['tracingWorkspace', 'quizWorkspace', 'retryWorkspace', 'tileWorkspace', 'saknamWorkspace', 'victoryWorkspace'].forEach(id => {
+    ['tracingWorkspace', 'speakWorkspace', 'quizWorkspace', 'retryWorkspace', 'tileWorkspace', 'saknamWorkspace', 'victoryWorkspace'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
             el.classList.add('hidden');
@@ -413,6 +413,9 @@ function startAdventureLevel(lvl) {
     if (effectiveLvl.type === 'trace') {
         showLessonWorkspace('tracingWorkspace');
         loadCurrentTraceCard();
+    } else if (effectiveLvl.type === 'speak') {
+        showLessonWorkspace('speakWorkspace');
+        if (typeof initSpeakLesson === 'function') initSpeakLesson(effectiveLvl);
     } else if (effectiveLvl.type === 'quiz') {
         showLessonWorkspace('quizWorkspace');
         initBossQuiz(effectiveLvl);

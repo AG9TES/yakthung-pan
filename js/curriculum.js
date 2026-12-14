@@ -5567,7 +5567,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Language / Speech",
         "emoji": "🗣️",
         "freq": 370,
-        "nepaliMeaning": "भाषा / बोली"
+        "nepaliMeaning": "भाषा / बोली",
+        "exampleEn": "Speak the language.",
+        "exampleNe": "भाषा बोल्नुहोस्।"
     },
     {
         "id": "w_kam",
@@ -5580,7 +5582,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Friend / Companion",
         "emoji": "🤝",
         "freq": 390,
-        "nepaliMeaning": "साथी"
+        "nepaliMeaning": "साथी",
+        "exampleEn": "My friend.",
+        "exampleNe": "मेरो साथी।"
     },
     {
         "id": "w_thung",
@@ -5617,7 +5621,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Body / Again",
         "emoji": "✨",
         "freq": 450,
-        "nepaliMeaning": "फेरि / शरीर"
+        "nepaliMeaning": "फेरि / शरीर",
+        "exampleEn": "See you again!",
+        "exampleNe": "फेरि भेटौंला!"
     },
     {
         "id": "w_thur",
@@ -5704,7 +5710,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Water (Phedape)",
         "emoji": "💧",
         "freq": 400,
-        "nepaliMeaning": "पानी"
+        "nepaliMeaning": "पानी",
+        "exampleEn": "Cold drinking water.",
+        "exampleNe": "चिसो पानी।"
     },
     {
         "id": "v_phung",
@@ -5781,7 +5789,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Limbu People / Hill Hero",
         "emoji": "🏹",
         "freq": 520,
-        "nepaliMeaning": "लिम्बु / याक्थुङ"
+        "nepaliMeaning": "लिम्बु / याक्थुङ",
+        "exampleEn": "Yakthung Limbu language.",
+        "exampleNe": "याक्थुङ लिम्बु भाषा।"
     },
     {
         "id": "v_cha",
@@ -5845,7 +5855,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Respectful Hello",
         "emoji": "🙏",
         "freq": 440,
-        "nepaliMeaning": "नमस्कार / सेवारो"
+        "nepaliMeaning": "नमस्कार / सेवारो",
+        "exampleEn": "Hello Teacher / Elder!",
+        "exampleNe": "नमस्कार / सेवारो गुरु!"
     },
     {
         "id": "v_nogen",
@@ -5858,7 +5870,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Thank You",
         "emoji": "💐",
         "freq": 480,
-        "nepaliMeaning": "धन्यवाद"
+        "nepaliMeaning": "धन्यवाद",
+        "exampleEn": "Thank you very much!",
+        "exampleNe": "धेरै धन्यवाद!"
     },
     {
         "id": "v_nuba",
@@ -5871,7 +5885,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "Good / Well",
         "emoji": "✨",
         "freq": 520,
-        "nepaliMeaning": "राम्रो / सन्चै"
+        "nepaliMeaning": "राम्रो / सन्चै",
+        "exampleEn": "Good friend / Well.",
+        "exampleNe": "राम्रो साथी / सन्चै।"
     },
     {
         "id": "v_hang",
@@ -5974,7 +5990,9 @@ let VOCAB_TRACE_ITEMS = [
         "meaning": "I am well / Fine",
         "emoji": "💚",
         "freq": 500,
-        "nepaliMeaning": "मलाई सन्चै छ"
+        "nepaliMeaning": "मलाई सन्चै छ",
+        "exampleEn": "I am fine today.",
+        "exampleNe": "मलाई आज सन्चै छ।"
     },
     {
         "id": "p_yakthung_pan",
@@ -6797,7 +6815,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "How / How are…?",
         "nepaliMeaning": "कस्तो / कसरी?",
         "emoji": "🙋",
-        "freq": 340
+        "freq": 340,
+        "exampleEn": "How are you?",
+        "exampleNe": "कस्तो हुनुहुन्छ?"
     },
     {
         "id": "sp_manggen",
@@ -6810,7 +6830,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Sorry / Excuse me",
         "nepaliMeaning": "माफ गर्नुहोस्",
         "emoji": "🙇",
-        "freq": 360
+        "freq": 360,
+        "exampleEn": "Sorry / Excuse me.",
+        "exampleNe": "माफ गर्नुहोस्।"
     },
     {
         "id": "sp_anga",
@@ -6823,7 +6845,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "I / Me / My",
         "nepaliMeaning": "म / मेरो",
         "emoji": "👤",
-        "freq": 320
+        "freq": 320,
+        "exampleEn": "My friend.",
+        "exampleNe": "मेरो साथी।"
     },
     {
         "id": "sp_khene",
@@ -6836,7 +6860,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "You / Your",
         "nepaliMeaning": "तिमी / तपाईं",
         "emoji": "🫵",
-        "freq": 350
+        "freq": 350,
+        "exampleEn": "How are you?",
+        "exampleNe": "तपाईं कस्तो हुनुहुन्छ?"
     },
     {
         "id": "sp_ani",
@@ -6849,7 +6875,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "We / Us / Our",
         "nepaliMeaning": "हामी / हाम्रो",
         "emoji": "🤝",
-        "freq": 380
+        "freq": 380,
+        "exampleEn": "We are Limbu / Yakthung.",
+        "exampleNe": "हामी याक्थुङ हौं।"
     },
     {
         "id": "sp_ming",
@@ -6862,7 +6890,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Name",
         "nepaliMeaning": "नाम",
         "emoji": "🪪",
-        "freq": 400
+        "freq": 400,
+        "exampleEn": "My name...",
+        "exampleNe": "मेरो नाम..."
     },
     {
         "id": "sp_the",
@@ -6875,7 +6905,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "What?",
         "nepaliMeaning": "के?",
         "emoji": "❓",
-        "freq": 420
+        "freq": 420,
+        "exampleEn": "What is your name?",
+        "exampleNe": "तपाईंको नाम के हो?"
     },
     {
         "id": "sp_o",
@@ -6888,7 +6920,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Yes",
         "nepaliMeaning": "हो / अँ",
         "emoji": "✅",
-        "freq": 440
+        "freq": 440,
+        "exampleEn": "Yes, I am well.",
+        "exampleNe": "हो, मलाई सन्चै छ।"
     },
     {
         "id": "sp_men",
@@ -6901,7 +6935,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "No / Not",
         "nepaliMeaning": "होइन / अहँ",
         "emoji": "❌",
-        "freq": 460
+        "freq": 460,
+        "exampleEn": "No, thank you.",
+        "exampleNe": "होइन, धन्यवाद।"
     },
     {
         "id": "sp_yunge",
@@ -6914,7 +6950,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Please Sit / Welcome",
         "nepaliMeaning": "बस्नुहोस्",
         "emoji": "🪑",
-        "freq": 370
+        "freq": 370,
+        "exampleEn": "Please sit down, friend.",
+        "exampleNe": "बस्नुहोस् साथी।"
     },
     {
         "id": "sp_tumsi",
@@ -6927,7 +6965,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Let Us Meet Again",
         "nepaliMeaning": "फेरि भेटौंला",
         "emoji": "👋",
-        "freq": 390
+        "freq": 390,
+        "exampleEn": "Until we meet again!",
+        "exampleNe": "फेरि भेटौंला!"
     },
     {
         "id": "sp_yang",
@@ -6992,7 +7032,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Elder Brother",
         "nepaliMeaning": "दाजु / दाई",
         "emoji": "🧑",
-        "freq": 340
+        "freq": 340,
+        "exampleEn": "My elder brother.",
+        "exampleNe": "मेरो दाजु।"
     },
     {
         "id": "sp_ane",
@@ -7005,7 +7047,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Elder Sister / Aunt",
         "nepaliMeaning": "दिदी",
         "emoji": "👩",
-        "freq": 370
+        "freq": 370,
+        "exampleEn": "My elder sister.",
+        "exampleNe": "मेरी दिदी।"
     },
     {
         "id": "sp_yuma",
@@ -7018,7 +7062,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Grandmother",
         "nepaliMeaning": "हजुरआमा",
         "emoji": "👵",
-        "freq": 400
+        "freq": 400,
+        "exampleEn": "Hello Grandmother!",
+        "exampleNe": "हजुरआमा सेवारो!"
     },
     {
         "id": "sp_theba",
@@ -7031,7 +7077,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Grandfather / Elder",
         "nepaliMeaning": "हजुरबुबा",
         "emoji": "👴",
-        "freq": 430
+        "freq": 430,
+        "exampleEn": "Hello Grandfather!",
+        "exampleNe": "हजुरबुबा सेवारो!"
     },
     {
         "id": "sp_samba",
@@ -7044,7 +7092,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Teacher / Scholar",
         "nepaliMeaning": "शिक्षक / गुरु",
         "emoji": "🎓",
-        "freq": 460
+        "freq": 460,
+        "exampleEn": "Hello Teacher!",
+        "exampleNe": "गुरु सेवारो!"
     },
     {
         "id": "sp_ten",
@@ -7057,7 +7107,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Village / Place",
         "nepaliMeaning": "गाउँ / ठाउँ",
         "emoji": "🏡",
-        "freq": 350
+        "freq": 350,
+        "exampleEn": "My village / home place.",
+        "exampleNe": "मेरो गाउँ / ठाउँ।"
     },
     {
         "id": "sp_laje",
@@ -7070,7 +7122,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Country / Homeland",
         "nepaliMeaning": "देश / भूमि",
         "emoji": "🏔️",
-        "freq": 390
+        "freq": 390,
+        "exampleEn": "Yakthung Homeland.",
+        "exampleNe": "याक्थुङ भूमि।"
     },
     {
         "id": "sp_nisamhim",
@@ -7083,7 +7137,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "School",
         "nepaliMeaning": "विद्यालय / स्कुल",
         "emoji": "🏫",
-        "freq": 420
+        "freq": 420,
+        "exampleEn": "Go to school.",
+        "exampleNe": "स्कुल जानुहोस्।"
     },
     {
         "id": "sp_phedap",
@@ -7096,7 +7152,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Phedap Homeland",
         "nepaliMeaning": "फेदाप क्षेत्र",
         "emoji": "🗺️",
-        "freq": 460
+        "freq": 460,
+        "exampleEn": "Phedap Homeland.",
+        "exampleNe": "फेदाप क्षेत्र।"
     },
     {
         "id": "sp_thunge",
@@ -7109,7 +7167,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Drink (Polite)",
         "nepaliMeaning": "पिउनुहोस्",
         "emoji": "🥤",
-        "freq": 320
+        "freq": 320,
+        "exampleEn": "Drink water please.",
+        "exampleNe": "पानी पिउनुहोस्।"
     },
     {
         "id": "sp_choe",
@@ -7122,7 +7182,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Eat (Polite)",
         "nepaliMeaning": "खानुहोस्",
         "emoji": "🍛",
-        "freq": 350
+        "freq": 350,
+        "exampleEn": "Eat your meal please.",
+        "exampleNe": "खाना खानुहोस्।"
     },
     {
         "id": "sp_pie",
@@ -7135,7 +7197,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Give (Polite)",
         "nepaliMeaning": "दिनुहोस्",
         "emoji": "🤲",
-        "freq": 380
+        "freq": 380,
+        "exampleEn": "Please give water.",
+        "exampleNe": "पानी दिनुहोस्।"
     },
     {
         "id": "sp_pae",
@@ -7148,7 +7212,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Speak / Talk (Polite)",
         "nepaliMeaning": "बोल्नुहोस्",
         "emoji": "🗣️",
-        "freq": 410
+        "freq": 410,
+        "exampleEn": "Speak Yakthung Pan!",
+        "exampleNe": "याक्थुङ पान बोल्नुहोस्!"
     },
     {
         "id": "sp_pege",
@@ -7161,7 +7227,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Go (Polite)",
         "nepaliMeaning": "जानुहोस्",
         "emoji": "🚶",
-        "freq": 440
+        "freq": 440,
+        "exampleEn": "Go home.",
+        "exampleNe": "घर जानुहोस्।"
     },
     {
         "id": "sp_phee",
@@ -7174,7 +7242,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Come (Polite)",
         "nepaliMeaning": "आउनुहोस्",
         "emoji": "🫂",
-        "freq": 470
+        "freq": 470,
+        "exampleEn": "Come home!",
+        "exampleNe": "घर आउनुहोस्!"
     },
     {
         "id": "sp_nire",
@@ -7187,7 +7257,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Learn / Read (Polite)",
         "nepaliMeaning": "सिक्नुहोस् / पढ्नुहोस्",
         "emoji": "📖",
-        "freq": 500
+        "freq": 500,
+        "exampleEn": "Learn Yakthung Pan.",
+        "exampleNe": "याक्थुङ पान सिक्नुहोस्।"
     },
     {
         "id": "sp_sakte",
@@ -7200,7 +7272,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Write (Polite)",
         "nepaliMeaning": "लेख्नुहोस्",
         "emoji": "✍️",
-        "freq": 530
+        "freq": 530,
+        "exampleEn": "Write Sirijonga script.",
+        "exampleNe": "सिरिजङ्गा लिपि लेख्नुहोस्।"
     },
     {
         "id": "sp_mit",
@@ -7213,7 +7287,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Want / Think / Mind",
         "nepaliMeaning": "मन / चाहनु",
         "emoji": "💭",
-        "freq": 560
+        "freq": 560,
+        "exampleEn": "I think / wish.",
+        "exampleNe": "मेरो मन / इच्छा।"
     },
     {
         "id": "sp_chiya",
@@ -7226,7 +7302,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Hot Tea",
         "nepaliMeaning": "चिया",
         "emoji": "☕",
-        "freq": 360
+        "freq": 360,
+        "exampleEn": "Drink hot tea.",
+        "exampleNe": "तातो चिया पिउनुहोस्।"
     },
     {
         "id": "sp_me",
@@ -7239,7 +7317,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Fire / Hearth",
         "nepaliMeaning": "आगो",
         "emoji": "🔥",
-        "freq": 390
+        "freq": 390,
+        "exampleEn": "Hearth fire.",
+        "exampleNe": "अगेनाको आगो।"
     },
     {
         "id": "sp_aten",
@@ -7252,7 +7332,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Where?",
         "nepaliMeaning": "कहाँ?",
         "emoji": "📍",
-        "freq": 340
+        "freq": 340,
+        "exampleEn": "Where are you?",
+        "exampleNe": "तपाईं कहाँ हुनुहुन्छ?"
     },
     {
         "id": "sp_ase",
@@ -7265,7 +7347,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Who?",
         "nepaliMeaning": "को?",
         "emoji": "🕵️",
-        "freq": 370
+        "freq": 370,
+        "exampleEn": "Who are you?",
+        "exampleNe": "तपाईं को हुनुहुन्छ?"
     },
     {
         "id": "sp_athen",
@@ -7278,7 +7362,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "When?",
         "nepaliMeaning": "कहिले?",
         "emoji": "⏰",
-        "freq": 400
+        "freq": 400,
+        "exampleEn": "When will you come?",
+        "exampleNe": "कहिले आउनुहुन्छ?"
     },
     {
         "id": "sp_wahit",
@@ -7291,7 +7377,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Rain",
         "nepaliMeaning": "वर्षा / पानी पर्नु",
         "emoji": "🌧️",
-        "freq": 350
+        "freq": 350,
+        "exampleEn": "Rain is coming!",
+        "exampleNe": "पानी पर्दैछ!"
     },
     {
         "id": "sp_wahong",
@@ -7304,7 +7392,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "River / Stream",
         "nepaliMeaning": "नदी / खोला",
         "emoji": "🏞️",
-        "freq": 380
+        "freq": 380,
+        "exampleEn": "River water.",
+        "exampleNe": "खोलाको पानी।"
     },
     {
         "id": "sp_chung",
@@ -7317,7 +7407,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Cold / Cool",
         "nepaliMeaning": "चिसो",
         "emoji": "❄️",
-        "freq": 340
+        "freq": 340,
+        "exampleEn": "Cold water.",
+        "exampleNe": "चिसो पानी।"
     },
     {
         "id": "sp_yumba",
@@ -7330,7 +7422,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Big / Large / Great",
         "nepaliMeaning": "ठूलो",
         "emoji": "🏔️",
-        "freq": 370
+        "freq": 370,
+        "exampleEn": "Big hill / mountain.",
+        "exampleNe": "ठूलो पहाड।"
     },
     {
         "id": "sp_chukpa",
@@ -7343,7 +7437,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Small / Little",
         "nepaliMeaning": "सानो",
         "emoji": "🌱",
-        "freq": 400
+        "freq": 400,
+        "exampleEn": "Little flower.",
+        "exampleNe": "सानो फूल।"
     },
     {
         "id": "sp_mimjira",
@@ -7356,7 +7452,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Love / Affection",
         "nepaliMeaning": "माया / स्नेह",
         "emoji": "💖",
-        "freq": 430
+        "freq": 430,
+        "exampleEn": "My love / affection.",
+        "exampleNe": "मेरो माया।"
     },
     {
         "id": "sp_sewalungma",
@@ -7369,7 +7467,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Mt. Kanchenjunga (Sacred)",
         "nepaliMeaning": "कञ्चनजङ्घा हिमाल",
         "emoji": "🏔️",
-        "freq": 480
+        "freq": 480,
+        "exampleEn": "Sacred Mt. Kanchenjunga.",
+        "exampleNe": "पवित्र कञ्चनजङ्घा हिमाल।"
     },
     {
         "id": "sp_mangsewa",
@@ -7382,7 +7482,9 @@ let SPOKEN_LANGUAGE_ITEMS = [
         "meaning": "Sacred Prayer / Respect",
         "nepaliMeaning": "प्रार्थना / माङ्सेवा",
         "emoji": "🪔",
-        "freq": 510
+        "freq": 510,
+        "exampleEn": "Sacred prayer greetings!",
+        "exampleNe": "माङ्सेवा सेवारो!"
     }
 ];
 
@@ -11599,7 +11701,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 51,
         "chapter": 9,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Greetings & Courtesy",
         "icon": "🙏",
@@ -11616,7 +11718,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 52,
         "chapter": 9,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Pronouns, Names & Yes/No",
         "icon": "🗣️",
@@ -12003,7 +12105,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 56,
         "chapter": 9,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Politeness, Friends & Farewell",
         "icon": "🤝",
@@ -12193,7 +12295,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 59,
         "chapter": 10,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Numbers 1–5 (Thik–Ngasi)",
         "icon": "🔢",
@@ -12211,7 +12313,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 60,
         "chapter": 10,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Numbers 6–10 (Tuksi–Thiboong)",
         "icon": "✋",
@@ -12228,7 +12330,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 61,
         "chapter": 10,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Big Numbers & Price (Yang)",
         "icon": "💰",
@@ -12665,7 +12767,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 67,
         "chapter": 11,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Immediate Family",
         "icon": "👨‍👩‍👧",
@@ -12681,7 +12783,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 68,
         "chapter": 11,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Elders & Community",
         "icon": "👵",
@@ -12697,7 +12799,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 69,
         "chapter": 11,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Home, Village & Phedap",
         "icon": "🏡",
@@ -13253,7 +13355,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 76,
         "chapter": 12,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Action Verbs I (Thung-e–Yung-e)",
         "icon": "🗣️",
@@ -13269,7 +13371,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 77,
         "chapter": 12,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Action Verbs II (Pege–Sakte)",
         "icon": "🚶",
@@ -13285,7 +13387,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 78,
         "chapter": 12,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Water, Tea, Food & Hearth",
         "icon": "🍵",
@@ -13843,7 +13945,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 84,
         "chapter": 13,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: 5 Essential Question Words",
         "icon": "❓",
@@ -13859,7 +13961,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 85,
         "chapter": 13,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Sun, Rain, River & Mountain",
         "icon": "🏔️",
@@ -13876,7 +13978,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 86,
         "chapter": 13,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Describing Feelings & Things",
         "icon": "❄️",
@@ -14392,7 +14494,7 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 92,
         "chapter": 14,
-        "type": "trace",
+        "type": "speak",
         "speakMode": true,
         "title": "Speak: Culture & Sacred Roots",
         "icon": "🥁",
