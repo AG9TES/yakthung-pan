@@ -712,6 +712,10 @@ function updateReturningStartScreen() {
     if (streakEl) streakEl.textContent = `${(typeof progress !== 'undefined' && progress.streak) || 1} 🔥`;
     if (xpEl) xpEl.textContent = `${(typeof progress !== 'undefined' && progress.xp) || 0} ⚡`;
     if (starsEl) starsEl.textContent = `${totalStars} ★`;
+    if (typeof updateStartPageFeatureWidgets === 'function') updateStartPageFeatureWidgets();
+    if (typeof syncNativeDailyReminder === 'function' && typeof isDailyWordReminderEnabled === 'function') {
+        syncNativeDailyReminder(isDailyWordReminderEnabled());
+    }
 }
 
 function showWelcomeScreen(startStep = 1) {

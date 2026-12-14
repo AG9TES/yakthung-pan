@@ -196,6 +196,13 @@ function renderQuizQuestion() {
     const isSpokenVocab = Boolean(q && q.target && q.target.id && /^(sp_|v_|p_)/.test(q.target.id));
     const isWordItem = Boolean(q && q.target && (q.target.englishWord || (q.target.id && (q.target.id.startsWith('w3') || q.target.id.startsWith('np_')))));
     session.quizAnswered = false;
+    session.quizHintUsed = false;
+
+    const hintBtn = document.getElementById('quizHintBtn');
+    if (hintBtn) {
+        hintBtn.disabled = false;
+        hintBtn.classList.remove('hidden', 'opacity-40', 'cursor-not-allowed');
+    }
 
     document.getElementById('lessonHeaderTitle').textContent = `Level ${lvl.levelNum} • ${lvl.title}`;
     document.getElementById('lessonStepCounter').textContent = `${session.stepIdx + 1} / ${total}`;
@@ -445,6 +452,57 @@ function showBossQuizRetry(score, total, pct, threshold) {
     } else {
         missedBox.classList.add('hidden');
     }
+}
+
+function triggerQuizHintAd() {
+    if (session.quizAnswered || session.quizHintUsed) return;
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    clearQuizQuestionTimer();
+
+    const runReveal = () => revealQuizAnswerFromHint();
+    if (typeof playRewardedAdThen === 'function') {
+        playRewardedAdThen('Reveal Exact Quiz Answer (💡)', runReveal);
+    } else {
+        runReveal();
+    }
+}
+
+function revealQuizAnswerFromHint() {
+    if (session.quizAnswered) return;
+    const q = session.quizQuestions ? session.quizQuestions[session.stepIdx] : null;
+    if (!q || !q.target) return;
+
+    session.quizHintUsed = true;
+    const hintBtn = document.getElementById('quizHintBtn');
+    if (hintBtn) {
+        hintBtn.disabled = true;
+        hintBtn.classList.add('opacity-40', 'cursor-not-allowed');
+    }
+
+    const allBtns = document.querySelectorAll('#quizOptionsGrid button');
+    allBtns.forEach(b => {
+        if (b.dataset.optId === q.target.id) {
+            b.className = 'tactile-btn p-3.5 rounded-2xl bg-amber-400/25 border-2 border-amber-300 ring-2 ring-amber-400/60 text-white font-black shadow-lg flex flex-col items-center justify-center gap-0.5 transition';
+        } else {
+            b.className = 'p-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-500 opacity-35 flex flex-col items-center justify-center gap-0.5';
+        }
+    });
+
+    const fb = document.getElementById('quizFeedbackBox');
+    if (fb) {
+        fb.classList.remove('hidden');
+        fb.className = 'animate-card-in p-2.5 rounded-2xl text-xs font-bold text-center bg-amber-500/20 text-amber-200 border border-amber-400/45';
+        fb.textContent = `💡 Answer Hint: ${q.target.char} is ${formatQuizTargetMeaning(q.target)} — tap the highlighted option!`;
+    }
+
+    if (typeof AudioSystem !== 'undefined' && AudioSystem.playItem) {
+        AudioSystem.playItem(q.target);
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.triggerQuizHintAd = triggerQuizHintAd;
+    window.revealQuizAnswerFromHint = revealQuizAnswerFromHint;
 }
 
 function retryCurrentBossQuiz() {

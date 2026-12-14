@@ -208,6 +208,40 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    public class NotifyBridge {
+        @JavascriptInterface
+        public void scheduleDailyReminder(final String title, final String body, final int hour, final int minute) {
+            try {
+                DailyWordReminderReceiver.scheduleDaily(MainActivity.this, title, body, hour, minute);
+            } catch (Exception e) {
+                Log.w("YakthungPanNotify", "Schedule reminder error: " + e.getMessage());
+            }
+        }
+
+        @JavascriptInterface
+        public void cancelDailyReminder() {
+            try {
+                DailyWordReminderReceiver.cancelDaily(MainActivity.this);
+            } catch (Exception e) {
+                Log.w("YakthungPanNotify", "Cancel reminder error: " + e.getMessage());
+            }
+        }
+
+        @JavascriptInterface
+        public void sendTestNotification(final String title, final String body) {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        DailyWordReminderReceiver.showNotificationNow(MainActivity.this, title, body);
+                    } catch (Exception e) {
+                        Log.w("YakthungPanNotify", "Test notification error: " + e.getMessage());
+                    }
+                }
+            });
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -235,6 +269,7 @@ public class MainActivity extends AppCompatActivity {
         webView.addJavascriptInterface(bridge, "AndroidNativeHaptics");
         webView.addJavascriptInterface(new KeyboardBridge(), "AndroidNativeKeyboard");
         webView.addJavascriptInterface(new TtsBridge(), "AndroidNativeTTS");
+        webView.addJavascriptInterface(new NotifyBridge(), "AndroidNotify");
 
         try {
             nativeTts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {

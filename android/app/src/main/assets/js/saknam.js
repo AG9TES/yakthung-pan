@@ -100,6 +100,12 @@ function renderSaknamStep() {
     const total = session.saknamItems.length;
     const item = session.saknamItems[session.stepIdx];
     session.saknamAnswered = false;
+    session.saknamHintUsed = false;
+    const hintBtn = document.getElementById('saknamHintBtn');
+    if (hintBtn) {
+        hintBtn.disabled = false;
+        hintBtn.classList.remove('hidden', 'opacity-40', 'cursor-not-allowed');
+    }
 
     document.getElementById('lessonHeaderTitle').textContent = `Level ${session.activeLevel.levelNum} • ${session.activeLevel.title}`;
     document.getElementById('lessonStepCounter').textContent = `${session.stepIdx + 1} / ${total}`;
@@ -181,7 +187,7 @@ function renderSaknamStep() {
         btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border border-white/12 text-center shadow-md active:scale-95 transition flex flex-col items-center justify-center gap-1 text-white';
         btn.innerHTML = `
             <span class="font-limbu text-3xl text-amber-300 leading-tight">${opt.limbu}</span>
-            <span class="text-xs font-extrabold text-sky-300">${opt.label}</span>
+            <span class="text-xs font-extrabold text-sky-300">${opt.label || opt.latin || ''}</span>
         `;
         btn.onclick = () => selectSaknamOption(btn, opt.limbu === item.answer, item);
         grid.appendChild(btn);
@@ -234,9 +240,57 @@ function selectSaknamOption(clickedBtn, isCorrect, item) {
     }
 
     const nextBtn = document.getElementById('saknamNextBtn');
-    nextBtn.disabled = false;
-    nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 text-white shadow-lg transition active:scale-95';
-    nextBtn.textContent = (session.stepIdx < session.saknamItems.length - 1) ? 'Next Challenge →' : 'Complete Challenge →';
+    if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.className = 'tactile-btn w-full py-3.5 px-4 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 text-white shadow-lg transition active:scale-95';
+        nextBtn.textContent = (session.stepIdx < session.saknamItems.length - 1) ? 'Next Challenge →' : 'Complete Challenge →';
+    }
+}
+
+function triggerSaknamHintAd() {
+    if (session.saknamAnswered || session.saknamHintUsed) return;
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    const runReveal = () => revealSaknamAnswerFromHint();
+    if (typeof playRewardedAdThen === 'function') {
+        playRewardedAdThen('Reveal Dialogue Answer (💡)', runReveal);
+    } else {
+        runReveal();
+    }
+}
+
+function revealSaknamAnswerFromHint() {
+    if (session.saknamAnswered) return;
+    const item = session.saknamItems ? session.saknamItems[session.stepIdx] : null;
+    if (!item) return;
+
+    session.saknamHintUsed = true;
+    const hintBtn = document.getElementById('saknamHintBtn');
+    if (hintBtn) {
+        hintBtn.disabled = true;
+        hintBtn.classList.add('opacity-40', 'cursor-not-allowed');
+    }
+
+    const allBtns = document.querySelectorAll('#saknamOptionsGrid button');
+    allBtns.forEach(b => {
+        const limEl = b.querySelector('.font-limbu');
+        if (limEl && limEl.textContent === item.answer) {
+            b.className = 'tactile-btn p-3.5 rounded-2xl bg-amber-400/25 border-2 border-amber-300 ring-2 ring-amber-400/60 text-white font-black shadow-lg flex flex-col items-center justify-center gap-1';
+        } else {
+            b.className = 'p-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-500 opacity-35 flex flex-col items-center justify-center gap-1';
+        }
+    });
+
+    const fb = document.getElementById('saknamFeedbackBox');
+    if (fb) {
+        fb.classList.remove('hidden');
+        fb.className = 'animate-card-in p-2.5 rounded-2xl text-xs font-bold text-center bg-amber-500/20 text-amber-200 border border-amber-400/45';
+        fb.textContent = `💡 Hint Answer: ${item.answer} (${item.ruleTitle}) — tap the highlighted choice!`;
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.triggerSaknamHintAd = triggerSaknamHintAd;
+    window.revealSaknamAnswerFromHint = revealSaknamAnswerFromHint;
 }
 
 function advanceSaknamStep() {

@@ -28,6 +28,11 @@
             </intent-filter>
         </activity>
 
+        <!-- Daily 7 PM Phedape Word of the Day Notification Receiver -->
+        <receiver
+            android:name=".DailyWordReminderReceiver"
+            android:exported="false" />
+
         <!-- System-Wide Yakthung Pan Sirijonga Input Method Service -->
         <service
             android:name=".YakthungKeyboardService"
