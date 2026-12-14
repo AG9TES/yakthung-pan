@@ -203,16 +203,16 @@
 
                         <!-- Starting Page Feature Cards: Seasonal Festival Event + 7 PM Daily Word Alert -->
                         <div class="w-full grid grid-cols-1 gap-2.5 text-left">
-                            <!-- 1. Cultural Festival Event Card -->
-                            <button type="button" onclick="openFestivalEventModal()" class="tactile-btn w-full p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-indigo-500/15 border border-amber-400/35 shadow-md flex items-center justify-between gap-2 text-left cursor-pointer hover:brightness-110 transition">
+                            <!-- 1. Yakthung & Nepali Festival Calendar Card -->
+                            <button type="button" onclick="openFestivalCalendarModal()" class="tactile-btn w-full p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-indigo-500/15 border border-amber-400/35 shadow-md flex items-center justify-between gap-2 text-left cursor-pointer hover:brightness-110 transition">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="text-2xl shrink-0">🌾</span>
+                                    <span class="text-2xl shrink-0">🗓️</span>
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-1.5 flex-wrap">
-                                            <span class="text-xs font-black text-amber-200 truncate">Chasok Tangnam • Udhauli</span>
-                                            <span id="startFestivalBadgeStatus" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35 animate-pulse">Limited Event • +100 XP</span>
+                                            <span id="startFestivalCardTitle" class="text-xs font-black text-amber-200 truncate">Yakthung Festival Calendar</span>
+                                            <span id="startFestivalBadgeStatus" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35">Chasok in 10d</span>
                                         </div>
-                                        <div id="startFestivalCta" class="text-[10px] font-bold text-slate-300 truncate mt-0.5">Play 5-Q Festival Quiz → Earn 🌾 Chasok Scholar 2026</div>
+                                        <div id="startFestivalCta" class="text-[10px] font-bold text-slate-300 truncate mt-0.5">Chasok starts 9 Poush 2083 (Dec 24) • Tap for Calendar →</div>
                                     </div>
                                 </div>
                                 <span class="text-amber-300 font-black text-sm shrink-0">→</span>
@@ -1446,48 +1446,56 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- MODAL: CHASOK TANGNAM CULTURAL FESTIVAL 5-Q QUIZ          -->
+        <!-- MODAL: YAKTHUNG & NEPALI BS CULTURAL FESTIVAL CALENDAR    -->
         <!-- ========================================================= -->
-        <div id="festivalQuizModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/90">
-            <div class="theme-shell animate-modal-in w-full max-w-[400px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white rounded-3xl border border-amber-400/30 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-                <div class="theme-bar bg-[#0b0f19]/95 text-white px-4 py-3.5 flex items-center justify-between border-b border-white/10">
-                    <div class="flex items-center gap-2">
-                        <span class="text-2xl">🌾</span>
-                        <div>
-                            <h2 class="text-sm font-extrabold leading-none">Chasok Tangnam • Udhauli/Ubhauli</h2>
-                            <p class="text-[10px] text-amber-300 mt-0.5">Score 4/5 to earn 🌾 Chasok Scholar 2026</p>
+        <div id="festivalCalendarModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/90">
+            <div class="theme-shell animate-modal-in w-full max-w-[420px] bg-gradient-to-b from-[#0b0f19] via-[#101626] to-[#0a0f1c] text-white rounded-3xl border border-amber-400/30 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+                <div class="theme-bar bg-[#0b0f19]/95 text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-2xl shrink-0">🗓️</span>
+                        <div class="min-w-0">
+                            <h2 class="text-sm font-extrabold leading-none truncate">Yakthung Cultural Calendar</h2>
+                            <p id="festivalTodayBsBadge" class="text-[10px] text-amber-300 font-bold mt-1 truncate">Today: 28 Mangsir 2083</p>
                         </div>
                     </div>
-                    <button type="button" onclick="closeFestivalEventModal()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+                    <button type="button" onclick="closeFestivalCalendarModal()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer shrink-0">✕</button>
                 </div>
 
-                <div id="festivalQuizBody" class="p-4 overflow-y-auto space-y-3 text-xs no-scrollbar">
-                    <div class="flex items-center justify-between">
-                        <span id="festivalStepBadge" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35">Question 1 / 5</span>
-                        <span id="festivalLimbuHint" class="font-limbu text-base text-amber-300 font-bold">ᤆᤠᤛᤥᤰ ᤋᤱᤏᤠᤶ</span>
+                <div class="p-3.5 overflow-y-auto space-y-3 text-xs no-scrollbar">
+                    <!-- Month Navigation & Quick Shortcut -->
+                    <div class="flex items-center justify-between gap-2 bg-[#151d30] p-2 rounded-2xl border border-white/10">
+                        <button type="button" onclick="changeCalendarMonth(-1)" aria-label="Previous BS Month" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-black text-slate-200 cursor-pointer">◀</button>
+                        <div id="festivalMonthTitle" class="text-center font-black text-xs text-white leading-tight flex-1">Poush 2083 (पुष २०८३)</div>
+                        <button type="button" onclick="changeCalendarMonth(1)" aria-label="Next BS Month" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-black text-slate-200 cursor-pointer">▶</button>
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-[#151d30] border border-white/15 space-y-1">
-                        <div id="festivalPromptEn" class="text-sm font-extrabold text-white leading-snug"></div>
-                        <div id="festivalPromptNe" class="font-deva text-xs font-semibold text-emerald-300"></div>
-                    </div>
-                    <div id="festivalOptionsBox" class="space-y-2"></div>
-                    <div id="festivalFeedbackBox" class="hidden"></div>
-                    <button id="festivalNextBtn" type="button" onclick="advanceFestivalQuiz()" disabled class="w-full py-3 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed">Select an Answer</button>
-                </div>
 
-                <div id="festivalQuizDone" class="hidden p-5 text-center space-y-4">
-                    <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-xl">🌾</div>
-                    <div class="space-y-1">
-                        <h3 id="festivalResultTitle" class="text-lg font-black text-amber-300">Chasok Scholar 2026 Unlocked!</h3>
-                        <p id="festivalResultDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="jumpToCalendarDate(2083, 8, 9)" class="tactile-btn flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-[10px] font-extrabold text-amber-200 cursor-pointer truncate">
+                            🌾 Jump to Chasok (9 Poush)
+                        </button>
+                        <button type="button" onclick="jumpToCalendarDate(2083, 9, 1)" class="tactile-btn py-1.5 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-[10px] font-extrabold text-sky-200 cursor-pointer shrink-0">
+                            🎍 Maghe (1 Magh)
+                        </button>
                     </div>
-                    <div class="space-y-2 pt-1">
-                        <button type="button" onclick="shareFestivalBadge()" class="tactile-btn w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-sky-500 text-white text-xs font-extrabold shadow-lg cursor-pointer">
-                            📋 Share Badge on Facebook / TikTok
-                        </button>
-                        <button type="button" onclick="openFestivalEventModal()" class="tactile-btn w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer">
-                            ↺ Play Quiz Again
-                        </button>
+
+                    <!-- 7-Column BS Calendar Grid -->
+                    <div class="bg-[#12192b] p-2.5 rounded-2xl border border-white/10 space-y-1.5">
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-slate-400 pb-1">
+                            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-rose-300">Sat</div>
+                        </div>
+                        <div id="festivalCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+                    </div>
+
+                    <!-- Selected Day Details -->
+                    <div id="festivalSelectedDetail" class="p-3 rounded-2xl bg-[#151d30] border border-white/15 space-y-1.5"></div>
+
+                    <!-- Major Upcoming Yakthung & Nepali Events List -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between px-0.5">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Major Yakthung & Nepali Events</span>
+                            <span class="text-[9px] text-slate-400 font-semibold">Tap any event to view date</span>
+                        </div>
+                        <div id="festivalEventsList" class="space-y-1.5"></div>
                     </div>
                 </div>
             </div>
@@ -1934,7 +1942,7 @@
     <script src="js/saknam.js?v=36"></script>
     <script src="js/tiles.js?v=39"></script>
     <script src="js/speak.js?v=1"></script>
-    <script src="js/community.js?v=1"></script>
+    <script src="js/community.js?v=2"></script>
     <script src="js/keyboard.js?v=3"></script>
     <script src="js/ai.js?v=10"></script>
     <script src="js/app.js?v=45"></script>

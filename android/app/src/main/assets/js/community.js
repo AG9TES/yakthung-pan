@@ -1,7 +1,7 @@
 /**
- * Yakthung Pan • Community, Festival Events, 7 PM Word Reminder, Ad Hints & Donate Module
+ * Yakthung Pan • Community, Yakthung & Nepali BS Festival Calendar, 7 PM Word Reminder, Ad Hints & Donate Module
  * Features:
- *  1. Cultural Festival Event (Chasok Tangnam / Udhauli / Ubhauli) 5-Question Quiz -> "🌾 Chasok Scholar 2026" badge + social share
+ *  1. Interactive Bikram Sambat (BS) Cultural Festival Calendar (9 Gate Poush Chasok Tangnam, Sirijonga Jayanti, Kokphekwa, Ubhauli, etc.)
  *  2. Daily "Word of the Day" 7:00 PM Android APK Push Reminder + Starting Page preview toggle
  *  3. Rewarded Ad Quiz Hint (💡) system bridging window.AndroidAds or 3s preview sponsor countdown
  *  4. Support / Donate modal
@@ -19,86 +19,173 @@ const WORD_OF_DAY_BANK = [
     { limbu: 'ᤆᤩᤠᤒᤪᤢᤱ', latin: 'Chyabrung', deva: 'च्याब्रुङ', en: 'Sacred Drum', ne: 'च्याब्रुङ' }
 ];
 
-const FESTIVAL_EVENT_META = {
-    id: 'festival_chasok_2026',
-    title: 'Chasok Tangnam • Udhauli / Ubhauli',
-    badgeName: '🌾 Chasok Scholar 2026',
-    seasonNote: 'Harvest & Seasonal Thanksgiving Festival (Udhauli / Ubhauli)',
-    rewardXp: 100
+// Nepali Bikram Sambat (BS) Month Table anchored at 2083-01-01 BS == 2026-04-14 AD
+const BS_MONTH_NAMES_EN = ['Baisakh', 'Jestha', 'Ashadh', 'Shrawan', 'Bhadra', 'Ashwin', 'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra'];
+const BS_MONTH_NAMES_NP = ['बैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज', 'कार्तिक', 'मंसिर', 'पुष', 'माघ', 'फाल्गुन', 'चैत'];
+const BS_CALENDAR_DAYS = {
+    2082: [31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 29, 30],
+    2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+    2084: [31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 31]
 };
+const ANCHOR_BS_2083_UTC = Date.UTC(2026, 3, 14); // 2026-04-14 == 1 Baisakh 2083 BS
 
-const FESTIVAL_QUESTIONS = [
+function adToBs(dateObj = new Date()) {
+    const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+    const targetUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    let deltaDays = Math.round((targetUtc - ANCHOR_BS_2083_UTC) / 86400000);
+
+    let bsYear = 2083;
+    if (deltaDays >= 0) {
+        while (BS_CALENDAR_DAYS[bsYear]) {
+            const yearLen = BS_CALENDAR_DAYS[bsYear].reduce((a, b) => a + b, 0);
+            if (deltaDays < yearLen) break;
+            deltaDays -= yearLen;
+            bsYear++;
+        }
+        const months = BS_CALENDAR_DAYS[bsYear] || BS_CALENDAR_DAYS[2083];
+        for (let mIdx = 0; mIdx < 12; mIdx++) {
+            if (deltaDays < months[mIdx]) {
+                return {
+                    year: bsYear,
+                    monthIdx: mIdx,
+                    monthEn: BS_MONTH_NAMES_EN[mIdx],
+                    monthNp: BS_MONTH_NAMES_NP[mIdx],
+                    day: deltaDays + 1,
+                    adDate: new Date(targetUtc)
+                };
+            }
+            deltaDays -= months[mIdx];
+        }
+    } else {
+        bsYear = 2082;
+        const monthsPrev = BS_CALENDAR_DAYS[2082];
+        const prevLen = monthsPrev.reduce((a, b) => a + b, 0);
+        let pos = prevLen + deltaDays;
+        if (pos < 0) pos = 0;
+        for (let mIdx = 0; mIdx < 12; mIdx++) {
+            if (pos < monthsPrev[mIdx]) {
+                return {
+                    year: bsYear,
+                    monthIdx: mIdx,
+                    monthEn: BS_MONTH_NAMES_EN[mIdx],
+                    monthNp: BS_MONTH_NAMES_NP[mIdx],
+                    day: pos + 1,
+                    adDate: new Date(targetUtc)
+                };
+            }
+            pos -= monthsPrev[mIdx];
+        }
+    }
+    return { year: 2083, monthIdx: 0, monthEn: 'Baisakh', monthNp: 'बैशाख', day: 1, adDate: new Date(targetUtc) };
+}
+
+function bsToAd(bsYear, monthIdx, bsDay) {
+    let offset = 0;
+    if (bsYear >= 2083) {
+        for (let y = 2083; y < bsYear; y++) {
+            offset += (BS_CALENDAR_DAYS[y] || BS_CALENDAR_DAYS[2083]).reduce((a, b) => a + b, 0);
+        }
+    } else {
+        for (let y = bsYear; y < 2083; y++) {
+            offset -= (BS_CALENDAR_DAYS[y] || BS_CALENDAR_DAYS[2082]).reduce((a, b) => a + b, 0);
+        }
+    }
+    const months = BS_CALENDAR_DAYS[bsYear] || BS_CALENDAR_DAYS[2083];
+    for (let m = 0; m < monthIdx; m++) offset += months[m];
+    offset += (bsDay - 1);
+    const utcMs = ANCHOR_BS_2083_UTC + offset * 86400000;
+    const d = new Date(utcMs);
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+}
+
+// Major Yakthung & Nepali Cultural Calendar Events (BS monthIdx: 0=Baisakh .. 8=Poush, 9=Magh, 10=Falgun, 11=Chaitra)
+const YAKTHUNG_FESTIVAL_EVENTS = [
     {
-        promptEn: 'What does "Chasok Tangnam" celebrate in Limbu culture?',
-        promptNe: 'लिम्बु संस्कृतिमा "चासोक तङ्नाम" किन मनाइन्छ?',
-        limbuHint: 'ᤆᤠᤛᤥᤰ ᤋᤱᤏᤠᤶ',
-        options: [
-            'Offering newly harvested grain to Tagera Ningwaphumang',
-            'Winter solstice snow race',
-            'Summer fishing tournament',
-            'New Year house painting'
-        ],
-        answerIdx: 0,
-        explain: 'Chasok = first harvest offering; Tangnam = festival (celebrated during Udhauli harvest season).'
+        id: 'evt_chasok_2083',
+        bsYear: 2083, monthIdx: 8, bsDay: 9, durationDays: 5,
+        emoji: '🌾',
+        nameEn: 'Chasok Tangnam & Udhauli Parva Starts',
+        nameNe: 'चासोक तङ्नाम / उधौली पर्व सुरु (९ पुष)',
+        limbu: 'ᤆᤠᤛᤥᤰ ᤋᤱᤏᤠᤶ',
+        latin: 'Chasok Tangnam',
+        desc: '5-day harvest thanksgiving festival beginning 9 Gate Poush (Udhauli): first-crop offering to Tagera Ningwaphumang, Chyabrung & Yalang dances.'
     },
     {
-        promptEn: 'What is "Ubhauli" in the Himalayan Kirat calendar?',
-        promptNe: 'किरात पात्रोमा "उभौली" भन्नाले कुन ऋतुको पर्व बुझिन्छ?',
-        limbuHint: 'ᤕᤰᤌᤢᤱ ᤗᤠᤈᤣ',
-        options: [
-            'Spring upward season welcoming new planting & rains',
-            'Mid-winter harvest festival',
-            'Autumn leaf celebration',
-            'Mountain climbing day'
-        ],
-        answerIdx: 0,
-        explain: 'Ubhauli welcomes spring rains and planting; Udhauli (Chasok Tangnam) gives thanks for the autumn harvest.'
+        id: 'evt_sirijonga_2083',
+        bsYear: 2083, monthIdx: 8, bsDay: 9, durationDays: 1,
+        emoji: '📜',
+        nameEn: 'Te-ongsi Sirijonga Jayanti',
+        nameNe: 'ते-अङ्सी सिरिजङ्गा जयन्ती',
+        limbu: 'ᤛᤡᤖᤡᤈᤱᤃᤠ',
+        latin: 'Sirijonga',
+        desc: 'Honoring Te-ongsi Sirijonga Xin Thebe, scholar & pioneer who revived the Sirijonga Limbu script.'
     },
     {
-        promptEn: 'Which sacred two-headed drum is played joyfully during Chasok Tangnam?',
-        promptNe: 'चासोक तङ्नाममा कुन पवित्र परम्परागत ढोल बजाइन्छ?',
-        limbuHint: 'ᤆᤩᤠᤒᤪᤢᤱ (ᤁᤣ)',
-        options: [
-            'Chyabrung / Ke (ᤆᤩᤠᤒᤪᤢᤱ)',
-            'Tabla',
-            'Harmonium',
-            'Guitar'
-        ],
-        answerIdx: 0,
-        explain: 'Kelang / Chyabrung (Ke) is the iconic sacred drum of Yakthung festivals.'
+        id: 'evt_tamu_lhosar_2083',
+        bsYear: 2083, monthIdx: 8, bsDay: 15, durationDays: 1,
+        emoji: '🏔️',
+        nameEn: 'Tamu Lhosar',
+        nameNe: 'तमु ल्होसार',
+        limbu: 'ᤕᤰᤌᤢᤱ ᤗᤠᤈᤣ',
+        latin: 'Sewaro',
+        desc: 'Mid-winter Himalayan cultural celebration observed across Nepal (15 Gate Poush).'
     },
     {
-        promptEn: 'What is the traditional harvest dance performed hand-in-hand while singing?',
-        promptNe: 'चासोक तङ्नाममा हात समातेर गाइने र नाचिने परम्परागत नाच कुन हो?',
-        limbuHint: 'ᤕᤠᤗᤠᤱ',
-        options: [
-            'Yalang / Dhan Nach (Paddy Dance)',
-            'Solo Ballet',
-            'Sword March',
-            'Silent Meditation'
-        ],
-        answerIdx: 0,
-        explain: 'Yalang (Dhan Nach) celebrates paddy harvest (Ya) together with Palam folk songs!'
+        id: 'evt_kokphekwa_2083',
+        bsYear: 2083, monthIdx: 9, bsDay: 1, durationDays: 1,
+        emoji: '🍠',
+        nameEn: 'Kokphekwa Tangnam (Maghe Sankranti)',
+        nameNe: 'कोक्फेक्वा तङ्नाम / माघे संक्रान्ति (१ माघ)',
+        limbu: 'ᤁᤥᤰᤑᤣᤰᤘᤠ ᤋᤱᤏᤠᤶ',
+        latin: 'Kokphekwa Tangnam',
+        desc: '1 Gate Magh: Traditional Yakthung seasonal New Year feast with forest yams, sesame sweets, and river blessings.'
     },
     {
-        promptEn: 'How do you greet elders & guests warmly during festival gatherings in Phedape Limbu?',
-        promptNe: 'चाडपर्वमा ठूलाबडा र पाहुनालाई फेदापे लिम्बु भाषामा कसरी अभिवादन गरिन्छ?',
-        limbuHint: 'ᤛᤣᤘᤠᤖᤥ',
-        options: [
-            'Sewaro! (ᤛᤣᤘᤠᤖᤥ)',
-            'Men (ᤔᤣᤴ)',
-            'Wahit (ᤘᤠᤜᤡᤳ)',
-            'Chung Chwa (ᤆᤢᤱ ᤆᤫᤠ)'
-        ],
-        answerIdx: 0,
-        explain: 'Sewaro! (ᤛᤣᤘᤠᤖᤥ) is the respectful Phedape Limbu greeting anytime!'
+        id: 'evt_falgun_purnima_2083',
+        bsYear: 2083, monthIdx: 10, bsDay: 19, durationDays: 1,
+        emoji: '🎨',
+        nameEn: 'Fagu Purnima (Hill Holi)',
+        nameNe: 'फागु पुर्णिमा (१९ फाल्गुन)',
+        limbu: 'ᤑᤢᤱ ᤏᤢᤒᤠ',
+        latin: 'Phung Nuba',
+        desc: 'Spring color festival celebrated across eastern hills including Phedap & Terhathum.'
+    },
+    {
+        id: 'evt_new_year_2084',
+        bsYear: 2084, monthIdx: 0, bsDay: 1, durationDays: 1,
+        emoji: '🎆',
+        nameEn: 'Nepali New Year 2084 BS',
+        nameNe: 'नयाँ वर्ष २०८४ सुरु (१ बैशाख)',
+        limbu: 'ᤛᤣᤘᤠᤖᤥ',
+        latin: 'Nawa Barsha Sewaro',
+        desc: '1 Gate Baisakh 2084: Warm community greetings for the new Bikram Sambat year.'
+    },
+    {
+        id: 'evt_ubhauli_2084',
+        bsYear: 2084, monthIdx: 1, bsDay: 7, durationDays: 3,
+        emoji: '🌱',
+        nameEn: 'Ubhauli / Yakwa Tangnam',
+        nameNe: 'उभौली / यक्वा तङ्नाम (७ जेठ)',
+        limbu: 'ᤕᤰᤘᤠ ᤋᤱᤏᤠᤶ',
+        latin: 'Yakwa Tangnam',
+        desc: 'Spring planting & rain prayer festival (Ubhauli / Yakwa) celebrating nature & community harmony.'
+    },
+    {
+        id: 'evt_tihar_balihang_2083',
+        bsYear: 2083, monthIdx: 6, bsDay: 22, durationDays: 5,
+        emoji: '🪔',
+        nameEn: 'Balihang Tangnam / Tihar',
+        nameNe: 'बलिहाङ तङ्नाम / तिहार (२२ कार्तिक)',
+        limbu: 'ᤒᤗᤡᤜᤠᤱ ᤋᤱᤏᤠᤶ',
+        latin: 'Balihang Tangnam',
+        desc: 'Traditional Limbu festival of lights, lamps (Mephama), and night Larange / Deusi songs.'
     }
 ];
 
-let festivalQuizState = {
-    stepIdx: 0,
-    correctCount: 0,
-    answered: false
+let calendarViewState = {
+    bsYear: 2083,
+    monthIdx: 7, // zero-based (7 = Mangsir, 8 = Poush)
+    selectedBsDay: null
 };
 
 // -------------------- 1. WORD OF THE DAY & 7 PM PUSH REMINDER --------------------
@@ -192,22 +279,61 @@ function triggerTestWordNotification() {
 }
 
 // -------------------- 2. CULTURAL FESTIVAL QUIZ (CHASOK TANGNAM) --------------------
-function hasEarnedFestivalBadge() {
-    return Boolean(typeof progress !== 'undefined' && progress && progress.specialUnlocks && progress.specialUnlocks[FESTIVAL_EVENT_META.id]);
+// -------------------- 2. CULTURAL FESTIVAL CALENDAR (BIKRAM SAMBAT) --------------------
+function getUpcomingFestivalEvents(refDate = new Date()) {
+    const todayMid = Date.UTC(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+    return YAKTHUNG_FESTIVAL_EVENTS.map(ev => {
+        const adStart = bsToAd(ev.bsYear, ev.monthIdx, ev.bsDay);
+        const startMid = Date.UTC(adStart.getFullYear(), adStart.getMonth(), adStart.getDate());
+        const endMid = startMid + ((ev.durationDays || 1) - 1) * 86400000;
+        const diffDays = Math.round((startMid - todayMid) / 86400000);
+        const isActive = todayMid >= startMid && todayMid <= endMid;
+        return {
+            ...ev,
+            adDate: adStart,
+            adDateStr: adStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            bsDateStr: `${ev.bsDay} Gate ${BS_MONTH_NAMES_EN[ev.monthIdx]} ${ev.bsYear}`,
+            diffDays,
+            isActive
+        };
+    }).sort((a, b) => {
+        const aFuture = a.isActive || a.diffDays >= 0;
+        const bFuture = b.isActive || b.diffDays >= 0;
+        if (aFuture && !bFuture) return -1;
+        if (!aFuture && bFuture) return 1;
+        return Math.abs(a.diffDays) - Math.abs(b.diffDays);
+    });
+}
+
+function formatEventCountdown(ev) {
+    if (!ev) return '';
+    if (ev.isActive) return '🎉 Happening Now!';
+    if (ev.diffDays === 0) return '🎉 Today!';
+    if (ev.diffDays === 1) return 'Tomorrow!';
+    if (ev.diffDays > 1) return `In ${ev.diffDays} days`;
+    return `${Math.abs(ev.diffDays)}d ago`;
 }
 
 function updateStartPageFeatureWidgets() {
-    const earned = hasEarnedFestivalBadge();
+    const now = new Date();
+    const todayBs = adToBs(now);
+    const upcoming = getUpcomingFestivalEvents(now);
+    const nextEvt = upcoming[0];
+
     const statusPill = document.getElementById('startFestivalBadgeStatus');
+    const titleEl = document.getElementById('startFestivalCardTitle');
     const ctaEl = document.getElementById('startFestivalCta');
-    if (statusPill) {
-        statusPill.textContent = earned ? '✅ Badge Unlocked' : 'Limited Event • +100 XP';
-        statusPill.className = earned
-            ? 'text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
-            : 'text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35 animate-pulse';
+    if (titleEl) {
+        titleEl.textContent = `Today: ${todayBs.day} Gate ${todayBs.monthEn} ${todayBs.year}`;
     }
-    if (ctaEl) {
-        ctaEl.textContent = earned ? '🌾 Chasok Scholar 2026 • Replay' : 'Play 5-Q Festival Quiz →';
+    if (statusPill && nextEvt) {
+        statusPill.textContent = formatEventCountdown(nextEvt);
+        statusPill.className = (nextEvt.isActive || nextEvt.diffDays <= 14)
+            ? 'text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/35 animate-pulse'
+            : 'text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35';
+    }
+    if (ctaEl && nextEvt) {
+        ctaEl.textContent = `${nextEvt.emoji} ${nextEvt.nameEn} • ${nextEvt.bsDay} Gate ${BS_MONTH_NAMES_EN[nextEvt.monthIdx]} (${nextEvt.adDateStr})`;
     }
 
     const w = getWordOfTheDay();
@@ -224,162 +350,172 @@ function updateStartPageFeatureWidgets() {
     }
 }
 
-function openFestivalEventModal() {
+function openFestivalCalendarModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
-    festivalQuizState = { stepIdx: 0, correctCount: 0, answered: false };
-    renderFestivalQuizStep();
-    const m = document.getElementById('festivalQuizModal');
+    const todayBs = adToBs(new Date());
+    calendarViewState = {
+        bsYear: todayBs.year,
+        monthIdx: todayBs.monthIdx,
+        selectedBsDay: todayBs.day
+    };
+    renderFestivalCalendarModal();
+    const m = document.getElementById('festivalCalendarModal');
     if (m) m.classList.remove('hidden');
 }
 
-function closeFestivalEventModal() {
-    const m = document.getElementById('festivalQuizModal');
+function closeFestivalCalendarModal() {
+    const m = document.getElementById('festivalCalendarModal');
     if (m) m.classList.add('hidden');
     updateStartPageFeatureWidgets();
 }
 
-function renderFestivalQuizStep() {
-    const q = FESTIVAL_QUESTIONS[festivalQuizState.stepIdx];
-    const bodyEl = document.getElementById('festivalQuizBody');
-    const doneEl = document.getElementById('festivalQuizDone');
-    if (!q || !bodyEl || !doneEl) return;
-
-    bodyEl.classList.remove('hidden');
-    doneEl.classList.add('hidden');
-    festivalQuizState.answered = false;
-
-    const progEl = document.getElementById('festivalStepBadge');
-    if (progEl) progEl.textContent = `Question ${festivalQuizState.stepIdx + 1} / ${FESTIVAL_QUESTIONS.length}`;
-
-    const limEl = document.getElementById('festivalLimbuHint');
-    if (limEl) limEl.textContent = q.limbuHint;
-
-    const enEl = document.getElementById('festivalPromptEn');
-    if (enEl) enEl.textContent = q.promptEn;
-
-    const neEl = document.getElementById('festivalPromptNe');
-    if (neEl) neEl.textContent = q.promptNe;
-
-    const fbEl = document.getElementById('festivalFeedbackBox');
-    if (fbEl) fbEl.classList.add('hidden');
-
-    const nextBtn = document.getElementById('festivalNextBtn');
-    if (nextBtn) {
-        nextBtn.disabled = true;
-        nextBtn.className = 'w-full py-3 rounded-2xl font-extrabold text-xs bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed';
-        nextBtn.textContent = 'Select an Answer';
+function changeCalendarMonth(delta) {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    let y = calendarViewState.bsYear;
+    let m = calendarViewState.monthIdx + delta;
+    if (m > 11) {
+        if (BS_CALENDAR_DAYS[y + 1]) { y++; m = 0; }
+        else m = 11;
+    } else if (m < 0) {
+        if (BS_CALENDAR_DAYS[y - 1]) { y--; m = 11; }
+        else m = 0;
     }
-
-    const optsEl = document.getElementById('festivalOptionsBox');
-    if (optsEl) {
-        optsEl.innerHTML = '';
-        q.options.forEach((optText, idx) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.dataset.optIdx = String(idx);
-            btn.className = 'tactile-btn w-full p-3 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border border-white/12 text-left text-xs font-bold text-white transition cursor-pointer';
-            btn.textContent = optText;
-            btn.onclick = () => selectFestivalOption(idx);
-            optsEl.appendChild(btn);
-        });
-    }
+    calendarViewState.bsYear = y;
+    calendarViewState.monthIdx = m;
+    calendarViewState.selectedBsDay = 1;
+    renderFestivalCalendarModal();
 }
 
-function selectFestivalOption(chosenIdx) {
-    if (festivalQuizState.answered) return;
-    festivalQuizState.answered = true;
-    const q = FESTIVAL_QUESTIONS[festivalQuizState.stepIdx];
-    const isRight = chosenIdx === q.answerIdx;
-    if (isRight) {
-        festivalQuizState.correctCount++;
-        if (typeof triggerHaptic === 'function') triggerHaptic('success');
-        if (typeof playTone === 'function') playTone(523.25, 'success');
-    } else {
-        if (typeof triggerHaptic === 'function') triggerHaptic('error');
-        if (typeof playTone === 'function') playTone(165, 'error');
+function jumpToCalendarDate(bsYear, monthIdx, bsDay) {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    calendarViewState.bsYear = bsYear;
+    calendarViewState.monthIdx = monthIdx;
+    calendarViewState.selectedBsDay = bsDay;
+    renderFestivalCalendarModal();
+}
+
+function selectCalendarDay(bsDay) {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    calendarViewState.selectedBsDay = bsDay;
+    renderFestivalCalendarModal();
+}
+
+function renderFestivalCalendarModal() {
+    const now = new Date();
+    const todayBs = adToBs(now);
+    const y = calendarViewState.bsYear;
+    const mIdx = calendarViewState.monthIdx;
+    const daysArr = BS_CALENDAR_DAYS[y] || BS_CALENDAR_DAYS[2083];
+    const totalDays = daysArr[mIdx] || 30;
+    const firstAd = bsToAd(y, mIdx, 1);
+    const startWeekday = firstAd.getDay(); // 0=Sun..6=Sat
+
+    const todayPill = document.getElementById('festivalTodayBsBadge');
+    if (todayPill) {
+        todayPill.textContent = `Today: ${todayBs.day} Gate ${todayBs.monthEn} ${todayBs.year} BS`;
     }
 
-    const opts = document.querySelectorAll('#festivalOptionsBox button');
-    opts.forEach(btn => {
-        btn.disabled = true;
-        const idx = Number(btn.dataset.optIdx);
-        if (idx === q.answerIdx) {
-            btn.className = 'w-full p-3 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-left text-xs font-extrabold text-emerald-200';
-        } else if (idx === chosenIdx) {
-            btn.className = 'w-full p-3 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-left text-xs font-bold text-rose-200';
+    const headerTitle = document.getElementById('festivalMonthTitle');
+    if (headerTitle) {
+        const lastAd = bsToAd(y, mIdx, totalDays);
+        const spanEn = `${firstAd.toLocaleDateString('en-US', { month: 'short' })}–${lastAd.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}`;
+        headerTitle.textContent = `${BS_MONTH_NAMES_EN[mIdx]} ${y} (${BS_MONTH_NAMES_NP[mIdx]}) • ${spanEn}`;
+    }
+
+    // Build month events lookup by bsDay
+    const dayEventMap = new Map();
+    for (const ev of YAKTHUNG_FESTIVAL_EVENTS) {
+        if (ev.bsYear === y && ev.monthIdx === mIdx) {
+            for (let span = 0; span < (ev.durationDays || 1); span++) {
+                const dNum = ev.bsDay + span;
+                if (dNum <= totalDays) {
+                    if (!dayEventMap.has(dNum)) dayEventMap.set(dNum, []);
+                    dayEventMap.get(dNum).push({ ...ev, isDayOne: span === 0 });
+                }
+            }
+        }
+    }
+
+    const gridEl = document.getElementById('festivalCalendarGrid');
+    if (gridEl) {
+        let cellsHtml = '';
+        for (let i = 0; i < startWeekday; i++) {
+            cellsHtml += `<div class="p-1.5 rounded-xl bg-white/[0.02]"></div>`;
+        }
+        for (let d = 1; d <= totalDays; d++) {
+            const adCell = new Date(firstAd.getFullYear(), firstAd.getMonth(), firstAd.getDate() + (d - 1));
+            const isToday = (y === todayBs.year && mIdx === todayBs.monthIdx && d === todayBs.day);
+            const isSelected = d === calendarViewState.selectedBsDay;
+            const evs = dayEventMap.get(d) || [];
+            const hasEvt = evs.length > 0;
+            const cls = isSelected
+                ? 'bg-indigo-500/35 border-2 border-amber-300 text-white shadow'
+                : (isToday
+                    ? 'bg-emerald-500/25 border border-emerald-400 text-emerald-200'
+                    : (hasEvt
+                        ? 'bg-amber-500/20 border border-amber-400/45 text-amber-100'
+                        : 'bg-[#151d30] hover:bg-[#1b253d] border border-white/10 text-slate-200'));
+            const dotEmoji = hasEvt ? evs[0].emoji : '';
+            cellsHtml += `
+                <button type="button" onclick="selectCalendarDay(${d})" class="p-1 rounded-xl ${cls} flex flex-col items-center justify-center min-h-[42px] transition cursor-pointer">
+                    <span class="text-xs font-black leading-none">${d}</span>
+                    <span class="text-[8px] opacity-75 leading-tight mt-0.5">${adCell.getDate()}${dotEmoji ? ' ' + dotEmoji : ''}</span>
+                </button>
+            `;
+        }
+        gridEl.innerHTML = cellsHtml;
+    }
+
+    // Selected day detail panel
+    const selDay = calendarViewState.selectedBsDay || 1;
+    const selAd = bsToAd(y, mIdx, selDay);
+    const selEvs = dayEventMap.get(selDay) || [];
+    const detailEl = document.getElementById('festivalSelectedDetail');
+    if (detailEl) {
+        const adFull = selAd.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        if (selEvs.length > 0) {
+            const topEv = selEvs[0];
+            detailEl.innerHTML = `
+                <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/10 border border-amber-400/40 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-amber-200">${topEv.emoji} ${topEv.nameEn}</span>
+                        <span class="text-[10px] font-bold text-slate-300">${selDay} Gate ${BS_MONTH_NAMES_EN[mIdx]} • ${adFull}</span>
+                    </div>
+                    <div class="font-deva text-[11px] font-bold text-emerald-300">${topEv.nameNe}</div>
+                    <div class="flex items-center gap-2 pt-0.5">
+                        <span class="font-limbu text-base text-amber-300 font-bold">${topEv.limbu}</span>
+                        <span class="text-[11px] text-white font-bold">(${topEv.latin})</span>
+                    </div>
+                    <p class="text-[11px] text-slate-200 leading-snug pt-0.5">${topEv.desc}</p>
+                </div>
+            `;
         } else {
-            btn.className = 'w-full p-3 rounded-2xl bg-white/5 border border-white/10 text-left text-xs text-slate-400 opacity-50';
+            detailEl.innerHTML = `
+                <div class="p-2.5 rounded-2xl bg-[#151d30] border border-white/10 flex items-center justify-between text-[11px]">
+                    <span class="font-bold text-white">📅 ${selDay} Gate ${BS_MONTH_NAMES_EN[mIdx]} ${y} (${BS_MONTH_NAMES_NP[mIdx]})</span>
+                    <span class="text-slate-300">${adFull}</span>
+                </div>
+            `;
         }
-    });
-
-    const fb = document.getElementById('festivalFeedbackBox');
-    if (fb) {
-        fb.classList.remove('hidden');
-        fb.className = isRight
-            ? 'p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-bold text-emerald-200'
-            : 'p-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-[11px] font-bold text-amber-200';
-        fb.textContent = `${isRight ? '✓ Correct! ' : '💡 Note: '}${q.explain}`;
     }
 
-    const nextBtn = document.getElementById('festivalNextBtn');
-    if (nextBtn) {
-        nextBtn.disabled = false;
-        nextBtn.className = 'tactile-btn w-full py-3 rounded-2xl font-extrabold text-xs bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg cursor-pointer';
-        nextBtn.textContent = (festivalQuizState.stepIdx < FESTIVAL_QUESTIONS.length - 1) ? 'Next Question →' : 'See Festival Result →';
+    // Major Upcoming Cultural Events List
+    const listEl = document.getElementById('festivalEventsList');
+    if (listEl) {
+        const upcoming = getUpcomingFestivalEvents(now);
+        listEl.innerHTML = upcoming.map(ev => `
+            <button type="button" onclick="jumpToCalendarDate(${ev.bsYear}, ${ev.monthIdx}, ${ev.bsDay})" class="tactile-btn w-full p-2.5 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border ${ev.monthIdx === mIdx && ev.bsYear === y ? 'border-amber-400/50' : 'border-white/10'} flex items-center justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-xl shrink-0">${ev.emoji}</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-white truncate">${ev.nameEn}</div>
+                        <div class="text-[10px] text-slate-300 font-semibold truncate">${ev.bsDay} Gate ${BS_MONTH_NAMES_EN[ev.monthIdx]} ${ev.bsYear} • ${ev.adDateStr}</div>
+                    </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 ${ev.isActive || ev.diffDays >= 0 ? 'bg-amber-400/20 text-amber-200 border border-amber-400/35' : 'bg-white/10 text-slate-400'}">${formatEventCountdown(ev)}</span>
+            </button>
+        `).join('');
     }
-}
-
-function advanceFestivalQuiz() {
-    if (!festivalQuizState.answered) return;
-    if (festivalQuizState.stepIdx < FESTIVAL_QUESTIONS.length - 1) {
-        festivalQuizState.stepIdx++;
-        renderFestivalQuizStep();
-        return;
-    }
-
-    const bodyEl = document.getElementById('festivalQuizBody');
-    const doneEl = document.getElementById('festivalQuizDone');
-    if (bodyEl) bodyEl.classList.add('hidden');
-    if (doneEl) doneEl.classList.remove('hidden');
-
-    const passed = festivalQuizState.correctCount >= 4;
-    const resultTitle = document.getElementById('festivalResultTitle');
-    const resultDesc = document.getElementById('festivalResultDesc');
-
-    if (passed && typeof progress !== 'undefined' && progress) {
-        const firstTime = !hasEarnedFestivalBadge();
-        progress.specialUnlocks = progress.specialUnlocks || {};
-        progress.specialUnlocks[FESTIVAL_EVENT_META.id] = {
-            active: true,
-            badge: FESTIVAL_EVENT_META.badgeName,
-            earnedAt: Date.now()
-        };
-        if (firstTime) {
-            progress.xp = (Number(progress.xp) || 0) + FESTIVAL_EVENT_META.rewardXp;
-            progress.widgetsEarned = (Number(progress.widgetsEarned) || 0) + 1;
-        }
-        if (typeof saveProgress === 'function') saveProgress();
-        if (resultTitle) resultTitle.textContent = `🌾 ${FESTIVAL_EVENT_META.badgeName} Unlocked!`;
-        if (resultDesc) {
-            resultDesc.textContent = `Sewaro! You scored ${festivalQuizState.correctCount}/${FESTIVAL_QUESTIONS.length}! ${firstTime ? `+${FESTIVAL_EVENT_META.rewardXp} XP & +1 🎁 awarded!` : 'Festival mastery refreshed!'}`;
-        }
-    } else {
-        if (resultTitle) resultTitle.textContent = `Scored ${festivalQuizState.correctCount}/${FESTIVAL_QUESTIONS.length}`;
-        if (resultDesc) resultDesc.textContent = 'Score at least 4/5 to unlock the seasonal 🌾 Chasok Scholar 2026 badge! Tap Retry to try again.';
-    }
-    updateStartPageFeatureWidgets();
-}
-
-function shareFestivalBadge() {
-    const shareText = `🌾 I just earned the "Chasok Scholar 2026" cultural badge learning Phedape Limbu (ᤛᤣᤘᤠᤖᤥ Sewaro!) on Yakthung Pan! Try the Chasok Tangnam / Udhauli / Ubhauli Quiz! #YakthungPan #ChasokTangnam #LimbuLanguage #Sirijonga`;
-    if (typeof navigator !== 'undefined' && navigator.share) {
-        navigator.share({ title: 'Chasok Scholar 2026 • Yakthung Pan', text: shareText }).catch(() => {});
-        return;
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).catch(() => {});
-    }
-    if (typeof showToast === 'function') showToast('Share text copied! Paste on Facebook or TikTok 🎉', '📋');
 }
 
 // -------------------- 3. REWARDED AD BRIDGE & QUIZ HINT (💡) --------------------
@@ -487,20 +623,26 @@ function copySupportDetails(methodLabel, detailVal) {
 
 if (typeof window !== 'undefined') {
     window.WORD_OF_DAY_BANK = WORD_OF_DAY_BANK;
-    window.FESTIVAL_QUESTIONS = FESTIVAL_QUESTIONS;
+    window.BS_MONTH_NAMES_EN = BS_MONTH_NAMES_EN;
+    window.BS_MONTH_NAMES_NP = BS_MONTH_NAMES_NP;
+    window.BS_CALENDAR_DAYS = BS_CALENDAR_DAYS;
+    window.YAKTHUNG_FESTIVAL_EVENTS = YAKTHUNG_FESTIVAL_EVENTS;
+    window.adToBs = adToBs;
+    window.bsToAd = bsToAd;
+    window.getUpcomingFestivalEvents = getUpcomingFestivalEvents;
     window.getWordOfTheDay = getWordOfTheDay;
     window.buildDailyReminderPayload = buildDailyReminderPayload;
     window.isDailyWordReminderEnabled = isDailyWordReminderEnabled;
     window.syncNativeDailyReminder = syncNativeDailyReminder;
     window.toggleDailyWordReminder = toggleDailyWordReminder;
     window.triggerTestWordNotification = triggerTestWordNotification;
-    window.hasEarnedFestivalBadge = hasEarnedFestivalBadge;
     window.updateStartPageFeatureWidgets = updateStartPageFeatureWidgets;
-    window.openFestivalEventModal = openFestivalEventModal;
-    window.closeFestivalEventModal = closeFestivalEventModal;
-    window.selectFestivalOption = selectFestivalOption;
-    window.advanceFestivalQuiz = advanceFestivalQuiz;
-    window.shareFestivalBadge = shareFestivalBadge;
+    window.openFestivalCalendarModal = openFestivalCalendarModal;
+    window.closeFestivalCalendarModal = closeFestivalCalendarModal;
+    window.changeCalendarMonth = changeCalendarMonth;
+    window.jumpToCalendarDate = jumpToCalendarDate;
+    window.selectCalendarDay = selectCalendarDay;
+    window.renderFestivalCalendarModal = renderFestivalCalendarModal;
     window.playRewardedAdThen = playRewardedAdThen;
     window.claimPendingRewardAd = claimPendingRewardAd;
     window.cancelRewardAdModal = cancelRewardAdModal;
