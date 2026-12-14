@@ -764,6 +764,8 @@ function loadCurrentTraceCard() {
             hintEl.textContent = `Chuk-sak • 8 Half Letters (${letter.matraName || letter.latin})`;
         } else if (letter.nepaliMatra) {
             hintEl.textContent = `Saknam • 8 Matras (${letter.matraName || letter.latin})`;
+        } else if (letter.category && (letter.category.startsWith('Speaking') || letter.category.includes('Conversation') || letter.category.includes('Language'))) {
+            hintEl.textContent = `🗣️ Say Aloud: "${letter.latin}" (${letter.deva || ''})`;
         } else if (letter.category && (letter.category.startsWith('Full Words') || letter.category.includes('Nepali → Sirijonga'))) {
             hintEl.textContent = `${letter.category} • Trace ${letter.deva || ''}`;
         } else {

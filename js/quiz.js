@@ -5,7 +5,7 @@
 
 function buildQuizQuestionForTarget(target, pool) {
     const distractors = pool
-        .filter(item => item.id !== target.id && item.latin !== target.latin)
+        .filter(item => item.id !== target.id && item.latin !== target.latin && ((item.meaning || '') !== (target.meaning || '') || !target.meaning))
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
     const options = [target, ...distractors].sort(() => Math.random() - 0.5);
@@ -29,6 +29,9 @@ function formatQuizTargetMeaning(item) {
         return `${item.englishWord} • ${item.deva} (${item.latin})`;
     }
     if (item.id && item.id.startsWith('np_')) return `${(item.meaning || '').split('•')[0].trim()} (${item.latin})`;
+    if (item.meaning && item.id && /^(sp_|v_|p_|w_)/.test(item.id)) {
+        return `"${item.latin}" — ${item.meaning} (${item.deva})`;
+    }
     return `${item.latin} (${item.deva})`;
 }
 
@@ -187,7 +190,10 @@ function renderQuizQuestion() {
     const total = session.quizQuestions.length;
     const q = session.quizQuestions[session.stepIdx];
     const isReverse = lvl.quizMode === 'reverse';
+    const isListen = lvl.quizMode === 'listen';
+    const isLanguageQuiz = Boolean(lvl.isLanguageQuiz);
     const timeLimitSec = Number(lvl.timeLimitSec) || 0;
+    const isSpokenVocab = Boolean(q && q.target && q.target.id && /^(sp_|v_|p_)/.test(q.target.id));
     const isWordItem = Boolean(q && q.target && (q.target.englishWord || (q.target.id && (q.target.id.startsWith('w3') || q.target.id.startsWith('np_')))));
     session.quizAnswered = false;
 
@@ -195,10 +201,12 @@ function renderQuizQuestion() {
     document.getElementById('lessonStepCounter').textContent = `${session.stepIdx + 1} / ${total}`;
     document.getElementById('lessonProgressBar').style.width = `${Math.round(((session.stepIdx + 1) / total) * 100)}%`;
     document.getElementById('quizBossBadge').textContent = timeLimitSec > 0
-        ? `⏱️ ${timeLimitSec}s Speed ${isReverse ? 'Reverse' : 'Read'} • ${lvl.passThreshold || 70}% Goal`
-        : (isReverse
-            ? `🔥 Reverse Boss • ${lvl.passThreshold || 70}% Goal`
-            : `👑 Boss Quiz • ${lvl.passThreshold || 70}% Goal`);
+        ? `⏱️ ${timeLimitSec}s Speed ${isListen ? 'Listening' : (isLanguageQuiz ? 'Speaking' : (isReverse ? 'Reverse' : 'Read'))} • ${lvl.passThreshold || 70}% Goal`
+        : (isListen
+            ? `🎧 Listening & Speaking Test • ${lvl.passThreshold || 70}% Goal`
+            : (isReverse
+                ? `🔥 Reverse ${isLanguageQuiz ? 'Speaking' : 'Boss'} • ${lvl.passThreshold || 70}% Goal`
+                : `${isLanguageQuiz ? '🗣️ Speaking & Language Test' : '👑 Boss Quiz'} • ${lvl.passThreshold || 70}% Goal`));
 
     updateQuizPassMeter();
 
@@ -207,14 +215,28 @@ function renderQuizQuestion() {
     const revHintEl = document.getElementById('quizReverseHint');
     const promptSubEl = document.getElementById('quizPromptSub');
 
-    if (isReverse) {
-        promptSubEl.textContent = isWordItem
-            ? 'Select the matching Sirijonga word for:'
-            : 'Select the matching Sirijonga character for:';
+    if (isListen) {
+        promptSubEl.textContent = '🎧 Listen to Phedape Limbu & pick what it means:';
+        bigGlyphEl.classList.remove('hidden');
+        revDevaEl.classList.add('hidden');
+        revHintEl.classList.remove('hidden');
+        bigGlyphEl.className = 'text-5xl sm:text-6xl py-2 select-none';
+        bigGlyphEl.textContent = '🎧🗣️';
+        revHintEl.textContent = 'Tap "Hear Sound" below to replay the spoken phrase';
+    } else if (isReverse) {
+        promptSubEl.textContent = isLanguageQuiz
+            ? 'How do you say & write this in Phedape Limbu?'
+            : (isWordItem ? 'Select the matching Sirijonga word for:' : 'Select the matching Sirijonga character for:');
         bigGlyphEl.classList.add('hidden');
         revDevaEl.classList.remove('hidden');
         revHintEl.classList.remove('hidden');
-        if (isWordItem) {
+        if (isLanguageQuiz || isSpokenVocab) {
+            const engTitle = q.target.englishWord || q.target.meaning || q.target.latin;
+            const nep = q.target.nepaliMeaning || q.target.deva || '';
+            revDevaEl.className = 'font-deva text-2xl sm:text-3xl font-extrabold text-emerald-300 py-1 select-none';
+            revDevaEl.textContent = `${q.target.emoji ? q.target.emoji + ' ' : ''}${engTitle}`;
+            revHintEl.textContent = `${nep ? nep + ' • ' : ''}Say: "${q.target.latin}" (${q.target.deva})`;
+        } else if (isWordItem) {
             const engTitle = q.target.englishWord || q.target.wordLatin || q.target.latin;
             const samePron = (engTitle || '').toLowerCase() === (q.target.latin || '').toLowerCase();
             revDevaEl.className = 'font-deva text-2xl sm:text-3xl font-extrabold text-emerald-300 py-1 select-none';
@@ -226,14 +248,21 @@ function renderQuizQuestion() {
             revHintEl.textContent = `${q.target.emoji || '✦'} As in "${q.target.wordLatin || q.target.latin}" (${(q.target.meaning || '').split('/')[0].trim()})`;
         }
     } else {
-        promptSubEl.textContent = isWordItem
-            ? ((q.target.category || '').includes('Names') ? 'Read this Sirijonga name & pick who it is:' : 'Read this Sirijonga word & pick its meaning:')
-            : 'Identify this Sirijonga character:';
+        promptSubEl.textContent = (isLanguageQuiz || isSpokenVocab)
+            ? '🗣️ Speak aloud & choose the English meaning:'
+            : (isWordItem
+                ? ((q.target.category || '').includes('Names') ? 'Read this Sirijonga name & pick who it is:' : 'Read this Sirijonga word & pick its meaning:')
+                : 'Identify this Sirijonga character:');
         bigGlyphEl.classList.remove('hidden');
         revDevaEl.classList.add('hidden');
-        revHintEl.classList.add('hidden');
         bigGlyphEl.className = getQuizGlyphClass(q.target.char, false);
         bigGlyphEl.textContent = q.target.char;
+        if (isLanguageQuiz || isSpokenVocab) {
+            revHintEl.classList.remove('hidden');
+            revHintEl.textContent = `🗣️ Pronunciation: "${q.target.latin}" (${q.target.deva})`;
+        } else {
+            revHintEl.classList.add('hidden');
+        }
     }
 
     document.getElementById('quizFeedbackBox').classList.add('hidden');
@@ -250,10 +279,19 @@ function renderQuizQuestion() {
         const btn = document.createElement('button');
         btn.dataset.optId = opt.id;
         btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border border-white/12 text-center shadow-md active:scale-95 transition flex flex-col items-center justify-center gap-0.5 text-white';
+        const optIsSpoken = Boolean(isLanguageQuiz || (opt.id && /^(sp_|v_|p_|num_)/.test(opt.id) && opt.meaning));
         const optIsWord = Boolean(opt.englishWord || (opt.id && (opt.id.startsWith('w3') || opt.id.startsWith('np_'))));
         if (isReverse) {
             btn.innerHTML = `
                 <span class="${getQuizGlyphClass(opt.char, true)}">${opt.char}</span>
+            `;
+        } else if (isListen) {
+            const engMain = opt.englishWord || opt.meaning || opt.latin;
+            const subNep = opt.nepaliMeaning || opt.deva || '';
+            btn.innerHTML = `
+                <span class="text-sm sm:text-base font-extrabold text-white">${opt.emoji ? opt.emoji + ' ' : ''}${engMain}</span>
+                ${subNep ? `<span class="font-deva text-xs font-bold text-sky-300">${subNep}</span>` : ''}
+                <span class="text-[10px] text-slate-400 font-semibold">Phedape Limbu</span>
             `;
         } else if (optIsWord) {
             const topWord = opt.englishWord || ((opt.meaning || '').split('(')[0].trim()) || opt.latin;
@@ -263,6 +301,14 @@ function renderQuizQuestion() {
                 <span class="text-sm sm:text-base font-extrabold text-white">${opt.emoji ? opt.emoji + ' ' : ''}${topWord}</span>
                 <span class="font-deva text-sm font-bold text-sky-300">${opt.deva}</span>
                 <span class="text-[10px] text-slate-400 font-semibold">${subTag}</span>
+            `;
+        } else if (optIsSpoken) {
+            const engMain = opt.meaning || opt.latin;
+            const subNep = opt.nepaliMeaning || opt.deva || '';
+            btn.innerHTML = `
+                <span class="text-sm sm:text-base font-extrabold text-white">${opt.emoji ? opt.emoji + ' ' : ''}${engMain}</span>
+                <span class="font-deva text-xs font-bold text-sky-300">${subNep}</span>
+                <span class="text-[10px] text-slate-400 font-semibold">Say: ${opt.latin}</span>
             `;
         } else {
             btn.innerHTML = `
@@ -282,7 +328,7 @@ function renderQuizQuestion() {
         if (timerBox) timerBox.classList.add('hidden');
     }
 
-    if (isReverse && typeof scheduleAutoPronounceItem === 'function') {
+    if ((isReverse || isListen || isLanguageQuiz) && typeof scheduleAutoPronounceItem === 'function') {
         scheduleAutoPronounceItem(q.target, 150);
     }
 }

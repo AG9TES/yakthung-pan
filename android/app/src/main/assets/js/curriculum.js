@@ -658,9 +658,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "एक",
         "wordLimbu": "ᤌᤡᤰ",
         "wordLatin": "Thik",
-        "meaning": "One (1)",
+        "meaning": "One (Thik)",
         "emoji": "1️⃣",
-        "freq": 293.7
+        "freq": 293.7,
+        "nepaliMeaning": "एक (१)"
     },
     {
         "id": "num_2",
@@ -672,9 +673,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "दुई",
         "wordLimbu": "ᤏᤣᤳ",
         "wordLatin": "Net",
-        "meaning": "Two (2)",
+        "meaning": "Two (Net / Netchi)",
         "emoji": "2️⃣",
-        "freq": 329.6
+        "freq": 329.6,
+        "nepaliMeaning": "दुई (२)"
     },
     {
         "id": "num_3",
@@ -686,9 +688,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "तीन",
         "wordLimbu": "ᤛᤢᤶ",
         "wordLatin": "Sum",
-        "meaning": "Three (3)",
+        "meaning": "Three (Sum / Sumsi)",
         "emoji": "3️⃣",
-        "freq": 349.2
+        "freq": 349.2,
+        "nepaliMeaning": "तीन (३)"
     },
     {
         "id": "num_4",
@@ -700,9 +703,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "चार",
         "wordLimbu": "ᤗᤡ",
         "wordLatin": "Li",
-        "meaning": "Four (4)",
+        "meaning": "Four (Li / Lisi)",
         "emoji": "4️⃣",
-        "freq": 392
+        "freq": 392,
+        "nepaliMeaning": "चार (४)"
     },
     {
         "id": "num_5",
@@ -714,9 +718,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "पाँच",
         "wordLimbu": "ᤅᤠ",
         "wordLatin": "Nga",
-        "meaning": "Five (5)",
+        "meaning": "Five (Nga / Ngasi)",
         "emoji": "5️⃣",
-        "freq": 440
+        "freq": 440,
+        "nepaliMeaning": "पाँच (५)"
     },
     {
         "id": "num_6",
@@ -728,9 +733,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "छ",
         "wordLimbu": "ᤋᤢᤰ",
         "wordLatin": "Tuk",
-        "meaning": "Six (6)",
+        "meaning": "Six (Tuk / Tuksi)",
         "emoji": "6️⃣",
-        "freq": 493.9
+        "freq": 493.9,
+        "nepaliMeaning": "छ (६)"
     },
     {
         "id": "num_7",
@@ -742,9 +748,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "सात",
         "wordLimbu": "ᤏᤢᤳ",
         "wordLatin": "Nut",
-        "meaning": "Seven (7)",
+        "meaning": "Seven (Nut / Nusi)",
         "emoji": "7️⃣",
-        "freq": 523.3
+        "freq": 523.3,
+        "nepaliMeaning": "सात (७)"
     },
     {
         "id": "num_8",
@@ -756,9 +763,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "आठ",
         "wordLimbu": "ᤕᤣᤳ",
         "wordLatin": "Yet",
-        "meaning": "Eight (8)",
+        "meaning": "Eight (Yet / Yetchi)",
         "emoji": "8️⃣",
-        "freq": 587.3
+        "freq": 587.3,
+        "nepaliMeaning": "आठ (८)"
     },
     {
         "id": "num_9",
@@ -770,9 +778,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "नौ",
         "wordLimbu": "ᤑᤠᤱ",
         "wordLatin": "Phang",
-        "meaning": "Nine (9)",
+        "meaning": "Nine (Phang / Phangsi)",
         "emoji": "9️⃣",
-        "freq": 659.3
+        "freq": 659.3,
+        "nepaliMeaning": "नौ (९)"
     },
     {
         "id": "num_10",
@@ -784,9 +793,10 @@ let KHANIN_NUMBERS = [
         "devaBase": "दस",
         "wordLimbu": "ᤌᤡᤒᤢᤱ",
         "wordLatin": "Thiboong",
-        "meaning": "Ten (10)",
+        "meaning": "Ten (Thiboong)",
         "emoji": "🔟",
-        "freq": 784
+        "freq": 784,
+        "nepaliMeaning": "दस (१०)"
     }
 ];
 
@@ -5394,9 +5404,10 @@ let EXTRA_NUMBERS = [
         "deva": "२०",
         "wordLimbu": "ᤏᤡᤒᤥ",
         "wordLatin": "Nibong (20)",
-        "meaning": "Twenty (20)",
+        "meaning": "Twenty (Nibong)",
         "emoji": "🔟",
-        "freq": 400
+        "freq": 400,
+        "nepaliMeaning": "बीस (२०)"
     },
     {
         "id": "num_30",
@@ -5407,9 +5418,10 @@ let EXTRA_NUMBERS = [
         "deva": "३०",
         "wordLimbu": "ᤛᤢᤶᤒᤥ",
         "wordLatin": "Sumbong (30)",
-        "meaning": "Thirty (30)",
+        "meaning": "Thirty (Sumbong)",
         "emoji": "🔟",
-        "freq": 430
+        "freq": 430,
+        "nepaliMeaning": "तीस (३०)"
     },
     {
         "id": "num_40",
@@ -5433,9 +5445,10 @@ let EXTRA_NUMBERS = [
         "deva": "५०",
         "wordLimbu": "ᤅᤠᤒᤥ",
         "wordLatin": "Ngabong (50)",
-        "meaning": "Fifty (50)",
+        "meaning": "Fifty (Ngabong)",
         "emoji": "🔟",
-        "freq": 490
+        "freq": 490,
+        "nepaliMeaning": "पचास (५०)"
     },
     {
         "id": "num_60",
@@ -5498,9 +5511,10 @@ let EXTRA_NUMBERS = [
         "deva": "१००",
         "wordLimbu": "ᤋᤢᤰᤂᤠ",
         "wordLatin": "Thibong-pha (100)",
-        "meaning": "One Hundred (100)",
+        "meaning": "Hundred (Thibong-pha)",
         "emoji": "🏆",
-        "freq": 660
+        "freq": 660,
+        "nepaliMeaning": "एक सय (१००)"
     }
 ];
 
@@ -5539,7 +5553,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Yak",
         "meaning": "Hill / Ridge",
         "emoji": "🏔️",
-        "freq": 350
+        "freq": 350,
+        "nepaliMeaning": "पहाड / डाँडा"
     },
     {
         "id": "w_pan",
@@ -5551,7 +5566,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Pan",
         "meaning": "Language / Speech",
         "emoji": "🗣️",
-        "freq": 370
+        "freq": 370,
+        "nepaliMeaning": "भाषा / बोली"
     },
     {
         "id": "w_kam",
@@ -5563,7 +5579,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Kam",
         "meaning": "Friend / Companion",
         "emoji": "🤝",
-        "freq": 390
+        "freq": 390,
+        "nepaliMeaning": "साथी"
     },
     {
         "id": "w_thung",
@@ -5599,7 +5616,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Yam",
         "meaning": "Body / Again",
         "emoji": "✨",
-        "freq": 450
+        "freq": 450,
+        "nepaliMeaning": "फेरि / शरीर"
     },
     {
         "id": "w_thur",
@@ -5659,7 +5677,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Nam",
         "meaning": "Sun / Sunshine",
         "emoji": "☀️",
-        "freq": 320
+        "freq": 320,
+        "nepaliMeaning": "घाम / सूर्य"
     },
     {
         "id": "v_laba",
@@ -5671,7 +5690,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Laba",
         "meaning": "Moon",
         "emoji": "🌙",
-        "freq": 360
+        "freq": 360,
+        "nepaliMeaning": "चन्द्रमा"
     },
     {
         "id": "v_wa",
@@ -5683,7 +5703,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Chwa",
         "meaning": "Water (Phedape)",
         "emoji": "💧",
-        "freq": 400
+        "freq": 400,
+        "nepaliMeaning": "पानी"
     },
     {
         "id": "v_phung",
@@ -5695,7 +5716,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Phung",
         "meaning": "Flower / Blossom",
         "emoji": "🌺",
-        "freq": 440
+        "freq": 440,
+        "nepaliMeaning": "फूल"
     },
     {
         "id": "v_kham",
@@ -5719,7 +5741,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Amma",
         "meaning": "Mother",
         "emoji": "👩",
-        "freq": 340
+        "freq": 340,
+        "nepaliMeaning": "आमा"
     },
     {
         "id": "v_amba",
@@ -5731,7 +5754,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Amba",
         "meaning": "Father",
         "emoji": "👨",
-        "freq": 380
+        "freq": 380,
+        "nepaliMeaning": "बुबा"
     },
     {
         "id": "v_chhang",
@@ -5743,7 +5767,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Chhang",
         "meaning": "Child",
         "emoji": "🧒",
-        "freq": 420
+        "freq": 420,
+        "nepaliMeaning": "बच्चा / सन्तान"
     },
     {
         "id": "v_yakthung",
@@ -5755,7 +5780,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Yakthung",
         "meaning": "Limbu People / Hill Hero",
         "emoji": "🏹",
-        "freq": 520
+        "freq": 520,
+        "nepaliMeaning": "लिम्बु / याक्थुङ"
     },
     {
         "id": "v_cha",
@@ -5767,7 +5793,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Cha",
         "meaning": "Food / Cooked Rice",
         "emoji": "🍚",
-        "freq": 310
+        "freq": 310,
+        "nepaliMeaning": "खाना / भात"
     },
     {
         "id": "v_sha",
@@ -5779,7 +5806,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Sha",
         "meaning": "Meat / Feast",
         "emoji": "🍲",
-        "freq": 350
+        "freq": 350,
+        "nepaliMeaning": "मासु"
     },
     {
         "id": "v_him",
@@ -5791,7 +5819,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Him",
         "meaning": "House / Home",
         "emoji": "🏠",
-        "freq": 410
+        "freq": 410,
+        "nepaliMeaning": "घर"
     },
     {
         "id": "v_gam",
@@ -5815,7 +5844,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Sewaro",
         "meaning": "Respectful Hello",
         "emoji": "🙏",
-        "freq": 440
+        "freq": 440,
+        "nepaliMeaning": "नमस्कार / सेवारो"
     },
     {
         "id": "v_nogen",
@@ -5827,7 +5857,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Nogen",
         "meaning": "Thank You",
         "emoji": "💐",
-        "freq": 480
+        "freq": 480,
+        "nepaliMeaning": "धन्यवाद"
     },
     {
         "id": "v_nuba",
@@ -5839,7 +5870,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Nuba",
         "meaning": "Good / Well",
         "emoji": "✨",
-        "freq": 520
+        "freq": 520,
+        "nepaliMeaning": "राम्रो / सन्चै"
     },
     {
         "id": "v_hang",
@@ -5851,7 +5883,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Hang",
         "meaning": "King / Sovereign",
         "emoji": "👑",
-        "freq": 560
+        "freq": 560,
+        "nepaliMeaning": "राजा / प्रमुख"
     },
     {
         "id": "v_mang",
@@ -5863,7 +5896,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Mang",
         "meaning": "Spirit / Deity",
         "emoji": "🪔",
-        "freq": 600
+        "freq": 600,
+        "nepaliMeaning": "देवता / शक्ति"
     },
     {
         "id": "v_sirijonga",
@@ -5875,7 +5909,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Sirijonga",
         "meaning": "Limbu Script Pioneer",
         "emoji": "📜",
-        "freq": 460
+        "freq": 460,
+        "nepaliMeaning": "सिरिजङ्गा लिपि"
     },
     {
         "id": "v_chyabrung",
@@ -5887,7 +5922,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Chyabrung",
         "meaning": "Sacred Phedape Drum",
         "emoji": "🥁",
-        "freq": 500
+        "freq": 500,
+        "nepaliMeaning": "च्याब्रुङ"
     },
     {
         "id": "v_mundhum",
@@ -5899,7 +5935,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Mundhum",
         "meaning": "Sacred Oral Tradition",
         "emoji": "🕊️",
-        "freq": 540
+        "freq": 540,
+        "nepaliMeaning": "मुन्धुम"
     },
     {
         "id": "v_tang",
@@ -5923,7 +5960,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Dhan",
         "meaning": "Harvest / Dhan Nach",
         "emoji": "🌾",
-        "freq": 620
+        "freq": 620,
+        "nepaliMeaning": "धान / नाच"
     },
     {
         "id": "p_nubaro",
@@ -5935,7 +5973,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Nubaro",
         "meaning": "I am well / Fine",
         "emoji": "💚",
-        "freq": 500
+        "freq": 500,
+        "nepaliMeaning": "मलाई सन्चै छ"
     },
     {
         "id": "p_yakthung_pan",
@@ -5947,7 +5986,8 @@ let VOCAB_TRACE_ITEMS = [
         "wordLatin": "Yakthung Pan",
         "meaning": "Limbu Language",
         "emoji": "🏔️",
-        "freq": 550
+        "freq": 550,
+        "nepaliMeaning": "लिम्बु भाषा"
     }
 ];
 
@@ -6745,10 +6785,611 @@ let NEPALI_FULL_WORDS = [
     }
 ];
 
+let SPOKEN_LANGUAGE_ITEMS = [
+    {
+        "id": "sp_kusang",
+        "category": "Speaking • Greetings",
+        "char": "ᤁᤢᤛᤱ",
+        "latin": "Kusang",
+        "deva": "कुसाङ्",
+        "wordLimbu": "ᤁᤢᤛᤱ ᤏᤢᤒᤠ?",
+        "wordLatin": "Kusang nuba?",
+        "meaning": "How / How are…?",
+        "nepaliMeaning": "कस्तो / कसरी?",
+        "emoji": "🙋",
+        "freq": 340
+    },
+    {
+        "id": "sp_manggen",
+        "category": "Speaking • Greetings",
+        "char": "ᤔᤠᤱᤃᤣᤴ",
+        "latin": "Manggen",
+        "deva": "माङ्गेन्",
+        "wordLimbu": "ᤔᤠᤱᤃᤣᤴ",
+        "wordLatin": "Manggen",
+        "meaning": "Sorry / Excuse me",
+        "nepaliMeaning": "माफ गर्नुहोस्",
+        "emoji": "🙇",
+        "freq": 360
+    },
+    {
+        "id": "sp_anga",
+        "category": "Speaking • Pronouns",
+        "char": "ᤀᤱᤃᤠ",
+        "latin": "Anga",
+        "deva": "आङ्गा",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤁᤠᤶ",
+        "wordLatin": "Anga Kam",
+        "meaning": "I / Me / My",
+        "nepaliMeaning": "म / मेरो",
+        "emoji": "👤",
+        "freq": 320
+    },
+    {
+        "id": "sp_khene",
+        "category": "Speaking • Pronouns",
+        "char": "ᤂᤣᤏᤣ",
+        "latin": "Khene",
+        "deva": "खेने",
+        "wordLimbu": "ᤂᤣᤏᤣ ᤁᤢᤛᤱ?",
+        "wordLatin": "Khene kusang?",
+        "meaning": "You / Your",
+        "nepaliMeaning": "तिमी / तपाईं",
+        "emoji": "🫵",
+        "freq": 350
+    },
+    {
+        "id": "sp_ani",
+        "category": "Speaking • Pronouns",
+        "char": "ᤀᤠᤏᤡ",
+        "latin": "Ani",
+        "deva": "आनि",
+        "wordLimbu": "ᤀᤠᤏᤡ ᤕᤰᤌᤢᤱ",
+        "wordLatin": "Ani Yakthung",
+        "meaning": "We / Us / Our",
+        "nepaliMeaning": "हामी / हाम्रो",
+        "emoji": "🤝",
+        "freq": 380
+    },
+    {
+        "id": "sp_ming",
+        "category": "Speaking • Introductions",
+        "char": "ᤔᤡᤱ",
+        "latin": "Ming",
+        "deva": "मिङ्",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤔᤡᤱ",
+        "wordLatin": "Anga ming",
+        "meaning": "Name",
+        "nepaliMeaning": "नाम",
+        "emoji": "🪪",
+        "freq": 400
+    },
+    {
+        "id": "sp_the",
+        "category": "Speaking • Questions",
+        "char": "ᤌᤣ",
+        "latin": "The",
+        "deva": "थे",
+        "wordLimbu": "ᤂᤣᤏᤣ ᤔᤡᤱ ᤌᤣ?",
+        "wordLatin": "Khene ming the?",
+        "meaning": "What?",
+        "nepaliMeaning": "के?",
+        "emoji": "❓",
+        "freq": 420
+    },
+    {
+        "id": "sp_o",
+        "category": "Speaking • Essentials",
+        "char": "ᤀᤥ",
+        "latin": "O",
+        "deva": "ओ",
+        "wordLimbu": "ᤀᤥ, ᤏᤢᤒᤠᤖᤥ",
+        "wordLatin": "O, Nubaro",
+        "meaning": "Yes",
+        "nepaliMeaning": "हो / अँ",
+        "emoji": "✅",
+        "freq": 440
+    },
+    {
+        "id": "sp_men",
+        "category": "Speaking • Essentials",
+        "char": "ᤔᤣᤴ",
+        "latin": "Men",
+        "deva": "मेन्",
+        "wordLimbu": "ᤔᤣᤴ, ᤏᤥᤃᤣᤴ",
+        "wordLatin": "Men, Nogen",
+        "meaning": "No / Not",
+        "nepaliMeaning": "होइन / अहँ",
+        "emoji": "❌",
+        "freq": 460
+    },
+    {
+        "id": "sp_yunge",
+        "category": "Speaking • Politeness",
+        "char": "ᤕᤢᤱᤀᤣ",
+        "latin": "Yung-e",
+        "deva": "युङ्ए",
+        "wordLimbu": "ᤕᤢᤱᤀᤣ ᤁᤠᤶ",
+        "wordLatin": "Yung-e Kam",
+        "meaning": "Please Sit / Welcome",
+        "nepaliMeaning": "बस्नुहोस्",
+        "emoji": "🪑",
+        "freq": 370
+    },
+    {
+        "id": "sp_tumsi",
+        "category": "Speaking • Politeness",
+        "char": "ᤋᤢᤶᤛᤡ",
+        "latin": "Tumsi",
+        "deva": "तुम्सि",
+        "wordLimbu": "ᤕᤶ ᤋᤢᤶᤛᤡ",
+        "wordLatin": "Yam tumsi",
+        "meaning": "Let Us Meet Again",
+        "nepaliMeaning": "फेरि भेटौंला",
+        "emoji": "👋",
+        "freq": 390
+    },
+    {
+        "id": "sp_yang",
+        "category": "Speaking • Market & Numbers",
+        "char": "ᤕᤠᤱ",
+        "latin": "Yang",
+        "deva": "याङ्",
+        "wordLimbu": "ᤕᤠᤱ ᤌᤣ?",
+        "wordLatin": "Yang the?",
+        "meaning": "Money / Price",
+        "nepaliMeaning": "पैसा / मूल्य",
+        "emoji": "💰",
+        "freq": 410
+    },
+    {
+        "id": "sp_netchi",
+        "category": "Speaking • Phedape Counting",
+        "char": "ᤏᤣᤳᤇᤡ",
+        "latin": "Netchi",
+        "deva": "नेत्छि",
+        "wordLimbu": "ᤁᤠᤶ ᤏᤣᤳᤇᤡ",
+        "wordLatin": "Kam netchi",
+        "meaning": "Two (Spoken)",
+        "nepaliMeaning": "दुई (२)",
+        "emoji": "✌️",
+        "freq": 330
+    },
+    {
+        "id": "sp_sumsi",
+        "category": "Speaking • Phedape Counting",
+        "char": "ᤛᤢᤶᤛᤡ",
+        "latin": "Sumsi",
+        "deva": "सुम्सि",
+        "wordLimbu": "ᤑᤢᤱ ᤛᤢᤶᤛᤡ",
+        "wordLatin": "Phung sumsi",
+        "meaning": "Three (Spoken)",
+        "nepaliMeaning": "तीन (३)",
+        "emoji": "3️⃣",
+        "freq": 360
+    },
+    {
+        "id": "sp_thiboong",
+        "category": "Speaking • Phedape Counting",
+        "char": "ᤌᤡᤒᤢᤱ",
+        "latin": "Thiboong",
+        "deva": "थिबुङ्",
+        "wordLimbu": "ᤌᤡᤒᤢᤱ ᤕᤠᤱ",
+        "wordLatin": "Thiboong yang",
+        "meaning": "Ten (Spoken Word)",
+        "nepaliMeaning": "दस (१०)",
+        "emoji": "🔟",
+        "freq": 450
+    },
+    {
+        "id": "sp_aphu",
+        "category": "Speaking • Family",
+        "char": "ᤀᤠᤑᤢ",
+        "latin": "Aphu",
+        "deva": "आफु",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤀᤠᤑᤢ",
+        "wordLatin": "Anga Aphu",
+        "meaning": "Elder Brother",
+        "nepaliMeaning": "दाजु / दाई",
+        "emoji": "🧑",
+        "freq": 340
+    },
+    {
+        "id": "sp_ane",
+        "category": "Speaking • Family",
+        "char": "ᤀᤠᤏᤣ",
+        "latin": "Ane",
+        "deva": "आने",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤀᤠᤏᤣ",
+        "wordLatin": "Anga Ane",
+        "meaning": "Elder Sister / Aunt",
+        "nepaliMeaning": "दिदी",
+        "emoji": "👩",
+        "freq": 370
+    },
+    {
+        "id": "sp_yuma",
+        "category": "Speaking • Family & Elders",
+        "char": "ᤕᤢᤔᤠ",
+        "latin": "Yuma",
+        "deva": "युमा",
+        "wordLimbu": "ᤕᤢᤔᤠ ᤛᤣᤘᤠᤖᤥ",
+        "wordLatin": "Yuma Sewaro",
+        "meaning": "Grandmother",
+        "nepaliMeaning": "हजुरआमा",
+        "emoji": "👵",
+        "freq": 400
+    },
+    {
+        "id": "sp_theba",
+        "category": "Speaking • Family & Elders",
+        "char": "ᤌᤣᤒᤠ",
+        "latin": "Theba",
+        "deva": "थेबा",
+        "wordLimbu": "ᤌᤣᤒᤠ ᤛᤣᤘᤠᤖᤥ",
+        "wordLatin": "Theba Sewaro",
+        "meaning": "Grandfather / Elder",
+        "nepaliMeaning": "हजुरबुबा",
+        "emoji": "👴",
+        "freq": 430
+    },
+    {
+        "id": "sp_samba",
+        "category": "Speaking • Family & Elders",
+        "char": "ᤛᤠᤶᤒᤠ",
+        "latin": "Samba",
+        "deva": "साम्बा",
+        "wordLimbu": "ᤛᤠᤶᤒᤠ ᤛᤣᤘᤠᤖᤥ",
+        "wordLatin": "Samba Sewaro",
+        "meaning": "Teacher / Scholar",
+        "nepaliMeaning": "शिक्षक / गुरु",
+        "emoji": "🎓",
+        "freq": 460
+    },
+    {
+        "id": "sp_ten",
+        "category": "Speaking • Village & Home",
+        "char": "ᤋᤣᤴ",
+        "latin": "Ten",
+        "deva": "तेन्",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤋᤣᤴ",
+        "wordLatin": "Anga Ten",
+        "meaning": "Village / Place",
+        "nepaliMeaning": "गाउँ / ठाउँ",
+        "emoji": "🏡",
+        "freq": 350
+    },
+    {
+        "id": "sp_laje",
+        "category": "Speaking • Village & Home",
+        "char": "ᤗᤠᤈᤣ",
+        "latin": "Laje",
+        "deva": "लाजे",
+        "wordLimbu": "ᤕᤰᤌᤢᤱ ᤗᤠᤈᤣ",
+        "wordLatin": "Yakthung Laje",
+        "meaning": "Country / Homeland",
+        "nepaliMeaning": "देश / भूमि",
+        "emoji": "🏔️",
+        "freq": 390
+    },
+    {
+        "id": "sp_nisamhim",
+        "category": "Speaking • Village & Home",
+        "char": "ᤏᤡᤛᤠᤶᤜᤡᤶ",
+        "latin": "Nisam-him",
+        "deva": "निसामहिम्",
+        "wordLimbu": "ᤏᤡᤛᤠᤶᤜᤡᤶ ᤐᤣᤃᤣ",
+        "wordLatin": "Nisam-him pege",
+        "meaning": "School",
+        "nepaliMeaning": "विद्यालय / स्कुल",
+        "emoji": "🏫",
+        "freq": 420
+    },
+    {
+        "id": "sp_phedap",
+        "category": "Speaking • Village & Home",
+        "char": "ᤑᤣᤍᤠᤵ",
+        "latin": "Phedap",
+        "deva": "फेदाप्",
+        "wordLimbu": "ᤑᤣᤍᤠᤵ ᤗᤠᤈᤣ",
+        "wordLatin": "Phedap Laje",
+        "meaning": "Phedap Homeland",
+        "nepaliMeaning": "फेदाप क्षेत्र",
+        "emoji": "🗺️",
+        "freq": 460
+    },
+    {
+        "id": "sp_thunge",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤌᤢᤱᤀᤣ",
+        "latin": "Thung-e",
+        "deva": "थुङ्ए",
+        "wordLimbu": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
+        "wordLatin": "Chwa thung-e",
+        "meaning": "Drink (Polite)",
+        "nepaliMeaning": "पिउनुहोस्",
+        "emoji": "🥤",
+        "freq": 320
+    },
+    {
+        "id": "sp_choe",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤆᤥᤀᤣ",
+        "latin": "Cho-e",
+        "deva": "चोए",
+        "wordLimbu": "ᤆᤠ ᤆᤥᤀᤣ",
+        "wordLatin": "Cha cho-e",
+        "meaning": "Eat (Polite)",
+        "nepaliMeaning": "खानुहोस्",
+        "emoji": "🍛",
+        "freq": 350
+    },
+    {
+        "id": "sp_pie",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤐᤡᤀᤣ",
+        "latin": "Pi-e",
+        "deva": "पिए",
+        "wordLimbu": "ᤆᤫᤠ ᤐᤡᤀᤣ",
+        "wordLatin": "Chwa pi-e",
+        "meaning": "Give (Polite)",
+        "nepaliMeaning": "दिनुहोस्",
+        "emoji": "🤲",
+        "freq": 380
+    },
+    {
+        "id": "sp_pae",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤐᤠᤀᤣ",
+        "latin": "Pa-e",
+        "deva": "पाए",
+        "wordLimbu": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ ᤐᤠᤀᤣ",
+        "wordLatin": "Yakthung Pan pa-e",
+        "meaning": "Speak / Talk (Polite)",
+        "nepaliMeaning": "बोल्नुहोस्",
+        "emoji": "🗣️",
+        "freq": 410
+    },
+    {
+        "id": "sp_pege",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤐᤣᤃᤣ",
+        "latin": "Pege",
+        "deva": "पेगे",
+        "wordLimbu": "ᤜᤡᤶ ᤐᤣᤃᤣ",
+        "wordLatin": "Him pege",
+        "meaning": "Go (Polite)",
+        "nepaliMeaning": "जानुहोस्",
+        "emoji": "🚶",
+        "freq": 440
+    },
+    {
+        "id": "sp_phee",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤑᤣᤀᤣ",
+        "latin": "Phe-e",
+        "deva": "फेए",
+        "wordLimbu": "ᤜᤡᤶ ᤑᤣᤀᤣ",
+        "wordLatin": "Him phe-e",
+        "meaning": "Come (Polite)",
+        "nepaliMeaning": "आउनुहोस्",
+        "emoji": "🫂",
+        "freq": 470
+    },
+    {
+        "id": "sp_nire",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤏᤡᤖᤣ",
+        "latin": "Nire",
+        "deva": "निरे",
+        "wordLimbu": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ ᤏᤡᤖᤣ",
+        "wordLatin": "Yakthung Pan nire",
+        "meaning": "Learn / Read (Polite)",
+        "nepaliMeaning": "सिक्नुहोस् / पढ्नुहोस्",
+        "emoji": "📖",
+        "freq": 500
+    },
+    {
+        "id": "sp_sakte",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤛᤰᤋᤣ",
+        "latin": "Sakte",
+        "deva": "साक्ते",
+        "wordLimbu": "ᤛᤡᤖᤡᤈᤱᤃᤠ ᤛᤰᤋᤣ",
+        "wordLatin": "Sirijonga sakte",
+        "meaning": "Write (Polite)",
+        "nepaliMeaning": "लेख्नुहोस्",
+        "emoji": "✍️",
+        "freq": 530
+    },
+    {
+        "id": "sp_mit",
+        "category": "Speaking • Daily Verbs",
+        "char": "ᤔᤡᤳ",
+        "latin": "Mit",
+        "deva": "मित्",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤔᤡᤳ",
+        "wordLatin": "Anga mit",
+        "meaning": "Want / Think / Mind",
+        "nepaliMeaning": "मन / चाहनु",
+        "emoji": "💭",
+        "freq": 560
+    },
+    {
+        "id": "sp_chiya",
+        "category": "Speaking • Food & Drink",
+        "char": "ᤆᤡᤕᤠ",
+        "latin": "Chiya",
+        "deva": "चिया",
+        "wordLimbu": "ᤆᤡᤕᤠ ᤌᤢᤱᤀᤣ",
+        "wordLatin": "Chiya thung-e",
+        "meaning": "Hot Tea",
+        "nepaliMeaning": "चिया",
+        "emoji": "☕",
+        "freq": 360
+    },
+    {
+        "id": "sp_me",
+        "category": "Speaking • Food & Hearth",
+        "char": "ᤔᤣ",
+        "latin": "Me",
+        "deva": "मे",
+        "wordLimbu": "ᤔᤣ ᤜᤡᤶ",
+        "wordLatin": "Me him",
+        "meaning": "Fire / Hearth",
+        "nepaliMeaning": "आगो",
+        "emoji": "🔥",
+        "freq": 390
+    },
+    {
+        "id": "sp_aten",
+        "category": "Speaking • Questions",
+        "char": "ᤀᤠᤋᤣᤴ",
+        "latin": "Aten",
+        "deva": "आतेन्",
+        "wordLimbu": "ᤂᤣᤏᤣ ᤀᤠᤋᤣᤴ?",
+        "wordLatin": "Khene aten?",
+        "meaning": "Where?",
+        "nepaliMeaning": "कहाँ?",
+        "emoji": "📍",
+        "freq": 340
+    },
+    {
+        "id": "sp_ase",
+        "category": "Speaking • Questions",
+        "char": "ᤀᤠᤛᤣ",
+        "latin": "Ase",
+        "deva": "आसे",
+        "wordLimbu": "ᤂᤣᤏᤣ ᤀᤠᤛᤣ?",
+        "wordLatin": "Khene ase?",
+        "meaning": "Who?",
+        "nepaliMeaning": "को?",
+        "emoji": "🕵️",
+        "freq": 370
+    },
+    {
+        "id": "sp_athen",
+        "category": "Speaking • Questions",
+        "char": "ᤀᤠᤌᤣᤴ",
+        "latin": "Athen",
+        "deva": "आथेन्",
+        "wordLimbu": "ᤀᤠᤌᤣᤴ ᤑᤣᤀᤣ?",
+        "wordLatin": "Athen phe-e?",
+        "meaning": "When?",
+        "nepaliMeaning": "कहिले?",
+        "emoji": "⏰",
+        "freq": 400
+    },
+    {
+        "id": "sp_wahit",
+        "category": "Speaking • Nature",
+        "char": "ᤘᤠᤜᤡᤳ",
+        "latin": "Wahit",
+        "deva": "वाहित्",
+        "wordLimbu": "ᤘᤠᤜᤡᤳ ᤑᤣᤀᤣ",
+        "wordLatin": "Wahit phe-e",
+        "meaning": "Rain",
+        "nepaliMeaning": "वर्षा / पानी पर्नु",
+        "emoji": "🌧️",
+        "freq": 350
+    },
+    {
+        "id": "sp_wahong",
+        "category": "Speaking • Nature",
+        "char": "ᤘᤠᤜᤥᤱ",
+        "latin": "Wahong",
+        "deva": "वाहोङ्",
+        "wordLimbu": "ᤘᤠᤜᤥᤱ ᤆᤫᤠ",
+        "wordLatin": "Wahong Chwa",
+        "meaning": "River / Stream",
+        "nepaliMeaning": "नदी / खोला",
+        "emoji": "🏞️",
+        "freq": 380
+    },
+    {
+        "id": "sp_chung",
+        "category": "Speaking • Descriptions",
+        "char": "ᤆᤢᤱ",
+        "latin": "Chung",
+        "deva": "चुङ्",
+        "wordLimbu": "ᤆᤢᤱ ᤆᤫᤠ",
+        "wordLatin": "Chung Chwa",
+        "meaning": "Cold / Cool",
+        "nepaliMeaning": "चिसो",
+        "emoji": "❄️",
+        "freq": 340
+    },
+    {
+        "id": "sp_yumba",
+        "category": "Speaking • Descriptions",
+        "char": "ᤕᤢᤶᤒᤠ",
+        "latin": "Yumba",
+        "deva": "युम्बा",
+        "wordLimbu": "ᤕᤢᤶᤒᤠ ᤕᤰ",
+        "wordLatin": "Yumba Yak",
+        "meaning": "Big / Large / Great",
+        "nepaliMeaning": "ठूलो",
+        "emoji": "🏔️",
+        "freq": 370
+    },
+    {
+        "id": "sp_chukpa",
+        "category": "Speaking • Descriptions",
+        "char": "ᤆᤢᤰᤐᤠ",
+        "latin": "Chukpa",
+        "deva": "चुक्पा",
+        "wordLimbu": "ᤆᤢᤰᤐᤠ ᤑᤢᤱ",
+        "wordLatin": "Chukpa Phung",
+        "meaning": "Small / Little",
+        "nepaliMeaning": "सानो",
+        "emoji": "🌱",
+        "freq": 400
+    },
+    {
+        "id": "sp_mimjira",
+        "category": "Speaking • Expressions",
+        "char": "ᤔᤡᤶᤈᤡᤖᤠ",
+        "latin": "Mimjira",
+        "deva": "मिम्जिरा",
+        "wordLimbu": "ᤀᤱᤃᤠ ᤔᤡᤶᤈᤡᤖᤠ",
+        "wordLatin": "Anga mimjira",
+        "meaning": "Love / Affection",
+        "nepaliMeaning": "माया / स्नेह",
+        "emoji": "💖",
+        "freq": 430
+    },
+    {
+        "id": "sp_sewalungma",
+        "category": "Speaking • Heritage",
+        "char": "ᤛᤣᤘᤠᤗᤢᤱᤔᤠ",
+        "latin": "Sewalungma",
+        "deva": "सेवालुङ्मा",
+        "wordLimbu": "ᤛᤣᤘᤠᤗᤢᤱᤔᤠ ᤕᤰ",
+        "wordLatin": "Sewalungma Yak",
+        "meaning": "Mt. Kanchenjunga (Sacred)",
+        "nepaliMeaning": "कञ्चनजङ्घा हिमाल",
+        "emoji": "🏔️",
+        "freq": 480
+    },
+    {
+        "id": "sp_mangsewa",
+        "category": "Speaking • Heritage",
+        "char": "ᤔᤠᤱᤛᤣᤘᤠ",
+        "latin": "Mangsewa",
+        "deva": "माङ्सेवा",
+        "wordLimbu": "ᤔᤠᤱᤛᤣᤘᤠ ᤛᤣᤘᤠᤖᤥ",
+        "wordLatin": "Mangsewa Sewaro",
+        "meaning": "Sacred Prayer / Respect",
+        "nepaliMeaning": "प्रार्थना / माङ्सेवा",
+        "emoji": "🪔",
+        "freq": 510
+    }
+];
+
 let CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
 let EKTUM_KUSEK_6 = buildEktumKusek6(SIRIJONGA_25);
 let CONSONANT_EKTUM_COMBOS = buildConsonantEktumCombos(SIRIJONGA_25);
-let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...NEPALI_READING_PRACTICE_WORDS, ...NEPALI_FULL_WORDS, ...VOCAB_TRACE_ITEMS];
+let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...NEPALI_READING_PRACTICE_WORDS, ...NEPALI_FULL_WORDS, ...VOCAB_TRACE_ITEMS, ...SPOKEN_LANGUAGE_ITEMS];
 let ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
 let NAUKHARI_FORMS = [
@@ -8521,38 +9162,38 @@ let CHAPTERS = [
     },
     {
         "id": 9,
-        "title": "Chapter 9: Chuk-sak Finals & Marks",
-        "subtitle": "Half Letters (ᤰ–ᤸ), Ektum & Kusek Marks",
+        "title": "Chapter 9: Spoken Greetings & Introductions",
+        "subtitle": "Say Sewaro, Nogen, Pronouns & Names in Phedape (L51–58)",
         "badgeColor": "bg-orange-700 text-white"
     },
     {
         "id": 10,
-        "title": "Chapter 10: Khanin Numerals (0–100)",
-        "subtitle": "Counting from Zero (᥆) to Hundred (᥇᥆᥆)",
+        "title": "Chapter 10: Spoken Numbers & Market Talk",
+        "subtitle": "Count Things Aloud, Prices (Yang) & Quantity Tests (L59–66)",
         "badgeColor": "bg-sky-700 text-white"
     },
     {
         "id": 11,
-        "title": "Chapter 11: Everyday Vocabulary",
-        "subtitle": "Nature, Family, Food, Honor & Heritage",
+        "title": "Chapter 11: Family, Kinship & Village Home",
+        "subtitle": "Talk About Elders, Relatives, Home & Phedap (L67–75)",
         "badgeColor": "bg-emerald-800 text-white"
     },
     {
         "id": 12,
-        "title": "Chapter 12: Phedape Conversations",
-        "subtitle": "Greetings, Questions & Phrase Building",
+        "title": "Chapter 12: Daily Verbs, Food & Requests",
+        "subtitle": "Speak Natural SOV Action Sentences & Hospitality (L76–83)",
         "badgeColor": "bg-violet-700 text-white"
     },
     {
         "id": 13,
-        "title": "Chapter 13: Script Speed & Orthography",
-        "subtitle": "Tricky Pairs, Precision & Reverse Gauntlet",
+        "title": "Chapter 13: Questions, Nature & Expressions",
+        "subtitle": "Ask Who/What/Where/When & Describe Your World (L84–91)",
         "badgeColor": "bg-fuchsia-700 text-white"
     },
     {
         "id": 14,
-        "title": "Chapter 14: Sirijonga Summit (Path to 100)",
-        "subtitle": "Grand Capstone Trials & Level 100 Mastery",
+        "title": "Chapter 14: Fluent Phedape & Speaking Summit",
+        "subtitle": "Real Conversations, Listening Exams & Level 100 Capstone",
         "badgeColor": "bg-slatebrand-900 text-goldaccent-400"
     }
 ];
@@ -10956,1438 +11597,86 @@ let ADVENTURE_LEVELS = [
         "levelNum": 50
     },
     {
+        "levelNum": 51,
         "chapter": 9,
         "type": "trace",
-        "title": "Chuk-sak Finals I (-k–-n)",
-        "icon": "ᤰ",
-        "letterIds": [
-            "c_k",
-            "c_ng",
-            "c_t",
-            "c_n"
-        ],
-        "levelNum": 51
-    },
-    {
-        "chapter": 9,
-        "type": "trace",
-        "title": "Chuk-sak Finals II (-p–-l)",
-        "icon": "ᤵ",
-        "letterIds": [
-            "c_p",
-            "c_m",
-            "c_r",
-            "c_l"
-        ],
-        "levelNum": 52
-    },
-    {
-        "chapter": 9,
-        "type": "saknam",
-        "title": "Chuk-sak Half Letters Trial",
-        "icon": "ᤱ",
-        "showChukBanner": true,
-        "xpReward": 95,
-        "items": [
-            {
-                "fullLetter": "ᤁ",
-                "halfLetter": "ᤰ",
-                "devaHalf": "क्",
-                "fullDeva": "क",
-                "latinName": "Chuk-k",
-                "fontKey": "Z = ट",
-                "badge": "✨ ᤁ = ᤰ • चुक् (क्) आधा अक्षर",
-                "instruction": "Half-Letter क् (Chuk-k): ᤁ (Ka) ➔ ᤰ (क्)",
-                "targetDeva": "यक् (Yak)",
-                "targetLatin": "Ya (ᤕ) + Chuk-k (ᤰ)",
-                "ruleTitle": "ᤁ (Ka) ➔ ᤰ (क्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤁ becomes half letter ᤰ (चुक्-साक्). Example: ᤕ (Ya) + ᤰ (-k) = ᤕᤰ (Yak in Yakthung). Book font key: Z = ट.",
-                "answer": "ᤕᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤕᤰ",
-                        "label": "Yak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤕᤱ",
-                        "label": "Yang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤕᤶ",
-                        "label": "Yam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤕᤳ",
-                        "label": "Yat (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤅ",
-                "halfLetter": "ᤱ",
-                "devaHalf": "ङ्",
-                "fullDeva": "ङ",
-                "latinName": "Chuk-ng",
-                "fontKey": "उ° = ०",
-                "badge": "✨ ᤅ = ᤱ • चुक् (ङ्) आधा अक्षर",
-                "instruction": "Half-Letter ङ् (Chuk-ng): ᤅ (Nga) ➔ ᤱ (ङ्)",
-                "targetDeva": "थुङ् (Thung)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-ng (ᤱ)",
-                "ruleTitle": "ᤅ (Nga) ➔ ᤱ (ङ्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤅ becomes half letter ᤱ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤱ (-ng) = ᤌᤢᤱ (Thung). Book font key: उ° = ०.",
-                "answer": "ᤌᤢᤱ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤵ",
-                        "label": "Thup (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤋ",
-                "halfLetter": "ᤳ",
-                "devaHalf": "त्",
-                "fullDeva": "त",
-                "latinName": "Chuk-t",
-                "fontKey": "३ = ⌒",
-                "badge": "✨ ᤋ = ᤳ • चुक् (त्) आधा अक्षर",
-                "instruction": "Half-Letter त् (Chuk-t): ᤋ (Ta) ➔ ᤳ (त्)",
-                "targetDeva": "नेत् (Net - Two / ᥈)",
-                "targetLatin": "Ne (ᤏᤣ) + Chuk-t (ᤳ)",
-                "ruleTitle": "ᤋ (Ta) ➔ ᤳ (त्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤋ becomes half letter ᤳ (चुक्-साक्). Example: ᤏᤣ (Ne) + ᤳ (-t) = ᤏᤣᤳ (Net = 2). Book font key: ३ = ⌒.",
-                "answer": "ᤏᤣᤳ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤣᤳ",
-                        "label": "Net (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤰ",
-                        "label": "Nek (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤵ",
-                        "label": "Nep (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤶ",
-                        "label": "Nem (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤏ",
-                "halfLetter": "ᤴ",
-                "devaHalf": "न्",
-                "fullDeva": "न",
-                "latinName": "Chuk-n",
-                "fontKey": "न = ᤴ",
-                "badge": "✨ ᤏ = ᤴ • चुक् (न्) आधा अक्षर",
-                "instruction": "Half-Letter न् (Chuk-n): ᤏ (Na) ➔ ᤴ (न्)",
-                "targetDeva": "पान् (Pan - Word / Language)",
-                "targetLatin": "Paa (ᤐᤠ) + Chuk-n (ᤴ)",
-                "ruleTitle": "ᤏ (Na) ➔ ᤴ (न्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤏ becomes half letter ᤴ (चुक्-साक्). Example: ᤐᤠ (Paa) + ᤴ (-n) = ᤐᤠᤴ (Pan in Yakthung Pan).",
-                "answer": "ᤐᤠᤴ",
-                "options": [
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "label": "Pan (ᤴ = न्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤳ",
-                        "label": "Pat (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤰ",
-                        "label": "Pak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤱ",
-                        "label": "Pang (ᤱ = ङ्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤐ",
-                "halfLetter": "ᤵ",
-                "devaHalf": "प्",
-                "fullDeva": "प",
-                "latinName": "Chuk-p",
-                "fontKey": "w = ч",
-                "badge": "✨ ᤐ = ᤵ • चुक् (प्) आधा अक्षर",
-                "instruction": "Half-Letter प् (Chuk-p): ᤐ (Pa) ➔ ᤵ (प्)",
-                "targetDeva": "थिप् (Thip - Zero / ᥆)",
-                "targetLatin": "Thi (ᤌᤡ) + Chuk-p (ᤵ)",
-                "ruleTitle": "ᤐ (Pa) ➔ ᤵ (प्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤐ becomes half letter ᤵ (चुक्-साक्). Example: ᤌᤡ (Thi) + ᤵ (-p) = ᤌᤡᤵ (Thip = 0). Book font key: w = ч.",
-                "answer": "ᤌᤡᤵ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤡᤰ",
-                        "label": "Thik (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤵ",
-                        "label": "Thip (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤱ",
-                        "label": "Thing (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤳ",
-                        "label": "Thit (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤔ",
-                "halfLetter": "ᤶ",
-                "devaHalf": "म्",
-                "fullDeva": "म",
-                "latinName": "Chuk-m",
-                "fontKey": "य = ५",
-                "badge": "✨ ᤔ = ᤶ • चुक् (म्) आधा अक्षर",
-                "instruction": "Half-Letter म् (Chuk-m): ᤔ (Ma) ➔ ᤶ (म्)",
-                "targetDeva": "काम् (Kam - Friend)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "ᤔ (Ma) ➔ ᤶ (म्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤔ becomes half letter ᤶ (चुक्-साक्). Example: ᤁᤠ (Kaa) + ᤶ (-m) = ᤁᤠᤶ (Kam = Friend). Book font key: य = ५.",
-                "answer": "ᤁᤠᤶ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤵ",
-                        "label": "Kap (ᤵ = प्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤖ",
-                "halfLetter": "ᤷ",
-                "devaHalf": "र्",
-                "fullDeva": "र",
-                "latinName": "Chuk-r",
-                "fontKey": "र = ,",
-                "badge": "✨ ᤖ = ᤷ • चुक् (र्) आधा अक्षर",
-                "instruction": "Half-Letter र् (Chuk-r): ᤖ (Ra) ➔ ᤷ (Chuk-r)",
-                "targetDeva": "सर् (Sar)",
-                "targetLatin": "Sa (ᤛ) + Chuk-r (ᤷ)",
-                "ruleTitle": "ᤖ (Ra) ➔ ᤷ (र्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤖ becomes half letter ᤷ (चुक्-साक्). Example: ᤛ (Sa) + ᤷ (-r) = ᤛᤷ (Sar). Book font key: र = ,.",
-                "answer": "ᤛᤷ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤷ",
-                        "label": "Sar (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤛᤸ",
-                        "label": "Sal (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤛᤳ",
-                        "label": "Sat (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤛᤶ",
-                        "label": "Sam (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤗ",
-                "halfLetter": "ᤸ",
-                "devaHalf": "ल्",
-                "fullDeva": "ल",
-                "latinName": "Chuk-l",
-                "fontKey": "u = प",
-                "badge": "✨ ᤗ = ᤸ • चुक् (ल्) आधा अक्षर",
-                "instruction": "Half-Letter ल् (Chuk-l): ᤗ (La) ➔ ᤸ (Chuk-l)",
-                "targetDeva": "थुल् (Thul)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-l (ᤸ)",
-                "ruleTitle": "ᤗ (La) ➔ ᤸ (ल्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤗ becomes half letter ᤸ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤸ (-l) = ᤌᤢᤸ (Thul). Book font key: u = प.",
-                "answer": "ᤌᤢᤸ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤰ",
-                        "label": "Thuk (ᤰ = क्)"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 53
-    },
-    {
-        "chapter": 9,
-        "type": "saknam",
-        "title": "Ektum & Kusek Sound Marks",
-        "icon": "ᤆᤩᤠ",
-        "xpReward": 95,
-        "items": [
-            {
-                "badge": "✨ Ektum-sak • Conjunct -ya (एक्टुम-या)",
-                "instruction": "Select Subjoined -ya Cluster (ᤩ)",
-                "targetDeva": "च्या (Chya)",
-                "targetLatin": "Cha + Ektum-ya (ᤩ) + Amma",
-                "ruleTitle": "Cha (ᤆ) + Ektum-ya (ᤩ) + ᤠ = ᤆᤩᤠ",
-                "ruleDesc": "First syllable of the sacred Phedape drum \"Chyabrung\" (ᤆᤩᤠᤒᤪᤢᤱ).",
-                "answer": "ᤆᤩᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤆᤩᤠ",
-                        "label": "Chya (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤆᤪᤠ",
-                        "label": "Chra (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "label": "Chwa (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "label": "Chaa (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Ektum-sak • Conjunct -ra (एक्टुम-रा)",
-                "instruction": "Select Subjoined -ra Cluster (ᤪ)",
-                "targetDeva": "ब्रु (Bru)",
-                "targetLatin": "Ba + Ektum-ra (ᤪ) + Uksu",
-                "ruleTitle": "Ba (ᤒ) + Ektum-ra (ᤪ) + ᤢ = ᤒᤪᤢ",
-                "ruleDesc": "Second syllable of the traditional drum \"Chyabrung\" (ᤆᤩᤠᤒᤪᤢᤱ).",
-                "answer": "ᤒᤪᤢ",
-                "options": [
-                    {
-                        "limbu": "ᤒᤪᤢ",
-                        "label": "Bru (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤒᤩᤢ",
-                        "label": "Byu (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤒᤫᤢ",
-                        "label": "Bwu (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤒᤢ",
-                        "label": "Bu (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Ektum-sak • Conjunct -wa (एक्टुम-वा)",
-                "instruction": "Select Subjoined -wa Cluster (ᤫ)",
-                "targetDeva": "क्वा (Kwa)",
-                "targetLatin": "Ka + Ektum-wa (ᤫ) + Amma",
-                "ruleTitle": "Ka (ᤁ) + Ektum-wa (ᤫ) + ᤠ = ᤁᤫᤠ",
-                "ruleDesc": "Forms labialized consonant clusters like Kwa and Chwa.",
-                "answer": "ᤁᤫᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤫᤠ",
-                        "label": "Kwa (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤁᤪᤠ",
-                        "label": "Kra (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤁᤩᤠ",
-                        "label": "Kya (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ",
-                        "label": "Kaa (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Kusek-sak • Muphreng Glottal Stop (मुफ्रेङ्)",
-                "instruction": "Identify Muphreng Mark (᤹)",
-                "targetDeva": "कः (Kaʼ)",
-                "targetLatin": "Ka + Muphreng (᤹)",
-                "ruleTitle": "Muphreng Glottal Stop (᤹)",
-                "ruleDesc": "Creates a sharp glottal check / abrupt syllable cutoff characteristic of Limbu.",
-                "answer": "ᤁ᤹",
-                "options": [
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤁᤶ",
-                        "label": "Chuk-m (ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Kusek-sak • Kemphreng Sustained Tone (केम्फ्रेङ्)",
-                "instruction": "Identify Kemphreng Length Mark (᤺)",
-                "targetDeva": "काː (Kaa:)",
-                "targetLatin": "Ka + Amma + Kemphreng (᤺)",
-                "ruleTitle": "Kemphreng Vowel Lengthener (᤺)",
-                "ruleDesc": "Lengthens and sustains the vowel tone in spoken Phedape Limbu.",
-                "answer": "ᤁᤠ᤺",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ",
-                        "label": "Amma (ᤠ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Kusek-sak • Sa-i Pure Consonant Killer (स-इ)",
-                "instruction": "Identify Sa-i Halanta Mark (᤻)",
-                "targetDeva": "क् (K)",
-                "targetLatin": "Ka + Sa-i (᤻)",
-                "ruleTitle": "Sa-i Halanta Mark (᤻)",
-                "ruleDesc": "Kills the inherent \"a\" vowel to leave a pure bare consonant sound.",
-                "answer": "ᤁ᤻",
-                "options": [
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Sa-i (᤻ Halanta)"
-                    },
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "ᤁᤰ",
-                        "label": "Chuk-k (ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Kemphreng (᤺)"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 54
-    },
-    {
-        "chapter": 9,
-        "type": "trace",
-        "title": "Closed Syllables I",
-        "icon": "ᤕᤰ",
-        "letterIds": [
-            "w_kak",
-            "w_kang",
-            "w_yak",
-            "w_pan",
-            "w_kam",
-            "w_thung"
-        ],
-        "levelNum": 55
-    },
-    {
-        "chapter": 9,
-        "type": "trace",
-        "title": "Closed Syllables II",
-        "icon": "ᤌᤢᤵ",
-        "letterIds": [
-            "w_thup",
-            "w_yam",
-            "w_thur",
-            "w_pal",
-            "w_chya",
-            "w_bru"
-        ],
-        "levelNum": 56
-    },
-    {
-        "chapter": 9,
-        "type": "saknam",
-        "title": "Boss: Matras & Marks Trial",
-        "icon": "👑",
-        "isBoss": true,
-        "passThreshold": 70,
-        "xpReward": 120,
-        "items": [
-            {
-                "badge": "👑 Boss Quiz • Question 1/10",
-                "instruction": "Which mark creates the long \"aa\" sound in \"ᤁᤠ\" (Kaa)?",
-                "targetDeva": "आम्मा (Amma)",
-                "targetLatin": "Amma Matra (ᤠ)",
-                "ruleTitle": "Amma Matra (ᤠ)",
-                "ruleDesc": "Amma adds the primary long \"aa\" vowel to any consonant.",
-                "answer": "ᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤠ",
-                        "label": "Amma (ᤠ)"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "label": "Iksu (ᤡ)"
-                    },
-                    {
-                        "limbu": "ᤢ",
-                        "label": "Uksu (ᤢ)"
-                    },
-                    {
-                        "limbu": "ᤣ",
-                        "label": "Ettu (ᤣ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 2/10",
-                "instruction": "Identify the greeting \"Sewaro\" (ᤛᤣᤘᤠᤖᤥ) opening syllable \"Se\":",
-                "targetDeva": "से (Se)",
-                "targetLatin": "Sa (ᤛ) + Ettu (ᤣ)",
-                "ruleTitle": "Sa + Ettu = ᤛᤣ",
-                "ruleDesc": "Ettu (ᤣ) creates the \"e\" vowel sound.",
-                "answer": "ᤛᤣ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤣ",
-                        "label": "Se (Ettu ᤣ)"
-                    },
-                    {
-                        "limbu": "ᤛᤤ",
-                        "label": "Sai (Ainu ᤤ)"
-                    },
-                    {
-                        "limbu": "ᤛᤥ",
-                        "label": "So (Tumo ᤥ)"
-                    },
-                    {
-                        "limbu": "ᤛᤢ",
-                        "label": "Su (Uksu ᤢ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 3/10",
-                "instruction": "Select the Limbu open vowel \"ae\" mark (Pechwa):",
-                "targetDeva": "पेच्व (Pechwa)",
-                "targetLatin": "Pechwa Mark (ᤧ)",
-                "ruleTitle": "Pechwa Matra (ᤧ)",
-                "ruleDesc": "Distinctive to Limbu orthography for open \"ae\" pronunciation.",
-                "answer": "ᤁᤧ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤧ",
-                        "label": "Kae (Pechwa ᤧ)"
-                    },
-                    {
-                        "limbu": "ᤁᤣ",
-                        "label": "Ke (Ettu ᤣ)"
-                    },
-                    {
-                        "limbu": "ᤁᤤ",
-                        "label": "Kai (Ainu ᤤ)"
-                    },
-                    {
-                        "limbu": "ᤁᤥ",
-                        "label": "Ko (Tumo ᤥ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 4/10",
-                "instruction": "Which Chuk-sak subjoined final is used in \"Yak\" (ᤕᤰ)?",
-                "targetDeva": "चुक्-क (Final -k)",
-                "targetLatin": "Subjoined -k (ᤰ)",
-                "ruleTitle": "Chuk-k (ᤰ)",
-                "ruleDesc": "Subjoined small -k final consonant.",
-                "answer": "ᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤰ",
-                        "label": "Final -k (ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤱ",
-                        "label": "Final -ng (ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤳ",
-                        "label": "Final -t (ᤳ)"
-                    },
-                    {
-                        "limbu": "ᤵ",
-                        "label": "Final -p (ᤵ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 5/10",
-                "instruction": "Identify the final nasal mark in \"Thung\" (ᤌᤢᤱ):",
-                "targetDeva": "चुक्-ङ (Final -ng)",
-                "targetLatin": "Subjoined -ng (ᤱ)",
-                "ruleTitle": "Chuk-ng (ᤱ)",
-                "ruleDesc": "Produces the velar nasal final in \"Yakthung\".",
-                "answer": "ᤱ",
-                "options": [
-                    {
-                        "limbu": "ᤱ",
-                        "label": "Final -ng (ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "label": "Final -m (ᤶ)"
-                    },
-                    {
-                        "limbu": "ᤰ",
-                        "label": "Final -k (ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤸ",
-                        "label": "Final -l (ᤸ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 6/10",
-                "instruction": "Select the conjunct -ya (Ektum-ya) in \"Chya\":",
-                "targetDeva": "च्या (Chya)",
-                "targetLatin": "Cha + Ektum-ya (ᤩ) + Amma",
-                "ruleTitle": "Ektum-ya (ᤩ)",
-                "ruleDesc": "Subjoined -ya cluster for Chyabrung drum.",
-                "answer": "ᤆᤩᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤆᤩᤠ",
-                        "label": "Chya (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤆᤪᤠ",
-                        "label": "Chra (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "label": "Chwa (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "label": "Chaa (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 7/10",
-                "instruction": "Identify the Muphreng Glottal Stop mark:",
-                "targetDeva": "मुफ्रेङ् (Muphreng)",
-                "targetLatin": "Muphreng Check (᤹)",
-                "ruleTitle": "Muphreng (᤹)",
-                "ruleDesc": "Abrupt glottal stop mark in Limbu speech.",
-                "answer": "᤹",
-                "options": [
-                    {
-                        "limbu": "᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "label": "Chuk-m (ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 8/10",
-                "instruction": "Which mark lengthens vowel duration (Kemphreng)?",
-                "targetDeva": "केम्फ्रेङ् (Kemphreng)",
-                "targetLatin": "Kemphreng (᤺)",
-                "ruleTitle": "Kemphreng Sustained Tone (᤺)",
-                "ruleDesc": "Sustained tone lengthener.",
-                "answer": "᤺",
-                "options": [
-                    {
-                        "limbu": "᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "label": "Amma (ᤠ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 9/10",
-                "instruction": "How do you write \"Kam\" (Friend) with final -m?",
-                "targetDeva": "काम् (Kam)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "Ka + Amma + Chuk-m = ᤁᤠᤶ",
-                "ruleDesc": "Root word for friend / companion.",
-                "answer": "ᤁᤠᤶ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (-m ᤶ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (-ng ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (-k ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤳ",
-                        "label": "Kat (-t ᤳ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 10/10",
-                "instruction": "What is the role of Sa-i mark (᤻)?",
-                "targetDeva": "स-इ हलन्त (Sa-i)",
-                "targetLatin": "Halanta Consonant Killer (᤻)",
-                "ruleTitle": "Sa-i Halanta (᤻)",
-                "ruleDesc": "Cancels the inherent vowel to form pure consonant.",
-                "answer": "ᤁ᤻",
-                "options": [
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Pure Consonant (Sa-i ᤻)"
-                    },
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Glottal Stop (Muphreng ᤹)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Long Vowel (Kemphreng ᤺)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ",
-                        "label": "Amma Vowel (ᤠ)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤁ",
-                "halfLetter": "ᤰ",
-                "devaHalf": "क्",
-                "fullDeva": "क",
-                "latinName": "Chuk-k",
-                "fontKey": "Z = ट",
-                "badge": "👑 Level 17 • Half-Letter Chuk-k",
-                "instruction": "Half-Letter क् (Chuk-k): ᤁ (Ka) ➔ ᤰ (क्)",
-                "targetDeva": "यक् (Yak)",
-                "targetLatin": "Ya (ᤕ) + Chuk-k (ᤰ)",
-                "ruleTitle": "ᤁ (Ka) ➔ ᤰ (क्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤁ becomes half letter ᤰ (चुक्-साक्). Example: ᤕ (Ya) + ᤰ (-k) = ᤕᤰ (Yak in Yakthung). Book font key: Z = ट.",
-                "answer": "ᤕᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤕᤰ",
-                        "label": "Yak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤕᤱ",
-                        "label": "Yang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤕᤶ",
-                        "label": "Yam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤕᤳ",
-                        "label": "Yat (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤅ",
-                "halfLetter": "ᤱ",
-                "devaHalf": "ङ्",
-                "fullDeva": "ङ",
-                "latinName": "Chuk-ng",
-                "fontKey": "उ° = ०",
-                "badge": "👑 Level 17 • Half-Letter Chuk-ng",
-                "instruction": "Half-Letter ङ् (Chuk-ng): ᤅ (Nga) ➔ ᤱ (ङ्)",
-                "targetDeva": "थुङ् (Thung)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-ng (ᤱ)",
-                "ruleTitle": "ᤅ (Nga) ➔ ᤱ (ङ्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤅ becomes half letter ᤱ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤱ (-ng) = ᤌᤢᤱ (Thung). Book font key: उ° = ०.",
-                "answer": "ᤌᤢᤱ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤵ",
-                        "label": "Thup (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤋ",
-                "halfLetter": "ᤳ",
-                "devaHalf": "त्",
-                "fullDeva": "त",
-                "latinName": "Chuk-t",
-                "fontKey": "३ = ⌒",
-                "badge": "👑 Level 17 • Half-Letter Chuk-t",
-                "instruction": "Half-Letter त् (Chuk-t): ᤋ (Ta) ➔ ᤳ (त्)",
-                "targetDeva": "नेत् (Net - Two / ᥈)",
-                "targetLatin": "Ne (ᤏᤣ) + Chuk-t (ᤳ)",
-                "ruleTitle": "ᤋ (Ta) ➔ ᤳ (त्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤋ becomes half letter ᤳ (चुक्-साक्). Example: ᤏᤣ (Ne) + ᤳ (-t) = ᤏᤣᤳ (Net = 2). Book font key: ३ = ⌒.",
-                "answer": "ᤏᤣᤳ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤣᤳ",
-                        "label": "Net (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤰ",
-                        "label": "Nek (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤵ",
-                        "label": "Nep (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤶ",
-                        "label": "Nem (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤏ",
-                "halfLetter": "ᤴ",
-                "devaHalf": "न्",
-                "fullDeva": "न",
-                "latinName": "Chuk-n",
-                "fontKey": "न = ᤴ",
-                "badge": "✨ ᤏ = ᤴ • चुक् (न्) आधा अक्षर",
-                "instruction": "Half-Letter न् (Chuk-n): ᤏ (Na) ➔ ᤴ (न्)",
-                "targetDeva": "पान् (Pan - Word / Language)",
-                "targetLatin": "Pa (ᤐᤠ) + Chuk-n (ᤴ)",
-                "ruleTitle": "ᤏ (Na) ➔ ᤴ (न्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤏ becomes half letter ᤴ (चुक्-साक्). Example: ᤐᤠ (Paa) + ᤴ (-n) = ᤐᤠᤴ (Pan in Yakthung Pan!). Book font key: न = ᤴ.",
-                "answer": "ᤐᤠᤴ",
-                "options": [
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "label": "Pan (ᤴ = न्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤰ",
-                        "label": "Pak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤱ",
-                        "label": "Pang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤳ",
-                        "label": "Pat (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤐ",
-                "halfLetter": "ᤵ",
-                "devaHalf": "प्",
-                "fullDeva": "प",
-                "latinName": "Chuk-p",
-                "fontKey": "w = ч",
-                "badge": "👑 Level 17 • Half-Letter Chuk-p",
-                "instruction": "Half-Letter प् (Chuk-p): ᤐ (Pa) ➔ ᤵ (प्)",
-                "targetDeva": "थिप् (Thip - Zero / ᥆)",
-                "targetLatin": "Thi (ᤌᤡ) + Chuk-p (ᤵ)",
-                "ruleTitle": "ᤐ (Pa) ➔ ᤵ (प्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤐ becomes half letter ᤵ (चुक्-साक्). Example: ᤌᤡ (Thi) + ᤵ (-p) = ᤌᤡᤵ (Thip = 0). Book font key: w = ч.",
-                "answer": "ᤌᤡᤵ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤡᤰ",
-                        "label": "Thik (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤵ",
-                        "label": "Thip (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤱ",
-                        "label": "Thing (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤳ",
-                        "label": "Thit (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤔ",
-                "halfLetter": "ᤶ",
-                "devaHalf": "म्",
-                "fullDeva": "म",
-                "latinName": "Chuk-m",
-                "fontKey": "य = ५",
-                "badge": "👑 Level 17 • Half-Letter Chuk-m",
-                "instruction": "Half-Letter म् (Chuk-m): ᤔ (Ma) ➔ ᤶ (म्)",
-                "targetDeva": "काम् (Kam - Friend)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "ᤔ (Ma) ➔ ᤶ (म्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤔ becomes half letter ᤶ (चुक्-साक्). Example: ᤁᤠ (Kaa) + ᤶ (-m) = ᤁᤠᤶ (Kam = Friend). Book font key: य = ५.",
-                "answer": "ᤁᤠᤶ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤵ",
-                        "label": "Kap (ᤵ = प्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤖ",
-                "halfLetter": "ᤷ",
-                "devaHalf": "र्",
-                "fullDeva": "र",
-                "latinName": "Chuk-r",
-                "fontKey": "र = ,",
-                "badge": "👑 Level 17 • Half-Letter Chuk-r",
-                "instruction": "Half-Letter र् (Chuk-r): ᤖ (Ra) ➔ ᤷ (Chuk-r)",
-                "targetDeva": "सर् (Sar)",
-                "targetLatin": "Sa (ᤛ) + Chuk-r (ᤷ)",
-                "ruleTitle": "ᤖ (Ra) ➔ ᤷ (र्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤖ becomes half letter ᤷ (चुक्-साक्). Example: ᤛ (Sa) + ᤷ (-r) = ᤛᤷ (Sar). Book font key: र = ,.",
-                "answer": "ᤛᤷ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤷ",
-                        "label": "Sar (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤛᤸ",
-                        "label": "Sal (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤛᤳ",
-                        "label": "Sat (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤛᤶ",
-                        "label": "Sam (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤗ",
-                "halfLetter": "ᤸ",
-                "devaHalf": "ल्",
-                "fullDeva": "ल",
-                "latinName": "Chuk-l",
-                "fontKey": "u = प",
-                "badge": "👑 Level 17 • Half-Letter Chuk-l",
-                "instruction": "Half-Letter ल् (Chuk-l): ᤗ (La) ➔ ᤸ (Chuk-l)",
-                "targetDeva": "थुल् (Thul)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-l (ᤸ)",
-                "ruleTitle": "ᤗ (La) ➔ ᤸ (ल्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤗ becomes half letter ᤸ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤸ (-l) = ᤌᤢᤸ (Thul). Book font key: u = प.",
-                "answer": "ᤌᤢᤸ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤰ",
-                        "label": "Thuk (ᤰ = क्)"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 57
-    },
-    {
-        "chapter": 9,
-        "type": "quiz",
-        "title": "Reverse: Finals & Syllables",
-        "icon": "🔥",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 10,
-        "passThreshold": 70,
-        "xpReward": 120,
-        "poolIds": [
-            "c_k",
-            "c_ng",
-            "c_t",
-            "c_n",
-            "c_p",
-            "c_m",
-            "c_r",
-            "c_l",
-            "w_yak",
-            "w_pan",
-            "w_kam",
-            "w_thung"
-        ],
-        "levelNum": 58
-    },
-    {
-        "chapter": 10,
-        "type": "trace",
-        "title": "Khanin: Numbers 0–5",
-        "icon": "᥇",
-        "letterIds": [
-            "num_0",
-            "num_1",
-            "num_2",
-            "num_3",
-            "num_4",
-            "num_5"
-        ],
-        "levelNum": 59
-    },
-    {
-        "chapter": 10,
-        "type": "trace",
-        "title": "Khanin: Numbers 6–10",
-        "icon": "᥇᥆",
-        "letterIds": [
-            "num_6",
-            "num_7",
-            "num_8",
-            "num_9",
-            "num_10"
-        ],
-        "levelNum": 60
-    },
-    {
-        "chapter": 10,
-        "type": "trace",
-        "title": "Khanin: Teens 11–15",
-        "icon": "᥇᥋",
-        "letterIds": [
-            "num_11",
-            "num_12",
-            "num_13",
-            "num_14",
-            "num_15"
-        ],
-        "levelNum": 61
-    },
-    {
-        "chapter": 10,
-        "type": "trace",
-        "title": "Khanin: Tens 20–50",
-        "icon": "᥈᥆",
-        "letterIds": [
-            "num_20",
-            "num_30",
-            "num_40",
-            "num_50"
-        ],
-        "levelNum": 62
-    },
-    {
-        "chapter": 10,
-        "type": "trace",
-        "title": "Khanin: 60–100 Mastery",
-        "icon": "᥇᥆᥆",
-        "letterIds": [
-            "num_60",
-            "num_70",
-            "num_80",
-            "num_90",
-            "num_100"
-        ],
-        "levelNum": 63
-    },
-    {
-        "chapter": 10,
-        "type": "quiz",
-        "title": "Boss: Numbers 0–100",
-        "icon": "👑",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 12,
-        "passThreshold": 70,
-        "xpReward": 115,
-        "poolIds": [
-            "num_0",
-            "num_1",
-            "num_2",
-            "num_3",
-            "num_4",
-            "num_5",
-            "num_6",
-            "num_7",
-            "num_8",
-            "num_9",
-            "num_10",
-            "num_11",
-            "num_12",
-            "num_13",
-            "num_14",
-            "num_15",
-            "num_20",
-            "num_30",
-            "num_40",
-            "num_50",
-            "num_60",
-            "num_70",
-            "num_80",
-            "num_90",
-            "num_100"
-        ],
-        "levelNum": 64
-    },
-    {
-        "chapter": 11,
-        "type": "trace",
-        "title": "Nature: Sun, Moon & Water",
-        "icon": "ᤏᤠᤶ",
-        "letterIds": [
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_kham"
-        ],
-        "levelNum": 65
-    },
-    {
-        "chapter": 11,
-        "type": "trace",
-        "title": "Family & Kinship Words",
-        "icon": "ᤀᤠᤶᤔᤠ",
-        "letterIds": [
-            "v_amma",
-            "v_amba",
-            "v_chhang",
-            "w_kam",
-            "v_yakthung"
-        ],
-        "levelNum": 66
-    },
-    {
-        "chapter": 11,
-        "type": "trace",
-        "title": "Food, Home & Village",
-        "icon": "ᤜᤡᤶ",
-        "letterIds": [
-            "v_cha",
-            "v_sha",
-            "v_him",
-            "w_pan",
-            "v_gam"
-        ],
-        "levelNum": 67
-    },
-    {
-        "chapter": 11,
-        "type": "quiz",
-        "title": "Quiz: Nature & Family",
-        "icon": "🌿",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 10,
-        "passThreshold": 70,
-        "xpReward": 110,
-        "poolIds": [
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_kham",
-            "v_amma",
-            "v_amba",
-            "v_chhang",
-            "w_kam",
-            "v_yakthung",
-            "v_cha",
-            "v_sha",
-            "v_him",
-            "w_pan",
-            "v_gam"
-        ],
-        "levelNum": 68
-    },
-    {
-        "chapter": 11,
-        "type": "quiz",
-        "title": "Reverse: Nature & Family",
-        "icon": "🔥",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 10,
-        "passThreshold": 70,
-        "xpReward": 115,
-        "poolIds": [
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_kham",
-            "v_amma",
-            "v_amba",
-            "v_chhang",
-            "w_kam",
-            "v_yakthung",
-            "v_cha",
-            "v_sha",
-            "v_him",
-            "w_pan",
-            "v_gam"
-        ],
-        "levelNum": 69
-    },
-    {
-        "chapter": 11,
-        "type": "trace",
-        "title": "Greetings & Honor Words",
-        "icon": "ᤛᤣᤘᤠ",
-        "letterIds": [
-            "v_sewaro",
-            "v_nogen",
-            "v_nuba",
-            "v_hang",
-            "v_mang"
-        ],
-        "levelNum": 70
-    },
-    {
-        "chapter": 11,
-        "type": "trace",
-        "title": "Culture & Heritage Words",
-        "icon": "ᤛᤡᤖᤡ",
-        "letterIds": [
-            "v_sirijonga",
-            "v_chyabrung",
-            "v_mundhum",
-            "v_tang",
-            "v_dhan"
-        ],
-        "levelNum": 71
-    },
-    {
-        "chapter": 11,
-        "type": "quiz",
-        "title": "Quiz: Culture & Greetings",
-        "icon": "🎭",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 10,
-        "passThreshold": 70,
-        "xpReward": 115,
-        "poolIds": [
-            "v_sewaro",
-            "v_nogen",
-            "v_nuba",
-            "v_hang",
-            "v_mang",
-            "v_sirijonga",
-            "v_chyabrung",
-            "v_mundhum",
-            "v_tang",
-            "v_dhan"
-        ],
-        "levelNum": 72
-    },
-    {
-        "chapter": 11,
-        "type": "quiz",
-        "title": "Reverse: Culture & Honor",
-        "icon": "🔥",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 10,
-        "passThreshold": 70,
-        "xpReward": 120,
-        "poolIds": [
-            "v_sewaro",
-            "v_nogen",
-            "v_nuba",
-            "v_hang",
-            "v_mang",
-            "v_sirijonga",
-            "v_chyabrung",
-            "v_mundhum",
-            "v_tang",
-            "v_dhan"
-        ],
-        "levelNum": 73
-    },
-    {
-        "chapter": 11,
-        "type": "quiz",
-        "title": "Boss: Core Vocabulary Exam",
-        "icon": "👑",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 14,
-        "passThreshold": 75,
-        "xpReward": 135,
-        "poolIds": [
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_kham",
-            "v_amma",
-            "v_amba",
-            "v_chhang",
-            "w_kam",
-            "v_yakthung",
-            "v_cha",
-            "v_sha",
-            "v_him",
-            "w_pan",
-            "v_gam",
-            "v_sewaro",
-            "v_nogen",
-            "v_nuba",
-            "v_hang",
-            "v_mang",
-            "v_sirijonga",
-            "v_chyabrung",
-            "v_mundhum",
-            "v_tang",
-            "v_dhan"
-        ],
-        "levelNum": 74
-    },
-    {
-        "chapter": 12,
-        "type": "tiles",
-        "title": "Phrases I: Essential Greetings",
+        "speakMode": true,
+        "title": "Speak: Greetings & Courtesy",
         "icon": "🙏",
+        "xpReward": 80,
+        "letterIds": [
+            "v_sewaro",
+            "v_nogen",
+            "sp_kusang",
+            "v_nuba",
+            "p_nubaro",
+            "sp_manggen"
+        ]
+    },
+    {
+        "levelNum": 52,
+        "chapter": 9,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Pronouns, Names & Yes/No",
+        "icon": "🗣️",
+        "xpReward": 85,
+        "letterIds": [
+            "sp_anga",
+            "sp_khene",
+            "sp_ani",
+            "sp_ming",
+            "sp_the",
+            "sp_o",
+            "sp_men"
+        ]
+    },
+    {
+        "levelNum": 53,
+        "chapter": 9,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Build Greetings & Well-Being",
+        "icon": "💬",
         "xpReward": 100,
         "items": [
             {
+                "id": "phr_sewaro_ani",
                 "emoji": "🙏",
-                "english": "Respectful Greeting / Hello (Phedape Limbu)",
-                "nepali": "नेपाली: नमस्कार / सेवारो",
-                "pronounce": "Sewaro",
+                "english": "Hello friend (Respectful Sewaro)",
+                "nepali": "नेपाली: नमस्कार साथी",
+                "pronounce": "Sewaro Kam",
+                "pronounceDeva": "सेवारो काम्",
+                "isDialogue": true,
                 "tiles": [
                     {
                         "limbu": "ᤛᤣᤘᤠᤖᤥ",
                         "latin": "Sewaro"
+                    },
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam"
                     }
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
                         "limbu": "ᤆᤫᤠ",
                         "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
                     }
                 ]
             },
             {
+                "id": "phr_kusang_nuba",
                 "emoji": "✨",
-                "english": "How are you? / Are you well?",
-                "nepali": "नेपाली: सन्चै हुनुहुन्छ? / के छ?",
+                "english": "How are you?",
+                "nepali": "नेपाली: सन्चै हुनुहुन्छ?",
                 "pronounce": "Kusang Nuba?",
+                "pronounceDeva": "कुसाङ् नुबा?",
+                "isDialogue": true,
                 "tiles": [
                     {
                         "limbu": "ᤁᤢᤛᤱ",
@@ -12400,8 +11689,224 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    },
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    }
+                ]
+            },
+            {
+                "id": "phr_nubaro_nogen",
+                "emoji": "💚",
+                "english": "I am fine, thank you",
+                "nepali": "नेपाली: सन्चै छु, धन्यवाद",
+                "pronounce": "Nubaro Nogen",
+                "pronounceDeva": "नुबारो नोगेन्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
+                        "latin": "Nubaro"
+                    },
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
+                    },
+                    {
+                        "limbu": "ᤔᤡᤱ",
+                        "latin": "Ming"
+                    }
+                ]
+            },
+            {
+                "id": "phr_khene_ming_the",
+                "emoji": "🪪",
+                "english": "What is your name?",
+                "nepali": "नेपाली: तपाईंको नाम के हो?",
+                "pronounce": "Khene ming the?",
+                "pronounceDeva": "खेने मिङ् थे?",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
+                    },
+                    {
+                        "limbu": "ᤔᤡᤱ",
+                        "latin": "Ming"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    }
+                ]
+            },
+            {
+                "id": "phr_anga_ming_kiran",
+                "emoji": "🙋",
+                "english": "My name is Kiran",
+                "nepali": "नेपाली: मेरो नाम किरण हो",
+                "pronounce": "Anga ming Kiran",
+                "pronounceDeva": "आङ्गा मिङ् किरण",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤔᤡᤱ",
+                        "latin": "Ming"
+                    },
+                    {
+                        "limbu": "ᤁᤡᤖᤴ",
+                        "latin": "Kiran"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
+                    },
+                    {
+                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
+                        "latin": "Nubaro"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 54,
+        "chapter": 9,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Test: Listen & Understand Greetings",
+        "icon": "🎧",
+        "xpReward": 110,
+        "questionCount": 8,
+        "passThreshold": 70,
+        "poolIds": [
+            "v_sewaro",
+            "v_nogen",
+            "p_nubaro",
+            "sp_kusang",
+            "v_nuba",
+            "sp_manggen",
+            "sp_anga",
+            "sp_khene",
+            "sp_ani",
+            "sp_ming",
+            "sp_the",
+            "sp_o"
+        ]
+    },
+    {
+        "levelNum": 55,
+        "chapter": 9,
+        "type": "saknam",
+        "passThreshold": 70,
+        "title": "Dialogue Test: Meeting Someone",
+        "icon": "🎭",
+        "xpReward": 110,
+        "items": [
+            {
+                "id": "qa_ch9_1",
+                "badge": "💬 Dialogue • 1/6",
+                "instruction": "Someone greets you: \"ᤛᤣᤘᤠᤖᤥ!\" — How do you reply politely?",
+                "targetDeva": "सेवारो!",
+                "targetLatin": "Sewaro greeting reply",
+                "ruleTitle": "Sewaro (ᤛᤣᤘᤠᤖᤥ)",
+                "ruleDesc": "Return the respectful Phedape greeting Sewaro!",
+                "answer": "ᤛᤣᤘᤠᤖᤥ",
+                "options": [
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro (Hello)"
+                    },
+                    {
+                        "limbu": "ᤔᤠᤱᤃᤣᤴ",
+                        "latin": "Manggen (Sorry)"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men (No)"
+                    },
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa (Water)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch9_2",
+                "badge": "💬 Dialogue • 2/6",
+                "instruction": "Speaker asks: \"ᤁᤢᤛᤱ ᤏᤢᤒᤠ?\" (Kusang nuba? — How are you?) Best reply:",
+                "targetDeva": "कुसाङ् नुबा?",
+                "targetLatin": "Kusang nuba question",
+                "ruleTitle": "Nubaro (ᤏᤢᤒᤠᤖᤥ)",
+                "ruleDesc": "Say Nubaro when you are feeling good/well.",
+                "answer": "ᤏᤢᤒᤠᤖᤥ",
+                "options": [
+                    {
+                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
+                        "latin": "Nubaro (I am well)"
+                    },
+                    {
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene (You)"
+                    },
+                    {
+                        "limbu": "ᤕᤰ",
+                        "latin": "Yak (Hill)"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men (No)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch9_3",
+                "badge": "💬 Dialogue • 3/6",
+                "instruction": "Someone asks: \"ᤂᤣᤏᤣ ᤔᤡᤱ ᤌᤣ?\" — How do you start \"My name is...\"?",
+                "targetDeva": "खेने मिङ् थे?",
+                "targetLatin": "Khene ming the question",
+                "ruleTitle": "Anga ming (ᤀᤱᤃᤠ ᤔᤡᤱ)",
+                "ruleDesc": "Anga = I/My, Ming = Name.",
+                "answer": "ᤀᤱᤃᤠ ᤔᤡᤱ",
+                "options": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ ᤔᤡᤱ",
+                        "latin": "Anga ming..."
+                    },
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤋᤣᤴ",
+                        "latin": "Aten"
                     },
                     {
                         "limbu": "ᤆᤠ",
@@ -12410,64 +11915,125 @@ let ADVENTURE_LEVELS = [
                 ]
             },
             {
-                "emoji": "💚",
-                "english": "I am well / Fine (Phedape)",
-                "nepali": "नेपाली: मलाई सन्चै छ",
-                "pronounce": "Nubaro",
-                "tiles": [
+                "id": "qa_ch9_4",
+                "badge": "💬 Dialogue • 4/6",
+                "instruction": "An elder hands you tea — how do you say \"Thank you\"?",
+                "targetDeva": "नोगेंन्",
+                "targetLatin": "Nogen gratitude",
+                "ruleTitle": "Nogen (ᤏᤥᤃᤣᤴ)",
+                "ruleDesc": "Say Nogen to express warm gratitude.",
+                "answer": "ᤏᤥᤃᤣᤴ",
+                "options": [
                     {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "latin": "Nubaro"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen (Thank you)"
                     },
                     {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
+                        "limbu": "ᤌᤣ",
+                        "latin": "The (What)"
+                    },
+                    {
+                        "limbu": "ᤀᤥ",
+                        "latin": "O (Yes)"
+                    },
+                    {
+                        "limbu": "ᤁᤢᤛᤱ",
+                        "latin": "Kusang (How)"
                     }
                 ]
             },
             {
-                "emoji": "💐",
-                "english": "Thank You / Gratitude (Nogen)",
-                "nepali": "नेपाली: धन्यवाद",
-                "pronounce": "Nogen",
-                "tiles": [
+                "id": "qa_ch9_5",
+                "badge": "💬 Dialogue • 5/6",
+                "instruction": "You accidentally bump someone. Which word means \"Sorry / Excuse me\"?",
+                "targetDeva": "माङ्गेन्",
+                "targetLatin": "Manggen apology",
+                "ruleTitle": "Manggen (ᤔᤠᤱᤃᤣᤴ)",
+                "ruleDesc": "Humble apology word in Limbu.",
+                "answer": "ᤔᤠᤱᤃᤣᤴ",
+                "options": [
                     {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
+                        "limbu": "ᤔᤠᤱᤃᤣᤴ",
+                        "latin": "Manggen (Sorry)"
                     },
                     {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e (Sit)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani (We)"
+                    },
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam (Friend)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch9_6",
+                "badge": "💬 Dialogue • 6/6",
+                "instruction": "You invite a guest into your house: \"Please sit / Welcome\" is:",
+                "targetDeva": "युङ्ए",
+                "targetLatin": "Yung-e hospitality",
+                "ruleTitle": "Yung-e (ᤕᤢᤱᤀᤣ)",
+                "ruleDesc": "Polite verb welcoming a guest to take a seat.",
+                "answer": "ᤕᤢᤱᤀᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e (Please sit)"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men (No)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤛᤣ",
+                        "latin": "Ase (Who)"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The (What)"
                     }
                 ]
             }
-        ],
-        "levelNum": 75
+        ]
     },
     {
-        "chapter": 12,
+        "levelNum": 56,
+        "chapter": 9,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Politeness, Friends & Farewell",
+        "icon": "🤝",
+        "xpReward": 85,
+        "letterIds": [
+            "sp_yunge",
+            "w_kam",
+            "w_yam",
+            "sp_tumsi",
+            "v_yakthung",
+            "w_pan"
+        ]
+    },
+    {
+        "levelNum": 57,
+        "chapter": 9,
         "type": "tiles",
-        "title": "Phrases II: Self & Family",
-        "icon": "🏠",
+        "mode": "dialogue",
+        "title": "Build Introduction Conversations",
+        "icon": "🗣️",
         "xpReward": 105,
         "items": [
             {
+                "id": "phr_anga_kam_ram",
                 "emoji": "🤝",
-                "english": "My Friend / Companion (Phedape)",
-                "nepali": "नेपाली: मेरो साथी",
-                "pronounce": "Anga Kam",
+                "english": "My friend Ram",
+                "nepali": "नेपाली: मेरो साथी राम",
+                "pronounce": "Anga Kam Ram",
+                "pronounceDeva": "आङ्गा काम् राम",
+                "isDialogue": true,
                 "tiles": [
                     {
                         "limbu": "ᤀᤱᤃᤠ",
@@ -12476,25 +12042,36 @@ let ADVENTURE_LEVELS = [
                     {
                         "limbu": "ᤁᤠᤶ",
                         "latin": "Kam"
+                    },
+                    {
+                        "limbu": "ᤖᤠᤶ",
+                        "latin": "Ram"
                     }
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
                     },
                     {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
                     }
                 ]
             },
             {
+                "id": "phr_ani_yakthung_pan",
                 "emoji": "🏔️",
-                "english": "Limbu Language (Phedape Yakthung Pan)",
-                "nepali": "नेपाली: लिम्बु भाषा (फेदापे)",
-                "pronounce": "Yakthung Pan",
+                "english": "Our Limbu language (Yakthung Pan)",
+                "nepali": "नेपाली: हाम्रो लिम्बु भाषा",
+                "pronounce": "Ani Yakthung Pan",
+                "pronounceDeva": "आनि याक्थुङ पान्",
+                "isDialogue": true,
                 "tiles": [
+                    {
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
+                    },
                     {
                         "limbu": "ᤕᤰᤌᤢᤱ",
                         "latin": "Yakthung"
@@ -12506,34 +12083,280 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
                     },
                     {
-                        "limbu": "ᤗᤠᤒᤠ",
-                        "latin": "Laba"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     }
                 ]
             },
             {
-                "emoji": "🏠",
-                "english": "My House / My Home (Phedape)",
-                "nepali": "नेपाली: मेरो घर",
-                "pronounce": "Anga Him",
+                "id": "phr_yunge_kam_nogen",
+                "emoji": "🪑",
+                "english": "Please sit friend, thank you",
+                "nepali": "नेपाली: बस्नुहोस् साथी, धन्यवाद",
+                "pronounce": "Yung-e Kam, Nogen",
+                "pronounceDeva": "युङ्ए काम्, नोगेन्",
+                "isDialogue": true,
                 "tiles": [
+                    {
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e"
+                    },
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam"
+                    },
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤁᤢᤛᤱ",
+                        "latin": "Kusang"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            },
+            {
+                "id": "phr_yam_tumsi_sewaro",
+                "emoji": "👋",
+                "english": "See you again, Sewaro!",
+                "nepali": "नेपाली: फेरि भेटौंला, सेवारो!",
+                "pronounce": "Yam tumsi Sewaro",
+                "pronounceDeva": "याम् तुम्सि सेवारो",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤕᤶ",
+                        "latin": "Yam"
+                    },
+                    {
+                        "limbu": "ᤋᤢᤶᤛᤡ",
+                        "latin": "Tumsi"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    }
+                ],
+                "distractors": [
                     {
                         "limbu": "ᤀᤱᤃᤠ",
                         "latin": "Anga"
                     },
                     {
-                        "limbu": "ᤜᤡᤶ",
-                        "latin": "Him"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 58,
+        "chapter": 9,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "reverse",
+        "title": "Chapter 9 Test: Spoken Greetings Mastery",
+        "icon": "🏆",
+        "xpReward": 130,
+        "questionCount": 12,
+        "passThreshold": 70,
+        "poolIds": [
+            "v_sewaro",
+            "v_nogen",
+            "p_nubaro",
+            "sp_kusang",
+            "v_nuba",
+            "sp_manggen",
+            "sp_anga",
+            "sp_khene",
+            "sp_ani",
+            "sp_ming",
+            "sp_the",
+            "sp_o",
+            "sp_men",
+            "sp_yunge",
+            "w_kam",
+            "sp_tumsi"
+        ]
+    },
+    {
+        "levelNum": 59,
+        "chapter": 10,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Numbers 1–5 (Thik–Ngasi)",
+        "icon": "🔢",
+        "xpReward": 80,
+        "letterIds": [
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "sp_netchi",
+            "sp_sumsi"
+        ]
+    },
+    {
+        "levelNum": 60,
+        "chapter": 10,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Numbers 6–10 (Tuksi–Thiboong)",
+        "icon": "✋",
+        "xpReward": 85,
+        "letterIds": [
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10",
+            "sp_thiboong"
+        ]
+    },
+    {
+        "levelNum": 61,
+        "chapter": 10,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Big Numbers & Price (Yang)",
+        "icon": "💰",
+        "xpReward": 90,
+        "letterIds": [
+            "num_20",
+            "num_30",
+            "num_50",
+            "num_100",
+            "sp_yang"
+        ]
+    },
+    {
+        "levelNum": 62,
+        "chapter": 10,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Listening Test: Spoken Numbers",
+        "icon": "🎧",
+        "xpReward": 110,
+        "questionCount": 10,
+        "passThreshold": 70,
+        "poolIds": [
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10",
+            "sp_netchi",
+            "sp_sumsi",
+            "sp_thiboong"
+        ]
+    },
+    {
+        "levelNum": 63,
+        "chapter": 10,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Speak Quantities & Prices Aloud",
+        "icon": "🛍️",
+        "xpReward": 105,
+        "items": [
+            {
+                "id": "phr_chwa_thik",
+                "emoji": "💧",
+                "english": "One glass of water",
+                "nepali": "नेपाली: एक पानी",
+                "pronounce": "Chwa thik",
+                "pronounceDeva": "च्वा थिक्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "᥇",
+                        "latin": "Thik"
                     }
                 ],
                 "distractors": [
                     {
+                        "limbu": "ᤛᤢᤶᤛᤡ",
+                        "latin": "Sumsi"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
+                    }
+                ]
+            },
+            {
+                "id": "phr_kam_netchi",
+                "emoji": "🤝",
+                "english": "Two friends",
+                "nepali": "नेपाली: दुई साथी",
+                "pronounce": "Kam netchi",
+                "pronounceDeva": "काम् नेत्छि",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam"
+                    },
+                    {
+                        "limbu": "ᤏᤣᤳᤇᤡ",
+                        "latin": "Netchi"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "᥇",
+                        "latin": "Thik"
+                    },
+                    {
                         "limbu": "ᤆᤫᤠ",
                         "latin": "Chwa"
+                    }
+                ]
+            },
+            {
+                "id": "phr_phung_sumsi",
+                "emoji": "🌺",
+                "english": "Three flowers",
+                "nepali": "नेपाली: तीन फूल",
+                "pronounce": "Phung sumsi",
+                "pronounceDeva": "फुङ् सुम्सि",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤑᤢᤱ",
+                        "latin": "Phung"
+                    },
+                    {
+                        "limbu": "ᤛᤢᤶᤛᤡ",
+                        "latin": "Sumsi"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤏᤣᤳᤇᤡ",
+                        "latin": "Netchi"
                     },
                     {
                         "limbu": "ᤐᤠᤴ",
@@ -12542,14 +12365,372 @@ let ADVENTURE_LEVELS = [
                 ]
             },
             {
-                "emoji": "👩",
-                "english": "Good Mother (Phedape)",
-                "nepali": "नेपाली: राम्री आमा",
-                "pronounce": "Nuba Amma",
+                "id": "phr_thiboong_yang",
+                "emoji": "💰",
+                "english": "Ten coins / rupees",
+                "nepali": "नेपाली: दस रुपैयाँ",
+                "pronounce": "Thiboong yang",
+                "pronounceDeva": "थिबुङ् याङ्",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
+                        "limbu": "ᤌᤡᤒᤢᤱ",
+                        "latin": "Thiboong"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam"
+                    },
+                    {
+                        "limbu": "ᤑᤢᤱ",
+                        "latin": "Phung"
+                    }
+                ]
+            },
+            {
+                "id": "phr_yang_the",
+                "emoji": "🛒",
+                "english": "What is the price? (How much?)",
+                "nepali": "नेपाली: मूल्य कति हो?",
+                "pronounce": "Yang the?",
+                "pronounceDeva": "याङ् थे?",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 64,
+        "chapter": 10,
+        "type": "saknam",
+        "passThreshold": 70,
+        "title": "Test: Market & Counting Dialogue",
+        "icon": "🏪",
+        "xpReward": 115,
+        "items": [
+            {
+                "id": "qa_ch10_1",
+                "badge": "🛍️ Market • 1/6",
+                "instruction": "At a village shop you want to ask \"How much money / What price?\". Say:",
+                "targetDeva": "याङ् थे?",
+                "targetLatin": "Yang the price question",
+                "ruleTitle": "Yang the? (ᤕᤠᤱ ᤌᤣ?)",
+                "ruleDesc": "Yang = Money/Price, The = What.",
+                "answer": "ᤕᤠᤱ ᤌᤣ?",
+                "options": [
+                    {
+                        "limbu": "ᤕᤠᤱ ᤌᤣ?",
+                        "latin": "Yang the?"
+                    },
+                    {
+                        "limbu": "ᤂᤣᤏᤣ ᤔᤡᤱ?",
+                        "latin": "Khene ming?"
+                    },
+                    {
+                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
+                        "latin": "Nubaro"
+                    },
+                    {
+                        "limbu": "ᤀᤱᤃᤠ ᤜᤡᤶ",
+                        "latin": "Anga him"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch10_2",
+                "badge": "🛍️ Market • 2/6",
+                "instruction": "The vendor says \"ᤌᤡᤒᤢᤱ ᤕᤠᤱ\" (Thiboong yang). How much is that?",
+                "targetDeva": "थिबुङ् याङ्",
+                "targetLatin": "Thiboong yang ten",
+                "ruleTitle": "Thiboong (10)",
+                "ruleDesc": "Thiboong means Ten in spoken Phedape.",
+                "answer": "᥇᥆",
+                "options": [
+                    {
+                        "limbu": "᥇᥆",
+                        "latin": "10 (Thiboong)"
+                    },
+                    {
+                        "limbu": "᥈",
+                        "latin": "2 (Netchi)"
+                    },
+                    {
+                        "limbu": "᥋",
+                        "latin": "5 (Ngasi)"
+                    },
+                    {
+                        "limbu": "᥇᥆᥆",
+                        "latin": "100 (Thibong-pha)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch10_3",
+                "badge": "🛍️ Market • 3/6",
+                "instruction": "You need TWO cups of tea. Which spoken number word is \"Two\"?",
+                "targetDeva": "नेत्छि",
+                "targetLatin": "Netchi spoken two",
+                "ruleTitle": "Netchi (ᤏᤣᤳᤇᤡ)",
+                "ruleDesc": "Netchi is the natural spoken word for 2.",
+                "answer": "ᤏᤣᤳᤇᤡ",
+                "options": [
+                    {
+                        "limbu": "ᤏᤣᤳᤇᤡ",
+                        "latin": "Netchi (2)"
+                    },
+                    {
+                        "limbu": "ᤛᤢᤶᤛᤡ",
+                        "latin": "Sumsi (3)"
+                    },
+                    {
+                        "limbu": "ᤌᤡᤒᤢᤱ",
+                        "latin": "Thiboong (10)"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang (Money)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch10_4",
+                "badge": "🛍️ Market • 4/6",
+                "instruction": "You count three friends arriving: \"Kam ___\"",
+                "targetDeva": "काम् सुम्सि",
+                "targetLatin": "Kam sumsi three friends",
+                "ruleTitle": "Sumsi (ᤛᤢᤶᤛᤡ)",
+                "ruleDesc": "Sumsi = Three.",
+                "answer": "ᤛᤢᤶᤛᤡ",
+                "options": [
+                    {
+                        "limbu": "ᤛᤢᤶᤛᤡ",
+                        "latin": "Sumsi (3)"
+                    },
+                    {
+                        "limbu": "ᤏᤣᤳᤇᤡ",
+                        "latin": "Netchi (2)"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men (No)"
+                    },
+                    {
+                        "limbu": "ᤀᤥ",
+                        "latin": "O (Yes)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch10_5",
+                "badge": "🛍️ Market • 5/6",
+                "instruction": "How do you say \"Five\" in spoken Phedape Limbu?",
+                "targetDeva": "ङासि",
+                "targetLatin": "Ngasi spoken five",
+                "ruleTitle": "Ngasi (5)",
+                "ruleDesc": "5 is Nga / Ngasi in Khanin.",
+                "answer": "᥋",
+                "options": [
+                    {
+                        "limbu": "᥋",
+                        "latin": "5 (Ngasi)"
+                    },
+                    {
+                        "limbu": "᥊",
+                        "latin": "4 (Lisi)"
+                    },
+                    {
+                        "limbu": "᥌",
+                        "latin": "6 (Tuksi)"
+                    },
+                    {
+                        "limbu": "᥍",
+                        "latin": "7 (Nusi)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch10_6",
+                "badge": "🛍️ Market • 6/6",
+                "instruction": "After paying, what polite word do you tell the shopkeeper?",
+                "targetDeva": "नोगेंन्",
+                "targetLatin": "Nogen shopkeeper thanks",
+                "ruleTitle": "Nogen (ᤏᤥᤃᤣᤴ)",
+                "ruleDesc": "Thank you!",
+                "answer": "ᤏᤥᤃᤣᤴ",
+                "options": [
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen (Thank you)"
+                    },
+                    {
+                        "limbu": "ᤔᤠᤱᤃᤣᤴ",
+                        "latin": "Manggen (Sorry)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤋᤣᤴ",
+                        "latin": "Aten (Where)"
+                    },
+                    {
+                        "limbu": "ᤆᤢᤱ",
+                        "latin": "Chung (Cold)"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 65,
+        "chapter": 10,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "reverse",
+        "title": "Test: Say Spoken Numbers in Limbu",
+        "icon": "🔥",
+        "xpReward": 115,
+        "questionCount": 10,
+        "passThreshold": 70,
+        "poolIds": [
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10",
+            "sp_netchi",
+            "sp_sumsi",
+            "sp_thiboong",
+            "num_20"
+        ]
+    },
+    {
+        "levelNum": 66,
+        "chapter": 10,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "forward",
+        "title": "Chapter 10 Boss Test: Numbers & Market",
+        "icon": "👑",
+        "xpReward": 135,
+        "questionCount": 14,
+        "passThreshold": 70,
+        "poolIds": [
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10",
+            "sp_netchi",
+            "sp_sumsi",
+            "sp_thiboong",
+            "num_20",
+            "num_50",
+            "num_100",
+            "sp_yang"
+        ]
+    },
+    {
+        "levelNum": 67,
+        "chapter": 11,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Immediate Family",
+        "icon": "👨‍👩‍👧",
+        "xpReward": 85,
+        "letterIds": [
+            "v_amma",
+            "v_amba",
+            "sp_aphu",
+            "sp_ane",
+            "v_chhang"
+        ]
+    },
+    {
+        "levelNum": 68,
+        "chapter": 11,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Elders & Community",
+        "icon": "👵",
+        "xpReward": 85,
+        "letterIds": [
+            "sp_yuma",
+            "sp_theba",
+            "sp_samba",
+            "v_hang",
+            "w_kam"
+        ]
+    },
+    {
+        "levelNum": 69,
+        "chapter": 11,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Home, Village & Phedap",
+        "icon": "🏡",
+        "xpReward": 90,
+        "letterIds": [
+            "v_him",
+            "sp_ten",
+            "sp_laje",
+            "sp_nisamhim",
+            "sp_phedap"
+        ]
+    },
+    {
+        "levelNum": 70,
+        "chapter": 11,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Talk About Your Family",
+        "icon": "❤️",
+        "xpReward": 105,
+        "items": [
+            {
+                "id": "phr_anga_amma",
+                "emoji": "🤱",
+                "english": "My mother",
+                "nepali": "नेपाली: मेरी आमा",
+                "pronounce": "Anga Amma",
+                "pronounceDeva": "आङ्गा आम्मा",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
                     },
                     {
                         "limbu": "ᤀᤠᤶᤔᤠ",
@@ -12558,136 +12739,8 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 76
-    },
-    {
-        "chapter": 12,
-        "type": "tiles",
-        "title": "Phrases III: Daily Verbs",
-        "icon": "💧",
-        "xpReward": 110,
-        "items": [
-            {
-                "emoji": "💧",
-                "english": "Drink Water (Phedape Imperative)",
-                "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Chwa Thung-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤂᤠᤶ",
-                        "latin": "Kham"
-                    }
-                ]
-            },
-            {
-                "emoji": "🍚",
-                "english": "Eat Food / Meal (Phedape)",
-                "nepali": "नेपाली: खाना खानुहोस्",
-                "pronounce": "Cha Cho-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ]
-            },
-            {
-                "emoji": "🗣️",
-                "english": "Speak Limbu Language",
-                "nepali": "नेपाली: याक्थुङ भाषा बोल्नुहोस्",
-                "pronounce": "Yakthung Pan Pa-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤀᤣ",
-                        "latin": "Pa-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 77
-    },
-    {
-        "chapter": 12,
-        "type": "tiles",
-        "title": "Phrases IV: Village Dialogue",
-        "icon": "🌺",
-        "xpReward": 115,
-        "items": [
-            {
-                "emoji": "☀️",
-                "english": "Warm Sunlight / Sunshine",
-                "nepali": "नेपाली: न्यानो घाम",
-                "pronounce": "Nam Nuba",
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤗᤠᤒᤠ",
-                        "latin": "Laba"
+                        "limbu": "ᤀᤠᤶᤒᤠ",
+                        "latin": "Amba"
                     },
                     {
                         "limbu": "ᤜᤡᤶ",
@@ -12696,24 +12749,586 @@ let ADVENTURE_LEVELS = [
                 ]
             },
             {
-                "emoji": "🌺",
-                "english": "Flower & Water (Nature Pair)",
-                "nepali": "नेपाली: फूल र पानी",
-                "pronounce": "Phung Chwa",
+                "id": "phr_anga_amba",
+                "emoji": "👨",
+                "english": "My father",
+                "nepali": "नेपाली: मेरो बुबा",
+                "pronounce": "Anga Amba",
+                "pronounceDeva": "आङ्गा आम्बा",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤶᤒᤠ",
+                        "latin": "Amba"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤕᤢᤔᤠ",
+                        "latin": "Yuma"
                     },
                     {
                         "limbu": "ᤆᤫᤠ",
                         "latin": "Chwa"
                     }
+                ]
+            },
+            {
+                "id": "phr_sewaro_yuma_theba",
+                "emoji": "🙏",
+                "english": "Greetings Grandmother & Grandfather",
+                "nepali": "नेपाली: हजुरआमा र हजुरबुबा सेवारो",
+                "pronounce": "Sewaro Yuma Theba",
+                "pronounceDeva": "सेवारो युमा थेबा",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤔᤠ",
+                        "latin": "Yuma"
+                    },
+                    {
+                        "limbu": "ᤌᤣᤒᤠ",
+                        "latin": "Theba"
+                    }
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤂᤠᤶ",
-                        "latin": "Kham"
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
+                    }
+                ]
+            },
+            {
+                "id": "phr_samba_sewaro",
+                "emoji": "🎓",
+                "english": "Respectful hello to Teacher",
+                "nepali": "नेपाली: गुरुलाई सेवारो",
+                "pronounce": "Samba Sewaro",
+                "pronounceDeva": "साम्बा सेवारो",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤛᤠᤶᤒᤠ",
+                        "latin": "Samba"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 71,
+        "chapter": 11,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "forward",
+        "title": "Test: Family & Village Vocabulary",
+        "icon": "📝",
+        "xpReward": 110,
+        "questionCount": 12,
+        "passThreshold": 70,
+        "poolIds": [
+            "v_amma",
+            "v_amba",
+            "sp_aphu",
+            "sp_ane",
+            "v_chhang",
+            "sp_yuma",
+            "sp_theba",
+            "sp_samba",
+            "v_hang",
+            "w_kam",
+            "v_him",
+            "sp_ten",
+            "sp_laje",
+            "sp_nisamhim",
+            "sp_phedap"
+        ]
+    },
+    {
+        "levelNum": 72,
+        "chapter": 11,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Listening Test: Kinship & Home",
+        "icon": "🎧",
+        "xpReward": 115,
+        "questionCount": 10,
+        "passThreshold": 70,
+        "poolIds": [
+            "v_amma",
+            "v_amba",
+            "sp_aphu",
+            "sp_ane",
+            "v_chhang",
+            "sp_yuma",
+            "sp_theba",
+            "sp_samba",
+            "v_hang",
+            "w_kam",
+            "v_him",
+            "sp_ten",
+            "sp_laje",
+            "sp_nisamhim",
+            "sp_phedap"
+        ]
+    },
+    {
+        "levelNum": 73,
+        "chapter": 11,
+        "type": "saknam",
+        "passThreshold": 70,
+        "title": "Dialogue Test: Family & Origin",
+        "icon": "🏡",
+        "xpReward": 120,
+        "items": [
+            {
+                "id": "qa_ch11_1",
+                "badge": "🏡 Home • 1/6",
+                "instruction": "A neighbor asks: \"ᤂᤣᤏᤣ ᤜᤡᤶ ᤀᤠᤋᤣᤴ?\" (Where is your home?) Say \"My home is Phedap\":",
+                "targetDeva": "खेने हिम् आतेन्?",
+                "targetLatin": "Khene him aten?",
+                "ruleTitle": "Anga him Phedap (ᤀᤱᤃᤠ ᤜᤡᤶ ᤑᤣᤍᤠᤵ)",
+                "ruleDesc": "Anga = My, Him = House/Home.",
+                "answer": "ᤀᤱᤃᤠ ᤜᤡᤶ ᤑᤣᤍᤠᤵ",
+                "options": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ ᤜᤡᤶ ᤑᤣᤍᤠᤵ",
+                        "latin": "Anga him Phedap"
+                    },
+                    {
+                        "limbu": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
+                        "latin": "Chwa thung-e"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ ᤌᤣ?",
+                        "latin": "Yang the?"
+                    },
+                    {
+                        "limbu": "ᤔᤠᤱᤃᤣᤴ",
+                        "latin": "Manggen"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch11_2",
+                "badge": "🏡 Home • 2/6",
+                "instruction": "You want to say \"Hello Grandfather\" politely. Choose:",
+                "targetDeva": "थेबा सेवारो",
+                "targetLatin": "Theba Sewaro",
+                "ruleTitle": "Theba (ᤌᤣᤒᤠ)",
+                "ruleDesc": "Theba = Grandfather / Elder.",
+                "answer": "ᤌᤣᤒᤠ",
+                "options": [
+                    {
+                        "limbu": "ᤌᤣᤒᤠ",
+                        "latin": "Theba (Grandfather)"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤔᤠ",
+                        "latin": "Yuma (Grandmother)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤑᤢ",
+                        "latin": "Aphu (Elder brother)"
+                    },
+                    {
+                        "limbu": "ᤇᤠᤱ",
+                        "latin": "Chhang (Child)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch11_3",
+                "badge": "🏡 Home • 3/6",
+                "instruction": "Which word means \"School\" (House of Learning)?",
+                "targetDeva": "निसामहिम्",
+                "targetLatin": "Nisam-him school",
+                "ruleTitle": "Nisam-him (ᤏᤡᤛᤠᤶᤜᤡᤶ)",
+                "ruleDesc": "Literally House (Him) of Learning (Nisam).",
+                "answer": "ᤏᤡᤛᤠᤶᤜᤡᤶ",
+                "options": [
+                    {
+                        "limbu": "ᤏᤡᤛᤠᤶᤜᤡᤶ",
+                        "latin": "Nisam-him (School)"
+                    },
+                    {
+                        "limbu": "ᤗᤠᤈᤣ",
+                        "latin": "Laje (Homeland)"
+                    },
+                    {
+                        "limbu": "ᤋᤣᤴ",
+                        "latin": "Ten (Village)"
+                    },
+                    {
+                        "limbu": "ᤜᤡᤶ",
+                        "latin": "Him (House)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch11_4",
+                "badge": "🏡 Home • 4/6",
+                "instruction": "Who do you call \"ᤀᤠᤏᤣ\" (Ane)?",
+                "targetDeva": "आने",
+                "targetLatin": "Ane sister",
+                "ruleTitle": "Ane (ᤀᤠᤏᤣ)",
+                "ruleDesc": "Warm kinship word for Elder Sister.",
+                "answer": "ᤀᤠᤏᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤀᤠᤏᤣ",
+                        "latin": "Ane (Elder Sister)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤑᤢ",
+                        "latin": "Aphu (Elder Brother)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤶᤔᤠ",
+                        "latin": "Amma (Mother)"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤶᤒᤠ",
+                        "latin": "Amba (Father)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch11_5",
+                "badge": "🏡 Home • 5/6",
+                "instruction": "Which word means \"Village / Settlement / Place\"?",
+                "targetDeva": "तेन्",
+                "targetLatin": "Ten village place",
+                "ruleTitle": "Ten (ᤋᤣᤴ)",
+                "ruleDesc": "Ten means village or place (used in question Aten = Where?).",
+                "answer": "ᤋᤣᤴ",
+                "options": [
+                    {
+                        "limbu": "ᤋᤣᤴ",
+                        "latin": "Ten (Village)"
+                    },
+                    {
+                        "limbu": "ᤔᤡᤱ",
+                        "latin": "Ming (Name)"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang (Money)"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ",
+                        "latin": "Chiya (Tea)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch11_6",
+                "badge": "🏡 Home • 6/6",
+                "instruction": "How do you say \"Our Yakthung Homeland\"?",
+                "targetDeva": "याक्थुङ लाजे",
+                "targetLatin": "Yakthung Laje",
+                "ruleTitle": "Laje (ᤗᤠᤈᤣ)",
+                "ruleDesc": "Laje = Homeland / Country.",
+                "answer": "ᤗᤠᤈᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤗᤠᤈᤣ",
+                        "latin": "Laje (Homeland)"
+                    },
+                    {
+                        "limbu": "ᤜᤡᤶ",
+                        "latin": "Him (House)"
+                    },
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam (Friend)"
+                    },
+                    {
+                        "limbu": "ᤆᤠ",
+                        "latin": "Cha (Food)"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 74,
+        "chapter": 11,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Speak About Your Home & School",
+        "icon": "🏫",
+        "xpReward": 115,
+        "items": [
+            {
+                "id": "phr_anga_him_phedap",
+                "emoji": "🏡",
+                "english": "My home is in Phedap",
+                "nepali": "नेपाली: मेरो घर फेदापमा छ",
+                "pronounce": "Anga him Phedap",
+                "pronounceDeva": "आङ्गा हिम् फेदाप्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤜᤡᤶ",
+                        "latin": "Him"
+                    },
+                    {
+                        "limbu": "ᤑᤣᤍᤠᤵ",
+                        "latin": "Phedap"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
+                    },
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    }
+                ]
+            },
+            {
+                "id": "phr_ani_laje_phedap",
+                "emoji": "🏔️",
+                "english": "Our homeland is Phedap",
+                "nepali": "नेपाली: हाम्रो भूमि फेदाप हो",
+                "pronounce": "Ani laje Phedap",
+                "pronounceDeva": "आनि लाजे फेदाप्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
+                    },
+                    {
+                        "limbu": "ᤗᤠᤈᤣ",
+                        "latin": "Laje"
+                    },
+                    {
+                        "limbu": "ᤑᤣᤍᤠᤵ",
+                        "latin": "Phedap"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    },
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    }
+                ]
+            },
+            {
+                "id": "phr_anga_nisamhim_pege",
+                "emoji": "🏫",
+                "english": "I go to school",
+                "nepali": "नेपाली: म विद्यालय जान्छु",
+                "pronounce": "Anga Nisam-him pege",
+                "pronounceDeva": "आङ्गा निसामहिम् पेगे",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤏᤡᤛᤠᤶᤜᤡᤶ",
+                        "latin": "Nisam-him"
+                    },
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
+                    },
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e"
+                    }
+                ]
+            },
+            {
+                "id": "phr_chhang_amma_him",
+                "emoji": "👨‍👩‍👧",
+                "english": "Child and Mother at home",
+                "nepali": "नेपाली: बच्चा र आमा घरमा",
+                "pronounce": "Chhang Amma him",
+                "pronounceDeva": "छाङ् आम्मा हिम्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤇᤠᤱ",
+                        "latin": "Chhang"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤶᤔᤠ",
+                        "latin": "Amma"
+                    },
+                    {
+                        "limbu": "ᤜᤡᤶ",
+                        "latin": "Him"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
+                    },
+                    {
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 75,
+        "chapter": 11,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "reverse",
+        "title": "Chapter 11 Boss Test: Family & Home",
+        "icon": "👑",
+        "xpReward": 140,
+        "questionCount": 14,
+        "passThreshold": 70,
+        "poolIds": [
+            "v_amma",
+            "v_amba",
+            "sp_aphu",
+            "sp_ane",
+            "v_chhang",
+            "sp_yuma",
+            "sp_theba",
+            "sp_samba",
+            "v_hang",
+            "w_kam",
+            "v_him",
+            "sp_ten",
+            "sp_laje",
+            "sp_nisamhim",
+            "sp_phedap"
+        ]
+    },
+    {
+        "levelNum": 76,
+        "chapter": 12,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Action Verbs I (Thung-e–Yung-e)",
+        "icon": "🗣️",
+        "xpReward": 85,
+        "letterIds": [
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_yunge"
+        ]
+    },
+    {
+        "levelNum": 77,
+        "chapter": 12,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Action Verbs II (Pege–Sakte)",
+        "icon": "🚶",
+        "xpReward": 90,
+        "letterIds": [
+            "sp_pege",
+            "sp_phee",
+            "sp_nire",
+            "sp_sakte",
+            "sp_mit"
+        ]
+    },
+    {
+        "levelNum": 78,
+        "chapter": 12,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Water, Tea, Food & Hearth",
+        "icon": "🍵",
+        "xpReward": 90,
+        "letterIds": [
+            "v_wa",
+            "sp_chiya",
+            "v_cha",
+            "v_sha",
+            "sp_me"
+        ]
+    },
+    {
+        "levelNum": 79,
+        "chapter": 12,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Speak Natural Phedape Requests (SOV)",
+        "icon": "💧",
+        "xpReward": 110,
+        "items": [
+            {
+                "id": "phr_chwa_thunge_spk",
+                "emoji": "💧",
+                "english": "Drink water (Phedape Chwa)",
+                "nepali": "नेपाली: पानी पिउनुहोस्",
+                "pronounce": "Chwa thung-e",
+                "pronounceDeva": "च्वा थुङ्ए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
                     },
                     {
                         "limbu": "ᤆᤠ",
@@ -12722,1774 +13337,1194 @@ let ADVENTURE_LEVELS = [
                 ]
             },
             {
-                "emoji": "🙏",
-                "english": "Respectful Greeting / Hello (Phedape Limbu)",
-                "nepali": "नेपाली: नमस्कार / सेवारो",
-                "pronounce": "Sewaro",
+                "id": "phr_chwa_pie_spk",
+                "emoji": "🤲",
+                "english": "Please give water",
+                "nepali": "नेपाली: पानी दिनुहोस्",
+                "pronounce": "Chwa pi-e",
+                "pronounceDeva": "च्वा पिए",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤐᤡᤀᤣ",
+                        "latin": "Pi-e"
                     }
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
+                    },
+                    {
+                        "limbu": "ᤐᤠᤴ",
+                        "latin": "Pan"
+                    }
+                ]
+            },
+            {
+                "id": "phr_chiya_thunge_spk",
+                "emoji": "☕",
+                "english": "Have some hot tea",
+                "nepali": "नेपाली: चिया पिउनुहोस्",
+                "pronounce": "Chiya thung-e",
+                "pronounceDeva": "चिया थुङ्ए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤆᤡᤕᤠ",
+                        "latin": "Chiya"
+                    },
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e"
+                    }
+                ]
+            },
+            {
+                "id": "phr_cha_choe_spk",
+                "emoji": "🍛",
+                "english": "Please eat your meal",
+                "nepali": "नेपाली: खाना खानुहोस्",
+                "pronounce": "Cha cho-e",
+                "pronounceDeva": "चा चोए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤆᤠ",
+                        "latin": "Cha"
+                    },
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    }
+                ]
+            },
+            {
+                "id": "phr_yakthung_pan_pae",
+                "emoji": "🗣️",
+                "english": "Speak Limbu language",
+                "nepali": "नेपाली: लिम्बु भाषा बोल्नुहोस्",
+                "pronounce": "Yakthung Pan pa-e",
+                "pronounceDeva": "याक्थुङ पान् पाए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤕᤰᤌᤢᤱ",
+                        "latin": "Yakthung"
+                    },
+                    {
+                        "limbu": "ᤐᤠᤴ",
+                        "latin": "Pan"
+                    },
+                    {
+                        "limbu": "ᤐᤠᤀᤣ",
+                        "latin": "Pa-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
                     },
                     {
                         "limbu": "ᤆᤫᤠ",
                         "latin": "Chwa"
                     }
                 ]
-            },
+            }
+        ]
+    },
+    {
+        "levelNum": 80,
+        "chapter": 12,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Listening Test: Verbs & Dining",
+        "icon": "🎧",
+        "xpReward": 120,
+        "questionCount": 12,
+        "passThreshold": 70,
+        "poolIds": [
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_pege",
+            "sp_phee",
+            "sp_nire",
+            "sp_sakte",
+            "sp_mit",
+            "v_wa",
+            "v_cha",
+            "sp_chiya",
+            "v_sha",
+            "sp_me"
+        ]
+    },
+    {
+        "levelNum": 81,
+        "chapter": 12,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Build Everyday Action Sentences",
+        "icon": "📖",
+        "xpReward": 115,
+        "items": [
             {
-                "emoji": "💐",
-                "english": "Thank You / Gratitude (Nogen)",
-                "nepali": "नेपाली: धन्यवाद",
-                "pronounce": "Nogen",
+                "id": "phr_ani_yakthung_nire",
+                "emoji": "📖",
+                "english": "We learn Limbu language",
+                "nepali": "नेपाली: हामी लिम्बु भाषा सिक्छौं",
+                "pronounce": "Ani Yakthung Pan nire",
+                "pronounceDeva": "आनि याक्थुङ पान् निरे",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
+                    },
+                    {
+                        "limbu": "ᤕᤰᤌᤢᤱ",
+                        "latin": "Yakthung"
+                    },
+                    {
+                        "limbu": "ᤐᤠᤴ",
+                        "latin": "Pan"
+                    },
+                    {
+                        "limbu": "ᤏᤡᤖᤣ",
+                        "latin": "Nire"
                     }
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
                     },
                     {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 78
-    },
-    {
-        "chapter": 12,
-        "type": "saknam",
-        "title": "Phrase Reading Comprehension",
-        "icon": "📖",
-        "isBoss": true,
-        "passThreshold": 70,
-        "xpReward": 120,
-        "items": [
-            {
-                "badge": "💬 Reading Check • 1/6",
-                "instruction": "Which Limbu phrase means \"Respectful Hello\"?",
-                "targetDeva": "नमस्कार / Sewaro",
-                "targetLatin": "Phedape Greeting",
-                "ruleTitle": "Sewaro (ᤛᤣᤘᤠᤖᤥ)",
-                "ruleDesc": "Traditional respectful greeting in Limbu.",
-                "answer": "ᤛᤣᤘᤠᤖᤥ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "label": "Sewaro (Hello)"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "label": "Nogen (Thanks)"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "label": "Nubaro (I'm well)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (Friend)"
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
                     }
                 ]
             },
             {
-                "badge": "💬 Reading Check • 2/6",
-                "instruction": "Which word expresses gratitude (\"Thank You\")?",
-                "targetDeva": "धन्यवाद / Thank You",
-                "targetLatin": "Nogen",
-                "ruleTitle": "Nogen (ᤏᤥᤃᤣᤴ)",
-                "ruleDesc": "Used to thank elders, friends, and hosts.",
-                "answer": "ᤏᤥᤃᤣᤴ",
-                "options": [
+                "id": "phr_khene_him_phee",
+                "emoji": "🫂",
+                "english": "Please come to our home",
+                "nepali": "नेपाली: हाम्रो घर आउनुहोस्",
+                "pronounce": "Ani him phe-e",
+                "pronounceDeva": "आनि हिम् फेए",
+                "isDialogue": true,
+                "tiles": [
                     {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "label": "Nogen"
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
                     },
                     {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "label": "Sewaro"
+                        "limbu": "ᤜᤡᤶ",
+                        "latin": "Him"
                     },
                     {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "label": "Yakthung"
+                        "limbu": "ᤑᤣᤀᤣ",
+                        "latin": "Phe-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            },
+            {
+                "id": "phr_anga_sirijonga_sakte",
+                "emoji": "✍️",
+                "english": "I write in Limbu",
+                "nepali": "नेपाली: म लिम्बुमा लेख्छु",
+                "pronounce": "Anga Pan sakte",
+                "pronounceDeva": "आङ्गा पान् साक्ते",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
                     },
                     {
                         "limbu": "ᤐᤠᤴ",
-                        "label": "Pan"
+                        "latin": "Pan"
+                    },
+                    {
+                        "limbu": "ᤛᤰᤋᤣ",
+                        "latin": "Sakte"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ",
+                        "latin": "Chiya"
                     }
                 ]
             },
             {
-                "badge": "💬 Reading Check • 3/6",
-                "instruction": "What does \"ᤕᤰᤌᤢᤱ ᤐᤠᤴ\" (Yakthung Pan) mean?",
-                "targetDeva": "याक्थुङ पान",
-                "targetLatin": "Yakthung Pan",
-                "ruleTitle": "Yakthung Pan",
-                "ruleDesc": "Means the Limbu Language & Speech.",
-                "answer": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ",
-                "options": [
+                "id": "phr_khene_cha_choe",
+                "emoji": "🍚",
+                "english": "You eat the meal please",
+                "nepali": "नेपाली: तपाईं खाना खानुहोस्",
+                "pronounce": "Khene cha cho-e",
+                "pronounceDeva": "खेने चा चोए",
+                "isDialogue": true,
+                "tiles": [
                     {
-                        "limbu": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ",
-                        "label": "Limbu Language"
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
                     },
                     {
-                        "limbu": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
-                        "label": "Drink Water"
+                        "limbu": "ᤆᤠ",
+                        "latin": "Cha"
                     },
                     {
-                        "limbu": "ᤆᤠ ᤆᤥᤀᤣ",
-                        "label": "Eat Food"
-                    },
-                    {
-                        "limbu": "ᤀᤱᤃᤠ ᤁᤠᤶ",
-                        "label": "My Friend"
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
                     }
-                ]
-            },
-            {
-                "badge": "💬 Reading Check • 4/6",
-                "instruction": "How do you ask \"How are you?\"",
-                "targetDeva": "सन्चै हुनुहुन्छ?",
-                "targetLatin": "Kusang Nuba?",
-                "ruleTitle": "Kusang Nuba (ᤁᤢᤛᤱ ᤏᤢᤒᤠ)",
-                "ruleDesc": "Polite Phedape Limbu well-being greeting.",
-                "answer": "ᤁᤢᤛᤱ ᤏᤢᤒᤠ",
-                "options": [
+                ],
+                "distractors": [
                     {
-                        "limbu": "ᤁᤢᤛᤱ ᤏᤢᤒᤠ",
-                        "label": "Kusang Nuba?"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "label": "Nubaro"
-                    },
-                    {
-                        "limbu": "ᤀᤱᤃᤠ ᤜᤡᤶ",
-                        "label": "Anga Him"
-                    },
-                    {
-                        "limbu": "ᤑᤢᤱ",
-                        "label": "Phung"
-                    }
-                ]
-            },
-            {
-                "badge": "💬 Reading Check • 5/6",
-                "instruction": "Select the reply meaning \"I am well\":",
-                "targetDeva": "मलाई सन्चै छ",
-                "targetLatin": "Nubaro",
-                "ruleTitle": "Nubaro (ᤏᤢᤒᤠᤖᤥ)",
-                "ruleDesc": "Natural Phedape response to Kusang Nuba.",
-                "answer": "ᤏᤢᤒᤠᤖᤥ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "label": "Nubaro (Well)"
-                    },
-                    {
-                        "limbu": "ᤁᤢᤛᤱ ᤏᤢᤒᤠ",
-                        "label": "Kusang Nuba"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "label": "Sewaro"
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
                     },
                     {
                         "limbu": "ᤏᤥᤃᤣᤴ",
-                        "label": "Nogen"
+                        "latin": "Nogen"
                     }
                 ]
-            },
+            }
+        ]
+    },
+    {
+        "levelNum": 82,
+        "chapter": 12,
+        "type": "saknam",
+        "passThreshold": 70,
+        "title": "Dialogue Test: Kitchen & Hospitality",
+        "icon": "🍲",
+        "xpReward": 125,
+        "items": [
             {
-                "badge": "💬 Reading Check • 6/6",
-                "instruction": "Which phrase means \"Drink Water\"?",
-                "targetDeva": "पानी पिउनुहोस्",
-                "targetLatin": "Chwa Thung-e",
-                "ruleTitle": "Chwa Thung-e (ᤆᤫᤠ ᤌᤢᤱᤀᤣ)",
-                "ruleDesc": "Chwa = Water (Phedape), Thung-e = Drink.",
+                "id": "qa_ch12_1",
+                "badge": "🍵 Hospitality • 1/6",
+                "instruction": "A guest looks thirsty. How do you offer them water politely in Phedape?",
+                "targetDeva": "च्वा थुङ्ए",
+                "targetLatin": "Chwa thung-e offer",
+                "ruleTitle": "Chwa thung-e (ᤆᤫᤠ ᤌᤢᤱᤀᤣ)",
+                "ruleDesc": "Remember: in Phedape water is Chwa, drink is Thung-e!",
                 "answer": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
                 "options": [
                     {
                         "limbu": "ᤆᤫᤠ ᤌᤢᤱᤀᤣ",
-                        "label": "Chwa Thung-e"
+                        "latin": "Chwa thung-e (Drink water)"
                     },
                     {
                         "limbu": "ᤆᤠ ᤆᤥᤀᤣ",
-                        "label": "Cha Cho-e"
+                        "latin": "Cha cho-e (Eat rice)"
                     },
                     {
-                        "limbu": "ᤀᤱᤃᤠ ᤁᤠᤶ",
-                        "label": "Anga Kam"
+                        "limbu": "ᤜᤡᤶ ᤐᤣᤃᤣ",
+                        "latin": "Him pege (Go home)"
                     },
                     {
-                        "limbu": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ",
-                        "label": "Yakthung Pan"
+                        "limbu": "ᤔᤠᤱᤃᤣᤴ",
+                        "latin": "Manggen (Sorry)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch12_2",
+                "badge": "🍵 Hospitality • 2/6",
+                "instruction": "Your elder brother says \"ᤆᤠ ᤆᤥᤀᤣ\" (Cha cho-e). What is he inviting you to do?",
+                "targetDeva": "चा चोए",
+                "targetLatin": "Cha cho-e eat meal",
+                "ruleTitle": "Cha cho-e = Eat meal",
+                "ruleDesc": "Cha = Cooked food/rice, Cho-e = Eat.",
+                "answer": "ᤆᤠ ᤆᤥᤀᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤆᤠ ᤆᤥᤀᤣ",
+                        "latin": "Eat cooked food / meal"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ",
+                        "latin": "Make hot tea only"
+                    },
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Leave the house"
+                    },
+                    {
+                        "limbu": "ᤛᤰᤋᤣ",
+                        "latin": "Write a letter"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch12_3",
+                "badge": "🍵 Hospitality • 3/6",
+                "instruction": "How do you politely ask \"Please give tea\"?",
+                "targetDeva": "चिया पिए",
+                "targetLatin": "Chiya pi-e",
+                "ruleTitle": "Pi-e (ᤐᤡᤀᤣ) = Give",
+                "ruleDesc": "In Limbu SOV order, object comes before verb: Chiya pi-e.",
+                "answer": "ᤆᤡᤕᤠ ᤐᤡᤀᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤆᤡᤕᤠ ᤐᤡᤀᤣ",
+                        "latin": "Chiya pi-e"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ ᤐᤣᤃᤣ",
+                        "latin": "Chiya pege"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ ᤏᤡᤖᤣ",
+                        "latin": "Chiya nire"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ ᤛᤰᤋᤣ",
+                        "latin": "Chiya sakte"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch12_4",
+                "badge": "🍵 Hospitality • 4/6",
+                "instruction": "Your teacher says \"ᤕᤰᤌᤢᤱ ᤐᤠᤴ ᤏᤡᤖᤣ\". What verb did they use?",
+                "targetDeva": "निरे",
+                "targetLatin": "Nire learn read",
+                "ruleTitle": "Nire (ᤏᤡᤖᤣ)",
+                "ruleDesc": "Nire = Read / Learn!",
+                "answer": "ᤏᤡᤖᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤏᤡᤖᤣ",
+                        "latin": "Nire (Learn / Read)"
+                    },
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e (Drink)"
+                    },
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e (Eat)"
+                    },
+                    {
+                        "limbu": "ᤑᤣᤀᤣ",
+                        "latin": "Phe-e (Come)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch12_5",
+                "badge": "🍵 Hospitality • 5/6",
+                "instruction": "Which polite verb means \"Come (towards speaker)\"?",
+                "targetDeva": "फेए",
+                "targetLatin": "Phe-e come",
+                "ruleTitle": "Phe-e (ᤑᤣᤀᤣ) vs Pege (ᤐᤣᤃᤣ)",
+                "ruleDesc": "Phe-e = Come, Pege = Go!",
+                "answer": "ᤑᤣᤀᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤑᤣᤀᤣ",
+                        "latin": "Phe-e (Come)"
+                    },
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege (Go)"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e (Sit)"
+                    },
+                    {
+                        "limbu": "ᤐᤠᤀᤣ",
+                        "latin": "Pa-e (Speak)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch12_6",
+                "badge": "🍵 Hospitality • 6/6",
+                "instruction": "How do you ask a friend to \"Speak Limbu\"?",
+                "targetDeva": "याक्थुङ पान् पाए",
+                "targetLatin": "Yakthung Pan pa-e",
+                "ruleTitle": "Pa-e (ᤐᤠᤀᤣ)",
+                "ruleDesc": "Pa-e is the polite verb for Speak / Talk.",
+                "answer": "ᤐᤠᤀᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤐᤠᤀᤣ",
+                        "latin": "Pa-e (Speak)"
+                    },
+                    {
+                        "limbu": "ᤛᤰᤋᤣ",
+                        "latin": "Sakte (Write)"
+                    },
+                    {
+                        "limbu": "ᤔᤡᤳ",
+                        "latin": "Mit (Want)"
+                    },
+                    {
+                        "limbu": "ᤐᤡᤀᤣ",
+                        "latin": "Pi-e (Give)"
                     }
                 ]
             }
-        ],
-        "levelNum": 79
+        ]
     },
     {
-        "chapter": 12,
-        "type": "trace",
-        "title": "Trace Greetings & Expressions",
-        "icon": "ᤏᤥᤃᤣ",
-        "letterIds": [
-            "v_sewaro",
-            "v_nogen",
-            "p_nubaro",
-            "p_yakthung_pan"
-        ],
-        "levelNum": 80
-    },
-    {
+        "levelNum": 83,
         "chapter": 12,
         "type": "quiz",
-        "title": "Conversation Vocabulary Quiz",
-        "icon": "💬",
-        "isBoss": true,
+        "isLanguageQuiz": true,
         "quizMode": "forward",
-        "questionCount": 10,
-        "passThreshold": 75,
-        "xpReward": 125,
+        "title": "Chapter 12 Boss Test: Verbs & Hospitality",
+        "icon": "👑",
+        "xpReward": 140,
+        "questionCount": 14,
+        "passThreshold": 70,
         "poolIds": [
-            "v_sewaro",
-            "v_nogen",
-            "v_nuba",
-            "v_hang",
-            "v_mang",
-            "p_nubaro",
-            "p_yakthung_pan",
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_pege",
+            "sp_phee",
+            "sp_nire",
+            "sp_sakte",
+            "sp_mit",
             "v_wa",
             "v_cha",
-            "w_kam",
-            "v_him"
-        ],
-        "levelNum": 81
+            "sp_chiya",
+            "v_sha",
+            "sp_me"
+        ]
     },
     {
-        "chapter": 12,
-        "type": "tiles",
-        "title": "Boss: Complete Phedape Chat",
+        "levelNum": 84,
+        "chapter": 13,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: 5 Essential Question Words",
+        "icon": "❓",
+        "xpReward": 90,
+        "letterIds": [
+            "sp_the",
+            "sp_kusang",
+            "sp_aten",
+            "sp_ase",
+            "sp_athen"
+        ]
+    },
+    {
+        "levelNum": 85,
+        "chapter": 13,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Sun, Rain, River & Mountain",
         "icon": "🏔️",
-        "isBoss": true,
-        "xpReward": 140,
+        "xpReward": 90,
+        "letterIds": [
+            "v_nam",
+            "v_laba",
+            "sp_wahit",
+            "sp_wahong",
+            "v_phung",
+            "w_yak"
+        ]
+    },
+    {
+        "levelNum": 86,
+        "chapter": 13,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Describing Feelings & Things",
+        "icon": "❄️",
+        "xpReward": 95,
+        "letterIds": [
+            "v_nuba",
+            "sp_chung",
+            "sp_yumba",
+            "sp_chukpa",
+            "sp_mimjira"
+        ]
+    },
+    {
+        "levelNum": 87,
+        "chapter": 13,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Ask Real Questions in Limbu",
+        "icon": "❔",
+        "xpReward": 115,
         "items": [
             {
-                "emoji": "🙏",
-                "english": "Respectful Greeting / Hello (Phedape Limbu)",
-                "nepali": "नेपाली: नमस्कार / सेवारो",
-                "pronounce": "Sewaro",
+                "id": "phr_khene_aten_pege",
+                "emoji": "📍",
+                "english": "Where are you going?",
+                "nepali": "नेपाली: तपाईं कहाँ जाँदै हुनुहुन्छ?",
+                "pronounce": "Khene aten pege?",
+                "pronounceDeva": "खेने आतेन् पेगे?",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤋᤣᤴ",
+                        "latin": "Aten"
+                    },
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
                     }
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
                     },
                     {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
                     }
                 ]
             },
             {
-                "emoji": "🤝",
-                "english": "My Friend / Companion (Phedape)",
-                "nepali": "नेपाली: मेरो साथी",
-                "pronounce": "Anga Kam",
+                "id": "phr_khene_ase",
+                "emoji": "🕵️",
+                "english": "Who are you?",
+                "nepali": "नेपाली: तपाईं को हुनुहुन्छ?",
+                "pronounce": "Khene ase?",
+                "pronounceDeva": "खेने आसे?",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
                     },
                     {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
+                        "limbu": "ᤀᤠᤛᤣ",
+                        "latin": "Ase"
                     }
                 ],
                 "distractors": [
+                    {
+                        "limbu": "ᤀᤠᤋᤣᤴ",
+                        "latin": "Aten"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            },
+            {
+                "id": "phr_athen_phee",
+                "emoji": "⏰",
+                "english": "When will you come?",
+                "nepali": "नेपाली: कहिले आउनुहुन्छ?",
+                "pronounce": "Athen phe-e?",
+                "pronounceDeva": "आथेन् फेए?",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤠᤌᤣᤴ",
+                        "latin": "Athen"
+                    },
+                    {
+                        "limbu": "ᤑᤣᤀᤣ",
+                        "latin": "Phe-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e"
+                    }
+                ]
+            },
+            {
+                "id": "phr_chung_chwa_pie",
+                "emoji": "❄️",
+                "english": "Give cold water please",
+                "nepali": "नेपाली: चिसो पानी दिनुहोस्",
+                "pronounce": "Chung chwa pi-e",
+                "pronounceDeva": "चुङ् च्वा पिए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤆᤢᤱ",
+                        "latin": "Chung"
+                    },
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤐᤡᤀᤣ",
+                        "latin": "Pi-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤠ",
+                        "latin": "Cha"
+                    },
                     {
                         "limbu": "ᤏᤠᤶ",
                         "latin": "Nam"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            },
-            {
-                "emoji": "🏔️",
-                "english": "Limbu Language (Phedape Yakthung Pan)",
-                "nepali": "नेपाली: लिम्बु भाषा (फेदापे)",
-                "pronounce": "Yakthung Pan",
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
-                    },
-                    {
-                        "limbu": "ᤗᤠᤒᤠ",
-                        "latin": "Laba"
-                    }
-                ]
-            },
-            {
-                "emoji": "✨",
-                "english": "How are you? / Are you well?",
-                "nepali": "नेपाली: सन्चै हुनुहुन्छ? / के छ?",
-                "pronounce": "Kusang Nuba?",
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤢᤛᤱ",
-                        "latin": "Kusang"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    }
-                ]
-            },
-            {
-                "emoji": "💚",
-                "english": "I am well / Fine (Phedape)",
-                "nepali": "नेपाली: मलाई सन्चै छ",
-                "pronounce": "Nubaro",
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "latin": "Nubaro"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "emoji": "💧",
-                "english": "Drink Water (Phedape Imperative)",
-                "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Chwa Thung-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤂᤠᤶ",
-                        "latin": "Kham"
-                    }
-                ]
-            },
-            {
-                "emoji": "🍚",
-                "english": "Eat Food / Meal (Phedape)",
-                "nepali": "नेपाली: खाना खानुहोस्",
-                "pronounce": "Cha Cho-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ]
-            },
-            {
-                "emoji": "💐",
-                "english": "Thank You / Gratitude (Nogen)",
-                "nepali": "नेपाली: धन्यवाद",
-                "pronounce": "Nogen",
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
                     }
                 ]
             }
-        ],
-        "levelNum": 82
+        ]
     },
     {
-        "chapter": 13,
-        "type": "quiz",
-        "title": "Tricky Pairs: Aspirates",
-        "icon": "⚡",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 10,
-        "passThreshold": 75,
-        "xpReward": 120,
-        "poolIds": [
-            "ka",
-            "kha",
-            "ga",
-            "gha",
-            "cha",
-            "chha",
-            "ta",
-            "tha",
-            "da",
-            "dha",
-            "pa",
-            "pha",
-            "ba",
-            "bha"
-        ],
-        "levelNum": 83
-    },
-    {
-        "chapter": 13,
-        "type": "quiz",
-        "title": "Tricky Pairs: Nasals & Liquids",
-        "icon": "⚡",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 10,
-        "passThreshold": 75,
-        "xpReward": 125,
-        "poolIds": [
-            "nga",
-            "na",
-            "ma",
-            "ya",
-            "ra",
-            "la",
-            "wa",
-            "sha",
-            "sa",
-            "ha"
-        ],
-        "levelNum": 84
-    },
-    {
-        "chapter": 13,
-        "type": "trace",
-        "title": "Fluent Syllables Trace I",
-        "icon": "ᤛᤣ",
-        "letterIds": [
-            "pa_aa",
-            "ma_aa",
-            "sa_e",
-            "wa_aa",
-            "ya_aa",
-            "la_aa",
-            "na_u",
-            "cha_o"
-        ],
-        "levelNum": 85
-    },
-    {
-        "chapter": 13,
-        "type": "trace",
-        "title": "Fluent Syllables Trace II",
-        "icon": "ᤖᤥ",
-        "letterIds": [
-            "ba_aa",
-            "ha_aa",
-            "ra_o",
-            "ta_e",
-            "ga_i",
-            "kha_ai",
-            "dha_u",
-            "ka_ae"
-        ],
-        "levelNum": 86
-    },
-    {
+        "levelNum": 88,
         "chapter": 13,
         "type": "saknam",
-        "title": "Matra Precision Challenge",
-        "icon": "🎯",
-        "isBoss": true,
-        "passThreshold": 75,
-        "xpReward": 130,
+        "passThreshold": 70,
+        "title": "Dialogue Test: Questions & Answers",
+        "icon": "💬",
+        "xpReward": 125,
         "items": [
             {
-                "badge": "🔤 Saknam-sak • Amma (आकार)",
-                "instruction": "Combine Ka + Amma Matra (आम्मा)",
-                "targetDeva": "का (Kaa)",
-                "targetLatin": "Ka + Amma (ᤠ)",
-                "ruleTitle": "Ka (ᤁ) + Amma (ᤠ) = ᤁᤠ",
-                "ruleDesc": "Amma attaches to the right of any consonant to produce the long \"aa\" sound.",
-                "answer": "ᤁᤠ",
+                "id": "qa_ch13_1",
+                "badge": "❓ Q&A • 1/6",
+                "instruction": "You meet a traveler and ask \"Who are you?\" — Choose the right Limbu:",
+                "targetDeva": "खेने आसे?",
+                "targetLatin": "Khene ase?",
+                "ruleTitle": "Ase (ᤀᤠᤛᤣ) = Who",
+                "ruleDesc": "Khene = You, Ase = Who.",
+                "answer": "ᤂᤣᤏᤣ ᤀᤠᤛᤣ?",
                 "options": [
                     {
-                        "limbu": "ᤁᤠ",
-                        "label": "Kaa (Amma ᤠ)"
+                        "limbu": "ᤂᤣᤏᤣ ᤀᤠᤛᤣ?",
+                        "latin": "Khene ase?"
                     },
                     {
-                        "limbu": "ᤁᤡ",
-                        "label": "Ki (Iksu ᤡ)"
+                        "limbu": "ᤂᤣᤏᤣ ᤀᤠᤋᤣᤴ?",
+                        "latin": "Khene aten?"
                     },
                     {
-                        "limbu": "ᤁᤢ",
-                        "label": "Ku (Uksu ᤢ)"
+                        "limbu": "ᤂᤣᤏᤣ ᤀᤠᤌᤣᤴ?",
+                        "latin": "Khene athen?"
                     },
                     {
-                        "limbu": "ᤁᤣ",
-                        "label": "Ke (Ettu ᤣ)"
+                        "limbu": "ᤂᤣᤏᤣ ᤌᤣ?",
+                        "latin": "Khene the?"
                     }
                 ]
             },
             {
-                "badge": "🔤 Saknam-sak • Iksu (इकार)",
-                "instruction": "Combine Pa + Iksu Matra (इक्सु)",
-                "targetDeva": "पि (Pi)",
-                "targetLatin": "Pa + Iksu (ᤡ)",
-                "ruleTitle": "Pa (ᤐ) + Iksu (ᤡ) = ᤐᤡ",
-                "ruleDesc": "Iksu sits above the letter to produce the crisp \"i\" vowel.",
-                "answer": "ᤐᤡ",
+                "id": "qa_ch13_2",
+                "badge": "❓ Q&A • 2/6",
+                "instruction": "Friend points to the sky: \"ᤘᤠᤜᤡᤳ ᤑᤣᤀᤣ!\" (Wahit phe-e). What is happening?",
+                "targetDeva": "वाहित् फेए",
+                "targetLatin": "Wahit phe-e rain",
+                "ruleTitle": "Wahit (ᤘᤠᤜᤡᤳ) = Rain",
+                "ruleDesc": "Literally: Rain is coming!",
+                "answer": "ᤘᤠᤜᤡᤳ",
                 "options": [
                     {
-                        "limbu": "ᤐᤠ",
-                        "label": "Paa (Amma)"
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "It is going to rain (Wahit)"
                     },
                     {
-                        "limbu": "ᤐᤡ",
-                        "label": "Pi (Iksu ᤡ)"
+                        "limbu": "ᤏᤠᤶ",
+                        "latin": "Bright sunshine (Nam)"
                     },
                     {
-                        "limbu": "ᤐᤥ",
-                        "label": "Po (Tumo ᤥ)"
+                        "limbu": "ᤗᤠᤒᤠ",
+                        "latin": "Moonrise (Laba)"
                     },
-                    {
-                        "limbu": "ᤐᤧ",
-                        "label": "Pae (Pechwa ᤧ)"
-                    }
-                ]
-            },
-            {
-                "badge": "🔤 Saknam-sak • Uksu (उकार)",
-                "instruction": "Combine Ma + Uksu Matra (उक्सु)",
-                "targetDeva": "मु (Mu)",
-                "targetLatin": "Ma + Uksu (ᤢ)",
-                "ruleTitle": "Ma (ᤔ) + Uksu (ᤢ) = ᤔᤢ",
-                "ruleDesc": "Uksu loops underneath the stem to produce the \"u\" vowel sound.",
-                "answer": "ᤔᤢ",
-                "options": [
                     {
                         "limbu": "ᤔᤣ",
-                        "label": "Me (Ettu ᤣ)"
-                    },
-                    {
-                        "limbu": "ᤔᤤ",
-                        "label": "Mai (Ainu ᤤ)"
-                    },
-                    {
-                        "limbu": "ᤔᤢ",
-                        "label": "Mu (Uksu ᤢ)"
-                    },
-                    {
-                        "limbu": "ᤔᤦ",
-                        "label": "Mau (Tumbo ᤦ)"
+                        "latin": "Campfire (Me)"
                     }
                 ]
             },
             {
-                "badge": "🔤 Saknam-sak • Ettu (एकार)",
-                "instruction": "Combine Sa + Ettu Matra (एत्तु)",
-                "targetDeva": "से (Se)",
-                "targetLatin": "Sa + Ettu (ᤣ)",
-                "ruleTitle": "Sa (ᤛ) + Ettu (ᤣ) = ᤛᤣ",
-                "ruleDesc": "First syllable of the sacred Phedape greeting \"Sewaro\" (ᤛᤣᤘᤠᤖᤥ).",
-                "answer": "ᤛᤣ",
+                "id": "qa_ch13_3",
+                "badge": "❓ Q&A • 3/6",
+                "instruction": "Someone asks \"ᤂᤣᤏᤣ ᤀᤠᤋᤣᤴ ᤐᤣᤃᤣ?\" — Which question word did they ask?",
+                "targetDeva": "खेने आतेन् पेगे?",
+                "targetLatin": "Khene aten pege",
+                "ruleTitle": "Aten (ᤀᤠᤋᤣᤴ) = Where?",
+                "ruleDesc": "Aten asks Where you are going.",
+                "answer": "ᤀᤠᤋᤣᤴ",
                 "options": [
                     {
-                        "limbu": "ᤛᤣ",
-                        "label": "Se (Ettu ᤣ)"
+                        "limbu": "ᤀᤠᤋᤣᤴ",
+                        "latin": "Where? (Aten)"
                     },
                     {
-                        "limbu": "ᤛᤤ",
-                        "label": "Sai (Ainu ᤤ)"
+                        "limbu": "ᤀᤠᤌᤣᤴ",
+                        "latin": "When? (Athen)"
                     },
                     {
-                        "limbu": "ᤛᤥ",
-                        "label": "So (Tumo ᤥ)"
+                        "limbu": "ᤌᤣ",
+                        "latin": "What? (The)"
                     },
                     {
-                        "limbu": "ᤛᤠ",
-                        "label": "Saa (Amma ᤠ)"
+                        "limbu": "ᤁᤢᤛᤱ",
+                        "latin": "How? (Kusang)"
                     }
                 ]
             },
             {
-                "badge": "🔤 Saknam-sak • Ainu (ऐकार)",
-                "instruction": "Combine Ta + Ainu Matra (ऐनु)",
-                "targetDeva": "तै (Tai)",
-                "targetLatin": "Ta + Ainu (ᤤ)",
-                "ruleTitle": "Ta (ᤋ) + Ainu (ᤤ) = ᤋᤤ",
-                "ruleDesc": "Ainu adds the double-stroke diphthong mark for the \"ai\" sound.",
-                "answer": "ᤋᤤ",
+                "id": "qa_ch13_4",
+                "badge": "❓ Q&A • 4/6",
+                "instruction": "Describe the mountain peak Mt. Kanchenjunga: \"Big mountain\" =",
+                "targetDeva": "युम्बा यक्",
+                "targetLatin": "Yumba Yak big mountain",
+                "ruleTitle": "Yumba (ᤕᤢᤶᤒᤠ) = Big",
+                "ruleDesc": "Adjectives come before nouns: Yumba Yak (Big hill/mountain).",
+                "answer": "ᤕᤢᤶᤒᤠ ᤕᤰ",
                 "options": [
                     {
-                        "limbu": "ᤋᤤ",
-                        "label": "Tai (Ainu ᤤ)"
+                        "limbu": "ᤕᤢᤶᤒᤠ ᤕᤰ",
+                        "latin": "Yumba Yak (Big mountain)"
                     },
                     {
-                        "limbu": "ᤋᤣ",
-                        "label": "Te (Ettu ᤣ)"
+                        "limbu": "ᤆᤢᤰᤐᤠ ᤑᤢᤱ",
+                        "latin": "Chukpa Phung (Small flower)"
                     },
                     {
-                        "limbu": "ᤋᤦ",
-                        "label": "Tau (Tumbo ᤦ)"
+                        "limbu": "ᤆᤢᤱ ᤆᤫᤠ",
+                        "latin": "Chung Chwa (Cold water)"
                     },
                     {
-                        "limbu": "ᤋᤡ",
-                        "label": "Ti (Iksu ᤡ)"
+                        "limbu": "ᤏᤢᤒᤠ ᤁᤠᤶ",
+                        "latin": "Nuba Kam (Good friend)"
                     }
                 ]
             },
             {
-                "badge": "🔤 Saknam-sak • Tumo (ओकार)",
-                "instruction": "Combine Ra + Tumo Matra (तुमो)",
-                "targetDeva": "रो (Ro)",
-                "targetLatin": "Ra + Tumo (ᤥ)",
-                "ruleTitle": "Ra (ᤖ) + Tumo (ᤥ) = ᤖᤥ",
-                "ruleDesc": "Final syllable of \"Sewaro\" (ᤛᤣᤘᤠᤖᤥ) creating the rich \"o\" vowel.",
-                "answer": "ᤖᤥ",
+                "id": "qa_ch13_5",
+                "badge": "❓ Q&A • 5/6",
+                "instruction": "Which question word asks about TIME (\"When?\")?",
+                "targetDeva": "आथेन्",
+                "targetLatin": "Athen when",
+                "ruleTitle": "Athen (ᤀᤠᤌᤣᤴ) = When?",
+                "ruleDesc": "Notice: Aten = Where (t), Athen = When (th).",
+                "answer": "ᤀᤠᤌᤣᤴ",
                 "options": [
                     {
-                        "limbu": "ᤖᤢ",
-                        "label": "Ru (Uksu ᤢ)"
+                        "limbu": "ᤀᤠᤌᤣᤴ",
+                        "latin": "Athen (When?)"
                     },
                     {
-                        "limbu": "ᤖᤦ",
-                        "label": "Rau (Tumbo ᤦ)"
+                        "limbu": "ᤀᤠᤋᤣᤴ",
+                        "latin": "Aten (Where?)"
                     },
                     {
-                        "limbu": "ᤖᤥ",
-                        "label": "Ro (Tumo ᤥ)"
+                        "limbu": "ᤀᤠᤛᤣ",
+                        "latin": "Ase (Who?)"
                     },
                     {
-                        "limbu": "ᤖᤧ",
-                        "label": "Rae (Pechwa ᤧ)"
+                        "limbu": "ᤌᤣ",
+                        "latin": "The (What?)"
                     }
                 ]
             },
             {
-                "badge": "🔤 Saknam-sak • Tumbo (औकार)",
-                "instruction": "Combine La + Tumbo Matra (तुम्बो)",
-                "targetDeva": "लौ (Lau)",
-                "targetLatin": "La + Tumbo (ᤦ)",
-                "ruleTitle": "La (ᤗ) + Tumbo (ᤦ) = ᤗᤦ",
-                "ruleDesc": "Tumbo creates the rounded diphthong \"au\" sound.",
-                "answer": "ᤗᤦ",
+                "id": "qa_ch13_6",
+                "badge": "❓ Q&A • 6/6",
+                "instruction": "Which word means \"Love / Affection\" in Limbu?",
+                "targetDeva": "मिम्जिरा",
+                "targetLatin": "Mimjira love",
+                "ruleTitle": "Mimjira (ᤔᤡᤶᤈᤡᤖᤠ)",
+                "ruleDesc": "Deep affection / love.",
+                "answer": "ᤔᤡᤶᤈᤡᤖᤠ",
                 "options": [
                     {
-                        "limbu": "ᤗᤥ",
-                        "label": "Lo (Tumo ᤥ)"
+                        "limbu": "ᤔᤡᤶᤈᤡᤖᤠ",
+                        "latin": "Mimjira (Love)"
                     },
                     {
-                        "limbu": "ᤗᤦ",
-                        "label": "Lau (Tumbo ᤦ)"
+                        "limbu": "ᤆᤢᤱ",
+                        "latin": "Chung (Cold)"
                     },
                     {
-                        "limbu": "ᤗᤠ",
-                        "label": "Laa (Amma ᤠ)"
+                        "limbu": "ᤘᤠᤜᤥᤱ",
+                        "latin": "Wahong (River)"
                     },
                     {
-                        "limbu": "ᤗᤢ",
-                        "label": "Lu (Uksu ᤢ)"
-                    }
-                ]
-            },
-            {
-                "badge": "🔤 Saknam-sak • Pechwa (ए़कार)",
-                "instruction": "Combine Na + Pechwa Matra (पेच्व)",
-                "targetDeva": "ने़ (Nae)",
-                "targetLatin": "Na + Pechwa (ᤧ)",
-                "ruleTitle": "Na (ᤏ) + Pechwa (ᤧ) = ᤏᤧ",
-                "ruleDesc": "Authentic Limbu open vowel \"ae\" mark distinctive to Yakthung Pan.",
-                "answer": "ᤏᤧ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤣ",
-                        "label": "Ne (Ettu ᤣ)"
-                    },
-                    {
-                        "limbu": "ᤏᤧ",
-                        "label": "Nae (Pechwa ᤧ)"
-                    },
-                    {
-                        "limbu": "ᤏᤠ",
-                        "label": "Naa (Amma ᤠ)"
-                    },
-                    {
-                        "limbu": "ᤏᤡ",
-                        "label": "Ni (Iksu ᤡ)"
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men (No)"
                     }
                 ]
             }
-        ],
-        "levelNum": 87
+        ]
     },
     {
-        "chapter": 13,
-        "type": "saknam",
-        "title": "Chuk-sak Precision Challenge",
-        "icon": "🎯",
-        "showChukBanner": true,
-        "isBoss": true,
-        "passThreshold": 75,
-        "xpReward": 130,
-        "items": [
-            {
-                "fullLetter": "ᤁ",
-                "halfLetter": "ᤰ",
-                "devaHalf": "क्",
-                "fullDeva": "क",
-                "latinName": "Chuk-k",
-                "fontKey": "Z = ट",
-                "badge": "✨ ᤁ = ᤰ • चुक् (क्) आधा अक्षर",
-                "instruction": "Half-Letter क् (Chuk-k): ᤁ (Ka) ➔ ᤰ (क्)",
-                "targetDeva": "यक् (Yak)",
-                "targetLatin": "Ya (ᤕ) + Chuk-k (ᤰ)",
-                "ruleTitle": "ᤁ (Ka) ➔ ᤰ (क्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤁ becomes half letter ᤰ (चुक्-साक्). Example: ᤕ (Ya) + ᤰ (-k) = ᤕᤰ (Yak in Yakthung). Book font key: Z = ट.",
-                "answer": "ᤕᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤕᤰ",
-                        "label": "Yak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤕᤱ",
-                        "label": "Yang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤕᤶ",
-                        "label": "Yam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤕᤳ",
-                        "label": "Yat (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤅ",
-                "halfLetter": "ᤱ",
-                "devaHalf": "ङ्",
-                "fullDeva": "ङ",
-                "latinName": "Chuk-ng",
-                "fontKey": "उ° = ०",
-                "badge": "✨ ᤅ = ᤱ • चुक् (ङ्) आधा अक्षर",
-                "instruction": "Half-Letter ङ् (Chuk-ng): ᤅ (Nga) ➔ ᤱ (ङ्)",
-                "targetDeva": "थुङ् (Thung)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-ng (ᤱ)",
-                "ruleTitle": "ᤅ (Nga) ➔ ᤱ (ङ्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤅ becomes half letter ᤱ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤱ (-ng) = ᤌᤢᤱ (Thung). Book font key: उ° = ०.",
-                "answer": "ᤌᤢᤱ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤵ",
-                        "label": "Thup (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤋ",
-                "halfLetter": "ᤳ",
-                "devaHalf": "त्",
-                "fullDeva": "त",
-                "latinName": "Chuk-t",
-                "fontKey": "३ = ⌒",
-                "badge": "✨ ᤋ = ᤳ • चुक् (त्) आधा अक्षर",
-                "instruction": "Half-Letter त् (Chuk-t): ᤋ (Ta) ➔ ᤳ (त्)",
-                "targetDeva": "नेत् (Net - Two / ᥈)",
-                "targetLatin": "Ne (ᤏᤣ) + Chuk-t (ᤳ)",
-                "ruleTitle": "ᤋ (Ta) ➔ ᤳ (त्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤋ becomes half letter ᤳ (चुक्-साक्). Example: ᤏᤣ (Ne) + ᤳ (-t) = ᤏᤣᤳ (Net = 2). Book font key: ३ = ⌒.",
-                "answer": "ᤏᤣᤳ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤣᤳ",
-                        "label": "Net (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤰ",
-                        "label": "Nek (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤵ",
-                        "label": "Nep (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤶ",
-                        "label": "Nem (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤏ",
-                "halfLetter": "ᤴ",
-                "devaHalf": "न्",
-                "fullDeva": "न",
-                "latinName": "Chuk-n",
-                "fontKey": "न = ᤴ",
-                "badge": "✨ ᤏ = ᤴ • चुक् (न्) आधा अक्षर",
-                "instruction": "Half-Letter न् (Chuk-n): ᤏ (Na) ➔ ᤴ (न्)",
-                "targetDeva": "पान् (Pan - Word / Language)",
-                "targetLatin": "Paa (ᤐᤠ) + Chuk-n (ᤴ)",
-                "ruleTitle": "ᤏ (Na) ➔ ᤴ (न्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤏ becomes half letter ᤴ (चुक्-साक्). Example: ᤐᤠ (Paa) + ᤴ (-n) = ᤐᤠᤴ (Pan in Yakthung Pan).",
-                "answer": "ᤐᤠᤴ",
-                "options": [
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "label": "Pan (ᤴ = न्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤳ",
-                        "label": "Pat (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤰ",
-                        "label": "Pak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤱ",
-                        "label": "Pang (ᤱ = ङ्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤐ",
-                "halfLetter": "ᤵ",
-                "devaHalf": "प्",
-                "fullDeva": "प",
-                "latinName": "Chuk-p",
-                "fontKey": "w = ч",
-                "badge": "✨ ᤐ = ᤵ • चुक् (प्) आधा अक्षर",
-                "instruction": "Half-Letter प् (Chuk-p): ᤐ (Pa) ➔ ᤵ (प्)",
-                "targetDeva": "थिप् (Thip - Zero / ᥆)",
-                "targetLatin": "Thi (ᤌᤡ) + Chuk-p (ᤵ)",
-                "ruleTitle": "ᤐ (Pa) ➔ ᤵ (प्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤐ becomes half letter ᤵ (चुक्-साक्). Example: ᤌᤡ (Thi) + ᤵ (-p) = ᤌᤡᤵ (Thip = 0). Book font key: w = ч.",
-                "answer": "ᤌᤡᤵ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤡᤰ",
-                        "label": "Thik (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤵ",
-                        "label": "Thip (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤱ",
-                        "label": "Thing (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤳ",
-                        "label": "Thit (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤔ",
-                "halfLetter": "ᤶ",
-                "devaHalf": "म्",
-                "fullDeva": "म",
-                "latinName": "Chuk-m",
-                "fontKey": "य = ५",
-                "badge": "✨ ᤔ = ᤶ • चुक् (म्) आधा अक्षर",
-                "instruction": "Half-Letter म् (Chuk-m): ᤔ (Ma) ➔ ᤶ (म्)",
-                "targetDeva": "काम् (Kam - Friend)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "ᤔ (Ma) ➔ ᤶ (म्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤔ becomes half letter ᤶ (चुक्-साक्). Example: ᤁᤠ (Kaa) + ᤶ (-m) = ᤁᤠᤶ (Kam = Friend). Book font key: य = ५.",
-                "answer": "ᤁᤠᤶ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤵ",
-                        "label": "Kap (ᤵ = प्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤖ",
-                "halfLetter": "ᤷ",
-                "devaHalf": "र्",
-                "fullDeva": "र",
-                "latinName": "Chuk-r",
-                "fontKey": "र = ,",
-                "badge": "✨ ᤖ = ᤷ • चुक् (र्) आधा अक्षर",
-                "instruction": "Half-Letter र् (Chuk-r): ᤖ (Ra) ➔ ᤷ (Chuk-r)",
-                "targetDeva": "सर् (Sar)",
-                "targetLatin": "Sa (ᤛ) + Chuk-r (ᤷ)",
-                "ruleTitle": "ᤖ (Ra) ➔ ᤷ (र्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤖ becomes half letter ᤷ (चुक्-साक्). Example: ᤛ (Sa) + ᤷ (-r) = ᤛᤷ (Sar). Book font key: र = ,.",
-                "answer": "ᤛᤷ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤷ",
-                        "label": "Sar (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤛᤸ",
-                        "label": "Sal (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤛᤳ",
-                        "label": "Sat (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤛᤶ",
-                        "label": "Sam (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤗ",
-                "halfLetter": "ᤸ",
-                "devaHalf": "ल्",
-                "fullDeva": "ल",
-                "latinName": "Chuk-l",
-                "fontKey": "u = प",
-                "badge": "✨ ᤗ = ᤸ • चुक् (ल्) आधा अक्षर",
-                "instruction": "Half-Letter ल् (Chuk-l): ᤗ (La) ➔ ᤸ (Chuk-l)",
-                "targetDeva": "थुल् (Thul)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-l (ᤸ)",
-                "ruleTitle": "ᤗ (La) ➔ ᤸ (ल्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤗ becomes half letter ᤸ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤸ (-l) = ᤌᤢᤸ (Thul). Book font key: u = प.",
-                "answer": "ᤌᤢᤸ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤰ",
-                        "label": "Thuk (ᤰ = क्)"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 88
-    },
-    {
-        "chapter": 13,
-        "type": "saknam",
-        "title": "Conjuncts & Tone Marks Boss",
-        "icon": "🎯",
-        "isBoss": true,
-        "passThreshold": 75,
-        "xpReward": 135,
-        "items": [
-            {
-                "badge": "✨ Ektum-sak • Conjunct -ya (एक्टुम-या)",
-                "instruction": "Select Subjoined -ya Cluster (ᤩ)",
-                "targetDeva": "च्या (Chya)",
-                "targetLatin": "Cha + Ektum-ya (ᤩ) + Amma",
-                "ruleTitle": "Cha (ᤆ) + Ektum-ya (ᤩ) + ᤠ = ᤆᤩᤠ",
-                "ruleDesc": "First syllable of the sacred Phedape drum \"Chyabrung\" (ᤆᤩᤠᤒᤪᤢᤱ).",
-                "answer": "ᤆᤩᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤆᤩᤠ",
-                        "label": "Chya (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤆᤪᤠ",
-                        "label": "Chra (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "label": "Chwa (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "label": "Chaa (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Ektum-sak • Conjunct -ra (एक्टुम-रा)",
-                "instruction": "Select Subjoined -ra Cluster (ᤪ)",
-                "targetDeva": "ब्रु (Bru)",
-                "targetLatin": "Ba + Ektum-ra (ᤪ) + Uksu",
-                "ruleTitle": "Ba (ᤒ) + Ektum-ra (ᤪ) + ᤢ = ᤒᤪᤢ",
-                "ruleDesc": "Second syllable of the traditional drum \"Chyabrung\" (ᤆᤩᤠᤒᤪᤢᤱ).",
-                "answer": "ᤒᤪᤢ",
-                "options": [
-                    {
-                        "limbu": "ᤒᤪᤢ",
-                        "label": "Bru (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤒᤩᤢ",
-                        "label": "Byu (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤒᤫᤢ",
-                        "label": "Bwu (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤒᤢ",
-                        "label": "Bu (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Ektum-sak • Conjunct -wa (एक्टुम-वा)",
-                "instruction": "Select Subjoined -wa Cluster (ᤫ)",
-                "targetDeva": "क्वा (Kwa)",
-                "targetLatin": "Ka + Ektum-wa (ᤫ) + Amma",
-                "ruleTitle": "Ka (ᤁ) + Ektum-wa (ᤫ) + ᤠ = ᤁᤫᤠ",
-                "ruleDesc": "Forms labialized consonant clusters like Kwa and Chwa.",
-                "answer": "ᤁᤫᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤫᤠ",
-                        "label": "Kwa (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤁᤪᤠ",
-                        "label": "Kra (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤁᤩᤠ",
-                        "label": "Kya (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ",
-                        "label": "Kaa (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Kusek-sak • Muphreng Glottal Stop (मुफ्रेङ्)",
-                "instruction": "Identify Muphreng Mark (᤹)",
-                "targetDeva": "कः (Kaʼ)",
-                "targetLatin": "Ka + Muphreng (᤹)",
-                "ruleTitle": "Muphreng Glottal Stop (᤹)",
-                "ruleDesc": "Creates a sharp glottal check / abrupt syllable cutoff characteristic of Limbu.",
-                "answer": "ᤁ᤹",
-                "options": [
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤁᤶ",
-                        "label": "Chuk-m (ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Kusek-sak • Kemphreng Sustained Tone (केम्फ्रेङ्)",
-                "instruction": "Identify Kemphreng Length Mark (᤺)",
-                "targetDeva": "काː (Kaa:)",
-                "targetLatin": "Ka + Amma + Kemphreng (᤺)",
-                "ruleTitle": "Kemphreng Vowel Lengthener (᤺)",
-                "ruleDesc": "Lengthens and sustains the vowel tone in spoken Phedape Limbu.",
-                "answer": "ᤁᤠ᤺",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ",
-                        "label": "Amma (ᤠ)"
-                    }
-                ]
-            },
-            {
-                "badge": "✨ Kusek-sak • Sa-i Pure Consonant Killer (स-इ)",
-                "instruction": "Identify Sa-i Halanta Mark (᤻)",
-                "targetDeva": "क् (K)",
-                "targetLatin": "Ka + Sa-i (᤻)",
-                "ruleTitle": "Sa-i Halanta Mark (᤻)",
-                "ruleDesc": "Kills the inherent \"a\" vowel to leave a pure bare consonant sound.",
-                "answer": "ᤁ᤻",
-                "options": [
-                    {
-                        "limbu": "ᤁ᤻",
-                        "label": "Sa-i (᤻ Halanta)"
-                    },
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "ᤁᤰ",
-                        "label": "Chuk-k (ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Kemphreng (᤺)"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 89
-    },
-    {
+        "levelNum": 89,
         "chapter": 13,
         "type": "quiz",
-        "title": "Reverse Script Gauntlet",
-        "icon": "🔥",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 14,
-        "passThreshold": 75,
-        "xpReward": 145,
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Listening Test: Questions & Nature",
+        "icon": "🎧",
+        "xpReward": 125,
+        "questionCount": 12,
+        "passThreshold": 70,
         "poolIds": [
-            "ka_aa",
-            "kha_i",
-            "ga_u",
-            "cha_e",
-            "ta_o",
-            "pa_ai",
-            "ma_au",
-            "sa_e",
-            "wa_aa",
-            "la_i",
-            "na_u",
-            "ra_o",
-            "ha_aa",
-            "ya_ae",
-            "ba_u",
-            "gha_o"
-        ],
-        "levelNum": 90
+            "sp_the",
+            "sp_kusang",
+            "sp_aten",
+            "sp_ase",
+            "sp_athen",
+            "v_nam",
+            "v_laba",
+            "sp_wahit",
+            "sp_wahong",
+            "v_phung",
+            "w_yak",
+            "sp_chung",
+            "sp_yumba",
+            "sp_chukpa",
+            "sp_mimjira"
+        ]
     },
     {
+        "levelNum": 90,
         "chapter": 13,
-        "type": "quiz",
-        "title": "Orthography Grand Boss",
-        "icon": "👑",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 15,
-        "passThreshold": 80,
-        "xpReward": 160,
-        "poolIds": [
-            "ka",
-            "kha",
-            "ga",
-            "nga",
-            "cha",
-            "chha",
-            "ja",
-            "na",
-            "ta",
-            "tha",
-            "da",
-            "dha",
-            "pa",
-            "pha",
-            "ba",
-            "bha",
-            "ma",
-            "ya",
-            "ra",
-            "la",
-            "wa",
-            "sha",
-            "sa",
-            "ha",
-            "gha",
-            "v_a",
-            "v_aa",
-            "v_i",
-            "v_u",
-            "v_e",
-            "v_ai",
-            "v_o",
-            "v_au",
-            "v_ae"
-        ],
-        "levelNum": 91
-    },
-    {
-        "chapter": 14,
-        "type": "trace",
-        "title": "Summit Words: Heritage",
-        "icon": "ᤕᤰ",
-        "letterIds": [
-            "v_yakthung",
-            "w_pan",
-            "v_sirijonga",
-            "v_chyabrung",
-            "v_mundhum"
-        ],
-        "levelNum": 92
-    },
-    {
-        "chapter": 14,
-        "type": "quiz",
-        "title": "Summit Numbers Reverse (0–100)",
-        "icon": "🔢",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 14,
-        "passThreshold": 75,
-        "xpReward": 150,
-        "poolIds": [
-            "num_0",
-            "num_1",
-            "num_2",
-            "num_3",
-            "num_4",
-            "num_5",
-            "num_6",
-            "num_7",
-            "num_8",
-            "num_9",
-            "num_10",
-            "num_11",
-            "num_12",
-            "num_13",
-            "num_14",
-            "num_15",
-            "num_20",
-            "num_30",
-            "num_40",
-            "num_50",
-            "num_60",
-            "num_70",
-            "num_80",
-            "num_90",
-            "num_100"
-        ],
-        "levelNum": 93
-    },
-    {
-        "chapter": 14,
-        "type": "quiz",
-        "title": "Summit Alphabet Marathon",
-        "icon": "🏃",
-        "isBoss": true,
-        "quizMode": "reverse",
-        "questionCount": 15,
-        "passThreshold": 80,
-        "xpReward": 160,
-        "poolIds": [
-            "ka",
-            "kha",
-            "ga",
-            "nga",
-            "cha",
-            "chha",
-            "ja",
-            "na",
-            "ta",
-            "tha",
-            "da",
-            "dha",
-            "pa",
-            "pha",
-            "ba",
-            "bha",
-            "ma",
-            "ya",
-            "ra",
-            "la",
-            "wa",
-            "sha",
-            "sa",
-            "ha",
-            "gha"
-        ],
-        "levelNum": 94
-    },
-    {
-        "chapter": 14,
-        "type": "quiz",
-        "title": "Summit Syllables Marathon",
-        "icon": "🏃",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 15,
-        "passThreshold": 80,
-        "xpReward": 165,
-        "poolIds": [
-            "ka_aa",
-            "ka_i",
-            "ka_u",
-            "ka_e",
-            "ka_ai",
-            "ka_o",
-            "ka_au",
-            "ka_ae",
-            "kha_aa",
-            "kha_i",
-            "kha_u",
-            "kha_e",
-            "kha_ai",
-            "kha_o",
-            "kha_au",
-            "kha_ae",
-            "ga_aa",
-            "ga_i",
-            "ga_u",
-            "ga_e",
-            "ga_ai",
-            "ga_o",
-            "ga_au",
-            "ga_ae",
-            "nga_aa",
-            "nga_i",
-            "nga_u",
-            "nga_e",
-            "nga_ai",
-            "nga_o",
-            "nga_au",
-            "nga_ae",
-            "cha_aa",
-            "cha_i",
-            "cha_u",
-            "cha_e",
-            "cha_ai",
-            "cha_o",
-            "cha_au",
-            "cha_ae",
-            "chha_aa",
-            "chha_i",
-            "chha_u",
-            "chha_e",
-            "chha_ai",
-            "chha_o",
-            "chha_au",
-            "chha_ae",
-            "ja_aa",
-            "ja_i",
-            "ja_u",
-            "ja_e",
-            "ja_ai",
-            "ja_o",
-            "ja_au",
-            "ja_ae",
-            "na_aa",
-            "na_i",
-            "na_u",
-            "na_e",
-            "na_ai",
-            "na_o",
-            "na_au",
-            "na_ae",
-            "ta_aa",
-            "ta_i",
-            "ta_u",
-            "ta_e",
-            "ta_ai",
-            "ta_o",
-            "ta_au",
-            "ta_ae",
-            "tha_aa",
-            "tha_i",
-            "tha_u",
-            "tha_e",
-            "tha_ai",
-            "tha_o",
-            "tha_au",
-            "tha_ae",
-            "da_aa",
-            "da_i",
-            "da_u",
-            "da_e",
-            "da_ai",
-            "da_o",
-            "da_au",
-            "da_ae",
-            "dha_aa",
-            "dha_i",
-            "dha_u",
-            "dha_e",
-            "dha_ai",
-            "dha_o",
-            "dha_au",
-            "dha_ae",
-            "pa_aa",
-            "pa_i",
-            "pa_u",
-            "pa_e",
-            "pa_ai",
-            "pa_o",
-            "pa_au",
-            "pa_ae",
-            "pha_aa",
-            "pha_i",
-            "pha_u",
-            "pha_e",
-            "pha_ai",
-            "pha_o",
-            "pha_au",
-            "pha_ae",
-            "ba_aa",
-            "ba_i",
-            "ba_u",
-            "ba_e",
-            "ba_ai",
-            "ba_o",
-            "ba_au",
-            "ba_ae",
-            "bha_aa",
-            "bha_i",
-            "bha_u",
-            "bha_e",
-            "bha_ai",
-            "bha_o",
-            "bha_au",
-            "bha_ae",
-            "ma_aa",
-            "ma_i",
-            "ma_u",
-            "ma_e",
-            "ma_ai",
-            "ma_o",
-            "ma_au",
-            "ma_ae",
-            "ya_aa",
-            "ya_i",
-            "ya_u",
-            "ya_e",
-            "ya_ai",
-            "ya_o",
-            "ya_au",
-            "ya_ae",
-            "ra_aa",
-            "ra_i",
-            "ra_u",
-            "ra_e",
-            "ra_ai",
-            "ra_o",
-            "ra_au",
-            "ra_ae",
-            "la_aa",
-            "la_i",
-            "la_u",
-            "la_e",
-            "la_ai",
-            "la_o",
-            "la_au",
-            "la_ae",
-            "wa_aa",
-            "wa_i",
-            "wa_u",
-            "wa_e",
-            "wa_ai",
-            "wa_o",
-            "wa_au",
-            "wa_ae",
-            "sha_aa",
-            "sha_i",
-            "sha_u",
-            "sha_e",
-            "sha_ai",
-            "sha_o",
-            "sha_au",
-            "sha_ae",
-            "sa_aa",
-            "sa_i",
-            "sa_u",
-            "sa_e",
-            "sa_ai",
-            "sa_o",
-            "sa_au",
-            "sa_ae",
-            "ha_aa",
-            "ha_i",
-            "ha_u",
-            "ha_e",
-            "ha_ai",
-            "ha_o",
-            "ha_au",
-            "ha_ae",
-            "gha_aa",
-            "gha_i",
-            "gha_u",
-            "gha_e",
-            "gha_ai",
-            "gha_o",
-            "gha_au",
-            "gha_ae"
-        ],
-        "levelNum": 95
-    },
-    {
-        "chapter": 14,
         "type": "tiles",
-        "title": "Summit Culture Tile Builder",
-        "icon": "🥁",
-        "isBoss": true,
-        "xpReward": 160,
+        "mode": "dialogue",
+        "title": "Talk About Nature & Feelings",
+        "icon": "🌺",
+        "xpReward": 120,
         "items": [
             {
-                "emoji": "📜",
-                "english": "Sirijonga Script & Mundhum",
-                "nepali": "नेपाली: सिरिजङ्गा र मुन्धुम",
-                "pronounce": "Sirijonga Mundhum",
+                "id": "phr_wahit_phee",
+                "emoji": "🌧️",
+                "english": "Rain is coming",
+                "nepali": "नेपाली: पानी पर्दैछ / आउँदैछ",
+                "pronounce": "Wahit phe-e",
+                "pronounceDeva": "वाहित् फेए",
+                "isDialogue": true,
                 "tiles": [
                     {
-                        "limbu": "ᤛᤡᤖᤡᤈᤱᤃᤠ",
-                        "latin": "Sirijonga"
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit"
                     },
                     {
-                        "limbu": "ᤔᤢᤴᤎᤢᤶ",
-                        "latin": "Mundhum"
+                        "limbu": "ᤑᤣᤀᤣ",
+                        "latin": "Phe-e"
                     }
                 ],
                 "distractors": [
                     {
+                        "limbu": "ᤏᤠᤶ",
+                        "latin": "Nam"
+                    },
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
+                    }
+                ]
+            },
+            {
+                "id": "phr_phung_nuba",
+                "emoji": "🌺",
+                "english": "Beautiful / Good flower",
+                "nepali": "नेपाली: राम्रो फूल",
+                "pronounce": "Nuba phung",
+                "pronounceDeva": "नुबा फुङ्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤏᤢᤒᤠ",
+                        "latin": "Nuba"
+                    },
+                    {
                         "limbu": "ᤑᤢᤱ",
                         "latin": "Phung"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤢᤱ",
+                        "latin": "Chung"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
+                    }
+                ]
+            },
+            {
+                "id": "phr_nam_nuba",
+                "emoji": "☀️",
+                "english": "Nice sunshine today",
+                "nepali": "नेपाली: राम्रो घाम",
+                "pronounce": "Nuba nam",
+                "pronounceDeva": "नुबा नाम्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤏᤢᤒᤠ",
+                        "latin": "Nuba"
+                    },
+                    {
+                        "limbu": "ᤏᤠᤶ",
+                        "latin": "Nam"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
+                    }
+                ]
+            },
+            {
+                "id": "phr_sewalungma_nuba",
+                "emoji": "🏔️",
+                "english": "Sacred Mt. Kanchenjunga",
+                "nepali": "नेपाली: पवित्र कञ्चनजङ्घा",
+                "pronounce": "Nuba Sewalungma",
+                "pronounceDeva": "नुबा सेवालुङ्मा",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤏᤢᤒᤠ",
+                        "latin": "Nuba"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤗᤢᤱᤔᤠ",
+                        "latin": "Sewalungma"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 91,
+        "chapter": 13,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "reverse",
+        "timeLimitSec": 7,
+        "title": "Chapter 13 Speed Test: Questions & Nature",
+        "icon": "⚡",
+        "xpReward": 150,
+        "questionCount": 12,
+        "passThreshold": 70,
+        "poolIds": [
+            "sp_the",
+            "sp_kusang",
+            "sp_aten",
+            "sp_ase",
+            "sp_athen",
+            "v_nam",
+            "v_laba",
+            "sp_wahit",
+            "sp_wahong",
+            "v_phung",
+            "w_yak",
+            "sp_chung",
+            "sp_yumba",
+            "sp_chukpa",
+            "sp_mimjira"
+        ]
+    },
+    {
+        "levelNum": 92,
+        "chapter": 14,
+        "type": "trace",
+        "speakMode": true,
+        "title": "Speak: Culture & Sacred Roots",
+        "icon": "🥁",
+        "xpReward": 95,
+        "letterIds": [
+            "v_sirijonga",
+            "v_chyabrung",
+            "v_mundhum",
+            "sp_sewalungma",
+            "sp_mangsewa"
+        ]
+    },
+    {
+        "levelNum": 93,
+        "chapter": 14,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Respectful Elder & Hospitality Chat",
+        "icon": "🙏",
+        "xpReward": 125,
+        "items": [
+            {
+                "id": "phr_elder_sewaro_yunge",
+                "emoji": "👴",
+                "english": "Hello Grandfather, please sit",
+                "nepali": "नेपाली: हजुरबुबा सेवारो, बस्नुहोस्",
+                "pronounce": "Theba Sewaro, yung-e",
+                "pronounceDeva": "थेबा सेवारो, युङ्ए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤌᤣᤒᤠ",
+                        "latin": "Theba"
+                    },
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤱᤀᤣ",
+                        "latin": "Yung-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
+                    }
+                ]
+            },
+            {
+                "id": "phr_yuma_chiya_pie",
+                "emoji": "👵",
+                "english": "Grandmother, give tea please",
+                "nepali": "नेपाली: हजुरआमा, चिया दिनुहोस्",
+                "pronounce": "Yuma chiya pi-e",
+                "pronounceDeva": "युमा चिया पिए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤕᤢᤔᤠ",
+                        "latin": "Yuma"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ",
+                        "latin": "Chiya"
+                    },
+                    {
+                        "limbu": "ᤐᤡᤀᤣ",
+                        "latin": "Pi-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤌᤣᤴ",
+                        "latin": "Athen"
+                    }
+                ]
+            },
+            {
+                "id": "phr_nogen_yuma",
+                "emoji": "💐",
+                "english": "Thank you Grandmother",
+                "nepali": "नेपाली: धन्यवाद हजुरआमा",
+                "pronounce": "Nogen Yuma",
+                "pronounceDeva": "नोगेन् युमा",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤔᤠ",
+                        "latin": "Yuma"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤁᤢᤛᤱ",
+                        "latin": "Kusang"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            },
+            {
+                "id": "phr_amma_cha_nuba",
+                "emoji": "🍛",
+                "english": "Mother, the meal is good",
+                "nepali": "नेपाली: आमा, खाना मिठो छ",
+                "pronounce": "Amma cha nuba",
+                "pronounceDeva": "आम्मा चा नुबा",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤠᤶᤔᤠ",
+                        "latin": "Amma"
                     },
                     {
                         "limbu": "ᤆᤠ",
                         "latin": "Cha"
-                    }
-                ]
-            },
-            {
-                "emoji": "🥁",
-                "english": "Chyabrung Drum & Yakthung",
-                "nepali": "नेपाली: च्याब्रुङ र याक्थुङ",
-                "pronounce": "Chyabrung Yakthung",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤩᤠᤒᤪᤢᤱ",
-                        "latin": "Chyabrung"
-                    },
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    }
-                ]
-            },
-            {
-                "emoji": "🏔️",
-                "english": "Limbu Language (Phedape Yakthung Pan)",
-                "nepali": "नेपाली: लिम्बु भाषा (फेदापे)",
-                "pronounce": "Yakthung Pan",
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
-                    },
-                    {
-                        "limbu": "ᤗᤠᤒᤠ",
-                        "latin": "Laba"
-                    }
-                ]
-            },
-            {
-                "emoji": "🤝",
-                "english": "My Friend / Companion (Phedape)",
-                "nepali": "नेपाली: मेरो साथी",
-                "pronounce": "Anga Kam",
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 96
-    },
-    {
-        "chapter": 14,
-        "type": "tiles",
-        "title": "Summit Daily Chat Builder",
-        "icon": "🗣️",
-        "isBoss": true,
-        "xpReward": 165,
-        "items": [
-            {
-                "emoji": "🙏",
-                "english": "Respectful Greeting / Hello (Phedape Limbu)",
-                "nepali": "नेपाली: नमस्कार / सेवारो",
-                "pronounce": "Sewaro",
-                "tiles": [
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "emoji": "✨",
-                "english": "How are you? / Are you well?",
-                "nepali": "नेपाली: सन्चै हुनुहुन्छ? / के छ?",
-                "pronounce": "Kusang Nuba?",
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤢᤛᤱ",
-                        "latin": "Kusang"
                     },
                     {
                         "limbu": "ᤏᤢᤒᤠ",
@@ -14498,117 +14533,72 @@ let ADVENTURE_LEVELS = [
                 ],
                 "distractors": [
                     {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
+                        "limbu": "ᤆᤢᤱ",
+                        "latin": "Chung"
                     },
                     {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
+                        "limbu": "ᤀᤠᤌᤣᤴ",
+                        "latin": "Athen"
                     }
                 ]
-            },
+            }
+        ]
+    },
+    {
+        "levelNum": 94,
+        "chapter": 14,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Speak Full Daily Life Stories",
+        "icon": "🌄",
+        "xpReward": 130,
+        "items": [
             {
-                "emoji": "💚",
-                "english": "I am well / Fine (Phedape)",
-                "nepali": "नेपाली: मलाई सन्चै छ",
-                "pronounce": "Nubaro",
+                "id": "phr_anga_phedap_pege",
+                "emoji": "🗺️",
+                "english": "I am going to Phedap",
+                "nepali": "नेपाली: म फेदाप जाँदैछु",
+                "pronounce": "Anga Phedap pege",
+                "pronounceDeva": "आङ्गा फेदाप् पेगे",
+                "isDialogue": true,
                 "tiles": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "latin": "Nubaro"
-                    }
-                ],
-                "distractors": [
                     {
                         "limbu": "ᤀᤱᤃᤠ",
                         "latin": "Anga"
                     },
                     {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "emoji": "💐",
-                "english": "Thank You / Gratitude (Nogen)",
-                "nepali": "नेपाली: धन्यवाद",
-                "pronounce": "Nogen",
-                "tiles": [
+                        "limbu": "ᤑᤣᤍᤠᤵ",
+                        "latin": "Phedap"
+                    },
                     {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
                     }
                 ],
                 "distractors": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            },
-            {
-                "emoji": "💧",
-                "english": "Drink Water (Phedape Imperative)",
-                "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Chwa Thung-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤂᤠᤶ",
-                        "latin": "Kham"
-                    }
-                ]
-            },
-            {
-                "emoji": "🍚",
-                "english": "Eat Food / Meal (Phedape)",
-                "nepali": "नेपाली: खाना खानुहोस्",
-                "pronounce": "Cha Cho-e",
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
                     {
                         "limbu": "ᤆᤥᤀᤣ",
                         "latin": "Cho-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
                     },
                     {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
                     }
                 ]
             },
             {
+                "id": "phr_ani_yakthung_pae",
                 "emoji": "🗣️",
-                "english": "Speak Limbu Language",
-                "nepali": "नेपाली: याक्थुङ भाषा बोल्नुहोस्",
-                "pronounce": "Yakthung Pan Pa-e",
+                "english": "We speak Limbu language",
+                "nepali": "नेपाली: हामी लिम्बु भाषा बोल्छौं",
+                "pronounce": "Ani Yakthung Pan pa-e",
+                "pronounceDeva": "आनि याक्थुङ पान् पाए",
+                "isDialogue": true,
                 "tiles": [
+                    {
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
+                    },
                     {
                         "limbu": "ᤕᤰᤌᤢᤱ",
                         "latin": "Yakthung"
@@ -14628,640 +14618,606 @@ let ADVENTURE_LEVELS = [
                         "latin": "Chwa"
                     },
                     {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ]
-            }
-        ],
-        "levelNum": 97
-    },
-    {
-        "chapter": 14,
-        "type": "saknam",
-        "title": "Pre-Summit Script Exam",
-        "icon": "📜",
-        "isBoss": true,
-        "passThreshold": 80,
-        "xpReward": 175,
-        "items": [
-            {
-                "badge": "👑 Boss Quiz • Question 1/10",
-                "instruction": "Which mark creates the long \"aa\" sound in \"ᤁᤠ\" (Kaa)?",
-                "targetDeva": "आम्मा (Amma)",
-                "targetLatin": "Amma Matra (ᤠ)",
-                "ruleTitle": "Amma Matra (ᤠ)",
-                "ruleDesc": "Amma adds the primary long \"aa\" vowel to any consonant.",
-                "answer": "ᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤠ",
-                        "label": "Amma (ᤠ)"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "label": "Iksu (ᤡ)"
-                    },
-                    {
-                        "limbu": "ᤢ",
-                        "label": "Uksu (ᤢ)"
-                    },
-                    {
-                        "limbu": "ᤣ",
-                        "label": "Ettu (ᤣ)"
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit"
                     }
                 ]
             },
             {
-                "badge": "👑 Boss Quiz • Question 2/10",
-                "instruction": "Identify the greeting \"Sewaro\" (ᤛᤣᤘᤠᤖᤥ) opening syllable \"Se\":",
-                "targetDeva": "से (Se)",
-                "targetLatin": "Sa (ᤛ) + Ettu (ᤣ)",
-                "ruleTitle": "Sa + Ettu = ᤛᤣ",
-                "ruleDesc": "Ettu (ᤣ) creates the \"e\" vowel sound.",
-                "answer": "ᤛᤣ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤣ",
-                        "label": "Se (Ettu ᤣ)"
-                    },
-                    {
-                        "limbu": "ᤛᤤ",
-                        "label": "Sai (Ainu ᤤ)"
-                    },
-                    {
-                        "limbu": "ᤛᤥ",
-                        "label": "So (Tumo ᤥ)"
-                    },
-                    {
-                        "limbu": "ᤛᤢ",
-                        "label": "Su (Uksu ᤢ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 3/10",
-                "instruction": "Select the Limbu open vowel \"ae\" mark (Pechwa):",
-                "targetDeva": "पेच्व (Pechwa)",
-                "targetLatin": "Pechwa Mark (ᤧ)",
-                "ruleTitle": "Pechwa Matra (ᤧ)",
-                "ruleDesc": "Distinctive to Limbu orthography for open \"ae\" pronunciation.",
-                "answer": "ᤁᤧ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤧ",
-                        "label": "Kae (Pechwa ᤧ)"
-                    },
-                    {
-                        "limbu": "ᤁᤣ",
-                        "label": "Ke (Ettu ᤣ)"
-                    },
-                    {
-                        "limbu": "ᤁᤤ",
-                        "label": "Kai (Ainu ᤤ)"
-                    },
-                    {
-                        "limbu": "ᤁᤥ",
-                        "label": "Ko (Tumo ᤥ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 4/10",
-                "instruction": "Which Chuk-sak subjoined final is used in \"Yak\" (ᤕᤰ)?",
-                "targetDeva": "चुक्-क (Final -k)",
-                "targetLatin": "Subjoined -k (ᤰ)",
-                "ruleTitle": "Chuk-k (ᤰ)",
-                "ruleDesc": "Subjoined small -k final consonant.",
-                "answer": "ᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤰ",
-                        "label": "Final -k (ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤱ",
-                        "label": "Final -ng (ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤳ",
-                        "label": "Final -t (ᤳ)"
-                    },
-                    {
-                        "limbu": "ᤵ",
-                        "label": "Final -p (ᤵ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 5/10",
-                "instruction": "Identify the final nasal mark in \"Thung\" (ᤌᤢᤱ):",
-                "targetDeva": "चुक्-ङ (Final -ng)",
-                "targetLatin": "Subjoined -ng (ᤱ)",
-                "ruleTitle": "Chuk-ng (ᤱ)",
-                "ruleDesc": "Produces the velar nasal final in \"Yakthung\".",
-                "answer": "ᤱ",
-                "options": [
-                    {
-                        "limbu": "ᤱ",
-                        "label": "Final -ng (ᤱ)"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "label": "Final -m (ᤶ)"
-                    },
-                    {
-                        "limbu": "ᤰ",
-                        "label": "Final -k (ᤰ)"
-                    },
-                    {
-                        "limbu": "ᤸ",
-                        "label": "Final -l (ᤸ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 6/10",
-                "instruction": "Select the conjunct -ya (Ektum-ya) in \"Chya\":",
-                "targetDeva": "च्या (Chya)",
-                "targetLatin": "Cha + Ektum-ya (ᤩ) + Amma",
-                "ruleTitle": "Ektum-ya (ᤩ)",
-                "ruleDesc": "Subjoined -ya cluster for Chyabrung drum.",
-                "answer": "ᤆᤩᤠ",
-                "options": [
-                    {
-                        "limbu": "ᤆᤩᤠ",
-                        "label": "Chya (-ya ᤩ)"
-                    },
-                    {
-                        "limbu": "ᤆᤪᤠ",
-                        "label": "Chra (-ra ᤪ)"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "label": "Chwa (-wa ᤫ)"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "label": "Chaa (plain)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 7/10",
-                "instruction": "Identify the Muphreng Glottal Stop mark:",
-                "targetDeva": "मुफ्रेङ् (Muphreng)",
-                "targetLatin": "Muphreng Check (᤹)",
-                "ruleTitle": "Muphreng (᤹)",
-                "ruleDesc": "Abrupt glottal stop mark in Limbu speech.",
-                "answer": "᤹",
-                "options": [
-                    {
-                        "limbu": "᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "label": "Chuk-m (ᤶ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 8/10",
-                "instruction": "Which mark lengthens vowel duration (Kemphreng)?",
-                "targetDeva": "केम्फ्रेङ् (Kemphreng)",
-                "targetLatin": "Kemphreng (᤺)",
-                "ruleTitle": "Kemphreng Sustained Tone (᤺)",
-                "ruleDesc": "Sustained tone lengthener.",
-                "answer": "᤺",
-                "options": [
-                    {
-                        "limbu": "᤺",
-                        "label": "Kemphreng (᤺)"
-                    },
-                    {
-                        "limbu": "᤹",
-                        "label": "Muphreng (᤹)"
-                    },
-                    {
-                        "limbu": "᤻",
-                        "label": "Sa-i (᤻)"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "label": "Amma (ᤠ)"
-                    }
-                ]
-            },
-            {
-                "badge": "👑 Boss Quiz • Question 9/10",
-                "instruction": "How do you write \"Kam\" (Friend) with final -m?",
-                "targetDeva": "काम् (Kam)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "Ka + Amma + Chuk-m = ᤁᤠᤶ",
-                "ruleDesc": "Root word for friend / companion.",
-                "answer": "ᤁᤠᤶ",
-                "options": [
+                "id": "phr_kam_chyabrung_mundhum",
+                "emoji": "🥁",
+                "english": "Friend, Chyabrung and Mundhum",
+                "nepali": "नेपाली: साथी, च्याब्रुङ र मुन्धुम",
+                "pronounce": "Kam Chyabrung Mundhum",
+                "pronounceDeva": "काम् च्याब्रुङ मुन्धुम",
+                "isDialogue": true,
+                "tiles": [
                     {
                         "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (-m ᤶ)"
+                        "latin": "Kam"
                     },
                     {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (-ng ᤱ)"
+                        "limbu": "ᤆᤩᤠᤒᤪᤢᤱ",
+                        "latin": "Chyabrung"
                     },
                     {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (-k ᤰ)"
+                        "limbu": "ᤔᤢᤴᤎᤢᤶ",
+                        "latin": "Mundhum"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
                     },
                     {
-                        "limbu": "ᤁᤠᤳ",
-                        "label": "Kat (-t ᤳ)"
+                        "limbu": "ᤕᤠᤱ",
+                        "latin": "Yang"
                     }
                 ]
             },
             {
-                "badge": "👑 Boss Quiz • Question 10/10",
-                "instruction": "What is the role of Sa-i mark (᤻)?",
-                "targetDeva": "स-इ हलन्त (Sa-i)",
-                "targetLatin": "Halanta Consonant Killer (᤻)",
-                "ruleTitle": "Sa-i Halanta (᤻)",
-                "ruleDesc": "Cancels the inherent vowel to form pure consonant.",
-                "answer": "ᤁ᤻",
-                "options": [
+                "id": "phr_kam_yam_tumsi",
+                "emoji": "🤝",
+                "english": "Friend, see you again",
+                "nepali": "नेपाली: साथी, फेरि भेटौंला",
+                "pronounce": "Kam yam tumsi",
+                "pronounceDeva": "काम् याम् तुम्सि",
+                "isDialogue": true,
+                "tiles": [
                     {
-                        "limbu": "ᤁ᤻",
-                        "label": "Pure Consonant (Sa-i ᤻)"
-                    },
-                    {
-                        "limbu": "ᤁ᤹",
-                        "label": "Glottal Stop (Muphreng ᤹)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ᤺",
-                        "label": "Long Vowel (Kemphreng ᤺)"
-                    },
-                    {
-                        "limbu": "ᤁᤠ",
-                        "label": "Amma Vowel (ᤠ)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤁ",
-                "halfLetter": "ᤰ",
-                "devaHalf": "क्",
-                "fullDeva": "क",
-                "latinName": "Chuk-k",
-                "fontKey": "Z = ट",
-                "badge": "👑 Level 17 • Half-Letter Chuk-k",
-                "instruction": "Half-Letter क् (Chuk-k): ᤁ (Ka) ➔ ᤰ (क्)",
-                "targetDeva": "यक् (Yak)",
-                "targetLatin": "Ya (ᤕ) + Chuk-k (ᤰ)",
-                "ruleTitle": "ᤁ (Ka) ➔ ᤰ (क्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤁ becomes half letter ᤰ (चुक्-साक्). Example: ᤕ (Ya) + ᤰ (-k) = ᤕᤰ (Yak in Yakthung). Book font key: Z = ट.",
-                "answer": "ᤕᤰ",
-                "options": [
-                    {
-                        "limbu": "ᤕᤰ",
-                        "label": "Yak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤕᤱ",
-                        "label": "Yang (ᤱ = ङ्)"
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam"
                     },
                     {
                         "limbu": "ᤕᤶ",
-                        "label": "Yam (ᤶ = म्)"
+                        "latin": "Yam"
                     },
                     {
-                        "limbu": "ᤕᤳ",
-                        "label": "Yat (ᤳ = त्)"
+                        "limbu": "ᤋᤢᤶᤛᤡ",
+                        "latin": "Tumsi"
                     }
-                ]
-            },
-            {
-                "fullLetter": "ᤅ",
-                "halfLetter": "ᤱ",
-                "devaHalf": "ङ्",
-                "fullDeva": "ङ",
-                "latinName": "Chuk-ng",
-                "fontKey": "उ° = ०",
-                "badge": "👑 Level 17 • Half-Letter Chuk-ng",
-                "instruction": "Half-Letter ङ् (Chuk-ng): ᤅ (Nga) ➔ ᤱ (ङ्)",
-                "targetDeva": "थुङ् (Thung)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-ng (ᤱ)",
-                "ruleTitle": "ᤅ (Nga) ➔ ᤱ (ङ्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤅ becomes half letter ᤱ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤱ (-ng) = ᤌᤢᤱ (Thung). Book font key: उ° = ०.",
-                "answer": "ᤌᤢᤱ",
-                "options": [
+                ],
+                "distractors": [
                     {
-                        "limbu": "ᤌᤢᤵ",
-                        "label": "Thup (ᤵ = प्)"
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
                     },
                     {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤋ",
-                "halfLetter": "ᤳ",
-                "devaHalf": "त्",
-                "fullDeva": "त",
-                "latinName": "Chuk-t",
-                "fontKey": "३ = ⌒",
-                "badge": "👑 Level 17 • Half-Letter Chuk-t",
-                "instruction": "Half-Letter त् (Chuk-t): ᤋ (Ta) ➔ ᤳ (त्)",
-                "targetDeva": "नेत् (Net - Two / ᥈)",
-                "targetLatin": "Ne (ᤏᤣ) + Chuk-t (ᤳ)",
-                "ruleTitle": "ᤋ (Ta) ➔ ᤳ (त्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤋ becomes half letter ᤳ (चुक्-साक्). Example: ᤏᤣ (Ne) + ᤳ (-t) = ᤏᤣᤳ (Net = 2). Book font key: ३ = ⌒.",
-                "answer": "ᤏᤣᤳ",
-                "options": [
-                    {
-                        "limbu": "ᤏᤣᤳ",
-                        "label": "Net (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤰ",
-                        "label": "Nek (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤵ",
-                        "label": "Nep (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤶ",
-                        "label": "Nem (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤏ",
-                "halfLetter": "ᤴ",
-                "devaHalf": "न्",
-                "fullDeva": "न",
-                "latinName": "Chuk-n",
-                "fontKey": "न = ᤴ",
-                "badge": "✨ ᤏ = ᤴ • चुक् (न्) आधा अक्षर",
-                "instruction": "Half-Letter न् (Chuk-n): ᤏ (Na) ➔ ᤴ (न्)",
-                "targetDeva": "पान् (Pan - Word / Language)",
-                "targetLatin": "Pa (ᤐᤠ) + Chuk-n (ᤴ)",
-                "ruleTitle": "ᤏ (Na) ➔ ᤴ (न्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤏ becomes half letter ᤴ (चुक्-साक्). Example: ᤐᤠ (Paa) + ᤴ (-n) = ᤐᤠᤴ (Pan in Yakthung Pan!). Book font key: न = ᤴ.",
-                "answer": "ᤐᤠᤴ",
-                "options": [
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "label": "Pan (ᤴ = न्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤰ",
-                        "label": "Pak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤱ",
-                        "label": "Pang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤳ",
-                        "label": "Pat (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤐ",
-                "halfLetter": "ᤵ",
-                "devaHalf": "प्",
-                "fullDeva": "प",
-                "latinName": "Chuk-p",
-                "fontKey": "w = ч",
-                "badge": "👑 Level 17 • Half-Letter Chuk-p",
-                "instruction": "Half-Letter प् (Chuk-p): ᤐ (Pa) ➔ ᤵ (प्)",
-                "targetDeva": "थिप् (Thip - Zero / ᥆)",
-                "targetLatin": "Thi (ᤌᤡ) + Chuk-p (ᤵ)",
-                "ruleTitle": "ᤐ (Pa) ➔ ᤵ (प्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤐ becomes half letter ᤵ (चुक्-साक्). Example: ᤌᤡ (Thi) + ᤵ (-p) = ᤌᤡᤵ (Thip = 0). Book font key: w = ч.",
-                "answer": "ᤌᤡᤵ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤡᤰ",
-                        "label": "Thik (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤵ",
-                        "label": "Thip (ᤵ = प्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤱ",
-                        "label": "Thing (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤡᤳ",
-                        "label": "Thit (ᤳ = त्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤔ",
-                "halfLetter": "ᤶ",
-                "devaHalf": "म्",
-                "fullDeva": "म",
-                "latinName": "Chuk-m",
-                "fontKey": "य = ५",
-                "badge": "👑 Level 17 • Half-Letter Chuk-m",
-                "instruction": "Half-Letter म् (Chuk-m): ᤔ (Ma) ➔ ᤶ (म्)",
-                "targetDeva": "काम् (Kam - Friend)",
-                "targetLatin": "Kaa (ᤁᤠ) + Chuk-m (ᤶ)",
-                "ruleTitle": "ᤔ (Ma) ➔ ᤶ (म्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤔ becomes half letter ᤶ (चुक्-साक्). Example: ᤁᤠ (Kaa) + ᤶ (-m) = ᤁᤠᤶ (Kam = Friend). Book font key: य = ५.",
-                "answer": "ᤁᤠᤶ",
-                "options": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "label": "Kam (ᤶ = म्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤱ",
-                        "label": "Kang (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤰ",
-                        "label": "Kak (ᤰ = क्)"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤵ",
-                        "label": "Kap (ᤵ = प्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤖ",
-                "halfLetter": "ᤷ",
-                "devaHalf": "र्",
-                "fullDeva": "र",
-                "latinName": "Chuk-r",
-                "fontKey": "र = ,",
-                "badge": "👑 Level 17 • Half-Letter Chuk-r",
-                "instruction": "Half-Letter र् (Chuk-r): ᤖ (Ra) ➔ ᤷ (Chuk-r)",
-                "targetDeva": "सर् (Sar)",
-                "targetLatin": "Sa (ᤛ) + Chuk-r (ᤷ)",
-                "ruleTitle": "ᤖ (Ra) ➔ ᤷ (र्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤖ becomes half letter ᤷ (चुक्-साक्). Example: ᤛ (Sa) + ᤷ (-r) = ᤛᤷ (Sar). Book font key: र = ,.",
-                "answer": "ᤛᤷ",
-                "options": [
-                    {
-                        "limbu": "ᤛᤷ",
-                        "label": "Sar (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤛᤸ",
-                        "label": "Sal (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤛᤳ",
-                        "label": "Sat (ᤳ = त्)"
-                    },
-                    {
-                        "limbu": "ᤛᤶ",
-                        "label": "Sam (ᤶ = म्)"
-                    }
-                ]
-            },
-            {
-                "fullLetter": "ᤗ",
-                "halfLetter": "ᤸ",
-                "devaHalf": "ल्",
-                "fullDeva": "ल",
-                "latinName": "Chuk-l",
-                "fontKey": "u = प",
-                "badge": "👑 Level 17 • Half-Letter Chuk-l",
-                "instruction": "Half-Letter ल् (Chuk-l): ᤗ (La) ➔ ᤸ (Chuk-l)",
-                "targetDeva": "थुल् (Thul)",
-                "targetLatin": "Thu (ᤌᤢ) + Chuk-l (ᤸ)",
-                "ruleTitle": "ᤗ (La) ➔ ᤸ (ल्) Half-Letter",
-                "ruleDesc": "In Sirijonga script, full letter ᤗ becomes half letter ᤸ (चुक्-साक्). Example: ᤌᤢ (Thu) + ᤸ (-l) = ᤌᤢᤸ (Thul). Book font key: u = प.",
-                "answer": "ᤌᤢᤸ",
-                "options": [
-                    {
-                        "limbu": "ᤌᤢᤸ",
-                        "label": "Thul (ᤸ = ल्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤷ",
-                        "label": "Thur (ᤷ = र्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱ",
-                        "label": "Thung (ᤱ = ङ्)"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤰ",
-                        "label": "Thuk (ᤰ = क्)"
+                        "limbu": "ᤀᤠᤌᤣᤴ",
+                        "latin": "Athen"
                     }
                 ]
             }
-        ],
-        "levelNum": 98
+        ]
     },
     {
+        "levelNum": 95,
         "chapter": 14,
-        "type": "trace",
-        "title": "Trace Sacred Phrases",
-        "icon": "ᤛᤣᤘᤠᤖᤥ",
-        "letterIds": [
-            "v_sewaro",
-            "v_nogen",
-            "p_yakthung_pan",
-            "v_sirijonga"
-        ],
-        "levelNum": 99
+        "type": "saknam",
+        "passThreshold": 75,
+        "title": "Exam: Real-Life Conversation Scenarios",
+        "icon": "🎭",
+        "xpReward": 150,
+        "items": [
+            {
+                "id": "qa_ch14_1",
+                "badge": "🎭 Exam • 1/6",
+                "instruction": "You meet an elder in Terhathum Phedap. What is the BEST opening greeting?",
+                "targetDeva": "सेवारो थेबा!",
+                "targetLatin": "Sewaro Theba opening",
+                "ruleTitle": "Respectful Opening",
+                "ruleDesc": "Greet elders with Sewaro + respectful kinship title (Theba/Yuma).",
+                "answer": "ᤛᤣᤘᤠᤖᤥ ᤌᤣᤒᤠ",
+                "options": [
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ ᤌᤣᤒᤠ",
+                        "latin": "Sewaro Theba (Hello Elder)"
+                    },
+                    {
+                        "limbu": "ᤌᤣ?",
+                        "latin": "The? (What?)"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men (No)"
+                    },
+                    {
+                        "limbu": "ᤆᤢᤱ ᤆᤫᤠ",
+                        "latin": "Chung Chwa (Cold water)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch14_2",
+                "badge": "🎭 Exam • 2/6",
+                "instruction": "Someone asks \"ᤂᤣᤏᤣ ᤀᤠᤋᤣᤴ ᤐᤣᤃᤣ?\" — Pick the natural Phedape reply:",
+                "targetDeva": "आङ्गा निसामहिम् पेगे",
+                "targetLatin": "Anga Nisam-him pege",
+                "ruleTitle": "Answering Aten?",
+                "ruleDesc": "Mention destination + Pege (Go)!",
+                "answer": "ᤀᤱᤃᤠ ᤏᤡᤛᤠᤶᤜᤡᤶ ᤐᤣᤃᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ ᤏᤡᤛᤠᤶᤜᤡᤶ ᤐᤣᤃᤣ",
+                        "latin": "Anga Nisam-him pege (Going to school)"
+                    },
+                    {
+                        "limbu": "ᤕᤠᤱ ᤌᤣ?",
+                        "latin": "Yang the? (What price?)"
+                    },
+                    {
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit (Rain)"
+                    },
+                    {
+                        "limbu": "ᤔᤠᤱᤃᤣᤴ",
+                        "latin": "Manggen (Sorry)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch14_3",
+                "badge": "🎭 Exam • 3/6",
+                "instruction": "What is the authentic Phedape word for \"Drinking Water\"?",
+                "targetDeva": "च्वा",
+                "targetLatin": "Chwa authentic Phedape",
+                "ruleTitle": "Phedape Chwa (ᤆᤫᤠ)",
+                "ruleDesc": "In Phedape dialect, water is Chwa (never generic Nepali pani).",
+                "answer": "ᤆᤫᤠ",
+                "options": [
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa (Phedape Water)"
+                    },
+                    {
+                        "limbu": "ᤆᤠ",
+                        "latin": "Cha (Cooked Rice)"
+                    },
+                    {
+                        "limbu": "ᤆᤡᤕᤠ",
+                        "latin": "Chiya (Tea)"
+                    },
+                    {
+                        "limbu": "ᤔᤣ",
+                        "latin": "Me (Fire)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch14_4",
+                "badge": "🎭 Exam • 4/6",
+                "instruction": "You want to learn more Yakthung Pan. Tell your teacher:",
+                "targetDeva": "याक्थुङ पान् निरे",
+                "targetLatin": "Yakthung Pan nire",
+                "ruleTitle": "Pan Nire = Learn language",
+                "ruleDesc": "Nire = Read / Learn.",
+                "answer": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ ᤏᤡᤖᤣ",
+                "options": [
+                    {
+                        "limbu": "ᤕᤰᤌᤢᤱ ᤐᤠᤴ ᤏᤡᤖᤣ",
+                        "latin": "Yakthung Pan nire"
+                    },
+                    {
+                        "limbu": "ᤆᤠ ᤆᤥᤀᤣ",
+                        "latin": "Cha cho-e"
+                    },
+                    {
+                        "limbu": "ᤏᤣᤳᤇᤡ ᤕᤠᤱ",
+                        "latin": "Netchi yang"
+                    },
+                    {
+                        "limbu": "ᤕᤢᤶᤒᤠ ᤕᤰ",
+                        "latin": "Yumba yak"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch14_5",
+                "badge": "🎭 Exam • 5/6",
+                "instruction": "Before parting ways with a friend, what warm farewell do you say?",
+                "targetDeva": "याम् तुम्सि!",
+                "targetLatin": "Yam tumsi farewell",
+                "ruleTitle": "Yam tumsi (ᤕᤶ ᤋᤢᤶᤛᤡ)",
+                "ruleDesc": "Means: Until we meet again!",
+                "answer": "ᤕᤶ ᤋᤢᤶᤛᤡ",
+                "options": [
+                    {
+                        "limbu": "ᤕᤶ ᤋᤢᤶᤛᤡ",
+                        "latin": "Yam tumsi (See you again)"
+                    },
+                    {
+                        "limbu": "ᤂᤣᤏᤣ ᤀᤠᤛᤣ?",
+                        "latin": "Khene ase? (Who are you?)"
+                    },
+                    {
+                        "limbu": "ᤆᤢᤱ ᤆᤫᤠ",
+                        "latin": "Chung chwa"
+                    },
+                    {
+                        "limbu": "ᤀᤥ",
+                        "latin": "O (Yes)"
+                    }
+                ]
+            },
+            {
+                "id": "qa_ch14_6",
+                "badge": "🎭 Exam • 6/6",
+                "instruction": "Which two-headed drum is central to Phedape Limbu cultural dance?",
+                "targetDeva": "च्याब्रुङ",
+                "targetLatin": "Chyabrung culture drum",
+                "ruleTitle": "Chyabrung / Ke (ᤆᤩᤠᤒᤪᤢᤱ)",
+                "ruleDesc": "Sacred Phedape Limbu festival drum.",
+                "answer": "ᤆᤩᤠᤒᤪᤢᤱ",
+                "options": [
+                    {
+                        "limbu": "ᤆᤩᤠᤒᤪᤢᤱ",
+                        "latin": "Chyabrung"
+                    },
+                    {
+                        "limbu": "ᤔᤢᤴᤎᤢᤶ",
+                        "latin": "Mundhum (Scripture)"
+                    },
+                    {
+                        "limbu": "ᤛᤡᤖᤡᤈᤱᤃᤠ",
+                        "latin": "Sirijonga (Script)"
+                    },
+                    {
+                        "limbu": "ᤑᤣᤍᤠᤵ",
+                        "latin": "Phedap (Place)"
+                    }
+                ]
+            }
+        ]
     },
     {
+        "levelNum": 96,
         "chapter": 14,
         "type": "quiz",
-        "title": "Level 100: Sirijonga Summit",
-        "icon": "👑",
-        "isBoss": true,
-        "quizMode": "forward",
-        "questionCount": 16,
-        "passThreshold": 80,
-        "xpReward": 300,
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Summit Listening Test I (Audio)",
+        "icon": "🎧",
+        "xpReward": 155,
+        "questionCount": 14,
+        "passThreshold": 75,
         "poolIds": [
-            "ka",
-            "kha",
-            "ga",
-            "nga",
-            "cha",
-            "chha",
-            "ja",
-            "na",
-            "ta",
-            "tha",
-            "da",
-            "dha",
-            "pa",
-            "pha",
-            "ba",
-            "bha",
-            "ma",
-            "ya",
-            "ra",
-            "la",
-            "wa",
-            "sha",
-            "sa",
-            "ha",
-            "gha",
-            "v_nam",
-            "v_laba",
-            "v_wa",
-            "v_phung",
-            "v_kham",
-            "v_amma",
-            "v_amba",
-            "v_chhang",
-            "w_kam",
-            "v_yakthung",
-            "v_cha",
-            "v_sha",
-            "v_him",
-            "w_pan",
-            "v_gam",
             "v_sewaro",
             "v_nogen",
-            "v_nuba",
-            "v_hang",
-            "v_mang",
-            "v_sirijonga",
+            "p_nubaro",
+            "sp_anga",
+            "sp_khene",
+            "v_wa",
+            "v_cha",
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_pege",
+            "sp_phee",
+            "sp_aten",
+            "sp_ase",
+            "v_amma"
+        ]
+    },
+    {
+        "levelNum": 97,
+        "chapter": 14,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "forward",
+        "timeLimitSec": 7,
+        "title": "Summit Speed Speaking Test (7s)",
+        "icon": "⚡",
+        "xpReward": 165,
+        "questionCount": 14,
+        "passThreshold": 75,
+        "poolIds": [
+            "v_sewaro",
+            "v_nogen",
+            "p_nubaro",
+            "sp_anga",
+            "sp_khene",
+            "v_wa",
+            "v_cha",
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_pege",
+            "sp_phee",
+            "sp_aten",
+            "sp_ase",
+            "v_amma",
+            "v_amba",
+            "v_him",
+            "sp_phedap",
+            "sp_sewalungma",
+            "sp_mangsewa",
             "v_chyabrung",
             "v_mundhum",
-            "v_tang",
-            "v_dhan",
-            "num_1",
-            "num_5",
-            "num_10",
-            "num_100"
-        ],
-        "levelNum": 100
+            "p_yakthung_pan"
+        ]
+    },
+    {
+        "levelNum": 98,
+        "chapter": 14,
+        "type": "tiles",
+        "mode": "dialogue",
+        "title": "Fluent Phedape Conversation Builder",
+        "icon": "🗣️",
+        "xpReward": 170,
+        "items": [
+            {
+                "id": "phr_sewaro_anga_ming_ram",
+                "emoji": "🙏",
+                "english": "Hello! My name is Ram",
+                "nepali": "नेपाली: सेवारो! मेरो नाम राम हो",
+                "pronounce": "Sewaro Anga ming Ram",
+                "pronounceDeva": "सेवारो आङ्गा मिङ् राम",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
+                        "latin": "Sewaro"
+                    },
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤔᤡᤱ",
+                        "latin": "Ming"
+                    },
+                    {
+                        "limbu": "ᤖᤠᤶ",
+                        "latin": "Ram"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤂᤣᤏᤣ",
+                        "latin": "Khene"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            },
+            {
+                "id": "phr_kusang_nuba_nubaro_nogen",
+                "emoji": "✨",
+                "english": "How are you? Fine, thank you",
+                "nepali": "नेपाली: सन्चै हुनुहुन्छ? सन्चै छु, धन्यवाद",
+                "pronounce": "Kusang nuba? Nubaro nogen",
+                "pronounceDeva": "कुसाङ् नुबा? नुबारो नोगेन्",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤁᤢᤛᤱ",
+                        "latin": "Kusang"
+                    },
+                    {
+                        "limbu": "ᤏᤢᤒᤠ",
+                        "latin": "Nuba"
+                    },
+                    {
+                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
+                        "latin": "Nubaro"
+                    },
+                    {
+                        "limbu": "ᤏᤥᤃᤣᤴ",
+                        "latin": "Nogen"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
+                    },
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    }
+                ]
+            },
+            {
+                "id": "phr_anga_kam_chung_chwa_pie",
+                "emoji": "💧",
+                "english": "My friend, give cold water please",
+                "nepali": "नेपाली: मेरो साथी, चिसो पानी दिनुहोस्",
+                "pronounce": "Anga kam chung chwa pi-e",
+                "pronounceDeva": "आङ्गा काम् चुङ् च्वा पिए",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤱᤃᤠ",
+                        "latin": "Anga"
+                    },
+                    {
+                        "limbu": "ᤁᤠᤶ",
+                        "latin": "Kam"
+                    },
+                    {
+                        "limbu": "ᤆᤢᤱ",
+                        "latin": "Chung"
+                    },
+                    {
+                        "limbu": "ᤆᤫᤠ",
+                        "latin": "Chwa"
+                    },
+                    {
+                        "limbu": "ᤐᤡᤀᤣ",
+                        "latin": "Pi-e"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤥᤀᤣ",
+                        "latin": "Cho-e"
+                    },
+                    {
+                        "limbu": "ᤘᤠᤜᤡᤳ",
+                        "latin": "Wahit"
+                    }
+                ]
+            },
+            {
+                "id": "phr_ani_phedap_him_pege",
+                "emoji": "🏡",
+                "english": "We are going to Phedap home",
+                "nepali": "नेपाली: हामी फेदाप घर जाँदैछौं",
+                "pronounce": "Ani Phedap him pege",
+                "pronounceDeva": "आनि फेदाप् हिम् पेगे",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
+                    },
+                    {
+                        "limbu": "ᤑᤣᤍᤠᤵ",
+                        "latin": "Phedap"
+                    },
+                    {
+                        "limbu": "ᤜᤡᤶ",
+                        "latin": "Him"
+                    },
+                    {
+                        "limbu": "ᤐᤣᤃᤣ",
+                        "latin": "Pege"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤌᤢᤱᤀᤣ",
+                        "latin": "Thung-e"
+                    },
+                    {
+                        "limbu": "ᤌᤣ",
+                        "latin": "The"
+                    }
+                ]
+            },
+            {
+                "id": "phr_samba_ani_pan_nire",
+                "emoji": "🎓",
+                "english": "Teacher, we learn Yakthung Pan",
+                "nepali": "नेपाली: गुरु, हामी याक्थुङ पान सिक्छौं",
+                "pronounce": "Samba ani Yakthung Pan nire",
+                "pronounceDeva": "साम्बा आनि याक्थुङ पान् निरे",
+                "isDialogue": true,
+                "tiles": [
+                    {
+                        "limbu": "ᤛᤠᤶᤒᤠ",
+                        "latin": "Samba"
+                    },
+                    {
+                        "limbu": "ᤀᤠᤏᤡ",
+                        "latin": "Ani"
+                    },
+                    {
+                        "limbu": "ᤕᤰᤌᤢᤱ",
+                        "latin": "Yakthung"
+                    },
+                    {
+                        "limbu": "ᤐᤠᤴ",
+                        "latin": "Pan"
+                    },
+                    {
+                        "limbu": "ᤏᤡᤖᤣ",
+                        "latin": "Nire"
+                    }
+                ],
+                "distractors": [
+                    {
+                        "limbu": "ᤆᤠ",
+                        "latin": "Cha"
+                    },
+                    {
+                        "limbu": "ᤔᤣᤴ",
+                        "latin": "Men"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "levelNum": 99,
+        "chapter": 14,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "reverse",
+        "title": "Pre-Summit Spoken Language Exam",
+        "icon": "🏆",
+        "xpReward": 185,
+        "questionCount": 16,
+        "passThreshold": 75,
+        "poolIds": [
+            "v_sewaro",
+            "v_nogen",
+            "p_nubaro",
+            "sp_anga",
+            "sp_khene",
+            "v_wa",
+            "v_cha",
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_pege",
+            "sp_phee",
+            "sp_aten",
+            "sp_ase",
+            "v_amma",
+            "v_amba",
+            "v_him",
+            "sp_phedap",
+            "sp_sewalungma",
+            "sp_mangsewa",
+            "v_chyabrung",
+            "v_mundhum",
+            "p_yakthung_pan"
+        ]
+    },
+    {
+        "levelNum": 100,
+        "chapter": 14,
+        "type": "quiz",
+        "isLanguageQuiz": true,
+        "quizMode": "listen",
+        "title": "Level 100: Fluent Yakthung Speaker Capstone",
+        "icon": "🌟",
+        "xpReward": 300,
+        "questionCount": 20,
+        "passThreshold": 75,
+        "poolIds": [
+            "v_sewaro",
+            "v_nogen",
+            "p_nubaro",
+            "sp_anga",
+            "sp_khene",
+            "v_wa",
+            "v_cha",
+            "sp_thunge",
+            "sp_choe",
+            "sp_pie",
+            "sp_pae",
+            "sp_pege",
+            "sp_phee",
+            "sp_aten",
+            "sp_ase",
+            "v_amma",
+            "v_amba",
+            "v_him",
+            "sp_phedap",
+            "sp_sewalungma",
+            "sp_mangsewa",
+            "v_chyabrung",
+            "v_mundhum",
+            "p_yakthung_pan"
+        ]
     }
 ];
 
@@ -15285,6 +15241,7 @@ function applyCurriculumData(data) {
     if (data.vocabTraceItems && Array.isArray(data.vocabTraceItems)) VOCAB_TRACE_ITEMS = data.vocabTraceItems;
     if (data.nepaliReadingPracticeWords && Array.isArray(data.nepaliReadingPracticeWords)) NEPALI_READING_PRACTICE_WORDS = data.nepaliReadingPracticeWords;
     if (data.nepaliFullWords && Array.isArray(data.nepaliFullWords)) NEPALI_FULL_WORDS = data.nepaliFullWords;
+    if (data.spokenLanguageItems && Array.isArray(data.spokenLanguageItems)) SPOKEN_LANGUAGE_ITEMS = data.spokenLanguageItems;
 
     if (data.saknamLevel14Items && Array.isArray(data.saknamLevel14Items)) SAKNAM_LEVEL_14_ITEMS = data.saknamLevel14Items;
     if (data.chukLevel15Items && Array.isArray(data.chukLevel15Items)) CHUK_LEVEL_15_ITEMS = data.chukLevel15Items;
@@ -15320,7 +15277,8 @@ function applyCurriculumData(data) {
         ...EXTRA_NUMBERS,
         ...VOCAB_TRACE_ITEMS,
         ...NEPALI_READING_PRACTICE_WORDS,
-        ...NEPALI_FULL_WORDS
+        ...NEPALI_FULL_WORDS,
+        ...SPOKEN_LANGUAGE_ITEMS
     ];
     ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
