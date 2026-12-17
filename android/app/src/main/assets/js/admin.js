@@ -1552,17 +1552,17 @@ function renderAnalyticsView() {
     const emailPct = Math.round((emailCount / total) * 100);
     const localPct = Math.round((localCount / total) * 100);
 
-    let lvl1_13 = 0;   // Foundations: Consonants & Vowels
-    let lvl14_50 = 0;  // 25 Consonants + 8 Matras
-    let lvl51_99 = 0;  // Finals, Numbers, Vocab & Conversations
-    let lvl100 = 0;    // Grand Summit Champions
+    let lvl1_15 = 0;   // Foundations: Consonants, Word Bosses & Vowels
+    let lvl16_52 = 0;  // Matras, Half-Joined & Word Reading
+    let lvl53_101 = 0; // Spoken Phedape Language & Conversations
+    let lvl102 = 0;    // Grand Summit Champions
 
     cachedLearners.forEach(u => {
         const l = Number(u.level) || 1;
-        if (l >= 100) lvl100++;
-        else if (l >= 51) lvl51_99++;
-        else if (l >= 14) lvl14_50++;
-        else lvl1_13++;
+        if (l >= 102) lvl102++;
+        else if (l >= 53) lvl53_101++;
+        else if (l >= 16) lvl16_52++;
+        else lvl1_15++;
     });
 
     let apkCount = 0;
@@ -1688,48 +1688,48 @@ function renderAnalyticsView() {
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-emerald-400 flex items-center gap-1.5">
-                                <span>●</span> Stages 1–13: Foundations (25 Consonants & 9 Vowels)
+                                <span>●</span> Stages 1–15: Foundations (25 Consonants, Word Bosses & 9 Vowels)
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl1_13} learners (${Math.round((lvl1_13/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl1_15} learners (${Math.round((lvl1_15/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl1_13/total)*100)}%"></div>
+                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl1_15/total)*100)}%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-teal-400 flex items-center gap-1.5">
-                                <span>●</span> Stages 14–50: Saknam Matras & All Syllable Combinations
+                                <span>●</span> Stages 16–52: Saknam Matras, Syllables &amp; Speed Names
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl14_50} learners (${Math.round((lvl14_50/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl16_52} learners (${Math.round((lvl16_52/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-teal-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl14_50/total)*100)}%"></div>
+                            <div class="h-full bg-teal-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl16_52/total)*100)}%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-amber-400 flex items-center gap-1.5">
-                                <span>●</span> Stages 51–99: Finals, Numbers, Vocabulary & Conversations
+                                <span>●</span> Stages 53–101: Spoken Phedape Vocabulary &amp; Conversations
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl51_99} learners (${Math.round((lvl51_99/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl53_101} learners (${Math.round((lvl53_101/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl51_99/total)*100)}%"></div>
+                            <div class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width: ${Math.round((lvl53_101/total)*100)}%"></div>
                         </div>
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-purple-400 flex items-center gap-1.5">
-                                <span>●</span> Stage 100: Limbu Grand Summit Champions (ᤕᤰᤌᤢᤱ ᤐᤠᤴ)
+                                <span>●</span> Stage 102: Limbu Grand Summit Champions (ᤕᤰᤌᤢᤱ ᤐᤠᤴ)
                             </span>
-                            <span class="text-slate-300 font-mono">${lvl100} learners (${Math.round((lvl100/total)*100)}%)</span>
+                            <span class="text-slate-300 font-mono">${lvl102} learners (${Math.round((lvl102/total)*100)}%)</span>
                         </div>
                         <div class="h-2 w-full bg-[#080c14] rounded-full overflow-hidden border border-white/[0.06]">
-                            <div class="h-full bg-purple-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl100/total)*100)}%"></div>
+                            <div class="h-full bg-purple-500 rounded-full transition-all duration-700" style="width: ${Math.round((lvl102/total)*100)}%"></div>
                         </div>
                     </div>
                 </div>

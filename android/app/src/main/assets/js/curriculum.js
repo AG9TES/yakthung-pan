@@ -6176,6 +6176,801 @@ let NEPALI_READING_PRACTICE_WORDS = [
     { id: 'np_pyar', category: 'Nepali → Sirijonga', char: 'ᤐᤩᤠᤷ', latin: 'Pyar', deva: 'प्यार', wordLimbu: 'ᤐᤩᤠᤷ', wordLatin: 'Pyar', meaning: 'Love / Care (प्यार) • Reading Practice', emoji: '❤️', freq: 620 }
 ];
 
+let WORD_BOSS_READING_ITEMS = [
+    {
+        "id": "npw_01_kamal",
+        "category": "Word Boss",
+        "char": "ᤁᤔᤸ",
+        "latin": "Kamal",
+        "deva": "कमल",
+        "wordLimbu": "ᤁᤔᤸ",
+        "wordLatin": "Kamal",
+        "meaning": "कमल (Kamal)",
+        "emoji": "📖",
+        "freq": 340
+    },
+    {
+        "id": "npw_02_khadga",
+        "category": "Word Boss",
+        "char": "ᤂᤍ᤻ᤃ",
+        "latin": "Khadga",
+        "deva": "खड्ग",
+        "wordLimbu": "ᤂᤍ᤻ᤃ",
+        "wordLatin": "Khadga",
+        "meaning": "खड्ग (Khadga)",
+        "emoji": "📖",
+        "freq": 360
+    },
+    {
+        "id": "npw_03_jagat",
+        "category": "Word Boss",
+        "char": "ᤈᤃᤳ",
+        "latin": "Jagat",
+        "deva": "जगत",
+        "wordLimbu": "ᤈᤃᤳ",
+        "wordLatin": "Jagat",
+        "meaning": "जगत (Jagat)",
+        "emoji": "📖",
+        "freq": 380
+    },
+    {
+        "id": "npw_04_ran",
+        "category": "Word Boss",
+        "char": "ᤖᤴ",
+        "latin": "Ran",
+        "deva": "रण",
+        "wordLimbu": "ᤖᤴ",
+        "wordLatin": "Ran",
+        "meaning": "रण (Ran)",
+        "emoji": "📖",
+        "freq": 400
+    },
+    {
+        "id": "npw_05_jagan",
+        "category": "Word Boss",
+        "char": "ᤈᤃᤴ",
+        "latin": "Jagan",
+        "deva": "जगन",
+        "wordLimbu": "ᤈᤃᤴ",
+        "wordLatin": "Jagan",
+        "meaning": "जगन (Jagan)",
+        "emoji": "📖",
+        "freq": 420
+    },
+    {
+        "id": "npw_06_nayan",
+        "category": "Word Boss",
+        "char": "ᤏᤕᤴ",
+        "latin": "Nayan",
+        "deva": "नयन",
+        "wordLimbu": "ᤏᤕᤴ",
+        "wordLatin": "Nayan",
+        "meaning": "नयन (Nayan)",
+        "emoji": "📖",
+        "freq": 440
+    },
+    {
+        "id": "npw_07_janak",
+        "category": "Word Boss",
+        "char": "ᤈᤏᤰ",
+        "latin": "Janak",
+        "deva": "जनक",
+        "wordLimbu": "ᤈᤏᤰ",
+        "wordLatin": "Janak",
+        "meaning": "जनक (Janak)",
+        "emoji": "📖",
+        "freq": 460
+    },
+    {
+        "id": "npw_08_man",
+        "category": "Word Boss",
+        "char": "ᤔᤴ",
+        "latin": "Man",
+        "deva": "मन",
+        "wordLimbu": "ᤔᤴ",
+        "wordLatin": "Man",
+        "meaning": "मन (Man)",
+        "emoji": "📖",
+        "freq": 480
+    },
+    {
+        "id": "npw_09_dhan",
+        "category": "Word Boss",
+        "char": "ᤎᤴ",
+        "latin": "Dhan",
+        "deva": "धन",
+        "wordLimbu": "ᤎᤴ",
+        "wordLatin": "Dhan",
+        "meaning": "धन (Dhan)",
+        "emoji": "📖",
+        "freq": 500
+    },
+    {
+        "id": "npw_10_layan",
+        "category": "Word Boss",
+        "char": "ᤗᤕᤴ",
+        "latin": "Layan",
+        "deva": "लयन",
+        "wordLimbu": "ᤗᤕᤴ",
+        "wordLatin": "Layan",
+        "meaning": "लयन (Layan)",
+        "emoji": "📖",
+        "freq": 520
+    },
+    {
+        "id": "npw_11_tapan",
+        "category": "Word Boss",
+        "char": "ᤋᤐᤴ",
+        "latin": "Tapan",
+        "deva": "तपन",
+        "wordLimbu": "ᤋᤐᤴ",
+        "wordLatin": "Tapan",
+        "meaning": "तपन (Tapan)",
+        "emoji": "📖",
+        "freq": 540
+    },
+    {
+        "id": "npw_12_pawan",
+        "category": "Word Boss",
+        "char": "ᤐᤘᤴ",
+        "latin": "Pawan",
+        "deva": "पवन",
+        "wordLimbu": "ᤐᤘᤴ",
+        "wordLatin": "Pawan",
+        "meaning": "पवन (Pawan)",
+        "emoji": "📖",
+        "freq": 320
+    },
+    {
+        "id": "npw_13_bal",
+        "category": "Word Boss",
+        "char": "ᤒᤸ",
+        "latin": "Bal",
+        "deva": "बल",
+        "wordLimbu": "ᤒᤸ",
+        "wordLatin": "Bal",
+        "meaning": "बल (Bal)",
+        "emoji": "📖",
+        "freq": 340
+    },
+    {
+        "id": "npw_14_yam",
+        "category": "Word Boss",
+        "char": "ᤕᤶ",
+        "latin": "Yam",
+        "deva": "यम",
+        "wordLimbu": "ᤕᤶ",
+        "wordLatin": "Yam",
+        "meaning": "यम (Yam)",
+        "emoji": "📖",
+        "freq": 360
+    },
+    {
+        "id": "npw_15_tap",
+        "category": "Word Boss",
+        "char": "ᤋᤵ",
+        "latin": "Tap",
+        "deva": "तप",
+        "wordLimbu": "ᤋᤵ",
+        "wordLatin": "Tap",
+        "meaning": "तप (Tap)",
+        "emoji": "📖",
+        "freq": 380
+    },
+    {
+        "id": "npw_16_damar",
+        "category": "Word Boss",
+        "char": "ᤍᤔᤷ",
+        "latin": "Damar",
+        "deva": "डमर",
+        "wordLimbu": "ᤍᤔᤷ",
+        "wordLatin": "Damar",
+        "meaning": "डमर (Damar)",
+        "emoji": "📖",
+        "freq": 400
+    },
+    {
+        "id": "npw_17_dhak",
+        "category": "Word Boss",
+        "char": "ᤎᤰ",
+        "latin": "Dhak",
+        "deva": "ढक",
+        "wordLimbu": "ᤎᤰ",
+        "wordLatin": "Dhak",
+        "meaning": "ढक (Dhak)",
+        "emoji": "📖",
+        "freq": 420
+    },
+    {
+        "id": "npw_18_jhamak",
+        "category": "Word Boss",
+        "char": "ᤉᤔᤰ",
+        "latin": "Jhamak",
+        "deva": "झमक",
+        "wordLimbu": "ᤉᤔᤰ",
+        "wordLatin": "Jhamak",
+        "meaning": "झमक (Jhamak)",
+        "emoji": "📖",
+        "freq": 440
+    },
+    {
+        "id": "npw_19_mahar",
+        "category": "Word Boss",
+        "char": "ᤔᤜᤷ",
+        "latin": "Mahar",
+        "deva": "महर",
+        "wordLimbu": "ᤔᤜᤷ",
+        "wordLatin": "Mahar",
+        "meaning": "महर (Mahar)",
+        "emoji": "📖",
+        "freq": 460
+    },
+    {
+        "id": "npw_20_lahar",
+        "category": "Word Boss",
+        "char": "ᤗᤜᤷ",
+        "latin": "Lahar",
+        "deva": "लहर",
+        "wordLimbu": "ᤗᤜᤷ",
+        "wordLatin": "Lahar",
+        "meaning": "लहर (Lahar)",
+        "emoji": "📖",
+        "freq": 480
+    },
+    {
+        "id": "npw_21_malam",
+        "category": "Word Boss",
+        "char": "ᤔᤗᤶ",
+        "latin": "Malam",
+        "deva": "मलम",
+        "wordLimbu": "ᤔᤗᤶ",
+        "wordLatin": "Malam",
+        "meaning": "मलम (Malam)",
+        "emoji": "📖",
+        "freq": 500
+    },
+    {
+        "id": "npw_22_chalan",
+        "category": "Word Boss",
+        "char": "ᤆᤗᤴ",
+        "latin": "Chalan",
+        "deva": "चलन",
+        "wordLimbu": "ᤆᤗᤴ",
+        "wordLatin": "Chalan",
+        "meaning": "चलन (Chalan)",
+        "emoji": "📖",
+        "freq": 520
+    },
+    {
+        "id": "npw_23_jalap",
+        "category": "Word Boss",
+        "char": "ᤈᤗᤵ",
+        "latin": "Jalap",
+        "deva": "जलप",
+        "wordLimbu": "ᤈᤗᤵ",
+        "wordLatin": "Jalap",
+        "meaning": "जलप (Jalap)",
+        "emoji": "📖",
+        "freq": 540
+    },
+    {
+        "id": "npw_24_bas",
+        "category": "Word Boss",
+        "char": "ᤒᤛ",
+        "latin": "Bas",
+        "deva": "बस",
+        "wordLimbu": "ᤒᤛ",
+        "wordLatin": "Bas",
+        "meaning": "बस (Bas)",
+        "emoji": "📖",
+        "freq": 320
+    },
+    {
+        "id": "npw_25_ghar",
+        "category": "Word Boss",
+        "char": "ᤄᤷ",
+        "latin": "Ghar",
+        "deva": "घर",
+        "wordLimbu": "ᤄᤷ",
+        "wordLatin": "Ghar",
+        "meaning": "घर (Ghar)",
+        "emoji": "📖",
+        "freq": 340
+    },
+    {
+        "id": "npw_26_bhal",
+        "category": "Word Boss",
+        "char": "ᤓᤸ",
+        "latin": "Bhal",
+        "deva": "भल",
+        "wordLimbu": "ᤓᤸ",
+        "wordLatin": "Bhal",
+        "meaning": "भल (Bhal)",
+        "emoji": "📖",
+        "freq": 360
+    },
+    {
+        "id": "npw_27_dal",
+        "category": "Word Boss",
+        "char": "ᤍᤸ",
+        "latin": "Dal",
+        "deva": "दल",
+        "wordLimbu": "ᤍᤸ",
+        "wordLatin": "Dal",
+        "meaning": "दल (Dal)",
+        "emoji": "📖",
+        "freq": 380
+    },
+    {
+        "id": "npw_28_tak",
+        "category": "Word Boss",
+        "char": "ᤋᤰ",
+        "latin": "Tak",
+        "deva": "टक",
+        "wordLimbu": "ᤋᤰ",
+        "wordLatin": "Tak",
+        "meaning": "टक (Tak)",
+        "emoji": "📖",
+        "freq": 400
+    },
+    {
+        "id": "npw_29_chamak",
+        "category": "Word Boss",
+        "char": "ᤆᤔᤰ",
+        "latin": "Chamak",
+        "deva": "चमक",
+        "wordLimbu": "ᤆᤔᤰ",
+        "wordLatin": "Chamak",
+        "meaning": "चमक (Chamak)",
+        "emoji": "📖",
+        "freq": 420
+    },
+    {
+        "id": "npw_30_lamak",
+        "category": "Word Boss",
+        "char": "ᤗᤔᤰ",
+        "latin": "Lamak",
+        "deva": "लमक",
+        "wordLimbu": "ᤗᤔᤰ",
+        "wordLatin": "Lamak",
+        "meaning": "लमक (Lamak)",
+        "emoji": "📖",
+        "freq": 440
+    },
+    {
+        "id": "npw_31_khalbal",
+        "category": "Word Boss",
+        "char": "ᤂᤸᤒᤸ",
+        "latin": "Khalbal",
+        "deva": "खलबल",
+        "wordLimbu": "ᤂᤸᤒᤸ",
+        "wordLatin": "Khalbal",
+        "meaning": "खलबल (Khalbal)",
+        "emoji": "📖",
+        "freq": 460
+    },
+    {
+        "id": "npw_32_pal",
+        "category": "Word Boss",
+        "char": "ᤐᤸ",
+        "latin": "Pal",
+        "deva": "पल",
+        "wordLimbu": "ᤐᤸ",
+        "wordLatin": "Pal",
+        "meaning": "पल (Pal)",
+        "emoji": "📖",
+        "freq": 480
+    },
+    {
+        "id": "npw_33_jakhamal",
+        "category": "Word Boss",
+        "char": "ᤈᤂᤔᤸ",
+        "latin": "Jakhamal",
+        "deva": "जखमल",
+        "wordLimbu": "ᤈᤂᤔᤸ",
+        "wordLatin": "Jakhamal",
+        "meaning": "जखमल (Jakhamal)",
+        "emoji": "📖",
+        "freq": 500
+    },
+    {
+        "id": "npw_34_chhalkapat",
+        "category": "Word Boss",
+        "char": "ᤇᤸᤁᤐᤳ",
+        "latin": "Chhalkapat",
+        "deva": "छलकपट",
+        "wordLimbu": "ᤇᤸᤁᤐᤳ",
+        "wordLatin": "Chhalkapat",
+        "meaning": "छलकपट (Chhalkapat)",
+        "emoji": "📖",
+        "freq": 520
+    },
+    {
+        "id": "npw_35_chabhat",
+        "category": "Word Boss",
+        "char": "ᤆᤓᤳ",
+        "latin": "Chabhat",
+        "deva": "चभत",
+        "wordLimbu": "ᤆᤓᤳ",
+        "wordLatin": "Chabhat",
+        "meaning": "चभत (Chabhat)",
+        "emoji": "📖",
+        "freq": 540
+    },
+    {
+        "id": "npw_36_saral",
+        "category": "Word Boss",
+        "char": "ᤛᤖᤸ",
+        "latin": "Saral",
+        "deva": "सरल",
+        "wordLimbu": "ᤛᤖᤸ",
+        "wordLatin": "Saral",
+        "meaning": "सरल (Saral)",
+        "emoji": "📖",
+        "freq": 320
+    },
+    {
+        "id": "npw_37_sadar",
+        "category": "Word Boss",
+        "char": "ᤛᤍᤷ",
+        "latin": "Sadar",
+        "deva": "सदर",
+        "wordLimbu": "ᤛᤍᤷ",
+        "wordLatin": "Sadar",
+        "meaning": "सदर (Sadar)",
+        "emoji": "📖",
+        "freq": 340
+    },
+    {
+        "id": "npw_38_madar",
+        "category": "Word Boss",
+        "char": "ᤔᤍᤷ",
+        "latin": "Madar",
+        "deva": "मदर",
+        "wordLimbu": "ᤔᤍᤷ",
+        "wordLatin": "Madar",
+        "meaning": "मदर (Madar)",
+        "emoji": "📖",
+        "freq": 360
+    },
+    {
+        "id": "npw_39_pasal",
+        "category": "Word Boss",
+        "char": "ᤐᤛᤸ",
+        "latin": "Pasal",
+        "deva": "पसल",
+        "wordLimbu": "ᤐᤛᤸ",
+        "wordLatin": "Pasal",
+        "meaning": "पसल (Pasal)",
+        "emoji": "📖",
+        "freq": 380
+    },
+    {
+        "id": "npw_40_khayar",
+        "category": "Word Boss",
+        "char": "ᤂᤕᤷ",
+        "latin": "Khayar",
+        "deva": "खयर",
+        "wordLimbu": "ᤂᤕᤷ",
+        "wordLatin": "Khayar",
+        "meaning": "खयर (Khayar)",
+        "emoji": "📖",
+        "freq": 400
+    },
+    {
+        "id": "npw_41_damak",
+        "category": "Word Boss",
+        "char": "ᤍᤔᤰ",
+        "latin": "Damak",
+        "deva": "दमक",
+        "wordLimbu": "ᤍᤔᤰ",
+        "wordLatin": "Damak",
+        "meaning": "दमक (Damak)",
+        "emoji": "📖",
+        "freq": 420
+    },
+    {
+        "id": "npw_42_palpal",
+        "category": "Word Boss",
+        "char": "ᤐᤸᤐᤸ",
+        "latin": "Palpal",
+        "deva": "पलपल",
+        "wordLimbu": "ᤐᤸᤐᤸ",
+        "wordLatin": "Palpal",
+        "meaning": "पलपल (Palpal)",
+        "emoji": "📖",
+        "freq": 440
+    },
+    {
+        "id": "npw_43_amar",
+        "category": "Word Boss",
+        "char": "ᤀᤔᤷ",
+        "latin": "Amar",
+        "deva": "अमर",
+        "wordLimbu": "ᤀᤔᤷ",
+        "wordLatin": "Amar",
+        "meaning": "अमर (Amar)",
+        "emoji": "📖",
+        "freq": 460
+    },
+    {
+        "id": "npw_44_aagar",
+        "category": "Word Boss",
+        "char": "ᤀᤠᤃᤷ",
+        "latin": "Aagar",
+        "deva": "आगर",
+        "wordLimbu": "ᤀᤠᤃᤷ",
+        "wordLatin": "Aagar",
+        "meaning": "आगर (Aagar)",
+        "emoji": "📖",
+        "freq": 480
+    },
+    {
+        "id": "npw_45_iman",
+        "category": "Word Boss",
+        "char": "ᤀᤡᤔᤴ",
+        "latin": "Iman",
+        "deva": "इमन",
+        "wordLimbu": "ᤀᤡᤔᤴ",
+        "wordLatin": "Iman",
+        "meaning": "इमन (Iman)",
+        "emoji": "📖",
+        "freq": 500
+    },
+    {
+        "id": "npw_46_ujan",
+        "category": "Word Boss",
+        "char": "ᤀᤢᤈᤴ",
+        "latin": "Ujan",
+        "deva": "उजन",
+        "wordLimbu": "ᤀᤢᤈᤴ",
+        "wordLatin": "Ujan",
+        "meaning": "उजन (Ujan)",
+        "emoji": "📖",
+        "freq": 520
+    },
+    {
+        "id": "npw_47_elan",
+        "category": "Word Boss",
+        "char": "ᤀᤣᤗᤴ",
+        "latin": "Elan",
+        "deva": "एलन",
+        "wordLimbu": "ᤀᤣᤗᤴ",
+        "wordLatin": "Elan",
+        "meaning": "एलन (Elan)",
+        "emoji": "📖",
+        "freq": 540
+    },
+    {
+        "id": "npw_48_aait",
+        "category": "Word Boss",
+        "char": "ᤀᤠᤀᤡᤳ",
+        "latin": "Aait",
+        "deva": "आइत",
+        "wordLimbu": "ᤀᤠᤀᤡᤳ",
+        "wordLatin": "Aait",
+        "meaning": "आइत (Aait)",
+        "emoji": "📖",
+        "freq": 320
+    },
+    {
+        "id": "npw_49_ain",
+        "category": "Word Boss",
+        "char": "ᤀᤤᤴ",
+        "latin": "Ain",
+        "deva": "ऐन",
+        "wordLimbu": "ᤀᤤᤴ",
+        "wordLatin": "Ain",
+        "meaning": "ऐन (Ain)",
+        "emoji": "📖",
+        "freq": 340
+    },
+    {
+        "id": "npw_50_om",
+        "category": "Word Boss",
+        "char": "ᤀᤥᤶ",
+        "latin": "Om",
+        "deva": "ओम",
+        "wordLimbu": "ᤀᤥᤶ",
+        "wordLatin": "Om",
+        "meaning": "ओम (Om)",
+        "emoji": "📖",
+        "freq": 360
+    },
+    {
+        "id": "npw_51_ausat",
+        "category": "Word Boss",
+        "char": "ᤀᤦᤛᤳ",
+        "latin": "Ausat",
+        "deva": "औसत",
+        "wordLimbu": "ᤀᤦᤛᤳ",
+        "wordLatin": "Ausat",
+        "meaning": "औसत (Ausat)",
+        "emoji": "📖",
+        "freq": 380
+    },
+    {
+        "id": "npw_52_akbar",
+        "category": "Word Boss",
+        "char": "ᤀᤰᤒᤷ",
+        "latin": "Akbar",
+        "deva": "अकबर",
+        "wordLimbu": "ᤀᤰᤒᤷ",
+        "wordLatin": "Akbar",
+        "meaning": "अकबर (Akbar)",
+        "emoji": "📖",
+        "freq": 400
+    },
+    {
+        "id": "npw_53_makar",
+        "category": "Word Boss",
+        "char": "ᤔᤁᤷ",
+        "latin": "Makar",
+        "deva": "मकर",
+        "wordLimbu": "ᤔᤁᤷ",
+        "wordLatin": "Makar",
+        "meaning": "मकर (Makar)",
+        "emoji": "📖",
+        "freq": 420
+    },
+    {
+        "id": "npw_54_aman",
+        "category": "Word Boss",
+        "char": "ᤀᤔᤴ",
+        "latin": "Aman",
+        "deva": "अमन",
+        "wordLimbu": "ᤀᤔᤴ",
+        "wordLatin": "Aman",
+        "meaning": "अमन (Aman)",
+        "emoji": "📖",
+        "freq": 440
+    },
+    {
+        "id": "npw_55_unar",
+        "category": "Word Boss",
+        "char": "ᤀᤢᤏᤷ",
+        "latin": "Unar",
+        "deva": "उनर",
+        "wordLimbu": "ᤀᤢᤏᤷ",
+        "wordLatin": "Unar",
+        "meaning": "उनर (Unar)",
+        "emoji": "📖",
+        "freq": 460
+    },
+    {
+        "id": "npw_56_sajal",
+        "category": "Word Boss",
+        "char": "ᤛᤈᤸ",
+        "latin": "Sajal",
+        "deva": "सजल",
+        "wordLimbu": "ᤛᤈᤸ",
+        "wordLatin": "Sajal",
+        "meaning": "सजल (Sajal)",
+        "emoji": "📖",
+        "freq": 480
+    },
+    {
+        "id": "npw_57_aaman",
+        "category": "Word Boss",
+        "char": "ᤀᤠᤔᤴ",
+        "latin": "Aaman",
+        "deva": "आमन",
+        "wordLimbu": "ᤀᤠᤔᤴ",
+        "wordLatin": "Aaman",
+        "meaning": "आमन (Aaman)",
+        "emoji": "📖",
+        "freq": 500
+    },
+    {
+        "id": "npw_58_ichal",
+        "category": "Word Boss",
+        "char": "ᤀᤡᤆᤸ",
+        "latin": "Ichal",
+        "deva": "ईचल",
+        "wordLimbu": "ᤀᤡᤆᤸ",
+        "wordLatin": "Ichal",
+        "meaning": "ईचल (Ichal)",
+        "emoji": "📖",
+        "freq": 520
+    },
+    {
+        "id": "npw_59_ujal",
+        "category": "Word Boss",
+        "char": "ᤀᤢᤈᤸ",
+        "latin": "Ujal",
+        "deva": "उजल",
+        "wordLimbu": "ᤀᤢᤈᤸ",
+        "wordLatin": "Ujal",
+        "meaning": "उजल (Ujal)",
+        "emoji": "📖",
+        "freq": 540
+    },
+    {
+        "id": "npw_60_eman",
+        "category": "Word Boss",
+        "char": "ᤀᤣᤔᤴ",
+        "latin": "Eman",
+        "deva": "एमन",
+        "wordLimbu": "ᤀᤣᤔᤴ",
+        "wordLatin": "Eman",
+        "meaning": "एमन (Eman)",
+        "emoji": "📖",
+        "freq": 320
+    },
+    {
+        "id": "npw_61_sayan",
+        "category": "Word Boss",
+        "char": "ᤛᤕᤴ",
+        "latin": "Sayan",
+        "deva": "सयन",
+        "wordLimbu": "ᤛᤕᤴ",
+        "wordLatin": "Sayan",
+        "meaning": "सयन (Sayan)",
+        "emoji": "📖",
+        "freq": 340
+    },
+    {
+        "id": "npw_62_aisal",
+        "category": "Word Boss",
+        "char": "ᤀᤤᤛᤸ",
+        "latin": "Aisal",
+        "deva": "ऐसल",
+        "wordLimbu": "ᤀᤤᤛᤸ",
+        "wordLatin": "Aisal",
+        "meaning": "ऐसल (Aisal)",
+        "emoji": "📖",
+        "freq": 360
+    },
+    {
+        "id": "npw_63_okhal",
+        "category": "Word Boss",
+        "char": "ᤀᤥᤂᤸ",
+        "latin": "Okhal",
+        "deva": "ओखल",
+        "wordLimbu": "ᤀᤥᤂᤸ",
+        "wordLatin": "Okhal",
+        "meaning": "ओखल (Okhal)",
+        "emoji": "📖",
+        "freq": 380
+    },
+    {
+        "id": "npw_64_aukan",
+        "category": "Word Boss",
+        "char": "ᤀᤦᤁᤴ",
+        "latin": "Aukan",
+        "deva": "औकन",
+        "wordLimbu": "ᤀᤦᤁᤴ",
+        "wordLatin": "Aukan",
+        "meaning": "औकन (Aukan)",
+        "emoji": "📖",
+        "freq": 400
+    },
+    {
+        "id": "npw_65_em",
+        "category": "Word Boss",
+        "char": "ᤀᤣᤶ",
+        "latin": "Em",
+        "deva": "एम",
+        "wordLimbu": "ᤀᤣᤶ",
+        "wordLatin": "Em",
+        "meaning": "एम (Em)",
+        "emoji": "📖",
+        "freq": 420
+    },
+    {
+        "id": "npw_66_aas",
+        "category": "Word Boss",
+        "char": "ᤀᤠᤛ",
+        "latin": "Aas",
+        "deva": "आस",
+        "wordLimbu": "ᤀᤠᤛ",
+        "wordLatin": "Aas",
+        "meaning": "आस (Aas)",
+        "emoji": "📖",
+        "freq": 440
+    }
+];
+
 let NEPALI_FULL_WORDS = [
     {
         "id": "w32_ram",
@@ -7491,7 +8286,7 @@ let SPOKEN_LANGUAGE_ITEMS = [
 let CONSONANT_CHUK_COMBOS = buildConsonantChukCombos(SIRIJONGA_25, CHUK_7_LETTERS);
 let EKTUM_KUSEK_6 = buildEktumKusek6(SIRIJONGA_25);
 let CONSONANT_EKTUM_COMBOS = buildConsonantEktumCombos(SIRIJONGA_25);
-let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...NEPALI_READING_PRACTICE_WORDS, ...NEPALI_FULL_WORDS, ...VOCAB_TRACE_ITEMS, ...SPOKEN_LANGUAGE_ITEMS];
+let ALL_TRACEABLE_ITEMS = [...SIRIJONGA_25, ...KUBUNG_VOWELS_9, ...SAKNAM_8_LETTERS, ...CONSONANT_MATRA_COMBOS, ...CONSONANT_CHUK_COMBOS, ...EKTUM_KUSEK_6, ...CONSONANT_EKTUM_COMBOS, ...CHUK_7_LETTERS, ...KHANIN_NUMBERS, ...EXTRA_NUMBERS, ...NEPALI_READING_PRACTICE_WORDS, ...WORD_BOSS_READING_ITEMS, ...NEPALI_FULL_WORDS, ...VOCAB_TRACE_ITEMS, ...SPOKEN_LANGUAGE_ITEMS];
 let ALL_25_CONSONANT_IDS = SIRIJONGA_25.map(c => c.id);
 
 let NAUKHARI_FORMS = [
@@ -9228,8 +10023,8 @@ let CHAPTERS = [
     },
     {
         "id": 3,
-        "title": "Chapter 3: Grand Script Trials",
-        "subtitle": "All 25 Consonants: Forward & Reverse",
+        "title": "Chapter 3: Word Reading Bosses",
+        "subtitle": "66 Devanagari & Sirijonga Words (Limbu ⇄ Nepali)",
         "badgeColor": "bg-amber-600 text-white"
     },
     {
@@ -9252,50 +10047,50 @@ let CHAPTERS = [
     },
     {
         "id": 7,
-        "title": "Chapter 7: Nepali People Names (L32–42)",
+        "title": "Chapter 7: Nepali People Names (L34–44)",
         "subtitle": "Ram, Sita, Kiran, Anita… in Sirijonga & 7s Speed Read",
         "badgeColor": "bg-cyan-700 text-white"
     },
     {
         "id": 8,
         "title": "Chapter 8: 5–7s Timed Name Speed Read",
-        "subtitle": "Rapid Name & Script Reading Mastery Through Level 50",
+        "subtitle": "Rapid Name & Script Reading Mastery Through Level 52",
         "badgeColor": "bg-teal-700 text-white"
     },
     {
         "id": 9,
         "title": "Chapter 9: Spoken Greetings & Introductions",
-        "subtitle": "Say Sewaro, Nogen, Pronouns & Names in Phedape (L51–58)",
+        "subtitle": "Say Sewaro, Nogen, Pronouns & Names in Phedape (L53–60)",
         "badgeColor": "bg-orange-700 text-white"
     },
     {
         "id": 10,
         "title": "Chapter 10: Spoken Numbers & Market Talk",
-        "subtitle": "Count Things Aloud, Prices (Yang) & Quantity Tests (L59–66)",
+        "subtitle": "Count Things Aloud, Prices (Yang) & Quantity Tests (L61–68)",
         "badgeColor": "bg-sky-700 text-white"
     },
     {
         "id": 11,
         "title": "Chapter 11: Family, Kinship & Village Home",
-        "subtitle": "Talk About Elders, Relatives, Home & Phedap (L67–75)",
+        "subtitle": "Talk About Elders, Relatives, Home & Phedap (L69–77)",
         "badgeColor": "bg-emerald-800 text-white"
     },
     {
         "id": 12,
         "title": "Chapter 12: Daily Verbs, Food & Requests",
-        "subtitle": "Speak Natural SOV Action Sentences & Hospitality (L76–83)",
+        "subtitle": "Speak Natural SOV Action Sentences & Hospitality (L78–85)",
         "badgeColor": "bg-violet-700 text-white"
     },
     {
         "id": 13,
         "title": "Chapter 13: Questions, Nature & Expressions",
-        "subtitle": "Ask Who/What/Where/When & Describe Your World (L84–91)",
+        "subtitle": "Ask Who/What/Where/When & Describe Your World (L86–93)",
         "badgeColor": "bg-fuchsia-700 text-white"
     },
     {
         "id": 14,
         "title": "Chapter 14: Fluent Phedape & Speaking Summit",
-        "subtitle": "Real Conversations, Listening Exams & Level 100 Capstone",
+        "subtitle": "Real Conversations, Listening Exams & Level 102 Capstone",
         "badgeColor": "bg-slatebrand-900 text-goldaccent-400"
     }
 ];
@@ -9436,80 +10231,194 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 3,
         "type": "quiz",
-        "title": "Grand Boss I (All 25)",
-        "icon": "🏆",
+        "title": "Word Boss I (Limbu ➔ Nepali)",
+        "icon": "📖",
         "isBoss": true,
         "quizMode": "forward",
-        "questionCount": 12,
+        "wordBossMode": "limbu_to_nepali",
+        "questionCount": 16,
         "passThreshold": 70,
         "xpReward": 90,
         "poolIds": [
-            "ka",
-            "kha",
-            "ga",
-            "nga",
-            "cha",
-            "chha",
-            "ja",
-            "na",
-            "ta",
-            "tha",
-            "da",
-            "dha",
-            "pa",
-            "pha",
-            "ba",
-            "bha",
-            "ma",
-            "ya",
-            "ra",
-            "la",
-            "wa",
-            "sha",
-            "sa",
-            "ha",
-            "gha"
+            "npw_01_kamal",
+            "npw_02_khadga",
+            "npw_03_jagat",
+            "npw_04_ran",
+            "npw_05_jagan",
+            "npw_06_nayan",
+            "npw_07_janak",
+            "npw_08_man",
+            "npw_09_dhan",
+            "npw_10_layan",
+            "npw_11_tapan",
+            "npw_12_pawan",
+            "npw_13_bal",
+            "npw_14_yam",
+            "npw_15_tap",
+            "npw_16_damar",
+            "npw_17_dhak",
+            "npw_18_jhamak",
+            "npw_19_mahar",
+            "npw_20_lahar",
+            "npw_21_malam",
+            "npw_22_chalan",
+            "npw_23_jalap",
+            "npw_24_bas",
+            "npw_25_ghar",
+            "npw_26_bhal",
+            "npw_27_dal",
+            "npw_28_tak",
+            "npw_29_chamak",
+            "npw_30_lamak",
+            "npw_31_khalbal",
+            "npw_32_pal",
+            "npw_33_jakhamal"
         ],
         "levelNum": 9
     },
     {
         "chapter": 3,
         "type": "quiz",
-        "title": "Grand Boss II (Reverse)",
-        "icon": "🔥",
+        "title": "Word Boss II (Limbu ➔ Nepali)",
+        "icon": "🏆",
+        "isBoss": true,
+        "quizMode": "forward",
+        "wordBossMode": "limbu_to_nepali",
+        "questionCount": 16,
+        "passThreshold": 70,
+        "xpReward": 95,
+        "poolIds": [
+            "npw_34_chhalkapat",
+            "npw_35_chabhat",
+            "npw_36_saral",
+            "npw_37_sadar",
+            "npw_38_madar",
+            "npw_39_pasal",
+            "npw_40_khayar",
+            "npw_41_damak",
+            "npw_42_palpal",
+            "npw_43_amar",
+            "npw_44_aagar",
+            "npw_45_iman",
+            "npw_46_ujan",
+            "npw_47_elan",
+            "npw_48_aait",
+            "npw_49_ain",
+            "npw_50_om",
+            "npw_51_ausat",
+            "npw_52_akbar",
+            "npw_53_makar",
+            "npw_54_aman",
+            "npw_55_unar",
+            "npw_56_sajal",
+            "npw_57_aaman",
+            "npw_58_ichal",
+            "npw_59_ujal",
+            "npw_60_eman",
+            "npw_61_sayan",
+            "npw_62_aisal",
+            "npw_63_okhal",
+            "npw_64_aukan",
+            "npw_65_em",
+            "npw_66_aas"
+        ],
+        "levelNum": 10
+    },
+    {
+        "chapter": 3,
+        "type": "quiz",
+        "title": "Word Boss III (Nepali ➔ Limbu)",
+        "icon": "⚡",
         "isBoss": true,
         "quizMode": "reverse",
-        "questionCount": 12,
+        "wordBossMode": "nepali_to_limbu",
+        "questionCount": 16,
         "passThreshold": 70,
         "xpReward": 100,
         "poolIds": [
-            "ka",
-            "kha",
-            "ga",
-            "nga",
-            "cha",
-            "chha",
-            "ja",
-            "na",
-            "ta",
-            "tha",
-            "da",
-            "dha",
-            "pa",
-            "pha",
-            "ba",
-            "bha",
-            "ma",
-            "ya",
-            "ra",
-            "la",
-            "wa",
-            "sha",
-            "sa",
-            "ha",
-            "gha"
+            "npw_01_kamal",
+            "npw_02_khadga",
+            "npw_03_jagat",
+            "npw_04_ran",
+            "npw_05_jagan",
+            "npw_06_nayan",
+            "npw_07_janak",
+            "npw_08_man",
+            "npw_09_dhan",
+            "npw_10_layan",
+            "npw_11_tapan",
+            "npw_12_pawan",
+            "npw_13_bal",
+            "npw_14_yam",
+            "npw_15_tap",
+            "npw_16_damar",
+            "npw_17_dhak",
+            "npw_18_jhamak",
+            "npw_19_mahar",
+            "npw_20_lahar",
+            "npw_21_malam",
+            "npw_22_chalan",
+            "npw_23_jalap",
+            "npw_24_bas",
+            "npw_25_ghar",
+            "npw_26_bhal",
+            "npw_27_dal",
+            "npw_28_tak",
+            "npw_29_chamak",
+            "npw_30_lamak",
+            "npw_31_khalbal",
+            "npw_32_pal",
+            "npw_33_jakhamal"
         ],
-        "levelNum": 10
+        "levelNum": 11
+    },
+    {
+        "chapter": 3,
+        "type": "quiz",
+        "title": "Word Boss IV (Nepali ➔ Limbu)",
+        "icon": "🔥",
+        "isBoss": true,
+        "quizMode": "reverse",
+        "wordBossMode": "nepali_to_limbu",
+        "questionCount": 16,
+        "passThreshold": 70,
+        "xpReward": 110,
+        "poolIds": [
+            "npw_34_chhalkapat",
+            "npw_35_chabhat",
+            "npw_36_saral",
+            "npw_37_sadar",
+            "npw_38_madar",
+            "npw_39_pasal",
+            "npw_40_khayar",
+            "npw_41_damak",
+            "npw_42_palpal",
+            "npw_43_amar",
+            "npw_44_aagar",
+            "npw_45_iman",
+            "npw_46_ujan",
+            "npw_47_elan",
+            "npw_48_aait",
+            "npw_49_ain",
+            "npw_50_om",
+            "npw_51_ausat",
+            "npw_52_akbar",
+            "npw_53_makar",
+            "npw_54_aman",
+            "npw_55_unar",
+            "npw_56_sajal",
+            "npw_57_aaman",
+            "npw_58_ichal",
+            "npw_59_ujal",
+            "npw_60_eman",
+            "npw_61_sayan",
+            "npw_62_aisal",
+            "npw_63_okhal",
+            "npw_64_aukan",
+            "npw_65_em",
+            "npw_66_aas"
+        ],
+        "levelNum": 12
     },
     {
         "chapter": 4,
@@ -9523,7 +10432,7 @@ let ADVENTURE_LEVELS = [
             "v_u",
             "v_e"
         ],
-        "levelNum": 11
+        "levelNum": 13
     },
     {
         "chapter": 4,
@@ -9536,7 +10445,7 @@ let ADVENTURE_LEVELS = [
             "v_au",
             "v_ae"
         ],
-        "levelNum": 12
+        "levelNum": 14
     },
     {
         "chapter": 4,
@@ -9559,7 +10468,7 @@ let ADVENTURE_LEVELS = [
             "v_au",
             "v_ae"
         ],
-        "levelNum": 13
+        "levelNum": 15
     },
     {
         "chapter": 5,
@@ -9576,7 +10485,7 @@ let ADVENTURE_LEVELS = [
             "m_au",
             "m_ae"
         ],
-        "levelNum": 14
+        "levelNum": 16
     },
     {
         "chapter": 5,
@@ -9593,7 +10502,7 @@ let ADVENTURE_LEVELS = [
             "ka_au",
             "ka_ae"
         ],
-        "levelNum": 15
+        "levelNum": 17
     },
     {
         "chapter": 5,
@@ -9616,7 +10525,7 @@ let ADVENTURE_LEVELS = [
             "sa_i",
             "wa_o"
         ],
-        "levelNum": 16
+        "levelNum": 18
     },
     {
         "chapter": 5,
@@ -9639,7 +10548,7 @@ let ADVENTURE_LEVELS = [
             "ga_e",
             "sa_u"
         ],
-        "levelNum": 17
+        "levelNum": 19
     },
     {
         "chapter": 5,
@@ -9684,7 +10593,7 @@ let ADVENTURE_LEVELS = [
             "ba_o",
             "ha_au"
         ],
-        "levelNum": 18
+        "levelNum": 20
     },
     {
         "chapter": 5,
@@ -9730,7 +10639,7 @@ let ADVENTURE_LEVELS = [
             "nga_au",
             "nga_ae"
         ],
-        "levelNum": 19
+        "levelNum": 21
     },
     {
         "chapter": 5,
@@ -9776,7 +10685,7 @@ let ADVENTURE_LEVELS = [
             "nga_au",
             "nga_ae"
         ],
-        "levelNum": 20
+        "levelNum": 22
     },
     {
         "chapter": 6,
@@ -9793,7 +10702,7 @@ let ADVENTURE_LEVELS = [
             "c_r",
             "c_l"
         ],
-        "levelNum": 21
+        "levelNum": 23
     },
     {
         "chapter": 6,
@@ -9816,7 +10725,7 @@ let ADVENTURE_LEVELS = [
             "cjk_ya_c_m",
             "cjk_ba_c_t"
         ],
-        "levelNum": 22
+        "levelNum": 24
     },
     {
         "chapter": 6,
@@ -9855,7 +10764,7 @@ let ADVENTURE_LEVELS = [
             "cjk_bha_c_p",
             "cjk_sha_c_l"
         ],
-        "levelNum": 23
+        "levelNum": 25
     },
     {
         "chapter": 6,
@@ -9870,7 +10779,7 @@ let ADVENTURE_LEVELS = [
             "ektum_kusek_kemphreng",
             "ektum_kusek_sai"
         ],
-        "levelNum": 24
+        "levelNum": 26
     },
     {
         "chapter": 6,
@@ -9893,7 +10802,7 @@ let ADVENTURE_LEVELS = [
             "cek_la_k_kemphreng",
             "cek_wa_k_sai"
         ],
-        "levelNum": 25
+        "levelNum": 27
     },
     {
         "chapter": 6,
@@ -9932,7 +10841,7 @@ let ADVENTURE_LEVELS = [
             "cek_sha_k_kemphreng",
             "cek_bha_k_sai"
         ],
-        "levelNum": 26
+        "levelNum": 28
     },
     {
         "chapter": 6,
@@ -9955,7 +10864,7 @@ let ADVENTURE_LEVELS = [
             "np_pani",
             "np_ghar"
         ],
-        "levelNum": 27
+        "levelNum": 29
     },
     {
         "chapter": 6,
@@ -10252,7 +11161,7 @@ let ADVENTURE_LEVELS = [
                 ]
             }
         ],
-        "levelNum": 28
+        "levelNum": 30
     },
     {
         "chapter": 6,
@@ -10275,12 +11184,12 @@ let ADVENTURE_LEVELS = [
             "np_bhat",
             "np_chiya"
         ],
-        "levelNum": 29
+        "levelNum": 31
     },
     {
         "chapter": 6,
         "type": "quiz",
-        "title": "Grand Test: Reading & Words (1–30)",
+        "title": "Grand Test: Reading & Words (1–32)",
         "icon": "👑",
         "isBoss": true,
         "quizMode": "forward",
@@ -10314,7 +11223,7 @@ let ADVENTURE_LEVELS = [
             "np_bhat",
             "np_chiya"
         ],
-        "levelNum": 30
+        "levelNum": 32
     },
     {
         "chapter": 6,
@@ -10392,7 +11301,7 @@ let ADVENTURE_LEVELS = [
             "dha_au",
             "dha_ae"
         ],
-        "levelNum": 31
+        "levelNum": 33
     },
     {
         "chapter": 7,
@@ -10409,7 +11318,7 @@ let ADVENTURE_LEVELS = [
             "w32_rita",
             "w32_mina"
         ],
-        "levelNum": 32
+        "levelNum": 34
     },
     {
         "chapter": 7,
@@ -10426,7 +11335,7 @@ let ADVENTURE_LEVELS = [
             "w33_kailash",
             "w33_saroj"
         ],
-        "levelNum": 33
+        "levelNum": 35
     },
     {
         "chapter": 7,
@@ -10443,7 +11352,7 @@ let ADVENTURE_LEVELS = [
             "w34_sagar",
             "w34_rajan"
         ],
-        "levelNum": 34
+        "levelNum": 36
     },
     {
         "chapter": 7,
@@ -10777,7 +11686,7 @@ let ADVENTURE_LEVELS = [
                 ]
             }
         ],
-        "levelNum": 35
+        "levelNum": 37
     },
     {
         "chapter": 7,
@@ -10794,7 +11703,7 @@ let ADVENTURE_LEVELS = [
             "w36_nisha",
             "w36_puja"
         ],
-        "levelNum": 36
+        "levelNum": 38
     },
     {
         "chapter": 7,
@@ -10811,7 +11720,7 @@ let ADVENTURE_LEVELS = [
             "w37_bikash",
             "w37_manish"
         ],
-        "levelNum": 37
+        "levelNum": 39
     },
     {
         "chapter": 7,
@@ -10828,7 +11737,7 @@ let ADVENTURE_LEVELS = [
             "w38_srijana",
             "w38_tika"
         ],
-        "levelNum": 38
+        "levelNum": 40
     },
     {
         "chapter": 7,
@@ -11174,7 +12083,7 @@ let ADVENTURE_LEVELS = [
                 ]
             }
         ],
-        "levelNum": 39
+        "levelNum": 41
     },
     {
         "chapter": 7,
@@ -11237,7 +12146,7 @@ let ADVENTURE_LEVELS = [
             "w38_srijana",
             "w38_tika"
         ],
-        "levelNum": 40
+        "levelNum": 42
     },
     {
         "chapter": 7,
@@ -11269,7 +12178,7 @@ let ADVENTURE_LEVELS = [
             "w33_kailash",
             "w33_saroj"
         ],
-        "levelNum": 41
+        "levelNum": 43
     },
     {
         "chapter": 7,
@@ -11301,7 +12210,7 @@ let ADVENTURE_LEVELS = [
             "w36_nisha",
             "w36_puja"
         ],
-        "levelNum": 42
+        "levelNum": 44
     },
     {
         "chapter": 8,
@@ -11337,7 +12246,7 @@ let ADVENTURE_LEVELS = [
             "w36_sarita",
             "w36_kabita"
         ],
-        "levelNum": 43
+        "levelNum": 45
     },
     {
         "chapter": 8,
@@ -11369,7 +12278,7 @@ let ADVENTURE_LEVELS = [
             "w34_sagar",
             "w34_rajan"
         ],
-        "levelNum": 44
+        "levelNum": 46
     },
     {
         "chapter": 8,
@@ -11401,7 +12310,7 @@ let ADVENTURE_LEVELS = [
             "w38_srijana",
             "w38_tika"
         ],
-        "levelNum": 45
+        "levelNum": 47
     },
     {
         "chapter": 8,
@@ -11449,7 +12358,7 @@ let ADVENTURE_LEVELS = [
             "w38_srijana",
             "w38_tika"
         ],
-        "levelNum": 46
+        "levelNum": 48
     },
     {
         "chapter": 8,
@@ -11488,7 +12397,7 @@ let ADVENTURE_LEVELS = [
             "w32_rita",
             "w32_mina"
         ],
-        "levelNum": 47
+        "levelNum": 49
     },
     {
         "chapter": 8,
@@ -11552,7 +12461,7 @@ let ADVENTURE_LEVELS = [
             "w38_srijana",
             "w38_tika"
         ],
-        "levelNum": 48
+        "levelNum": 50
     },
     {
         "chapter": 8,
@@ -11616,12 +12525,12 @@ let ADVENTURE_LEVELS = [
             "w38_srijana",
             "w38_tika"
         ],
-        "levelNum": 49
+        "levelNum": 51
     },
     {
         "chapter": 8,
         "type": "quiz",
-        "title": "Milestone 50: 5s Master Name Reader",
+        "title": "Milestone 52: 5s Master Name Reader",
         "icon": "🏆",
         "isBoss": true,
         "quizMode": "forward",
@@ -11696,10 +12605,10 @@ let ADVENTURE_LEVELS = [
             "np_mato",
             "np_pyar"
         ],
-        "levelNum": 50
+        "levelNum": 52
     },
     {
-        "levelNum": 51,
+        "levelNum": 53,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -11716,7 +12625,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 52,
+        "levelNum": 54,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -11734,7 +12643,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 53,
+        "levelNum": 55,
         "chapter": 9,
         "type": "tiles",
         "mode": "dialogue",
@@ -11898,7 +12807,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 54,
+        "levelNum": 56,
         "chapter": 9,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -11924,7 +12833,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 55,
+        "levelNum": 57,
         "chapter": 9,
         "type": "saknam",
         "passThreshold": 70,
@@ -12103,7 +13012,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 56,
+        "levelNum": 58,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -12120,7 +13029,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 57,
+        "levelNum": 59,
         "chapter": 9,
         "type": "tiles",
         "mode": "dialogue",
@@ -12263,7 +13172,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 58,
+        "levelNum": 60,
         "chapter": 9,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12293,7 +13202,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 59,
+        "levelNum": 61,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -12311,7 +13220,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 60,
+        "levelNum": 62,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -12328,7 +13237,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 61,
+        "levelNum": 63,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -12344,7 +13253,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 62,
+        "levelNum": 64,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12371,7 +13280,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 63,
+        "levelNum": 65,
         "chapter": 10,
         "type": "tiles",
         "mode": "dialogue",
@@ -12527,7 +13436,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 64,
+        "levelNum": 66,
         "chapter": 10,
         "type": "saknam",
         "passThreshold": 70,
@@ -12706,7 +13615,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 65,
+        "levelNum": 67,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12734,7 +13643,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 66,
+        "levelNum": 68,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12765,7 +13674,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 67,
+        "levelNum": 69,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -12781,7 +13690,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 68,
+        "levelNum": 70,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -12797,7 +13706,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 69,
+        "levelNum": 71,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -12813,7 +13722,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 70,
+        "levelNum": 72,
         "chapter": 11,
         "type": "tiles",
         "mode": "dialogue",
@@ -12944,7 +13853,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 71,
+        "levelNum": 73,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12973,7 +13882,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 72,
+        "levelNum": 74,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13002,7 +13911,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 73,
+        "levelNum": 75,
         "chapter": 11,
         "type": "saknam",
         "passThreshold": 70,
@@ -13181,7 +14090,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 74,
+        "levelNum": 76,
         "chapter": 11,
         "type": "tiles",
         "mode": "dialogue",
@@ -13324,7 +14233,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 75,
+        "levelNum": 77,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13353,7 +14262,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 76,
+        "levelNum": 78,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -13369,7 +14278,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 77,
+        "levelNum": 79,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -13385,7 +14294,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 78,
+        "levelNum": 80,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -13401,7 +14310,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 79,
+        "levelNum": 81,
         "chapter": 12,
         "type": "tiles",
         "mode": "dialogue",
@@ -13561,7 +14470,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 80,
+        "levelNum": 82,
         "chapter": 12,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13589,7 +14498,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 81,
+        "levelNum": 83,
         "chapter": 12,
         "type": "tiles",
         "mode": "dialogue",
@@ -13736,7 +14645,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 82,
+        "levelNum": 84,
         "chapter": 12,
         "type": "saknam",
         "passThreshold": 70,
@@ -13915,7 +14824,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 83,
+        "levelNum": 85,
         "chapter": 12,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13943,7 +14852,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 84,
+        "levelNum": 86,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -13959,7 +14868,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 85,
+        "levelNum": 87,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -13976,7 +14885,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 86,
+        "levelNum": 88,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -13992,7 +14901,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 87,
+        "levelNum": 89,
         "chapter": 13,
         "type": "tiles",
         "mode": "dialogue",
@@ -14127,7 +15036,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 88,
+        "levelNum": 90,
         "chapter": 13,
         "type": "saknam",
         "passThreshold": 70,
@@ -14306,7 +15215,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 89,
+        "levelNum": 91,
         "chapter": 13,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14335,7 +15244,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 90,
+        "levelNum": 92,
         "chapter": 13,
         "type": "tiles",
         "mode": "dialogue",
@@ -14462,7 +15371,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 91,
+        "levelNum": 93,
         "chapter": 13,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14492,7 +15401,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 92,
+        "levelNum": 94,
         "chapter": 14,
         "type": "speak",
         "speakMode": true,
@@ -14508,7 +15417,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 93,
+        "levelNum": 95,
         "chapter": 14,
         "type": "tiles",
         "mode": "dialogue",
@@ -14647,7 +15556,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 94,
+        "levelNum": 96,
         "chapter": 14,
         "type": "tiles",
         "mode": "dialogue",
@@ -14794,7 +15703,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 95,
+        "levelNum": 97,
         "chapter": 14,
         "type": "saknam",
         "passThreshold": 75,
@@ -14973,7 +15882,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 96,
+        "levelNum": 98,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15003,7 +15912,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 97,
+        "levelNum": 99,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15042,7 +15951,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 98,
+        "levelNum": 100,
         "chapter": 14,
         "type": "tiles",
         "mode": "dialogue",
@@ -15246,7 +16155,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 99,
+        "levelNum": 101,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15284,12 +16193,12 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 100,
+        "levelNum": 102,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
         "quizMode": "listen",
-        "title": "Level 100: Fluent Yakthung Speaker Capstone",
+        "title": "Level 102: Fluent Yakthung Speaker Capstone",
         "icon": "🌟",
         "xpReward": 300,
         "questionCount": 20,
@@ -15342,6 +16251,7 @@ function applyCurriculumData(data) {
     if (data.consonantMatraCombos && Array.isArray(data.consonantMatraCombos)) CONSONANT_MATRA_COMBOS = data.consonantMatraCombos;
     if (data.vocabTraceItems && Array.isArray(data.vocabTraceItems)) VOCAB_TRACE_ITEMS = data.vocabTraceItems;
     if (data.nepaliReadingPracticeWords && Array.isArray(data.nepaliReadingPracticeWords)) NEPALI_READING_PRACTICE_WORDS = data.nepaliReadingPracticeWords;
+    if (data.wordBossReadingItems && Array.isArray(data.wordBossReadingItems)) WORD_BOSS_READING_ITEMS = data.wordBossReadingItems;
     if (data.nepaliFullWords && Array.isArray(data.nepaliFullWords)) NEPALI_FULL_WORDS = data.nepaliFullWords;
     if (data.spokenLanguageItems && Array.isArray(data.spokenLanguageItems)) SPOKEN_LANGUAGE_ITEMS = data.spokenLanguageItems;
 
@@ -15379,6 +16289,7 @@ function applyCurriculumData(data) {
         ...EXTRA_NUMBERS,
         ...VOCAB_TRACE_ITEMS,
         ...NEPALI_READING_PRACTICE_WORDS,
+        ...WORD_BOSS_READING_ITEMS,
         ...NEPALI_FULL_WORDS,
         ...SPOKEN_LANGUAGE_ITEMS
     ];

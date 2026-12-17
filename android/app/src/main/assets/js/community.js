@@ -600,8 +600,33 @@ function onNativeRewardedAdComplete(rewardTag) {
 }
 
 // -------------------- 4. DONATE / SUPPORT MODAL --------------------
+function selectDonateMethod(method) {
+    if (typeof triggerHaptic === 'function' && method) triggerHaptic('light');
+    const esewaBtn = document.getElementById('donateOptEsewa');
+    const bankBtn = document.getElementById('donateOptBank');
+    const hint = document.getElementById('donateChooserHint');
+    const esewaPanel = document.getElementById('donatePanelEsewa');
+    const bankPanel = document.getElementById('donatePanelBank');
+
+    if (hint) hint.classList.toggle('hidden', Boolean(method));
+    if (esewaPanel) esewaPanel.classList.toggle('hidden', method !== 'esewa');
+    if (bankPanel) bankPanel.classList.toggle('hidden', method !== 'bank');
+
+    if (esewaBtn) {
+        esewaBtn.className = method === 'esewa'
+            ? 'tactile-btn p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 flex flex-col items-center justify-center gap-2 cursor-pointer transition shadow-lg ring-2 ring-emerald-400/30'
+            : 'tactile-btn p-3 rounded-2xl bg-[#151d30] hover:bg-[#1a253d] border border-emerald-400/35 flex flex-col items-center justify-center gap-2 cursor-pointer transition shadow-md';
+    }
+    if (bankBtn) {
+        bankBtn.className = method === 'bank'
+            ? 'tactile-btn p-3 rounded-2xl bg-sky-500/20 border-2 border-sky-400 flex flex-col items-center justify-center gap-2 cursor-pointer transition shadow-lg ring-2 ring-sky-400/30'
+            : 'tactile-btn p-3 rounded-2xl bg-[#151d30] hover:bg-[#1a253d] border border-sky-400/35 flex flex-col items-center justify-center gap-2 cursor-pointer transition shadow-md';
+    }
+}
+
 function openDonateModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    selectDonateMethod(null);
     const m = document.getElementById('donateModal');
     if (m) m.classList.remove('hidden');
 }
@@ -647,6 +672,7 @@ if (typeof window !== 'undefined') {
     window.claimPendingRewardAd = claimPendingRewardAd;
     window.cancelRewardAdModal = cancelRewardAdModal;
     window.onNativeRewardedAdComplete = onNativeRewardedAdComplete;
+    window.selectDonateMethod = selectDonateMethod;
     window.openDonateModal = openDonateModal;
     window.closeDonateModal = closeDonateModal;
     window.copySupportDetails = copySupportDetails;

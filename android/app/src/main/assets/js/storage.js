@@ -248,7 +248,7 @@ const AI_PASS_PLANS = {
         rankTitle: 'Visitor (No Rank)',
         credits: 0,
         maxModel: 'none',
-        perks: ['Levels 1–100 lessons & neural audio', 'Instant script transliterator']
+        perks: ['Levels 1–102 lessons & neural audio', 'Instant script transliterator']
     },
     normal: {
         id: 'normal',

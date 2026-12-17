@@ -3,7 +3,7 @@
  * Enables 100% offline access, caching modular scripts, curriculum, audio, and UI shell.
  */
 
-const CACHE_NAME = 'yakthung-pan-v63';
+const CACHE_NAME = 'yakthung-pan-v64';
 
 const CORE_ASSETS = [
     './',
@@ -16,6 +16,10 @@ const CORE_ASSETS = [
     './icons/icon-512.png',
     './icons/apple-touch-icon.png',
     './img/new-logo.png',
+    './img/qr_esewa.jpg',
+    './img/qr_bank.jpg',
+    './img/icon_esewa.png',
+    './img/icon_bank.jpg',
     './img/chuk_sak_book_upright.jpg',
     './fonts/NotoSansLimbu-Regular.ttf',
     './audio/ka.mp3',
@@ -26,16 +30,16 @@ const CORE_ASSETS = [
     './js/auth.js?v=36',
     './js/credits.js?v=27',
     './js/audio.js?v=29',
-    './js/curriculum.js?v=45',
-    './js/storage.js?v=38',
+    './js/curriculum.js?v=46',
+    './js/storage.js?v=39',
     './js/map.js?v=34',
     './js/chart.js?v=29',
     './js/tracing.js?v=39',
-    './js/quiz.js?v=40',
+    './js/quiz.js?v=41',
     './js/saknam.js?v=36',
     './js/tiles.js?v=39',
     './js/speak.js?v=1',
-    './js/community.js?v=2',
+    './js/community.js?v=3',
     './js/keyboard.js?v=3',
     './js/ai.js?v=10',
     './js/app.js?v=46'

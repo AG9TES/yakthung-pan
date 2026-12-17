@@ -1527,36 +1527,72 @@
 
                 <div class="p-4 overflow-y-auto space-y-3 text-xs text-slate-200 no-scrollbar">
                     <p class="text-[11px] text-slate-300 leading-relaxed">
-                        Every contribution helps record native Phedape Elder audio, expand Levels 1–100 lessons, and cover cloud &amp; AI server costs so the script stays free for all learners worldwide.
+                        Every contribution helps record native Phedape Elder audio, expand lessons, and keep Yakthung Pan free worldwide. Choose a support method below:
                     </p>
 
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <button type="button" onclick="copySupportDetails('NPR 100 Support', 'eSewa / Khalti • Yakthung Pan Supporter (NPR 100)')" class="tactile-btn p-2.5 rounded-2xl bg-[#151d30] border border-white/15 hover:border-rose-400/50 cursor-pointer">
-                            <div class="text-base">☕</div>
-                            <div class="font-black text-amber-300">NPR 100</div>
-                            <div class="text-[9px] text-slate-400">~ $1 USD</div>
+                    <!-- Two Support Method Options: eSewa & Banking -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="donateOptEsewa" type="button" onclick="selectDonateMethod('esewa')" class="tactile-btn p-3 rounded-2xl bg-[#151d30] hover:bg-[#1a253d] border border-emerald-400/35 flex flex-col items-center justify-center gap-2 cursor-pointer transition shadow-md">
+                            <div class="w-full h-11 rounded-xl bg-white px-2.5 py-1.5 flex items-center justify-center overflow-hidden shadow-inner">
+                                <img src="img/icon_esewa.png" alt="eSewa" class="max-h-8 w-auto object-contain">
+                            </div>
+                            <span class="text-xs font-black text-emerald-300">eSewa</span>
                         </button>
-                        <button type="button" onclick="copySupportDetails('NPR 500 Support', 'eSewa / Khalti • Yakthung Pan Supporter (NPR 500)')" class="tactile-btn p-2.5 rounded-2xl bg-rose-500/15 border border-rose-400/40 hover:brightness-110 cursor-pointer">
-                            <div class="text-base">🥁</div>
-                            <div class="font-black text-white">NPR 500</div>
-                            <div class="text-[9px] text-rose-200">Popular • $4</div>
-                        </button>
-                        <button type="button" onclick="copySupportDetails('Sponsor Supporter', 'Yakthung Pan Heritage Sponsor (NPR 1500 / $12)')" class="tactile-btn p-2.5 rounded-2xl bg-[#151d30] border border-white/15 hover:border-amber-400/50 cursor-pointer">
-                            <div class="text-base">🏔️</div>
-                            <div class="font-black text-emerald-300">NPR 1500</div>
-                            <div class="text-[9px] text-slate-400">Heritage • $12</div>
+
+                        <button id="donateOptBank" type="button" onclick="selectDonateMethod('bank')" class="tactile-btn p-3 rounded-2xl bg-[#151d30] hover:bg-[#1a253d] border border-sky-400/35 flex flex-col items-center justify-center gap-2 cursor-pointer transition shadow-md">
+                            <div class="w-full h-11 rounded-xl bg-white px-2.5 py-1 flex items-center justify-center overflow-hidden shadow-inner">
+                                <img src="img/icon_bank.jpg" alt="Bank Transfer" class="max-h-9 w-auto object-contain">
+                            </div>
+                            <span class="text-xs font-black text-sky-300">Banking</span>
                         </button>
                     </div>
 
-                    <div class="p-3 rounded-2xl bg-[#151d30] border border-white/15 space-y-2">
-                        <div class="font-extrabold text-amber-300 text-[11px]">How to Send Support (Nepal &amp; Diaspora)</div>
-                        <div class="flex items-center justify-between gap-2 bg-slate-950/60 p-2 rounded-xl border border-white/10">
-                            <span class="text-[11px] font-semibold text-slate-200">🇳🇵 eSewa / Khalti • Yakthung Pan</span>
-                            <button type="button" onclick="copySupportDetails('Support Contact', 'ag9tes.yt@gmail.com')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-extrabold cursor-pointer">📋 Copy Email</button>
+                    <div id="donateChooserHint" class="p-3 rounded-2xl bg-[#151d30]/70 border border-white/10 text-center text-[11px] text-slate-300 font-semibold">
+                        Select <span class="text-emerald-300 font-bold">eSewa</span> or <span class="text-sky-300 font-bold">Banking</span> above to view QR &amp; account details.
+                    </div>
+
+                    <!-- eSewa Panel: Only QR + Name & Number -->
+                    <div id="donatePanelEsewa" class="hidden p-4 rounded-2xl bg-[#151d30] border border-emerald-400/35 flex flex-col items-center text-center space-y-3 animate-card-in">
+                        <div class="p-2.5 rounded-2xl bg-white shadow-lg">
+                            <img src="img/qr_esewa.jpg" alt="eSewa QR Code" class="w-48 h-48 object-contain rounded-lg">
                         </div>
-                        <div class="flex items-center justify-between gap-2 bg-slate-950/60 p-2 rounded-xl border border-white/10">
-                            <span class="text-[11px] font-semibold text-slate-200">👑 Want AI Ranks &amp; Ad-Free Too?</span>
-                            <button type="button" onclick="closeDonateModal(); dismissWelcomeScreen(true); switchNavTab('ai');" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold cursor-pointer">View Ranks →</button>
+                        <div class="space-y-1 w-full">
+                            <div class="text-sm font-black text-white">Lajehang Limbu</div>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="font-mono text-sm font-extrabold text-emerald-300 tracking-wide">9804281020</span>
+                                <button type="button" onclick="copySupportDetails('eSewa Number', '9804281020')" class="tactile-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-200 cursor-pointer">📋 Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banking Panel: QR + Bank Details -->
+                    <div id="donatePanelBank" class="hidden p-4 rounded-2xl bg-[#151d30] border border-sky-400/35 flex flex-col items-center space-y-3 animate-card-in">
+                        <div class="p-2.5 rounded-2xl bg-white shadow-lg">
+                            <img src="img/qr_bank.jpg" alt="Rastriya Banijya Bank QR Code" class="w-48 h-48 object-contain rounded-lg">
+                        </div>
+                        <div class="w-full space-y-1.5 text-left bg-slate-950/60 p-3 rounded-xl border border-white/10 text-[11px]">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-400 font-bold">BANK NAME</span>
+                                <span class="font-extrabold text-white text-right">Rastriya Banijya Bank</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
+                                <span class="text-slate-400 font-bold">Account Name</span>
+                                <span class="font-extrabold text-amber-300 text-right">NINGWAHANG LIMBU</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
+                                <span class="text-slate-400 font-bold">BANK ID</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-mono font-extrabold text-sky-300">2160100052501010</span>
+                                    <button type="button" onclick="copySupportDetails('Bank ID', '2160100052501010')" class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/35 text-[9px] font-extrabold cursor-pointer">📋</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
+                                <span class="text-slate-400 font-bold">SWIFT Code</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-mono font-extrabold text-emerald-300">RBBANPKA</span>
+                                    <button type="button" onclick="copySupportDetails('SWIFT Code', 'RBBANPKA')" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 text-[9px] font-extrabold cursor-pointer">📋</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1962,8 +1998,8 @@
     <!-- MODULAR APPLICATION ENGINE                                -->
     <!-- ========================================================= -->
     <script src="js/i18n.js?v=30"></script>
-    <script src="js/curriculum.js?v=45"></script>
-    <script src="js/storage.js?v=38"></script>
+    <script src="js/curriculum.js?v=46"></script>
+    <script src="js/storage.js?v=39"></script>
     <script src="js/custom-audio.js?v=27"></script>
     <script src="js/auth.js?v=36"></script>
     <script src="js/credits.js?v=27"></script>
@@ -1971,11 +2007,11 @@
     <script src="js/map.js?v=34"></script>
     <script src="js/chart.js?v=29"></script>
     <script src="js/tracing.js?v=39"></script>
-    <script src="js/quiz.js?v=40"></script>
+    <script src="js/quiz.js?v=41"></script>
     <script src="js/saknam.js?v=36"></script>
     <script src="js/tiles.js?v=39"></script>
     <script src="js/speak.js?v=1"></script>
-    <script src="js/community.js?v=2"></script>
+    <script src="js/community.js?v=3"></script>
     <script src="js/keyboard.js?v=3"></script>
     <script src="js/ai.js?v=10"></script>
     <script src="js/app.js?v=46"></script>

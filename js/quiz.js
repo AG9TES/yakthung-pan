@@ -28,6 +28,7 @@ function formatQuizTargetMeaning(item) {
         }
         return `${item.englishWord} • ${item.deva} (${item.latin})`;
     }
+    if (item.id && item.id.startsWith('npw_')) return `${item.deva} (${item.latin})`;
     if (item.id && item.id.startsWith('np_')) return `${(item.meaning || '').split('•')[0].trim()} (${item.latin})`;
     if (item.meaning && item.id && /^(sp_|v_|p_|w_)/.test(item.id)) {
         return `"${item.latin}" — ${item.meaning} (${item.deva})`;
@@ -191,10 +192,13 @@ function renderQuizQuestion() {
     const q = session.quizQuestions[session.stepIdx];
     const isReverse = lvl.quizMode === 'reverse';
     const isListen = lvl.quizMode === 'listen';
+    const wordBossMode = lvl.wordBossMode || '';
+    const isWordBossLimbuToNepali = wordBossMode === 'limbu_to_nepali';
+    const isWordBossNepaliToLimbu = wordBossMode === 'nepali_to_limbu';
     const isLanguageQuiz = Boolean(lvl.isLanguageQuiz);
     const timeLimitSec = Number(lvl.timeLimitSec) || 0;
     const isSpokenVocab = Boolean(q && q.target && q.target.id && /^(sp_|v_|p_)/.test(q.target.id));
-    const isWordItem = Boolean(q && q.target && (q.target.englishWord || (q.target.id && (q.target.id.startsWith('w3') || q.target.id.startsWith('np_')))));
+    const isWordItem = Boolean(q && q.target && (q.target.englishWord || (q.target.id && (q.target.id.startsWith('w3') || q.target.id.startsWith('np_') || q.target.id.startsWith('npw_')))));
     session.quizAnswered = false;
     session.quizHintUsed = false;
 
@@ -209,11 +213,15 @@ function renderQuizQuestion() {
     document.getElementById('lessonProgressBar').style.width = `${Math.round(((session.stepIdx + 1) / total) * 100)}%`;
     document.getElementById('quizBossBadge').textContent = timeLimitSec > 0
         ? `⏱️ ${timeLimitSec}s Speed ${isListen ? 'Listening' : (isLanguageQuiz ? 'Speaking' : (isReverse ? 'Reverse' : 'Read'))} • ${lvl.passThreshold || 70}% Goal`
-        : (isListen
-            ? `🎧 Listening & Speaking Test • ${lvl.passThreshold || 70}% Goal`
-            : (isReverse
-                ? `🔥 Reverse ${isLanguageQuiz ? 'Speaking' : 'Boss'} • ${lvl.passThreshold || 70}% Goal`
-                : `${isLanguageQuiz ? '🗣️ Speaking & Language Test' : '👑 Boss Quiz'} • ${lvl.passThreshold || 70}% Goal`));
+        : (isWordBossLimbuToNepali
+            ? `📖 Limbu ➔ Nepali Word Boss • ${lvl.passThreshold || 70}% Goal`
+            : (isWordBossNepaliToLimbu
+                ? `🔥 Nepali ➔ Limbu Word Boss • ${lvl.passThreshold || 70}% Goal`
+                : (isListen
+                    ? `🎧 Listening & Speaking Test • ${lvl.passThreshold || 70}% Goal`
+                    : (isReverse
+                        ? `🔥 Reverse ${isLanguageQuiz ? 'Speaking' : 'Boss'} • ${lvl.passThreshold || 70}% Goal`
+                        : `${isLanguageQuiz ? '🗣️ Speaking & Language Test' : '👑 Boss Quiz'} • ${lvl.passThreshold || 70}% Goal`))));
 
     updateQuizPassMeter();
 
@@ -230,6 +238,14 @@ function renderQuizQuestion() {
         bigGlyphEl.className = 'text-5xl sm:text-6xl py-2 select-none';
         bigGlyphEl.textContent = '🎧🗣️';
         revHintEl.textContent = 'Tap "Hear Sound" below to replay the spoken phrase';
+    } else if (isWordBossNepaliToLimbu) {
+        promptSubEl.textContent = 'Read this Nepali word & click the matching Sirijonga script:';
+        bigGlyphEl.classList.add('hidden');
+        revDevaEl.classList.remove('hidden');
+        revHintEl.classList.remove('hidden');
+        revDevaEl.className = 'font-deva text-4xl font-extrabold text-emerald-300 py-1 select-none';
+        revDevaEl.textContent = q.target.deva;
+        revHintEl.textContent = `Sound: ${q.target.latin}`;
     } else if (isReverse) {
         promptSubEl.textContent = isLanguageQuiz
             ? '1. English ➔ 2. Nepali ➔ 3. Pick Phedape Limbu:'
@@ -257,9 +273,11 @@ function renderQuizQuestion() {
     } else {
         promptSubEl.textContent = (isLanguageQuiz || isSpokenVocab)
             ? '🗣️ Speak aloud & choose the English meaning:'
-            : (isWordItem
-                ? ((q.target.category || '').includes('Names') ? 'Read this Sirijonga name & pick who it is:' : 'Read this Sirijonga word & pick its meaning:')
-                : 'Identify this Sirijonga character:');
+            : (isWordBossLimbuToNepali
+                ? 'Read this Sirijonga word & click its Nepali translation:'
+                : (isWordItem
+                    ? ((q.target.category || '').includes('Names') ? 'Read this Sirijonga name & pick who it is:' : 'Read this Sirijonga word & pick its meaning:')
+                    : 'Identify this Sirijonga character:'));
         bigGlyphEl.classList.remove('hidden');
         revDevaEl.classList.add('hidden');
         bigGlyphEl.className = getQuizGlyphClass(q.target.char, false);
@@ -287,10 +305,16 @@ function renderQuizQuestion() {
         btn.dataset.optId = opt.id;
         btn.className = 'tactile-btn animate-card-in p-3.5 rounded-2xl bg-[#151d30] hover:bg-[#1b253d] border border-white/12 text-center shadow-md active:scale-95 transition flex flex-col items-center justify-center gap-0.5 text-white';
         const optIsSpoken = Boolean(isLanguageQuiz || (opt.id && /^(sp_|v_|p_|num_)/.test(opt.id) && opt.meaning));
+        const optIsWordBoss = Boolean(opt.id && opt.id.startsWith('npw_'));
         const optIsWord = Boolean(opt.englishWord || (opt.id && (opt.id.startsWith('w3') || opt.id.startsWith('np_'))));
-        if (isReverse) {
+        if (isReverse || isWordBossNepaliToLimbu) {
             btn.innerHTML = `
                 <span class="${getQuizGlyphClass(opt.char, true)}">${opt.char}</span>
+            `;
+        } else if (optIsWordBoss || isWordBossLimbuToNepali) {
+            btn.innerHTML = `
+                <span class="font-deva text-lg sm:text-xl font-extrabold text-white">${opt.deva}</span>
+                <span class="text-[11px] text-sky-300 font-bold">${opt.latin}</span>
             `;
         } else if (isListen) {
             const engMain = opt.englishWord || opt.meaning || opt.latin;
