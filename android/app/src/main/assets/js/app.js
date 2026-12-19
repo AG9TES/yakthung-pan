@@ -393,6 +393,9 @@ const SECTION_INTRO_MAP = {
     26: [
         { limbu: 'ᤀᤣᤰᤋᤢᤶ-ᤛᤰ', latin: 'Ektum-sak', nepali: 'संयुक्तक्षार', audioId: 'intro_ektum_sak', borderCls: 'border-slate-300/45', badgeCls: 'bg-slate-500/25 text-slate-100 border-slate-300/40' },
         { limbu: 'ᤁᤢᤛᤣᤰ-ᤛᤰ', latin: 'kusek-sak', nepali: 'ध्वनी चिन्ह', audioId: 'intro_kusek_sak', borderCls: 'border-pink-400/45', badgeCls: 'bg-pink-500/20 text-pink-200 border-pink-400/40' }
+    ],
+    61: [
+        { limbu: 'ᤂᤠᤏᤡᤴ', latin: 'khanin', nepali: 'गन्ती', audioId: 'intro_khanin', borderCls: 'border-emerald-400/45', badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40' }
     ]
 };
 
@@ -431,7 +434,8 @@ function showSectionIntroCard(lvl, cards, idx) {
     if (latinEl) latinEl.textContent = card.latin;
     if (nepEl) nepEl.textContent = card.nepali;
     if (nextBtn) {
-        nextBtn.textContent = (idx < cards.length - 1) ? 'Next →' : 'Start Drawing →';
+        const doneLabel = lvl.type === 'speak' ? 'Start Speaking →' : 'Start Drawing →';
+        nextBtn.textContent = (idx < cards.length - 1) ? 'Next →' : doneLabel;
     }
     if (modal) modal.classList.remove('hidden');
     playSectionIntroAudio();
