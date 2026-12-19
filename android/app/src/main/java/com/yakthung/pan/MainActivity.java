@@ -46,6 +46,7 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
@@ -66,6 +67,11 @@ public class MainActivity extends AppCompatActivity {
     private RewardedAd rewardedAd;
     private boolean loadingInterstitial = false;
     private boolean loadingRewarded = false;
+    private boolean bannerLoaded = false;
+    private boolean bannerLoading = false;
+    private String lastBannerStatus = "init";
+    private String lastInterstitialStatus = "init";
+    private String lastRewardedStatus = "init";
 
     // Live Google AdMob Ad Unit IDs for Yakthung Pan (Android)
     private static final String ADMOB_BANNER_UNIT_ID = "ca-app-pub-7398061499833657/4051827898";
@@ -304,8 +310,25 @@ public class MainActivity extends AppCompatActivity {
         bannerAdView.setAdSize(AdSize.BANNER);
         bannerAdView.setAdUnitId(ADMOB_BANNER_UNIT_ID);
         bannerAdView.setVisibility(View.GONE);
+        bannerAdView.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+                bannerLoading = false;
+                bannerLoaded = true;
+                lastBannerStatus = "loaded";
+                Log.i("YakthungPanAds", "Banner loaded");
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                bannerLoading = false;
+                bannerLoaded = false;
+                lastBannerStatus = "err_" + loadAdError.getCode() + ":" + loadAdError.getMessage();
+                Log.w("YakthungPanAds", "Banner load failed: " + lastBannerStatus);
+            }
+        });
         LinearLayout.LayoutParams bannerParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         bannerParams.gravity = Gravity.CENTER_HORIZONTAL;
         rootLayout.addView(bannerAdView, bannerParams);
 
@@ -552,18 +575,25 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void loadBannerAd() {
+        if (bannerAdView == null || bannerLoading) return;
+        bannerLoading = true;
+        lastBannerStatus = "loading";
+        try {
+            bannerAdView.loadAd(new AdRequest.Builder().build());
+        } catch (Exception e) {
+            bannerLoading = false;
+            lastBannerStatus = "exc:" + e.getMessage();
+            Log.w("YakthungPanAds", "Banner load err: " + e.getMessage());
+        }
+    }
+
     private void initAdMob() {
         try {
             MobileAds.initialize(this, initializationStatus -> {
                 Log.i("YakthungPanAds", "AdMob initialized");
                 runOnUiThread(() -> {
-                    try {
-                        if (bannerAdView != null) {
-                            bannerAdView.loadAd(new AdRequest.Builder().build());
-                        }
-                    } catch (Exception e) {
-                        Log.w("YakthungPanAds", "Banner load err: " + e.getMessage());
-                    }
+                    loadBannerAd();
                     loadInterstitialAd();
                     loadRewardedAd();
                 });
@@ -582,6 +612,7 @@ public class MainActivity extends AppCompatActivity {
                     public void onAdLoaded(@NonNull InterstitialAd ad) {
                         loadingInterstitial = false;
                         interstitialAd = ad;
+                        lastInterstitialStatus = "loaded";
                         interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
                             @Override
                             public void onAdDismissedFullScreenContent() {
@@ -592,6 +623,7 @@ public class MainActivity extends AppCompatActivity {
                             @Override
                             public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
                                 interstitialAd = null;
+                                lastInterstitialStatus = "show_err_" + adError.getCode();
                                 loadInterstitialAd();
                             }
                         });
@@ -601,7 +633,8 @@ public class MainActivity extends AppCompatActivity {
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                         loadingInterstitial = false;
                         interstitialAd = null;
-                        Log.w("YakthungPanAds", "Interstitial load failed: " + loadAdError.getMessage());
+                        lastInterstitialStatus = "err_" + loadAdError.getCode() + ":" + loadAdError.getMessage();
+                        Log.w("YakthungPanAds", "Interstitial load failed: " + lastInterstitialStatus);
                     }
                 });
     }
@@ -615,13 +648,15 @@ public class MainActivity extends AppCompatActivity {
                     public void onAdLoaded(@NonNull RewardedAd ad) {
                         loadingRewarded = false;
                         rewardedAd = ad;
+                        lastRewardedStatus = "loaded";
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                         loadingRewarded = false;
                         rewardedAd = null;
-                        Log.w("YakthungPanAds", "Rewarded load failed: " + loadAdError.getMessage());
+                        lastRewardedStatus = "err_" + loadAdError.getCode() + ":" + loadAdError.getMessage();
+                        Log.w("YakthungPanAds", "Rewarded load failed: " + lastRewardedStatus);
                     }
                 });
     }
@@ -638,10 +673,18 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public String getAdDebugStatus() {
+            return "banner=" + lastBannerStatus + " | int=" + lastInterstitialStatus + " | rew=" + lastRewardedStatus;
+        }
+
+        @JavascriptInterface
         public void setBannerVisible(final boolean visible) {
             runOnUiThread(() -> {
                 if (bannerAdView != null) {
                     bannerAdView.setVisibility(visible ? View.VISIBLE : View.GONE);
+                    if (visible && !bannerLoaded && !bannerLoading) {
+                        loadBannerAd();
+                    }
                 }
             });
         }
