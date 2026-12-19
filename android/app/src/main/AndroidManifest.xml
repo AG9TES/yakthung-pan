@@ -18,10 +18,10 @@
         android:theme="@style/AppTheme"
         android:allowBackup="true"
         android:usesCleartextTraffic="true">
-        <!-- Google AdMob App ID (TODO: Replace official Test App ID with your live AdMob App ID before Play Store release) -->
+        <!-- Google AdMob App ID (Live Yakthung Pan Android App) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-7398061499833657~5905478380" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

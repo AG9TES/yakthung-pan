@@ -67,10 +67,10 @@ public class MainActivity extends AppCompatActivity {
     private boolean loadingInterstitial = false;
     private boolean loadingRewarded = false;
 
-    // TODO: Replace Google's official TEST Ad Unit IDs with your live AdMob Unit IDs before Play Store release!
-    private static final String ADMOB_BANNER_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
-    private static final String ADMOB_INTERSTITIAL_UNIT_ID = "ca-app-pub-3940256099942544/1033173712";
-    private static final String ADMOB_REWARDED_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
+    // Live Google AdMob Ad Unit IDs for Yakthung Pan (Android)
+    private static final String ADMOB_BANNER_UNIT_ID = "ca-app-pub-7398061499833657/4051827898";
+    private static final String ADMOB_INTERSTITIAL_UNIT_ID = "ca-app-pub-7398061499833657/1425664557";
+    private static final String ADMOB_REWARDED_UNIT_ID = "ca-app-pub-7398061499833657/6402979864";
 
     private static final int PERMISSION_REQ_CODE = 2001;
     private static final int RC_GOOGLE_SIGN_IN = 9001;
