@@ -2148,6 +2148,38 @@
         </div>
 
         <!-- ========================================================= -->
+        <!-- MODAL: SECTION INTRO CARD (kudhak-sak, kubung-sak, etc.)  -->
+        <!-- ========================================================= -->
+        <div id="sectionIntroModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-5 bg-[#050811]/95">
+            <div id="sectionIntroCard"
+                class="theme-shell animate-modal-in w-full max-w-[380px] bg-gradient-to-b from-[#0b0f19] via-[#121a2d] to-[#0a0f1c] text-white rounded-3xl border border-rose-400/40 shadow-2xl p-6 text-center space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="sectionIntroBadge"
+                        class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35">Level 1 • Section Intro</span>
+                    <button type="button" onclick="closeSectionIntroModal()"
+                        class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+                </div>
+
+                <div class="py-5 px-3 rounded-3xl bg-[#151d30] border border-white/10 space-y-3 shadow-inner">
+                    <div id="sectionIntroLimbu" class="font-limbu text-5xl sm:text-6xl font-bold text-amber-300 leading-tight drop-shadow-md select-none">ᤁᤢᤎᤰ-ᤛᤰ</div>
+                    <div id="sectionIntroLatin" class="text-xl font-black text-white tracking-wide">kudhak-sak</div>
+                    <div id="sectionIntroNepali" class="font-deva text-lg font-bold text-emerald-300">ब्यन्जन वर्ण</div>
+                </div>
+
+                <button type="button" onclick="playSectionIntroAudio()"
+                    class="tactile-btn w-full py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-sky-200 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🔊</span>
+                    <span>Hear Pronunciation</span>
+                </button>
+
+                <button id="sectionIntroNextBtn" type="button" onclick="advanceSectionIntro()"
+                    class="tactile-btn w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-500 via-blue-600 to-indigo-600 hover:brightness-110 text-white font-black text-sm shadow-lg cursor-pointer">
+                    Start Drawing →
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
         <!-- MODAL: REWARDED AD COUNTDOWN (QUIZ HINT 💡)               -->
         <!-- ========================================================= -->
         <div id="rewardAdModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050811]/95">
@@ -2637,7 +2669,7 @@
     <script src="js/community.js?v=5"></script>
     <script src="js/keyboard.js?v=3"></script>
     <script src="js/ai.js?v=10"></script>
-    <script src="js/app.js?v=47"></script>
+    <script src="js/app.js?v=48"></script>
 </body>
 
 </html>

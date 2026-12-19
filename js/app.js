@@ -374,28 +374,94 @@ function closeLessonModal() {
     renderWindingMap();
 }
 
-function startAdventureLevel(lvl) {
-    const effectiveLvl = { ...lvl };
-    if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_vowel_12' && typeof buildRandomConsonantVowelIds === 'function') {
-        effectiveLvl.letterIds = buildRandomConsonantVowelIds(effectiveLvl.randomCount || 12);
-    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_chuk_12' && typeof buildRandomConsonantChukIds === 'function') {
-        effectiveLvl.letterIds = buildRandomConsonantChukIds(effectiveLvl.randomCount || 12);
-    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_ektum_12' && typeof buildRandomConsonantEktumIds === 'function') {
-        effectiveLvl.letterIds = buildRandomConsonantEktumIds(effectiveLvl.randomCount || 12);
-    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'combined_all_12' && typeof buildRandomCombinedAllIds === 'function') {
-        effectiveLvl.letterIds = buildRandomCombinedAllIds(effectiveLvl.randomCount || 12);
-    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'words_combined_12' && typeof buildRandomCombinedWordsIds === 'function') {
-        effectiveLvl.letterIds = buildRandomCombinedWordsIds(effectiveLvl.randomCount || 12);
-    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
-        effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
-    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_chuk_pool' && typeof buildRandomConsonantChukQuizPool === 'function') {
-        effectiveLvl.poolIds = buildRandomConsonantChukQuizPool(24);
-    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_ektum_pool' && typeof buildRandomConsonantEktumQuizPool === 'function') {
-        effectiveLvl.poolIds = buildRandomConsonantEktumQuizPool(24);
-    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'combined_all_pool' && typeof buildRandomCombinedAllQuizPool === 'function') {
-        effectiveLvl.poolIds = buildRandomCombinedAllQuizPool(24);
-    }
+const SECTION_INTRO_MAP = {
+    1: [
+        { limbu: 'ᤁᤢᤎᤰ-ᤛᤰ', latin: 'kudhak-sak', nepali: 'ब्यन्जन वर्ण', audioId: 'intro_kudhak_sak', borderCls: 'border-rose-400/45', badgeCls: 'bg-rose-500/20 text-rose-200 border-rose-400/40' }
+    ],
+    11: [
+        { limbu: 'ᤁᤢᤒᤢᤱ-ᤛᤰ', latin: 'kubung-sak', nepali: 'स्वर-वर्ण', audioId: 'intro_kubung_sak', borderCls: 'border-amber-400/45', badgeCls: 'bg-amber-500/20 text-amber-200 border-amber-400/40' }
+    ],
+    16: [
+        { limbu: 'ᤛᤰᤏᤶ-ᤛᤰ', latin: 'saknam-sak', nepali: 'मात्राहरु', audioId: 'intro_saknam_sak', borderCls: 'border-cyan-400/45', badgeCls: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40' }
+    ],
+    17: [
+        { limbu: 'ᤛᤰᤏᤶ-ᤓᤴ', latin: 'saknambhan', nepali: 'नौखरी', audioId: 'intro_saknambhan', borderCls: 'border-blue-400/45', badgeCls: 'bg-blue-500/20 text-blue-200 border-blue-400/40' }
+    ],
+    23: [
+        { limbu: 'ᤆᤢᤰ-ᤛᤰ', latin: 'chuk-sak', nepali: 'आधा अक्षर', audioId: 'intro_chuk_sak', borderCls: 'border-purple-400/45', badgeCls: 'bg-purple-500/20 text-purple-200 border-purple-400/40' }
+    ],
+    26: [
+        { limbu: 'ᤀᤣᤰᤋᤢᤶ-ᤛᤰ', latin: 'Ektum-sak', nepali: 'संयुक्तक्षार', audioId: 'intro_ektum_sak', borderCls: 'border-slate-300/45', badgeCls: 'bg-slate-500/25 text-slate-100 border-slate-300/40' },
+        { limbu: 'ᤁᤢᤛᤣᤰ-ᤛᤰ', latin: 'kusek-sak', nepali: 'ध्वनी चिन्ह', audioId: 'intro_kusek_sak', borderCls: 'border-pink-400/45', badgeCls: 'bg-pink-500/20 text-pink-200 border-pink-400/40' }
+    ]
+};
 
+let pendingIntroLevel = null;
+let pendingIntroCards = [];
+let pendingIntroIdx = 0;
+
+function playSectionIntroAudio() {
+    const card = pendingIntroCards[pendingIntroIdx];
+    if (!card || !card.audioId) return;
+    if (typeof AudioSystem !== 'undefined' && typeof AudioSystem.playItem === 'function') {
+        AudioSystem.playItem({ id: card.audioId, latin: card.latin, deva: card.nepali });
+    }
+}
+
+function showSectionIntroCard(lvl, cards, idx) {
+    const card = cards[idx];
+    if (!card) return;
+    const modal = document.getElementById('sectionIntroModal');
+    const cardBox = document.getElementById('sectionIntroCard');
+    const badgeEl = document.getElementById('sectionIntroBadge');
+    const limbuEl = document.getElementById('sectionIntroLimbu');
+    const latinEl = document.getElementById('sectionIntroLatin');
+    const nepEl = document.getElementById('sectionIntroNepali');
+    const nextBtn = document.getElementById('sectionIntroNextBtn');
+
+    if (cardBox) {
+        cardBox.className = `theme-shell animate-modal-in w-full max-w-[380px] bg-gradient-to-b from-[#0b0f19] via-[#121a2d] to-[#0a0f1c] text-white rounded-3xl border shadow-2xl p-6 text-center space-y-5 ${card.borderCls || 'border-amber-400/40'}`;
+    }
+    if (badgeEl) {
+        const partLabel = cards.length > 1 ? ` (${idx + 1}/${cards.length})` : '';
+        badgeEl.textContent = `Level ${lvl.levelNum} • Section Intro${partLabel}`;
+        badgeEl.className = `text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${card.badgeCls || 'bg-amber-500/20 text-amber-200 border-amber-400/35'}`;
+    }
+    if (limbuEl) limbuEl.textContent = card.limbu;
+    if (latinEl) latinEl.textContent = card.latin;
+    if (nepEl) nepEl.textContent = card.nepali;
+    if (nextBtn) {
+        nextBtn.textContent = (idx < cards.length - 1) ? 'Next →' : 'Start Drawing →';
+    }
+    if (modal) modal.classList.remove('hidden');
+    playSectionIntroAudio();
+}
+
+function advanceSectionIntro() {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    if (pendingIntroIdx < pendingIntroCards.length - 1) {
+        pendingIntroIdx += 1;
+        showSectionIntroCard(pendingIntroLevel, pendingIntroCards, pendingIntroIdx);
+        return;
+    }
+    const lvlToRun = pendingIntroLevel;
+    const modal = document.getElementById('sectionIntroModal');
+    if (modal) modal.classList.add('hidden');
+    pendingIntroLevel = null;
+    pendingIntroCards = [];
+    pendingIntroIdx = 0;
+    if (lvlToRun) beginAdventureLevelWorkspace(lvlToRun);
+}
+
+function closeSectionIntroModal() {
+    const modal = document.getElementById('sectionIntroModal');
+    if (modal) modal.classList.add('hidden');
+    pendingIntroLevel = null;
+    pendingIntroCards = [];
+    pendingIntroIdx = 0;
+}
+
+function beginAdventureLevelWorkspace(effectiveLvl) {
     session.activeLevel = effectiveLvl;
     session.isSinglePractice = false;
     session.stepIdx = 0;
@@ -426,6 +492,48 @@ function startAdventureLevel(lvl) {
         showLessonWorkspace('tileWorkspace');
         initVillageTiles(effectiveLvl);
     }
+}
+
+function startAdventureLevel(lvl) {
+    const effectiveLvl = { ...lvl };
+    if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_vowel_12' && typeof buildRandomConsonantVowelIds === 'function') {
+        effectiveLvl.letterIds = buildRandomConsonantVowelIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_chuk_12' && typeof buildRandomConsonantChukIds === 'function') {
+        effectiveLvl.letterIds = buildRandomConsonantChukIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'consonant_ektum_12' && typeof buildRandomConsonantEktumIds === 'function') {
+        effectiveLvl.letterIds = buildRandomConsonantEktumIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'combined_all_12' && typeof buildRandomCombinedAllIds === 'function') {
+        effectiveLvl.letterIds = buildRandomCombinedAllIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'words_combined_12' && typeof buildRandomCombinedWordsIds === 'function') {
+        effectiveLvl.letterIds = buildRandomCombinedWordsIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_chuk_pool' && typeof buildRandomConsonantChukQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomConsonantChukQuizPool(24);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_ektum_pool' && typeof buildRandomConsonantEktumQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomConsonantEktumQuizPool(24);
+    } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'combined_all_pool' && typeof buildRandomCombinedAllQuizPool === 'function') {
+        effectiveLvl.poolIds = buildRandomCombinedAllQuizPool(24);
+    }
+
+    const introCards = SECTION_INTRO_MAP[Number(effectiveLvl.levelNum)];
+    const introModal = document.getElementById('sectionIntroModal');
+    if (introCards && introCards.length > 0 && introModal) {
+        pendingIntroLevel = effectiveLvl;
+        pendingIntroCards = introCards;
+        pendingIntroIdx = 0;
+        showSectionIntroCard(effectiveLvl, introCards, 0);
+        return;
+    }
+
+    beginAdventureLevelWorkspace(effectiveLvl);
+}
+
+if (typeof window !== 'undefined') {
+    window.SECTION_INTRO_MAP = SECTION_INTRO_MAP;
+    window.playSectionIntroAudio = playSectionIntroAudio;
+    window.advanceSectionIntro = advanceSectionIntro;
+    window.closeSectionIntroModal = closeSectionIntroModal;
 }
 
 function completeLevelWithStars(stars, xpEarned, subDetails) {
