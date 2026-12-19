@@ -9,6 +9,20 @@
 
 const REMINDER_STORAGE_KEY = 'yakthung_daily_word_reminder_v1';
 
+// Easy-to-edit Featured Heritage Sponsor profile (replace img/sponsor_placeholder.jpg + fields below anytime)
+const FEATURED_SPONSOR = {
+    name: 'Sponsor Name Here',
+    amount: 'NPR 10,000',
+    badge: 'NPR 10,000 Community Contributor',
+    photo: 'img/sponsor_placeholder.jpg',
+    location: 'Terhathum / Kathmandu, Nepal',
+    message: 'I am proud to support Yakthung Pan so the next generation can read, write, and speak our mother tongue Phedape Limbu for free. Sewaro & Nogen!',
+    facebook: 'https://facebook.com/',
+    instagram: '',
+    youtube: '',
+    website: ''
+};
+
 const WORD_OF_DAY_BANK = [
     { limbu: 'ᤆᤫᤠ', latin: 'Chwa', deva: 'च्वा', en: 'Water (Phedape)', ne: 'पानी' },
     { limbu: 'ᤛᤣᤘᤠᤖᤥ', latin: 'Sewaro', deva: 'सेवारो', en: 'Respectful Hello', ne: 'नमस्कार' },
@@ -348,6 +362,7 @@ function updateStartPageFeatureWidgets() {
             ? 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[9px] font-extrabold cursor-pointer'
             : 'px-2 py-0.5 rounded-full bg-white/10 text-slate-400 border border-white/15 text-[9px] font-extrabold cursor-pointer';
     }
+    updateSponsorWidgets();
 }
 
 function openFestivalCalendarModal() {
@@ -599,6 +614,59 @@ function onNativeRewardedAdComplete(rewardTag) {
     if (typeof cb === 'function') cb(rewardTag);
 }
 
+// -------------------- 5. FEATURED HERITAGE SPONSOR (NPR 10,000) --------------------
+function updateSponsorWidgets() {
+    const s = FEATURED_SPONSOR;
+    const photoEl = document.getElementById('startSponsorPhoto');
+    const nameEl = document.getElementById('startSponsorName');
+    const amtEl = document.getElementById('startSponsorAmount');
+    const tagEl = document.getElementById('startSponsorTagline');
+    if (photoEl) photoEl.src = s.photo;
+    if (nameEl) nameEl.textContent = s.name;
+    if (amtEl) amtEl.textContent = `👑 ${s.amount}`;
+    if (tagEl) tagEl.textContent = 'Heritage Sponsor • Tap to read message & socials →';
+}
+
+function openSponsorModal() {
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    const s = FEATURED_SPONSOR;
+    const photoEl = document.getElementById('sponsorModalPhoto');
+    const nameEl = document.getElementById('sponsorModalName');
+    const subEl = document.getElementById('sponsorModalSubtitle');
+    const locEl = document.getElementById('sponsorModalLocation');
+    const msgEl = document.getElementById('sponsorModalMessage');
+    const socialBox = document.getElementById('sponsorSocialLinks');
+
+    if (photoEl) photoEl.src = s.photo;
+    if (nameEl) nameEl.textContent = s.name;
+    if (subEl) subEl.textContent = s.badge || `${s.amount} Community Contributor`;
+    if (locEl) locEl.textContent = s.location || '';
+    if (msgEl) msgEl.textContent = `"${s.message}"`;
+
+    if (socialBox) {
+        const links = [];
+        if (s.facebook) links.push({ icon: '📘', label: 'Connect on Facebook', url: s.facebook, cls: 'bg-blue-600/25 border-blue-400/40 text-blue-100' });
+        if (s.instagram) links.push({ icon: '📸', label: 'Follow on Instagram', url: s.instagram, cls: 'bg-pink-500/20 border-pink-400/40 text-pink-100' });
+        if (s.youtube) links.push({ icon: '▶️', label: 'Watch on YouTube', url: s.youtube, cls: 'bg-rose-600/25 border-rose-400/40 text-rose-100' });
+        if (s.website) links.push({ icon: '🌐', label: 'Visit Website', url: s.website, cls: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100' });
+        socialBox.innerHTML = links.map(l => `
+            <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+                class="tactile-btn w-full py-2.5 px-3 rounded-2xl border text-xs font-extrabold flex items-center justify-between gap-2 transition hover:brightness-110 ${l.cls}">
+                <span class="flex items-center gap-2"><span>${l.icon}</span><span>${l.label}</span></span>
+                <span>↗</span>
+            </a>
+        `).join('');
+    }
+
+    const m = document.getElementById('sponsorModal');
+    if (m) m.classList.remove('hidden');
+}
+
+function closeSponsorModal() {
+    const m = document.getElementById('sponsorModal');
+    if (m) m.classList.add('hidden');
+}
+
 // -------------------- 4. DONATE / SUPPORT MODAL --------------------
 function selectDonateMethod(method) {
     if (typeof triggerHaptic === 'function' && method) triggerHaptic('light');
@@ -672,6 +740,10 @@ if (typeof window !== 'undefined') {
     window.claimPendingRewardAd = claimPendingRewardAd;
     window.cancelRewardAdModal = cancelRewardAdModal;
     window.onNativeRewardedAdComplete = onNativeRewardedAdComplete;
+    window.FEATURED_SPONSOR = FEATURED_SPONSOR;
+    window.updateSponsorWidgets = updateSponsorWidgets;
+    window.openSponsorModal = openSponsorModal;
+    window.closeSponsorModal = closeSponsorModal;
     window.selectDonateMethod = selectDonateMethod;
     window.openDonateModal = openDonateModal;
     window.closeDonateModal = closeDonateModal;
