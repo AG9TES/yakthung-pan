@@ -536,6 +536,48 @@ function renderFestivalCalendarModal() {
 // -------------------- 3. REWARDED AD BRIDGE & QUIZ HINT (💡) --------------------
 let pendingRewardCallback = null;
 let rewardAdCountdownTimer = null;
+let completedLevelsSinceAd = 0;
+let lastInterstitialShownAt = 0;
+const INTERSTITIAL_LEVEL_INTERVAL = 3;
+const INTERSTITIAL_COOLDOWN_MS = 90000;
+
+function hasAdFreePass() {
+    try {
+        if (typeof progress !== 'undefined' && progress) {
+            if (progress.aiTier === 'deluxe') return true;
+            if (progress.specialUnlocks && progress.specialUnlocks.ad_free) return true;
+        }
+        if (typeof isAiDeluxeActive === 'function' && isAiDeluxeActive()) return true;
+    } catch (e) {}
+    return false;
+}
+
+function setNativeBannerVisible(visible) {
+    const shouldShow = Boolean(visible) && !hasAdFreePass();
+    if (typeof window !== 'undefined' && window.AndroidAds && typeof window.AndroidAds.setBannerVisible === 'function') {
+        try { window.AndroidAds.setBannerVisible(shouldShow); } catch (e) {}
+    }
+    return shouldShow;
+}
+
+function maybeShowInterstitialAfterLevel(levelNum) {
+    if (hasAdFreePass()) return false;
+    completedLevelsSinceAd += 1;
+    if (completedLevelsSinceAd < INTERSTITIAL_LEVEL_INTERVAL) return false;
+    const now = Date.now();
+    if (lastInterstitialShownAt > 0 && (now - lastInterstitialShownAt) < INTERSTITIAL_COOLDOWN_MS) return false;
+    if (typeof window !== 'undefined' && window.AndroidAds && typeof window.AndroidAds.showInterstitialAd === 'function') {
+        try {
+            const shown = window.AndroidAds.showInterstitialAd();
+            if (shown) {
+                completedLevelsSinceAd = 0;
+                lastInterstitialShownAt = now;
+                return true;
+            }
+        } catch (e) {}
+    }
+    return false;
+}
 
 function playRewardedAdThen(rewardLabel, onRewardGranted) {
     pendingRewardCallback = onRewardGranted;
@@ -736,6 +778,9 @@ if (typeof window !== 'undefined') {
     window.jumpToCalendarDate = jumpToCalendarDate;
     window.selectCalendarDay = selectCalendarDay;
     window.renderFestivalCalendarModal = renderFestivalCalendarModal;
+    window.hasAdFreePass = hasAdFreePass;
+    window.setNativeBannerVisible = setNativeBannerVisible;
+    window.maybeShowInterstitialAfterLevel = maybeShowInterstitialAfterLevel;
     window.playRewardedAdThen = playRewardedAdThen;
     window.claimPendingRewardAd = claimPendingRewardAd;
     window.cancelRewardAdModal = cancelRewardAdModal;

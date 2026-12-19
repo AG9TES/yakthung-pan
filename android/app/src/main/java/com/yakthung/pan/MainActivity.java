@@ -25,6 +25,10 @@ import android.webkit.JavascriptInterface;
 import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.View;
+import android.view.Gravity;
+import android.widget.LinearLayout;
+import android.graphics.Color;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.io.InputStream;
@@ -41,8 +45,33 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.OnCompleteListener;
 import androidx.annotation.NonNull;
 
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.OnUserEarnedRewardListener;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.gms.ads.rewarded.RewardItem;
+import com.google.android.gms.ads.rewarded.RewardedAd;
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
+
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
+    private AdView bannerAdView;
+    private InterstitialAd interstitialAd;
+    private RewardedAd rewardedAd;
+    private boolean loadingInterstitial = false;
+    private boolean loadingRewarded = false;
+
+    // TODO: Replace Google's official TEST Ad Unit IDs with your live AdMob Unit IDs before Play Store release!
+    private static final String ADMOB_BANNER_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
+    private static final String ADMOB_INTERSTITIAL_UNIT_ID = "ca-app-pub-3940256099942544/1033173712";
+    private static final String ADMOB_REWARDED_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
+
     private static final int PERMISSION_REQ_CODE = 2001;
     private static final int RC_GOOGLE_SIGN_IN = 9001;
     private GoogleSignInClient mGoogleSignInClient;
@@ -261,15 +290,37 @@ public class MainActivity extends AppCompatActivity {
         }
 
         webView = new WebView(this);
-        setContentView(webView);
 
-        // Native Google Sign-In, Haptics, TTS & Android Keyboard Settings JavaScript Bridges
+        // Container layout: WebView fills screen above an optional bottom AdMob Banner (zero overlap with UI!)
+        LinearLayout rootLayout = new LinearLayout(this);
+        rootLayout.setOrientation(LinearLayout.VERTICAL);
+        rootLayout.setBackgroundColor(Color.parseColor("#0b0f19"));
+
+        LinearLayout.LayoutParams webParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
+        rootLayout.addView(webView, webParams);
+
+        bannerAdView = new AdView(this);
+        bannerAdView.setAdSize(AdSize.BANNER);
+        bannerAdView.setAdUnitId(ADMOB_BANNER_UNIT_ID);
+        bannerAdView.setVisibility(View.GONE);
+        LinearLayout.LayoutParams bannerParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        bannerParams.gravity = Gravity.CENTER_HORIZONTAL;
+        rootLayout.addView(bannerAdView, bannerParams);
+
+        setContentView(rootLayout);
+
+        // Native Google Sign-In, Haptics, TTS, Notifications & AdMob JavaScript Bridges
         WebAppInterface bridge = new WebAppInterface();
         webView.addJavascriptInterface(bridge, "AndroidNativeGoogleAuth");
         webView.addJavascriptInterface(bridge, "AndroidNativeHaptics");
         webView.addJavascriptInterface(new KeyboardBridge(), "AndroidNativeKeyboard");
         webView.addJavascriptInterface(new TtsBridge(), "AndroidNativeTTS");
         webView.addJavascriptInterface(new NotifyBridge(), "AndroidNotify");
+        webView.addJavascriptInterface(new AdsBridge(), "AndroidAds");
+
+        initAdMob();
 
         try {
             nativeTts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
@@ -501,9 +552,176 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void initAdMob() {
+        try {
+            MobileAds.initialize(this, initializationStatus -> {
+                Log.i("YakthungPanAds", "AdMob initialized");
+                runOnUiThread(() -> {
+                    try {
+                        if (bannerAdView != null) {
+                            bannerAdView.loadAd(new AdRequest.Builder().build());
+                        }
+                    } catch (Exception e) {
+                        Log.w("YakthungPanAds", "Banner load err: " + e.getMessage());
+                    }
+                    loadInterstitialAd();
+                    loadRewardedAd();
+                });
+            });
+        } catch (Exception e) {
+            Log.w("YakthungPanAds", "AdMob init skipped: " + e.getMessage());
+        }
+    }
+
+    private void loadInterstitialAd() {
+        if (loadingInterstitial || interstitialAd != null) return;
+        loadingInterstitial = true;
+        InterstitialAd.load(this, ADMOB_INTERSTITIAL_UNIT_ID, new AdRequest.Builder().build(),
+                new InterstitialAdLoadCallback() {
+                    @Override
+                    public void onAdLoaded(@NonNull InterstitialAd ad) {
+                        loadingInterstitial = false;
+                        interstitialAd = ad;
+                        interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                            @Override
+                            public void onAdDismissedFullScreenContent() {
+                                interstitialAd = null;
+                                loadInterstitialAd();
+                            }
+
+                            @Override
+                            public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                                interstitialAd = null;
+                                loadInterstitialAd();
+                            }
+                        });
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                        loadingInterstitial = false;
+                        interstitialAd = null;
+                        Log.w("YakthungPanAds", "Interstitial load failed: " + loadAdError.getMessage());
+                    }
+                });
+    }
+
+    private void loadRewardedAd() {
+        if (loadingRewarded || rewardedAd != null) return;
+        loadingRewarded = true;
+        RewardedAd.load(this, ADMOB_REWARDED_UNIT_ID, new AdRequest.Builder().build(),
+                new RewardedAdLoadCallback() {
+                    @Override
+                    public void onAdLoaded(@NonNull RewardedAd ad) {
+                        loadingRewarded = false;
+                        rewardedAd = ad;
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                        loadingRewarded = false;
+                        rewardedAd = null;
+                        Log.w("YakthungPanAds", "Rewarded load failed: " + loadAdError.getMessage());
+                    }
+                });
+    }
+
+    public class AdsBridge {
+        @JavascriptInterface
+        public boolean isRewardedReady() {
+            return rewardedAd != null;
+        }
+
+        @JavascriptInterface
+        public boolean isInterstitialReady() {
+            return interstitialAd != null;
+        }
+
+        @JavascriptInterface
+        public void setBannerVisible(final boolean visible) {
+            runOnUiThread(() -> {
+                if (bannerAdView != null) {
+                    bannerAdView.setVisibility(visible ? View.VISIBLE : View.GONE);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean showInterstitialAd() {
+            if (interstitialAd == null) {
+                runOnUiThread(() -> loadInterstitialAd());
+                return false;
+            }
+            runOnUiThread(() -> {
+                if (interstitialAd != null) {
+                    interstitialAd.show(MainActivity.this);
+                } else {
+                    loadInterstitialAd();
+                }
+            });
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean showRewardedAd(final String rewardTag) {
+            if (rewardedAd == null) {
+                runOnUiThread(() -> loadRewardedAd());
+                return false;
+            }
+            final String safeTag = (rewardTag == null ? "quiz_hint" : rewardTag).replace("'", "");
+            runOnUiThread(() -> {
+                final RewardedAd ad = rewardedAd;
+                if (ad == null) {
+                    loadRewardedAd();
+                    return;
+                }
+                ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override
+                    public void onAdDismissedFullScreenContent() {
+                        rewardedAd = null;
+                        loadRewardedAd();
+                    }
+
+                    @Override
+                    public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                        rewardedAd = null;
+                        loadRewardedAd();
+                    }
+                });
+                ad.show(MainActivity.this, new OnUserEarnedRewardListener() {
+                    @Override
+                    public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
+                        if (webView != null) {
+                            webView.post(() -> webView.evaluateJavascript(
+                                    "if (typeof onNativeRewardedAdComplete === 'function') { onNativeRewardedAdComplete('" + safeTag + "'); }",
+                                    null));
+                        }
+                    }
+                });
+            });
+            return true;
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (bannerAdView != null) bannerAdView.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bannerAdView != null) bannerAdView.resume();
+    }
+
     @Override
     protected void onDestroy() {
         try {
+            if (bannerAdView != null) {
+                bannerAdView.destroy();
+                bannerAdView = null;
+            }
             if (nativeTts != null) {
                 nativeTts.stop();
                 nativeTts.shutdown();

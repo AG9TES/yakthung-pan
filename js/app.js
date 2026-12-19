@@ -496,6 +496,11 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
     try { playTone(523.25, 'success'); } catch (e) { }
     triggerHaptic('celebration');
 
+    // Frequency-capped AdMob interstitial (every 3rd level, skipped for Ad-Free / Deluxe)
+    if (typeof maybeShowInterstitialAfterLevel === 'function') {
+        maybeShowInterstitialAfterLevel(lvlNum);
+    }
+
     // Show Victory Screen
     showLessonWorkspace('victoryWorkspace');
 
@@ -745,6 +750,9 @@ function dismissWelcomeScreen(skipScrollToTrail = false) {
     try { localStorage.setItem('yakthung_welcome_seen', 'true'); } catch (e) { }
     try { playTone(523.25, 'note'); } catch (e) { }
     triggerHaptic('medium');
+    if (typeof setNativeBannerVisible === 'function') {
+        setNativeBannerVisible(true);
+    }
     try {
         const targetLvl = (typeof getEffectiveUnlockedLevel === 'function')
             ? getEffectiveUnlockedLevel()
