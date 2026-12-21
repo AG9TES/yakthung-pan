@@ -246,8 +246,13 @@ function getGlyphDrawPos(context, text, w, h) {
 
 function getTracingFontSize(context, text, w, h) {
     const len = text ? text.length : 1;
+    const isLargeDraw = Boolean(typeof session !== 'undefined' && session && session.activeLevel && session.activeLevel.largeDraw);
     let fontSize;
-    if (len <= 1) {
+    if (isLargeDraw) {
+        if (len <= 2) fontSize = Math.min(w * 0.72, h * 0.78, 280);
+        else if (len <= 5) fontSize = Math.min(w * 0.56, h * 0.66, 225);
+        else fontSize = Math.min(w * 0.44, h * 0.56, 185);
+    } else if (len <= 1) {
         fontSize = Math.min(w * 0.72, h * 0.76, 265);
     } else if (len === 2) {
         fontSize = Math.min(w * 0.56, h * 0.64, 220);
@@ -256,11 +261,12 @@ function getTracingFontSize(context, text, w, h) {
     } else {
         fontSize = Math.min(w * 0.30, h * 0.42, 128);
     }
+    const maxW = isLargeDraw ? w * 0.90 : w * 0.80;
     try {
         context.font = `${fontSize}px "Noto Sans Limbu", "Noto Sans Limbu Local", sans-serif`;
         const measured = context.measureText(text || '');
-        if (measured && measured.width > w * 0.80) {
-            fontSize = Math.max(36, Math.floor(fontSize * ((w * 0.78) / measured.width)));
+        if (measured && measured.width > maxW) {
+            fontSize = Math.max(40, Math.floor(fontSize * ((maxW * 0.97) / measured.width)));
         }
     } catch (e) { }
     return fontSize;
@@ -436,6 +442,73 @@ function drawVisualGuide(w, h) {
         }
     }
     ctx.restore();
+
+    // Directional stroke guide arrows ONLY for Topic 1: kudhak-sak (Levels 1-8 consonants)
+    const activeLvlNum = Number(session && session.activeLevel && session.activeLevel.levelNum) || 0;
+    if (!session.ghostMode && activeLvlNum >= 1 && activeLvlNum <= 8 && letter.category === 'Consonant') {
+        drawStrokeDirectionArrows(ctx, w, h, fontSize);
+    }
+}
+
+function drawGuideArrowLine(c, x1, y1, x2, y2, color) {
+    const headLen = 9;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    c.save();
+    c.strokeStyle = color;
+    c.fillStyle = color;
+    c.lineWidth = 2.2;
+    c.setLineDash([4, 3]);
+    c.beginPath();
+    c.moveTo(x1, y1);
+    c.lineTo(x2, y2);
+    c.stroke();
+
+    c.setLineDash([]);
+    c.beginPath();
+    c.moveTo(x2, y2);
+    c.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+    c.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+    c.closePath();
+    c.fill();
+    c.restore();
+}
+
+function drawStrokeDirectionArrows(c, w, h, fontSize) {
+    const cx = w / 2;
+    const cy = h / 2;
+    const half = Math.max(46, Math.min(fontSize * 0.42, w * 0.25, h * 0.30));
+
+    // Step 1: Left-to-right top guide arrow
+    const topY = cy - half * 0.92;
+    const leftX = cx - half * 0.68;
+    const rightX = cx + half * 0.68;
+    drawGuideArrowLine(c, leftX + 8, topY, rightX, topY, '#38bdf8');
+
+    // Step 1 badge dot
+    c.save();
+    c.fillStyle = '#38bdf8';
+    c.beginPath();
+    c.arc(leftX, topY, 9, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#0b0f19';
+    c.font = 'bold 11px sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('1', leftX, topY + 0.5);
+
+    // Step 2: Top-to-bottom downward flow arrow along side
+    const sideX = cx - half * 1.05;
+    const downTop = cy - half * 0.58;
+    const downBot = cy + half * 0.72;
+    drawGuideArrowLine(c, sideX, downTop + 10, sideX, downBot, '#fbbf24');
+
+    c.fillStyle = '#fbbf24';
+    c.beginPath();
+    c.arc(sideX, downTop, 9, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#0b0f19';
+    c.fillText('2', sideX, downTop + 0.5);
+    c.restore();
 }
 
 function resetTracingCanvas() {
@@ -714,8 +787,12 @@ function loadCurrentTraceCard() {
     const matraNepali = document.getElementById('matraNepaliText');
     const matraLimbu = document.getElementById('matraLimbuText');
     const isChuk = letter.id && (letter.id.startsWith('c_') || letter.category === 'Chuk-sak Half Letter');
+    const curLvlNum = Number(session && session.activeLevel && session.activeLevel.levelNum) || 0;
 
-    if (letter.comboFormula) {
+    if (curLvlNum === 23) {
+        // User requested removing the green equivalence bar right below accuracy on Level 23
+        if (matraBar) matraBar.classList.add('hidden');
+    } else if (letter.comboFormula) {
         if (matraBar) matraBar.classList.remove('hidden');
         if (matraNepali) {
             matraNepali.className = 'font-limbu font-deva text-base sm:text-lg font-extrabold text-amber-200 bg-amber-500/20 px-4 py-1 rounded-xl border border-amber-400/35 whitespace-nowrap inline-flex items-center gap-1.5';

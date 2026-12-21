@@ -642,11 +642,12 @@ let KHANIN_NUMBERS = [
         "latin": "0",
         "deva": "०",
         "devaBase": "शून्य",
-        "wordLimbu": "ᤌᤡᤵ",
-        "wordLatin": "Thip",
-        "meaning": "Zero (0)",
+        "wordLimbu": "ᤜᤥᤵ",
+        "wordLatin": "Hop",
+        "meaning": "Zero (Hop)",
         "emoji": "0️⃣",
-        "freq": 261.6
+        "freq": 261.6,
+        "nepaliMeaning": "शून्य (०)"
     },
     {
         "id": "num_1",
@@ -673,7 +674,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "दुई",
         "wordLimbu": "ᤏᤣᤳ",
         "wordLatin": "Net",
-        "meaning": "Two (Net / Netchi)",
+        "meaning": "Two (Net)",
         "emoji": "2️⃣",
         "freq": 329.6,
         "nepaliMeaning": "दुई (२)"
@@ -688,7 +689,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "तीन",
         "wordLimbu": "ᤛᤢᤶ",
         "wordLatin": "Sum",
-        "meaning": "Three (Sum / Sumsi)",
+        "meaning": "Three (Sum)",
         "emoji": "3️⃣",
         "freq": 349.2,
         "nepaliMeaning": "तीन (३)"
@@ -703,7 +704,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "चार",
         "wordLimbu": "ᤗᤡ",
         "wordLatin": "Li",
-        "meaning": "Four (Li / Lisi)",
+        "meaning": "Four (Li)",
         "emoji": "4️⃣",
         "freq": 392,
         "nepaliMeaning": "चार (४)"
@@ -718,7 +719,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "पाँच",
         "wordLimbu": "ᤅᤠ",
         "wordLatin": "Nga",
-        "meaning": "Five (Nga / Ngasi)",
+        "meaning": "Five (Nga)",
         "emoji": "5️⃣",
         "freq": 440,
         "nepaliMeaning": "पाँच (५)"
@@ -733,7 +734,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "छ",
         "wordLimbu": "ᤋᤢᤰ",
         "wordLatin": "Tuk",
-        "meaning": "Six (Tuk / Tuksi)",
+        "meaning": "Six (Tuk)",
         "emoji": "6️⃣",
         "freq": 493.9,
         "nepaliMeaning": "छ (६)"
@@ -746,9 +747,9 @@ let KHANIN_NUMBERS = [
         "latin": "7",
         "deva": "७",
         "devaBase": "सात",
-        "wordLimbu": "ᤏᤢᤳ",
-        "wordLatin": "Nut",
-        "meaning": "Seven (Nut / Nusi)",
+        "wordLimbu": "ᤏᤢ",
+        "wordLatin": "Nu",
+        "meaning": "Seven (Nu)",
         "emoji": "7️⃣",
         "freq": 523.3,
         "nepaliMeaning": "सात (७)"
@@ -763,7 +764,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "आठ",
         "wordLimbu": "ᤕᤣᤳ",
         "wordLatin": "Yet",
-        "meaning": "Eight (Yet / Yetchi)",
+        "meaning": "Eight (Yet)",
         "emoji": "8️⃣",
         "freq": 587.3,
         "nepaliMeaning": "आठ (८)"
@@ -778,7 +779,7 @@ let KHANIN_NUMBERS = [
         "devaBase": "नौ",
         "wordLimbu": "ᤑᤠᤱ",
         "wordLatin": "Phang",
-        "meaning": "Nine (Phang / Phangsi)",
+        "meaning": "Nine (Phang)",
         "emoji": "9️⃣",
         "freq": 659.3,
         "nepaliMeaning": "नौ (९)"
@@ -791,9 +792,9 @@ let KHANIN_NUMBERS = [
         "latin": "10",
         "deva": "१०",
         "devaBase": "दस",
-        "wordLimbu": "ᤌᤡᤒᤢᤱ",
-        "wordLatin": "Thiboong",
-        "meaning": "Ten (Thiboong)",
+        "wordLimbu": "ᤌᤡᤒᤥᤱ",
+        "wordLatin": "Thibong",
+        "meaning": "Ten (Thibong)",
         "emoji": "🔟",
         "freq": 784,
         "nepaliMeaning": "दस (१०)"
@@ -10042,7 +10043,7 @@ let CHAPTERS = [
     {
         "id": 6,
         "title": "Chapter 6: Marks, Combined & Words",
-        "subtitle": "Half Letters, Conjuncts, Combined Mix & Word Building",
+        "subtitle": "Half Letters, Conjuncts & Khanin Numbers 1–10 (L23–32)",
         "badgeColor": "bg-indigo-700 text-white"
     },
     {
@@ -10090,7 +10091,7 @@ let CHAPTERS = [
     {
         "id": 14,
         "title": "Chapter 14: Fluent Phedape & Speaking Summit",
-        "subtitle": "Real Conversations, Listening Exams & Level 102 Capstone",
+        "subtitle": "Real Conversations, Listening Exams & Level 101 Capstone",
         "badgeColor": "bg-slatebrand-900 text-goldaccent-400"
     }
 ];
@@ -10846,382 +10847,92 @@ let ADVENTURE_LEVELS = [
     {
         "chapter": 6,
         "type": "trace",
-        "title": "Combined Reading Mix (12)",
-        "icon": "🔀",
-        "dynamicRandom": "combined_all_12",
-        "randomCount": 12,
+        "title": "Khanin: Numbers 1–10 (᥇–᥇᥆)",
+        "icon": "᥇",
+        "largeDraw": true,
         "letterIds": [
-            "ka",
-            "v_a",
-            "cha_i",
-            "pa_o",
-            "cjk_ka_c_k",
-            "cjk_pa_c_n",
-            "cjk_ma_c_p",
-            "cek_cha_e_ya",
-            "cek_pa_e_ra",
-            "cek_ma_k_muphreng",
-            "np_pani",
-            "np_ghar"
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10"
         ],
         "levelNum": 29
     },
     {
         "chapter": 6,
-        "type": "tiles",
-        "mode": "wordBuilder",
-        "isNepaliPractice": true,
-        "title": "Reading Words I: Nepali → Sirijonga",
-        "icon": "🔤",
-        "xpReward": 105,
-        "items": [
-            {
-                "id": "wb_pani",
-                "emoji": "💧",
-                "english": "Water → पानी (Pani)",
-                "nepali": "नेपाली: पानी (प + ा + न + ि)",
-                "wordLimbu": "ᤐᤠᤏᤡ",
-                "wordLatin": "Pani",
-                "latin": "Pani",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤐ",
-                        "latin": "Pa"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    },
-                    {
-                        "limbu": "ᤏ",
-                        "latin": "Na"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤢ",
-                        "latin": "-u",
-                        "svgId": "m_u"
-                    },
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    }
-                ]
-            },
-            {
-                "id": "wb_ghar",
-                "emoji": "🏠",
-                "english": "House → घर (Ghar)",
-                "nepali": "नेपाली: घर (घ + र्)",
-                "wordLimbu": "ᤄᤷ",
-                "wordLatin": "Ghar",
-                "latin": "Ghar",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤄ",
-                        "latin": "Gha"
-                    },
-                    {
-                        "limbu": "ᤷ",
-                        "latin": "-r",
-                        "svgId": "c_r"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤸ",
-                        "latin": "-l",
-                        "svgId": "c_l"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    }
-                ]
-            },
-            {
-                "id": "wb_gham",
-                "emoji": "☀️",
-                "english": "Sun → घाम (Gham)",
-                "nepali": "नेपाली: घाम (घा + म्)",
-                "wordLimbu": "ᤄᤠᤶ",
-                "wordLatin": "Gham",
-                "latin": "Gham",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤄᤠ",
-                        "latin": "Ghaa"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    },
-                    {
-                        "limbu": "ᤰ",
-                        "latin": "-k",
-                        "svgId": "c_k"
-                    }
-                ]
-            },
-            {
-                "id": "wb_phul",
-                "emoji": "🌸",
-                "english": "Flower → फूल (Phul)",
-                "nepali": "नेपाली: फूल (फु + ल्)",
-                "wordLimbu": "ᤑᤢᤸ",
-                "wordLatin": "Phul",
-                "latin": "Phul",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤑᤢ",
-                        "latin": "Phu"
-                    },
-                    {
-                        "limbu": "ᤸ",
-                        "latin": "-l",
-                        "svgId": "c_l"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤷ",
-                        "latin": "-r",
-                        "svgId": "c_r"
-                    },
-                    {
-                        "limbu": "ᤵ",
-                        "latin": "-p",
-                        "svgId": "c_p"
-                    }
-                ]
-            },
-            {
-                "id": "wb_hat",
-                "emoji": "✋",
-                "english": "Hand → हात (Hat)",
-                "nepali": "नेपाली: हात (हा + त्)",
-                "wordLimbu": "ᤜᤠᤳ",
-                "wordLatin": "Hat",
-                "latin": "Hat",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤜᤠ",
-                        "latin": "Haa"
-                    },
-                    {
-                        "limbu": "ᤳ",
-                        "latin": "-t",
-                        "svgId": "c_t"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    },
-                    {
-                        "limbu": "ᤰ",
-                        "latin": "-k",
-                        "svgId": "c_k"
-                    }
-                ]
-            },
-            {
-                "id": "wb_din",
-                "emoji": "🌤️",
-                "english": "Day → दिन (Din)",
-                "nepali": "नेपाली: दिन (दि + न्)",
-                "wordLimbu": "ᤍᤡᤴ",
-                "wordLatin": "Din",
-                "latin": "Din",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤍᤡ",
-                        "latin": "Di"
-                    },
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    },
-                    {
-                        "limbu": "ᤳ",
-                        "latin": "-t",
-                        "svgId": "c_t"
-                    }
-                ]
-            },
-            {
-                "id": "wb_chiya",
-                "emoji": "🍵",
-                "english": "Tea → चिया (Chiya)",
-                "nepali": "नेपाली: चिया (चि + या)",
-                "wordLimbu": "ᤆᤡᤕᤠ",
-                "wordLatin": "Chiya",
-                "latin": "Chiya",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤡ",
-                        "latin": "Chi"
-                    },
-                    {
-                        "limbu": "ᤕᤠ",
-                        "latin": "Yaa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤖᤠ",
-                        "latin": "Raa"
-                    },
-                    {
-                        "limbu": "ᤏᤡ",
-                        "latin": "Ni"
-                    }
-                ]
-            },
-            {
-                "id": "wb_pyar",
-                "emoji": "❤️",
-                "english": "Love → प्यार (Pyar)",
-                "nepali": "नेपाली: प्यार (प् + य + ा + र्)",
-                "wordLimbu": "ᤐᤩᤠᤷ",
-                "wordLatin": "Pyar",
-                "latin": "Pyar",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤐ",
-                        "latin": "Pa"
-                    },
-                    {
-                        "limbu": "ᤩ",
-                        "latin": "-ya"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    },
-                    {
-                        "limbu": "ᤷ",
-                        "latin": "-r",
-                        "svgId": "c_r"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤪ",
-                        "latin": "-ra"
-                    },
-                    {
-                        "limbu": "ᤸ",
-                        "latin": "-l",
-                        "svgId": "c_l"
-                    }
-                ]
-            }
+        "type": "trace",
+        "title": "Khanin: Random Numbers (1–10)",
+        "icon": "🎲",
+        "largeDraw": true,
+        "dynamicRandom": "khanin_random_10",
+        "randomCount": 10,
+        "letterIds": [
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10"
         ],
         "levelNum": 30
     },
     {
         "chapter": 6,
-        "type": "trace",
-        "title": "Reading Words II: Write Script (12)",
-        "icon": "✍️",
-        "dynamicRandom": "words_combined_12",
-        "randomCount": 12,
-        "letterIds": [
-            "np_pani",
-            "np_ghar",
-            "np_gham",
-            "np_phul",
-            "np_nam",
-            "np_kam",
-            "np_hat",
-            "np_man",
-            "np_din",
-            "np_sathi",
-            "np_bhat",
-            "np_chiya"
+        "type": "quiz",
+        "title": "Khanin Quiz I (Nepali ➔ Limbu)",
+        "icon": "🔢",
+        "isBoss": true,
+        "quizMode": "reverse",
+        "khaninQuizMode": "nepali_to_limbu",
+        "questionCount": 10,
+        "passThreshold": 70,
+        "xpReward": 85,
+        "poolIds": [
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10"
         ],
         "levelNum": 31
     },
     {
         "chapter": 6,
         "type": "quiz",
-        "title": "Grand Test: Reading & Words (1–32)",
-        "icon": "👑",
+        "title": "Khanin Quiz II (Limbu ➔ Nepali)",
+        "icon": "🏆",
         "isBoss": true,
         "quizMode": "forward",
-        "dynamicRandomQuiz": "combined_all_pool",
-        "questionCount": 12,
+        "khaninQuizMode": "limbu_to_nepali",
+        "questionCount": 10,
         "passThreshold": 70,
-        "xpReward": 120,
+        "xpReward": 90,
         "poolIds": [
-            "ka_aa",
-            "cha_i",
-            "pa_o",
-            "ma_u",
-            "cjk_ka_c_k",
-            "cjk_pa_c_n",
-            "cjk_ma_c_p",
-            "cjk_sa_c_l",
-            "cek_cha_e_ya",
-            "cek_pa_e_ra",
-            "cek_ma_k_muphreng",
-            "cek_na_k_sai",
-            "np_pani",
-            "np_ghar",
-            "np_gham",
-            "np_phul",
-            "np_nam",
-            "np_kam",
-            "np_hat",
-            "np_man",
-            "np_din",
-            "np_sathi",
-            "np_bhat",
-            "np_chiya"
+            "num_1",
+            "num_2",
+            "num_3",
+            "num_4",
+            "num_5",
+            "num_6",
+            "num_7",
+            "num_8",
+            "num_9",
+            "num_10"
         ],
         "levelNum": 32
     },
@@ -11318,7 +11029,8 @@ let ADVENTURE_LEVELS = [
             "w32_rita",
             "w32_mina"
         ],
-        "levelNum": 34
+        "levelNum": 34,
+        "largeDraw": true
     },
     {
         "chapter": 7,
@@ -11356,335 +11068,19 @@ let ADVENTURE_LEVELS = [
     },
     {
         "chapter": 7,
-        "type": "tiles",
-        "mode": "wordBuilder",
-        "isNepaliPractice": true,
-        "title": "Build Names I: Ram, Sita, Kiran…",
-        "icon": "🧩",
-        "xpReward": 115,
-        "items": [
-            {
-                "id": "wb35_ram",
-                "emoji": "👨",
-                "english": "Name → राम (Ram)",
-                "nepali": "नेपाली नाम: राम (र + ा + म्)",
-                "wordLimbu": "ᤖᤠᤶ",
-                "wordLatin": "Ram",
-                "latin": "Ram",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤖ",
-                        "latin": "Ra"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    },
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_sita",
-                "emoji": "👩",
-                "english": "Name → सीता (Sita)",
-                "nepali": "नेपाली नाम: सीता (स + ि + त + ा)",
-                "wordLimbu": "ᤛᤡᤋᤠ",
-                "wordLatin": "Sita",
-                "latin": "Sita",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    },
-                    {
-                        "limbu": "ᤋ",
-                        "latin": "Ta"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤏ",
-                        "latin": "Na"
-                    },
-                    {
-                        "limbu": "ᤢ",
-                        "latin": "-u",
-                        "svgId": "m_u"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_hari",
-                "emoji": "👨",
-                "english": "Name → हरि (Hari)",
-                "nepali": "नेपाली नाम: हरि (ह + र + ि)",
-                "wordLimbu": "ᤜᤖᤡ",
-                "wordLatin": "Hari",
-                "latin": "Hari",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤜ",
-                        "latin": "Ha"
-                    },
-                    {
-                        "limbu": "ᤖ",
-                        "latin": "Ra"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤗ",
-                        "latin": "La"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_gita",
-                "emoji": "👩",
-                "english": "Name → गीता (Gita)",
-                "nepali": "नेपाली नाम: गीता (ग + ि + त + ा)",
-                "wordLimbu": "ᤃᤡᤋᤠ",
-                "wordLatin": "Gita",
-                "latin": "Gita",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤃ",
-                        "latin": "Ga"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    },
-                    {
-                        "limbu": "ᤋ",
-                        "latin": "Ta"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁ",
-                        "latin": "Ka"
-                    },
-                    {
-                        "limbu": "ᤣ",
-                        "latin": "-e",
-                        "svgId": "m_e"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_kiran",
-                "emoji": "🧑",
-                "english": "Name → किरण (Kiran)",
-                "nepali": "नेपाली नाम: किरण (क + ि + र + न्)",
-                "wordLimbu": "ᤁᤡᤖᤴ",
-                "wordLatin": "Kiran",
-                "latin": "Kiran",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁ",
-                        "latin": "Ka"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    },
-                    {
-                        "limbu": "ᤖ",
-                        "latin": "Ra"
-                    },
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤷ",
-                        "latin": "-r",
-                        "svgId": "c_r"
-                    },
-                    {
-                        "limbu": "ᤐ",
-                        "latin": "Pa"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_suman",
-                "emoji": "🧑",
-                "english": "Name → सुमन (Suman)",
-                "nepali": "नेपाली नाम: सुमन (स + ु + म + न्)",
-                "wordLimbu": "ᤛᤢᤔᤴ",
-                "wordLatin": "Suman",
-                "latin": "Suman",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    },
-                    {
-                        "limbu": "ᤢ",
-                        "latin": "-u",
-                        "svgId": "m_u"
-                    },
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    },
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    },
-                    {
-                        "limbu": "ᤏ",
-                        "latin": "Na"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_kamal",
-                "emoji": "👨",
-                "english": "Name → कमल (Kamal)",
-                "nepali": "नेपाली नाम: कमल (क + म + ल्)",
-                "wordLimbu": "ᤁᤔᤸ",
-                "wordLatin": "Kamal",
-                "latin": "Kamal",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁ",
-                        "latin": "Ka"
-                    },
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    },
-                    {
-                        "limbu": "ᤸ",
-                        "latin": "-l",
-                        "svgId": "c_l"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤷ",
-                        "latin": "-r",
-                        "svgId": "c_r"
-                    },
-                    {
-                        "limbu": "ᤗ",
-                        "latin": "La"
-                    }
-                ]
-            },
-            {
-                "id": "wb35_nisha",
-                "emoji": "👩",
-                "english": "Name → निशा (Nisha)",
-                "nepali": "नेपाली नाम: निशा (न + ि + श + ा)",
-                "wordLimbu": "ᤏᤡᤙᤠ",
-                "wordLatin": "Nisha",
-                "latin": "Nisha",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤏ",
-                        "latin": "Na"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    },
-                    {
-                        "limbu": "ᤙ",
-                        "latin": "Sha"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    },
-                    {
-                        "limbu": "ᤥ",
-                        "latin": "-o",
-                        "svgId": "m_o"
-                    }
-                ]
-            }
+        "type": "trace",
+        "title": "Write Names I: Ram, Sita, Kiran…",
+        "icon": "✍️",
+        "largeDraw": true,
+        "letterIds": [
+            "w32_ram",
+            "w32_sita",
+            "w34_kiran",
+            "w34_suman",
+            "w34_kamal",
+            "w34_rajan",
+            "w32_hari",
+            "w32_gita"
         ],
         "levelNum": 37
     },
@@ -11741,347 +11137,32 @@ let ADVENTURE_LEVELS = [
     },
     {
         "chapter": 7,
-        "type": "tiles",
-        "mode": "wordBuilder",
-        "isNepaliPractice": true,
-        "title": "Build Names II: Maya, Ramesh, Prem",
-        "icon": "🛠️",
-        "xpReward": 120,
-        "items": [
-            {
-                "id": "wb39_maya",
-                "emoji": "👩",
-                "english": "Name → माया (Maya)",
-                "nepali": "नेपाली नाम: माया (म + ा + य + ा)",
-                "wordLimbu": "ᤔᤠᤕᤠ",
-                "wordLatin": "Maya",
-                "latin": "Maya",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    },
-                    {
-                        "limbu": "ᤕ",
-                        "latin": "Ya"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤖ",
-                        "latin": "Ra"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_ramesh",
-                "emoji": "👨",
-                "english": "Name → रमेश (Ramesh)",
-                "nepali": "नेपाली नाम: रमेश (र + म + े + श)",
-                "wordLimbu": "ᤖᤔᤣᤙ",
-                "wordLatin": "Ramesh",
-                "latin": "Ramesh",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤖ",
-                        "latin": "Ra"
-                    },
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    },
-                    {
-                        "limbu": "ᤣ",
-                        "latin": "-e",
-                        "svgId": "m_e"
-                    },
-                    {
-                        "limbu": "ᤙ",
-                        "latin": "Sha"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    },
-                    {
-                        "limbu": "ᤥ",
-                        "latin": "-o",
-                        "svgId": "m_o"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_mohan",
-                "emoji": "👨",
-                "english": "Name → मोहन (Mohan)",
-                "nepali": "नेपाली नाम: मोहन (म + ो + ह + न्)",
-                "wordLimbu": "ᤔᤥᤜᤴ",
-                "wordLatin": "Mohan",
-                "latin": "Mohan",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤔ",
-                        "latin": "Ma"
-                    },
-                    {
-                        "limbu": "ᤥ",
-                        "latin": "-o",
-                        "svgId": "m_o"
-                    },
-                    {
-                        "limbu": "ᤜ",
-                        "latin": "Ha"
-                    },
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    },
-                    {
-                        "limbu": "ᤣ",
-                        "latin": "-e",
-                        "svgId": "m_e"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_anita",
-                "emoji": "👩",
-                "english": "Name → अनिता (Anita)",
-                "nepali": "नेपाली नाम: अनिता (अ + न + ि + त + ा)",
-                "wordLimbu": "ᤀᤏᤡᤋᤠ",
-                "wordLatin": "Anita",
-                "latin": "Anita",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀ",
-                        "latin": "A"
-                    },
-                    {
-                        "limbu": "ᤏ",
-                        "latin": "Na"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    },
-                    {
-                        "limbu": "ᤋ",
-                        "latin": "Ta"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    },
-                    {
-                        "limbu": "ᤢ",
-                        "latin": "-u",
-                        "svgId": "m_u"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_puja",
-                "emoji": "👩",
-                "english": "Name → पुजा (Puja)",
-                "nepali": "नेपाली नाम: पुजा (प + ु + ज + ा)",
-                "wordLimbu": "ᤐᤢᤈᤠ",
-                "wordLatin": "Puja",
-                "latin": "Puja",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤐ",
-                        "latin": "Pa"
-                    },
-                    {
-                        "limbu": "ᤢ",
-                        "latin": "-u",
-                        "svgId": "m_u"
-                    },
-                    {
-                        "limbu": "ᤈ",
-                        "latin": "Ja"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤡ",
-                        "latin": "-i",
-                        "svgId": "m_i"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_sagar",
-                "emoji": "👨",
-                "english": "Name → सागर (Sagar)",
-                "nepali": "नेपाली नाम: सागर (स + ा + ग + र्)",
-                "wordLimbu": "ᤛᤠᤃᤷ",
-                "wordLatin": "Sagar",
-                "latin": "Sagar",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    },
-                    {
-                        "limbu": "ᤃ",
-                        "latin": "Ga"
-                    },
-                    {
-                        "limbu": "ᤷ",
-                        "latin": "-r",
-                        "svgId": "c_r"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤸ",
-                        "latin": "-l",
-                        "svgId": "c_l"
-                    },
-                    {
-                        "limbu": "ᤄ",
-                        "latin": "Gha"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_prem",
-                "emoji": "👨",
-                "english": "Name → प्रेम (Prem)",
-                "nepali": "नेपाली नाम: प्रेम (प्र + े + म्)",
-                "wordLimbu": "ᤐᤪᤣᤶ",
-                "wordLatin": "Prem",
-                "latin": "Prem",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤐᤪ",
-                        "latin": "Pra"
-                    },
-                    {
-                        "limbu": "ᤣ",
-                        "latin": "-e",
-                        "svgId": "m_e"
-                    },
-                    {
-                        "limbu": "ᤶ",
-                        "latin": "-m",
-                        "svgId": "c_m"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤐ",
-                        "latin": "Pa"
-                    },
-                    {
-                        "limbu": "ᤴ",
-                        "latin": "-n",
-                        "svgId": "c_n"
-                    }
-                ]
-            },
-            {
-                "id": "wb39_prakash",
-                "emoji": "👨",
-                "english": "Name → प्रकाश (Prakash)",
-                "nepali": "नेपाली नाम: प्रकाश (प्र + क + ा + श)",
-                "wordLimbu": "ᤐᤪᤁᤠᤙ",
-                "wordLatin": "Prakash",
-                "latin": "Prakash",
-                "isWordBuilder": true,
-                "isNepaliPractice": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤐᤪ",
-                        "latin": "Pra"
-                    },
-                    {
-                        "limbu": "ᤁ",
-                        "latin": "Ka"
-                    },
-                    {
-                        "limbu": "ᤠ",
-                        "latin": "-aa",
-                        "svgId": "m_aa"
-                    },
-                    {
-                        "limbu": "ᤙ",
-                        "latin": "Sha"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤖ",
-                        "latin": "Ra"
-                    },
-                    {
-                        "limbu": "ᤛ",
-                        "latin": "Sa"
-                    }
-                ]
-            }
+        "type": "quiz",
+        "title": "Quiz Time: Names I (Maya–Prem)",
+        "icon": "🎯",
+        "isBoss": true,
+        "isWordQuiz": true,
+        "quizMode": "forward",
+        "questionCount": 12,
+        "passThreshold": 70,
+        "xpReward": 95,
+        "poolIds": [
+            "w32_ram",
+            "w32_sita",
+            "w32_hari",
+            "w32_gita",
+            "w32_maya",
+            "w32_raju",
+            "w32_rita",
+            "w32_mina",
+            "w33_ramesh",
+            "w33_mahesh",
+            "w33_suresh",
+            "w33_ganesh",
+            "w33_mohan",
+            "w33_gopal",
+            "w33_kailash",
+            "w33_saroj"
         ],
         "levelNum": 41
     },
@@ -12528,87 +11609,7 @@ let ADVENTURE_LEVELS = [
         "levelNum": 51
     },
     {
-        "chapter": 8,
-        "type": "quiz",
-        "title": "Milestone 52: 5s Master Name Reader",
-        "icon": "🏆",
-        "isBoss": true,
-        "quizMode": "forward",
-        "isWordQuiz": true,
-        "timeLimitSec": 5,
-        "questionCount": 15,
-        "passThreshold": 70,
-        "xpReward": 220,
-        "poolIds": [
-            "w32_ram",
-            "w32_sita",
-            "w32_hari",
-            "w32_gita",
-            "w32_maya",
-            "w32_raju",
-            "w32_rita",
-            "w32_mina",
-            "w33_ramesh",
-            "w33_mahesh",
-            "w33_suresh",
-            "w33_ganesh",
-            "w33_mohan",
-            "w33_gopal",
-            "w33_kailash",
-            "w33_saroj",
-            "w34_kiran",
-            "w34_suman",
-            "w34_nabin",
-            "w34_kamal",
-            "w34_bimal",
-            "w34_dipak",
-            "w34_sagar",
-            "w34_rajan",
-            "w36_anita",
-            "w36_sunita",
-            "w36_sarita",
-            "w36_kabita",
-            "w36_sabita",
-            "w36_bimala",
-            "w36_nisha",
-            "w36_puja",
-            "w37_aasha",
-            "w37_deepa",
-            "w37_rekha",
-            "w37_manisha",
-            "w37_sharmila",
-            "w37_sujan",
-            "w37_bikash",
-            "w37_manish",
-            "w38_prakash",
-            "w38_prem",
-            "w38_prativa",
-            "w38_khem",
-            "w38_bhim",
-            "w38_dhan",
-            "w38_srijana",
-            "w38_tika",
-            "np_pani",
-            "np_ghar",
-            "np_gham",
-            "np_phul",
-            "np_nam",
-            "np_kam",
-            "np_hat",
-            "np_man",
-            "np_din",
-            "np_sathi",
-            "np_bhat",
-            "np_chiya",
-            "np_jun",
-            "np_tara",
-            "np_mato",
-            "np_pyar"
-        ],
-        "levelNum": 52
-    },
-    {
-        "levelNum": 53,
+        "levelNum": 52,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -12625,7 +11626,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 54,
+        "levelNum": 53,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -12643,7 +11644,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 55,
+        "levelNum": 54,
         "chapter": 9,
         "type": "tiles",
         "mode": "dialogue",
@@ -12807,7 +11808,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 56,
+        "levelNum": 55,
         "chapter": 9,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12833,7 +11834,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 57,
+        "levelNum": 56,
         "chapter": 9,
         "type": "saknam",
         "passThreshold": 70,
@@ -13012,7 +12013,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 58,
+        "levelNum": 57,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -13029,7 +12030,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 59,
+        "levelNum": 58,
         "chapter": 9,
         "type": "tiles",
         "mode": "dialogue",
@@ -13172,7 +12173,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 60,
+        "levelNum": 59,
         "chapter": 9,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13202,7 +12203,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 61,
+        "levelNum": 60,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -13220,7 +12221,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 62,
+        "levelNum": 61,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -13237,7 +12238,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 63,
+        "levelNum": 62,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -13253,7 +12254,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 64,
+        "levelNum": 63,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13280,7 +12281,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 65,
+        "levelNum": 64,
         "chapter": 10,
         "type": "tiles",
         "mode": "dialogue",
@@ -13436,7 +12437,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 66,
+        "levelNum": 65,
         "chapter": 10,
         "type": "saknam",
         "passThreshold": 70,
@@ -13615,7 +12616,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 67,
+        "levelNum": 66,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13643,7 +12644,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 68,
+        "levelNum": 67,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13674,7 +12675,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 69,
+        "levelNum": 68,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -13690,7 +12691,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 70,
+        "levelNum": 69,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -13706,7 +12707,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 71,
+        "levelNum": 70,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -13722,7 +12723,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 72,
+        "levelNum": 71,
         "chapter": 11,
         "type": "tiles",
         "mode": "dialogue",
@@ -13853,7 +12854,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 73,
+        "levelNum": 72,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13882,7 +12883,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 74,
+        "levelNum": 73,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13911,7 +12912,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 75,
+        "levelNum": 74,
         "chapter": 11,
         "type": "saknam",
         "passThreshold": 70,
@@ -14090,7 +13091,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 76,
+        "levelNum": 75,
         "chapter": 11,
         "type": "tiles",
         "mode": "dialogue",
@@ -14233,7 +13234,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 77,
+        "levelNum": 76,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14262,7 +13263,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 78,
+        "levelNum": 77,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -14278,7 +13279,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 79,
+        "levelNum": 78,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -14294,7 +13295,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 80,
+        "levelNum": 79,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -14310,7 +13311,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 81,
+        "levelNum": 80,
         "chapter": 12,
         "type": "tiles",
         "mode": "dialogue",
@@ -14470,7 +13471,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 82,
+        "levelNum": 81,
         "chapter": 12,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14498,7 +13499,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 83,
+        "levelNum": 82,
         "chapter": 12,
         "type": "tiles",
         "mode": "dialogue",
@@ -14645,7 +13646,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 84,
+        "levelNum": 83,
         "chapter": 12,
         "type": "saknam",
         "passThreshold": 70,
@@ -14824,7 +13825,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 85,
+        "levelNum": 84,
         "chapter": 12,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14852,7 +13853,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 86,
+        "levelNum": 85,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -14868,7 +13869,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 87,
+        "levelNum": 86,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -14885,7 +13886,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 88,
+        "levelNum": 87,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -14901,7 +13902,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 89,
+        "levelNum": 88,
         "chapter": 13,
         "type": "tiles",
         "mode": "dialogue",
@@ -15036,7 +14037,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 90,
+        "levelNum": 89,
         "chapter": 13,
         "type": "saknam",
         "passThreshold": 70,
@@ -15215,7 +14216,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 91,
+        "levelNum": 90,
         "chapter": 13,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15244,7 +14245,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 92,
+        "levelNum": 91,
         "chapter": 13,
         "type": "tiles",
         "mode": "dialogue",
@@ -15371,7 +14372,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 93,
+        "levelNum": 92,
         "chapter": 13,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15401,7 +14402,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 94,
+        "levelNum": 93,
         "chapter": 14,
         "type": "speak",
         "speakMode": true,
@@ -15417,7 +14418,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 95,
+        "levelNum": 94,
         "chapter": 14,
         "type": "tiles",
         "mode": "dialogue",
@@ -15556,7 +14557,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 96,
+        "levelNum": 95,
         "chapter": 14,
         "type": "tiles",
         "mode": "dialogue",
@@ -15703,7 +14704,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 97,
+        "levelNum": 96,
         "chapter": 14,
         "type": "saknam",
         "passThreshold": 75,
@@ -15882,7 +14883,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 98,
+        "levelNum": 97,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15912,7 +14913,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 99,
+        "levelNum": 98,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15951,7 +14952,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 100,
+        "levelNum": 99,
         "chapter": 14,
         "type": "tiles",
         "mode": "dialogue",
@@ -16155,7 +15156,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 101,
+        "levelNum": 100,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -16193,12 +15194,12 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 102,
+        "levelNum": 101,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
         "quizMode": "listen",
-        "title": "Level 102: Fluent Yakthung Speaker Capstone",
+        "title": "Level 101: Fluent Yakthung Speaker Capstone",
         "icon": "🌟",
         "xpReward": 300,
         "questionCount": 20,
@@ -16495,3 +15496,14 @@ if (typeof window !== 'undefined') {
     window.buildRandomCombinedWordsIds = buildRandomCombinedWordsIds;
     window.buildRandomCombinedAllQuizPool = buildRandomCombinedAllQuizPool;
 }
+
+function buildRandomKhaninIds(count = 10) {
+    const nums = ['num_1','num_2','num_3','num_4','num_5','num_6','num_7','num_8','num_9','num_10'];
+    const copy = [...nums];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, Math.min(count, copy.length));
+}
+if (typeof window !== 'undefined') window.buildRandomKhaninIds = buildRandomKhaninIds;

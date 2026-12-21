@@ -28,7 +28,7 @@ function getDefaultProgress() {
         streak: 1,
         longestStreak: 1,
         streakShields: 1,
-        lastActiveDate: new Date().toDateString(),
+        lastActiveDate: getKtmDateKey(),
         lastCheckInDate: '',
         lastCheckInRewardDay: 0,
         streakBrokenFrom: 0,
@@ -225,6 +225,11 @@ if (typeof window !== 'undefined') {
     window.renderThemeSelector = renderThemeSelector;
     window.openThemePickerModal = openThemePickerModal;
     window.closeThemePickerModal = closeThemePickerModal;
+    window.getKtmDateKey = getKtmDateKey;
+    window.getKtmDayIndex = getKtmDayIndex;
+    window.reconcileStreakForKtmDate = reconcileStreakForKtmDate;
+    window.getCloudStreakPayload = getCloudStreakPayload;
+    window.pushStreakToCloud = pushStreakToCloud;
 }
 
 function isShortTermVipActive() {
@@ -248,7 +253,7 @@ const AI_PASS_PLANS = {
         rankTitle: 'Visitor (No Rank)',
         credits: 0,
         maxModel: 'none',
-        perks: ['Levels 1–102 lessons & neural audio', 'Instant script transliterator']
+        perks: ['Levels 1–101 lessons & neural audio', 'Instant script transliterator']
     },
     normal: {
         id: 'normal',
@@ -427,6 +432,107 @@ function getEffectiveUnlockedLevel() {
     return Math.min(maxUnlocked, ADVENTURE_LEVELS[ADVENTURE_LEVELS.length - 1].levelNum);
 }
 
+var KTM_OFFSET_MS = (5 * 60 + 45) * 60 * 1000; // Asia/Kathmandu UTC+05:45 (12:00 AM reset)
+
+function getKtmDateKey(tsMs = Date.now()) {
+    const offset = (typeof KTM_OFFSET_MS === 'number') ? KTM_OFFSET_MS : 20700000;
+    const d = new Date(Number(tsMs) + offset);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+function getKtmDayIndex(dateStr) {
+    if (!dateStr) return NaN;
+    const s = String(dateStr).trim();
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (iso) {
+        return Math.floor(Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])) / 86400000);
+    }
+    const parsed = Date.parse(s);
+    if (isNaN(parsed)) return NaN;
+    const d = new Date(parsed + KTM_OFFSET_MS);
+    return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);
+}
+
+function reconcileStreakForKtmDate(p, nowMs = Date.now()) {
+    if (!p) return false;
+    const todayKey = getKtmDateKey(nowMs);
+    const todayIdx = getKtmDayIndex(todayKey);
+    let changed = false;
+
+    p.streak = Math.max(1, Number(p.streak) || 1);
+    if (!p.longestStreak || Number(p.longestStreak) < p.streak) {
+        p.longestStreak = p.streak;
+    }
+
+    const prevKey = p.lastActiveDate || p.lastCheckInDate || '';
+    if (!prevKey) {
+        p.lastActiveDate = todayKey;
+        return true;
+    }
+
+    const prevIdx = getKtmDayIndex(prevKey);
+    if (isNaN(prevIdx)) {
+        p.lastActiveDate = todayKey;
+        return true;
+    }
+
+    const gapDays = todayIdx - prevIdx;
+    if (gapDays === 1) {
+        p.streak = p.streak + 1;
+        p.streakBrokenFrom = 0;
+        p.lastFreezeSavedDate = '';
+        p.lastActiveDate = todayKey;
+        changed = true;
+    } else if (gapDays >= 2) {
+        const shields = Number(p.streakShields) || 0;
+        if (shields > 0 && p.streak >= 2) {
+            p.streakShields = shields - 1;
+            p.lastFreezeSavedDate = todayKey;
+            p.streakBrokenFrom = 0;
+        } else {
+            p.streakBrokenFrom = p.streak >= 2 ? p.streak : 0;
+            p.streak = 1;
+            p.lastFreezeSavedDate = '';
+        }
+        p.lastActiveDate = todayKey;
+        changed = true;
+    } else if (prevKey !== todayKey && gapDays === 0) {
+        // Migrate legacy Date.toDateString() format to YYYY-MM-DD KTM key
+        p.lastActiveDate = todayKey;
+        changed = true;
+    }
+
+    p.longestStreak = Math.max(Number(p.longestStreak) || 1, Number(p.streak) || 1);
+    return changed;
+}
+
+function getCloudStreakPayload() {
+    if (typeof progress === 'undefined' || !progress) return null;
+    return {
+        streak: Math.max(1, Number(progress.streak) || 1),
+        longestStreak: Math.max(1, Number(progress.longestStreak) || 1),
+        streakShields: Math.max(0, Number(progress.streakShields) || 0),
+        lastActiveDate: progress.lastActiveDate || getKtmDateKey(),
+        lastCheckInDate: progress.lastCheckInDate || '',
+        lastCheckInRewardDay: Number(progress.lastCheckInRewardDay) || 0,
+        streakBrokenFrom: Math.max(0, Number(progress.streakBrokenFrom) || 0),
+        lastFreezeSavedDate: progress.lastFreezeSavedDate || ''
+    };
+}
+
+function pushStreakToCloud() {
+    try {
+        const authUid = (typeof window !== 'undefined' && window.firebase && window.firebase.auth && window.firebase.auth().currentUser && window.firebase.auth().currentUser.uid) || null;
+        const stPayload = getCloudStreakPayload();
+        if (authUid && stPayload && typeof recordUserProgress === 'function') {
+            recordUserProgress(authUid, { streakState: stPayload });
+        }
+    } catch (e) {}
+}
+
 function loadProgress() {
     try {
         const key = getProgressStorageKey();
@@ -444,37 +550,8 @@ function loadProgress() {
             const parsed = JSON.parse(raw);
             progress = { ...getDefaultProgress(), ...parsed };
 
-            const todayDate = new Date();
-            const today = todayDate.toDateString();
-            const todayMidnight = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate()).getTime();
-            if (!progress.longestStreak || progress.longestStreak < progress.streak) {
-                progress.longestStreak = Number(progress.streak) || 1;
-            }
-            if (progress.lastActiveDate !== today) {
-                const prevParsed = Date.parse(progress.lastActiveDate || '');
-                const prevMid = isNaN(prevParsed)
-                    ? todayMidnight - 86400000
-                    : new Date(new Date(prevParsed).getFullYear(), new Date(prevParsed).getMonth(), new Date(prevParsed).getDate()).getTime();
-                const gapDays = Math.round((todayMidnight - prevMid) / 86400000);
-
-                if (gapDays === 1) {
-                    progress.streak = (Number(progress.streak) || 1) + 1;
-                    progress.streakBrokenFrom = 0;
-                    progress.lastFreezeSavedDate = '';
-                } else if (gapDays >= 2) {
-                    const shields = Number(progress.streakShields) || 0;
-                    if (shields > 0 && (Number(progress.streak) || 1) >= 2) {
-                        progress.streakShields = shields - 1;
-                        progress.lastFreezeSavedDate = today;
-                        progress.streakBrokenFrom = 0;
-                    } else {
-                        progress.streakBrokenFrom = (Number(progress.streak) || 1) >= 2 ? Number(progress.streak) : 0;
-                        progress.streak = 1;
-                        progress.lastFreezeSavedDate = '';
-                    }
-                }
-                progress.longestStreak = Math.max(Number(progress.longestStreak) || 1, Number(progress.streak) || 1);
-                progress.lastActiveDate = today;
+            const changed = reconcileStreakForKtmDate(progress);
+            if (changed) {
                 saveProgress();
             }
         } else {
@@ -485,7 +562,7 @@ function loadProgress() {
         // Self-heal: ensure unlockedLevel is at least getEffectiveUnlockedLevel() without downgrading
         const effective = getEffectiveUnlockedLevel();
         progress.unlockedLevel = Math.max(Number(progress.unlockedLevel) || 1, effective);
-        progress.lastActiveDate = new Date().toDateString();
+        progress.lastActiveDate = getKtmDateKey();
         if (raw) {
             localStorage.setItem(key, JSON.stringify(progress));
         }
@@ -499,7 +576,7 @@ function loadProgress() {
 function saveLocalProgressOnly() {
     try {
         const key = getProgressStorageKey();
-        progress.lastActiveDate = new Date().toDateString();
+        progress.lastActiveDate = getKtmDateKey();
         localStorage.setItem(key, JSON.stringify(progress));
     } catch (e) {
         console.warn('Could not save localStorage:', e);
@@ -509,6 +586,7 @@ function saveLocalProgressOnly() {
 
 function saveProgress() {
     saveLocalProgressOnly();
+    pushStreakToCloud();
 
     // Automatically sync cloud & notify Admin Dashboard of real-time progress
     if (typeof syncCloudProgress === 'function') {
@@ -554,14 +632,17 @@ function getDailyStreakStatus() {
             freezeSavedToday: false
         };
     }
-    const today = new Date().toDateString();
+    const today = getKtmDateKey();
+    const lastCheckInKey = progress.lastCheckInDate
+        ? (getKtmDayIndex(progress.lastCheckInDate) === getKtmDayIndex(today) ? today : progress.lastCheckInDate)
+        : '';
     const curStreak = Math.max(1, Number(progress.streak) || 1);
     const cycleIdx = (curStreak - 1) % DAILY_STREAK_REWARDS.length;
     return {
         streak: curStreak,
         longestStreak: Math.max(curStreak, Number(progress.longestStreak) || curStreak),
         shields: Math.max(0, Number(progress.streakShields) || 0),
-        claimedToday: progress.lastCheckInDate === today,
+        claimedToday: lastCheckInKey === today,
         todayRewardDay: cycleIdx + 1,
         todayReward: DAILY_STREAK_REWARDS[cycleIdx],
         streakBrokenFrom: Math.max(0, Number(progress.streakBrokenFrom) || 0),
@@ -571,8 +652,8 @@ function getDailyStreakStatus() {
 
 function claimDailyStreakReward() {
     if (typeof progress === 'undefined' || !progress) return { ok: false, reason: 'NO_PROGRESS' };
-    const today = new Date().toDateString();
-    if (progress.lastCheckInDate === today) {
+    const today = getKtmDateKey();
+    if (progress.lastCheckInDate === today || (progress.lastCheckInDate && getKtmDayIndex(progress.lastCheckInDate) === getKtmDayIndex(today))) {
         return { ok: false, reason: 'ALREADY_CLAIMED', status: getDailyStreakStatus() };
     }
     const st = getDailyStreakStatus();
@@ -728,7 +809,8 @@ function updateHudDisplay() {
 
     if (streakEl) streakEl.textContent = progress.streak;
     if (streakDot) {
-        const unclaimed = progress.lastCheckInDate !== new Date().toDateString();
+        const todayKey = getKtmDateKey();
+        const unclaimed = !progress.lastCheckInDate || getKtmDayIndex(progress.lastCheckInDate) !== getKtmDayIndex(todayKey);
         if (unclaimed) streakDot.classList.remove('hidden');
         else streakDot.classList.add('hidden');
     }
@@ -871,7 +953,7 @@ function confirmResetProgress() {
         masteredChars: [],
         xp: 0,
         streak: 1,
-        lastActiveDate: new Date().toDateString()
+        lastActiveDate: getKtmDateKey()
     };
     devMode = false;
     try {

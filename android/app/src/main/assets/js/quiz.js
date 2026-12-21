@@ -193,8 +193,11 @@ function renderQuizQuestion() {
     const isReverse = lvl.quizMode === 'reverse';
     const isListen = lvl.quizMode === 'listen';
     const wordBossMode = lvl.wordBossMode || '';
+    const khaninQuizMode = lvl.khaninQuizMode || '';
     const isWordBossLimbuToNepali = wordBossMode === 'limbu_to_nepali';
     const isWordBossNepaliToLimbu = wordBossMode === 'nepali_to_limbu';
+    const isKhaninLimbuToNepali = khaninQuizMode === 'limbu_to_nepali';
+    const isKhaninNepaliToLimbu = khaninQuizMode === 'nepali_to_limbu';
     const isLanguageQuiz = Boolean(lvl.isLanguageQuiz);
     const timeLimitSec = Number(lvl.timeLimitSec) || 0;
     const isSpokenVocab = Boolean(q && q.target && q.target.id && /^(sp_|v_|p_)/.test(q.target.id));
@@ -229,6 +232,16 @@ function renderQuizQuestion() {
     const revDevaEl = document.getElementById('quizReverseDeva');
     const revHintEl = document.getElementById('quizReverseHint');
     const promptSubEl = document.getElementById('quizPromptSub');
+    const quizAudioBtn = document.getElementById('quizAudioBtn');
+
+    // Hide "Hear Sound" button on Boss/Exam quizzes so learners must recognize the script (keep ONLY for Listening tests)
+    if (quizAudioBtn) {
+        if (isListen) {
+            quizAudioBtn.classList.remove('hidden');
+        } else {
+            quizAudioBtn.classList.add('hidden');
+        }
+    }
 
     if (isListen) {
         promptSubEl.textContent = '🎧 Listen to Phedape Limbu & pick what it means:';
@@ -238,6 +251,21 @@ function renderQuizQuestion() {
         bigGlyphEl.className = 'text-5xl sm:text-6xl py-2 select-none';
         bigGlyphEl.textContent = '🎧🗣️';
         revHintEl.textContent = 'Tap "Hear Sound" below to replay the spoken phrase';
+    } else if (isKhaninNepaliToLimbu) {
+        promptSubEl.textContent = 'Select the matching Khanin number for:';
+        bigGlyphEl.classList.add('hidden');
+        revDevaEl.classList.remove('hidden');
+        revHintEl.classList.remove('hidden');
+        revDevaEl.className = 'font-deva text-4xl font-extrabold text-emerald-300 py-1 select-none';
+        revDevaEl.textContent = `${q.target.deva} (${q.target.latin})`;
+        revHintEl.textContent = `${q.target.wordLatin || ''} (${q.target.nepaliMeaning || ''})`;
+    } else if (isKhaninLimbuToNepali) {
+        promptSubEl.textContent = 'Identify this Khanin Limbu number:';
+        bigGlyphEl.classList.remove('hidden');
+        revDevaEl.classList.add('hidden');
+        revHintEl.classList.add('hidden');
+        bigGlyphEl.className = getQuizGlyphClass(q.target.char, false);
+        bigGlyphEl.textContent = q.target.char;
     } else if (isWordBossNepaliToLimbu) {
         promptSubEl.textContent = 'Read this Nepali word & click the matching Sirijonga script:';
         bigGlyphEl.classList.add('hidden');
@@ -307,9 +335,14 @@ function renderQuizQuestion() {
         const optIsSpoken = Boolean(isLanguageQuiz || (opt.id && /^(sp_|v_|p_|num_)/.test(opt.id) && opt.meaning));
         const optIsWordBoss = Boolean(opt.id && opt.id.startsWith('npw_'));
         const optIsWord = Boolean(opt.englishWord || (opt.id && (opt.id.startsWith('w3') || opt.id.startsWith('np_'))));
-        if (isReverse || isWordBossNepaliToLimbu) {
+        if (isReverse || isWordBossNepaliToLimbu || isKhaninNepaliToLimbu) {
             btn.innerHTML = `
                 <span class="${getQuizGlyphClass(opt.char, true)}">${opt.char}</span>
+            `;
+        } else if (isKhaninLimbuToNepali) {
+            btn.innerHTML = `
+                <span class="font-deva text-2xl font-extrabold text-white">${opt.deva} (${opt.latin})</span>
+                <span class="text-[11px] text-sky-300 font-bold">${opt.wordLatin || ''}</span>
             `;
         } else if (optIsWordBoss || isWordBossLimbuToNepali) {
             btn.innerHTML = `
@@ -359,7 +392,7 @@ function renderQuizQuestion() {
         if (timerBox) timerBox.classList.add('hidden');
     }
 
-    if ((isReverse || isListen || isLanguageQuiz) && typeof scheduleAutoPronounceItem === 'function') {
+    if (isListen && typeof scheduleAutoPronounceItem === 'function') {
         scheduleAutoPronounceItem(q.target, 150);
     }
 }

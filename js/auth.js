@@ -425,7 +425,8 @@ async function recordUserProgress(uid, {
     levelKey = null,
     levelPct = null,
     unlockedLevels = null,
-    aiCreditsUsedDelta = 0
+    aiCreditsUsedDelta = 0,
+    streakState = null
 } = {}) {
     const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
     if (!db || !uid) return;
@@ -449,6 +450,17 @@ async function recordUserProgress(uid, {
     if (levelKey && levelPct !== null) payload[`levelCompletionMap.${levelKey}`] = Number(levelPct) || 0;
     if (Array.isArray(unlockedLevels) && unlockedLevels.length > 0) {
         payload.unlockedLevels = FieldValue.arrayUnion(...unlockedLevels.map(Number));
+    }
+    if (streakState && typeof streakState === 'object') {
+        const ss = streakState;
+        if (ss.streak !== undefined) payload.streak = Number(ss.streak) || 1;
+        if (ss.longestStreak !== undefined) payload.longestStreak = Number(ss.longestStreak) || 1;
+        if (ss.streakShields !== undefined) payload.streakShields = Number(ss.streakShields) || 0;
+        if (ss.lastActiveDate !== undefined) payload.lastActiveDate = String(ss.lastActiveDate || '');
+        if (ss.lastCheckInDate !== undefined) payload.lastCheckInDate = String(ss.lastCheckInDate || '');
+        if (ss.lastCheckInRewardDay !== undefined) payload.lastCheckInRewardDay = Number(ss.lastCheckInRewardDay) || 0;
+        if (ss.streakBrokenFrom !== undefined) payload.streakBrokenFrom = Number(ss.streakBrokenFrom) || 0;
+        if (ss.lastFreezeSavedDate !== undefined) payload.lastFreezeSavedDate = String(ss.lastFreezeSavedDate || '');
     }
 
     try {
@@ -503,6 +515,25 @@ function applyAdminOverridesToLocalApp(overrides, meta = {}) {
     progress.aiCreditsResetAt = overrides.aiCreditsResetAt || null;
     progress.accountStatus = overrides.accountStatus || 'active';
     progress.role = overrides.role || 'user';
+
+    // Account-locked Daily Login Streak synced from Firestore (KTM UTC+05:45 12:00 AM reset)
+    if (overrides.streak !== undefined || overrides.lastActiveDate || overrides.lastCheckInDate) {
+        progress.streak = Math.max(Number(overrides.streak) || 1, Number(progress.streak) || 1);
+        if (overrides.lastActiveDate || overrides.lastCheckInDate) {
+            // Trust cloud account record so uninstall/reinstall or switching device resumes exact Day N
+            progress.streak = Math.max(1, Number(overrides.streak) || 1);
+            progress.longestStreak = Math.max(progress.streak, Number(overrides.longestStreak) || progress.streak);
+            if (overrides.streakShields !== undefined) progress.streakShields = Math.max(0, Number(overrides.streakShields) || 0);
+            if (overrides.lastActiveDate) progress.lastActiveDate = String(overrides.lastActiveDate);
+            if (overrides.lastCheckInDate !== undefined) progress.lastCheckInDate = String(overrides.lastCheckInDate || '');
+            if (overrides.lastCheckInRewardDay !== undefined) progress.lastCheckInRewardDay = Number(overrides.lastCheckInRewardDay) || 0;
+            if (overrides.streakBrokenFrom !== undefined) progress.streakBrokenFrom = Number(overrides.streakBrokenFrom) || 0;
+            if (overrides.lastFreezeSavedDate !== undefined) progress.lastFreezeSavedDate = String(overrides.lastFreezeSavedDate || '');
+        }
+        if (typeof reconcileStreakForKtmDate === 'function') {
+            reconcileStreakForKtmDate(progress);
+        }
+    }
 
     // Reconcile levelStars cleanly with Firestore levelCompletionMap so both 100% unlocks AND Admin Resets apply immediately
     const totalLevels = (typeof ADVENTURE_LEVELS !== 'undefined' && ADVENTURE_LEVELS.length)

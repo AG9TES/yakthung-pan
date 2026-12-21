@@ -394,7 +394,7 @@ const SECTION_INTRO_MAP = {
         { limbu: 'ᤀᤣᤰᤋᤢᤶ-ᤛᤰ', latin: 'Ektum-sak', nepali: 'संयुक्तक्षार', audioId: 'intro_ektum_sak', borderCls: 'border-slate-300/45', badgeCls: 'bg-slate-500/25 text-slate-100 border-slate-300/40' },
         { limbu: 'ᤁᤢᤛᤣᤰ-ᤛᤰ', latin: 'kusek-sak', nepali: 'ध्वनी चिन्ह', audioId: 'intro_kusek_sak', borderCls: 'border-pink-400/45', badgeCls: 'bg-pink-500/20 text-pink-200 border-pink-400/40' }
     ],
-    61: [
+    29: [
         { limbu: 'ᤂᤠᤏᤡᤴ', latin: 'khanin', nepali: 'गन्ती', audioId: 'intro_khanin', borderCls: 'border-emerald-400/45', badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40' }
     ]
 };
@@ -510,6 +510,8 @@ function startAdventureLevel(lvl) {
         effectiveLvl.letterIds = buildRandomCombinedAllIds(effectiveLvl.randomCount || 12);
     } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'words_combined_12' && typeof buildRandomCombinedWordsIds === 'function') {
         effectiveLvl.letterIds = buildRandomCombinedWordsIds(effectiveLvl.randomCount || 12);
+    } else if (effectiveLvl.type === 'trace' && effectiveLvl.dynamicRandom === 'khanin_random_10' && typeof buildRandomKhaninIds === 'function') {
+        effectiveLvl.letterIds = buildRandomKhaninIds(effectiveLvl.randomCount || 10);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_vowel_pool' && typeof buildRandomConsonantVowelQuizPool === 'function') {
         effectiveLvl.poolIds = buildRandomConsonantVowelQuizPool(24);
     } else if (effectiveLvl.type === 'quiz' && effectiveLvl.dynamicRandomQuiz === 'consonant_chuk_pool' && typeof buildRandomConsonantChukQuizPool === 'function') {
@@ -589,7 +591,8 @@ function completeLevelWithStars(stars, xpEarned, subDetails) {
                 progressPct: levelPct,
                 levelKey: levelKey,
                 levelPct: progress.levelCompletionMap[levelKey],
-                unlockedLevels: [lvlNum, progress.unlockedLevel]
+                unlockedLevels: [lvlNum, progress.unlockedLevel],
+                streakState: (typeof getCloudStreakPayload === 'function') ? getCloudStreakPayload() : null
             });
         }
     } catch (fsErr) {

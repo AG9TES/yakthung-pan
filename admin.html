@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <!-- App Curriculum (102 Levels: L1-52 Reading + L53-102 Spoken Phedape) -->
-  <script src="js/curriculum.js?v=48"></script>
+  <!-- App Curriculum (101 Levels: L1-51 Reading + L52-101 Spoken Phedape) -->
+  <script src="js/curriculum.js?v=49"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -454,12 +454,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button onclick="adminUnlockAllLevels100()" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
               <i class="fa-solid fa-unlock-keyhole"></i>
-              <span>Unlock All (1–102) @ 100%</span>
+              <span>Unlock All (1–101) @ 100%</span>
             </button>
 
             <button onclick="adminUnlockSpeakingTrack51()" class="py-2.5 px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-xs transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-comments"></i>
-              <span>Start Spoken Course (L53)</span>
+              <span>Start Spoken Course (L52)</span>
             </button>
 
             <button onclick="adminSetCurrentLevel100()" class="py-2.5 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition flex items-center justify-center gap-2">
@@ -561,9 +561,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="applyLevelPresetFilter('')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 transition">All 102</button>
-            <button type="button" onclick="applyLevelPresetFilter('reading')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-[11px] font-semibold text-sky-300 border border-sky-500/30 transition">L1–52 Reading</button>
-            <button type="button" onclick="applyLevelPresetFilter('speaking')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-semibold text-amber-300 border border-amber-500/30 transition">L53–102 Speaking</button>
+            <button type="button" onclick="applyLevelPresetFilter('')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 transition">All 101</button>
+            <button type="button" onclick="applyLevelPresetFilter('reading')" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-[11px] font-semibold text-sky-300 border border-sky-500/30 transition">L1–51 Reading</button>
+            <button type="button" onclick="applyLevelPresetFilter('speaking')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-semibold text-amber-300 border border-amber-500/30 transition">L52–101 Speaking</button>
             <button type="button" onclick="applyLevelPresetFilter('test')" class="px-2.5 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-[11px] font-semibold text-purple-300 border border-purple-500/30 transition">Tests &amp; Exams</button>
             <button type="button" onclick="applyLevelPresetFilter('listen')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30 transition">🎧 Listening</button>
           </div>
@@ -920,7 +920,7 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
     const YAKTHUNG_LEVEL_LABELS = (typeof ADVENTURE_LEVELS !== 'undefined' && Array.isArray(ADVENTURE_LEVELS) && ADVENTURE_LEVELS.length)
       ? ADVENTURE_LEVELS.map(l => {
           const num = Number(l.levelNum);
-          const track = num <= 52 ? 'Reading (L1-52)' : 'Speaking (L53-102)';
+          const track = num <= 51 ? 'Reading (L1-51)' : 'Speaking (L52-101)';
           return {
             level: num,
             key: `level_${num}`,
@@ -931,9 +931,9 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
             searchTags: `${track} Ch${l.chapter || 1} ${getLevelKindLabel(l)} ${l.type} ${l.quizMode || ''} ${l.speakMode ? 'speak' : ''}`
           };
         })
-      : Array.from({ length: 102 }, (_, i) => {
+      : Array.from({ length: 101 }, (_, i) => {
           const num = i + 1;
-          const track = num <= 52 ? 'Reading (L1-52)' : 'Speaking (L53-102)';
+          const track = num <= 51 ? 'Reading (L1-51)' : 'Speaking (L52-101)';
           return {
             level: num,
             key: `level_${num}`,
@@ -1336,7 +1336,7 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
         levelsChartInstance = new Chart(lvlCtx, {
           type: 'bar',
           data: {
-            labels: ['Lvl 1–22 (Roots & Vowels)', 'Lvl 23–52 (Reading & Names)', 'Lvl 53–85 (Spoken Basics)', 'Lvl 86–102 (Fluent Summit)'],
+            labels: ['Lvl 1–22 (Roots & Vowels)', 'Lvl 23–51 (Reading & Names)', 'Lvl 52–84 (Spoken Basics)', 'Lvl 85–101 (Fluent Summit)'],
             datasets: [{
               label: 'Users',
               data: tierCounts,
@@ -1821,19 +1821,19 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
       const user = usersData.find(u => u.uid === selectedUserId);
       const readingMap = { ...(user?.levelCompletionMap || {}) };
       const unlockedSet = new Set(Array.isArray(user?.unlockedLevels) ? user.unlockedLevels.map(Number) : [1]);
-      for (let i = 1; i <= 52; i++) {
+      for (let i = 1; i <= 51; i++) {
         unlockedSet.add(i);
         readingMap[`level_${i}`] = 100;
       }
-      unlockedSet.add(53);
-      if (!readingMap.level_53) readingMap.level_53 = 0;
+      unlockedSet.add(52);
+      if (!readingMap.level_52) readingMap.level_52 = 0;
 
       await persistUserUpdates(selectedUserId, {
-        currentLevel: 53,
-        levelProgress: Number(readingMap.level_53) || 0,
+        currentLevel: 52,
+        levelProgress: Number(readingMap.level_52) || 0,
         unlockedLevels: Array.from(unlockedSet).sort((a, b) => a - b),
         levelCompletionMap: readingMap
-      }, `Completed Reading Track (L1–52) & unlocked Spoken Phedape Course (Level 53) for ${user?.displayName || selectedUserId}!`);
+      }, `Completed Reading Track (L1–51) & unlocked Spoken Phedape Course (Level 52) for ${user?.displayName || selectedUserId}!`);
     }
 
     async function adminSetCurrentLevel100() {

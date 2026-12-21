@@ -11,13 +11,13 @@ const REMINDER_STORAGE_KEY = 'yakthung_daily_word_reminder_v1';
 
 // Easy-to-edit Featured Heritage Sponsor profile (replace img/sponsor_placeholder.jpg + fields below anytime)
 const FEATURED_SPONSOR = {
-    name: 'Sponsor Name Here',
+    name: 'Naresh Kumar Iwaram',
     amount: 'NPR 10,000',
     badge: 'NPR 10,000 Community Contributor',
     photo: 'img/sponsor_placeholder.jpg',
-    location: 'Terhathum / Kathmandu, Nepal',
+    location: 'Yakthung Pan Heritage Sponsor',
     message: 'I am proud to support Yakthung Pan so the next generation can read, write, and speak our mother tongue Phedape Limbu for free. Sewaro & Nogen!',
-    facebook: 'https://facebook.com/',
+    facebook: 'https://www.facebook.com/profile.php?id=61567704095394',
     instagram: '',
     youtube: '',
     website: ''
