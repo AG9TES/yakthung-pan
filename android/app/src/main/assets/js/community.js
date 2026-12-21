@@ -12,11 +12,10 @@ const REMINDER_STORAGE_KEY = 'yakthung_daily_word_reminder_v1';
 // Easy-to-edit Featured Heritage Sponsor profile (replace img/sponsor_placeholder.jpg + fields below anytime)
 const FEATURED_SPONSOR = {
     name: 'Naresh Kumar Iwaram',
-    amount: 'NPR 10,000',
-    badge: 'NPR 10,000 Community Contributor',
+    badge: 'Community Heritage Sponsor',
     photo: 'img/sponsor_placeholder.jpg',
     location: 'Yakthung Pan Heritage Sponsor',
-    message: 'I am proud to support Yakthung Pan so the next generation can read, write, and speak our mother tongue Phedape Limbu for free. Sewaro & Nogen!',
+    message: 'Thank you so much, Naresh Kumar Iwaram, for your generous support and help in keeping Yakthung Pan free for everyone learning Phedape Limbu. Sewaro & Nogen!',
     facebook: 'https://www.facebook.com/profile.php?id=61567704095394',
     instagram: '',
     youtube: '',
@@ -656,7 +655,7 @@ function onNativeRewardedAdComplete(rewardTag) {
     if (typeof cb === 'function') cb(rewardTag);
 }
 
-// -------------------- 5. FEATURED HERITAGE SPONSOR (NPR 10,000) --------------------
+// -------------------- 5. FEATURED HERITAGE SPONSOR --------------------
 function updateSponsorWidgets() {
     const s = FEATURED_SPONSOR;
     const photoEl = document.getElementById('startSponsorPhoto');
@@ -665,8 +664,8 @@ function updateSponsorWidgets() {
     const tagEl = document.getElementById('startSponsorTagline');
     if (photoEl) photoEl.src = s.photo;
     if (nameEl) nameEl.textContent = s.name;
-    if (amtEl) amtEl.textContent = `👑 ${s.amount}`;
-    if (tagEl) tagEl.textContent = 'Heritage Sponsor • Tap to read message & socials →';
+    if (amtEl) amtEl.textContent = '🙏 Sponsor';
+    if (tagEl) tagEl.textContent = `Thank you, ${s.name}, for helping preserve Yakthung Pan →`;
 }
 
 function openSponsorModal() {
@@ -681,7 +680,7 @@ function openSponsorModal() {
 
     if (photoEl) photoEl.src = s.photo;
     if (nameEl) nameEl.textContent = s.name;
-    if (subEl) subEl.textContent = s.badge || `${s.amount} Community Contributor`;
+    if (subEl) subEl.textContent = s.badge || 'Community Heritage Sponsor';
     if (locEl) locEl.textContent = s.location || '';
     if (msgEl) msgEl.textContent = `"${s.message}"`;
 
