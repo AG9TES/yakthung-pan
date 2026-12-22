@@ -508,44 +508,120 @@ const STROKE_GUIDES = {
 
 const STROKE_GUIDE_COLORS = ['#38bdf8', '#fbbf24', '#34d399', '#f472b6', '#a78bfa'];
 
-function drawStrokePolyline(c, pts, color) {
-    if (!pts || pts.length < 2) return;
-    c.save();
-    c.strokeStyle = color;
-    c.fillStyle = color;
-    c.lineWidth = 2.4;
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    c.setLineDash([5, 4]);
-    c.beginPath();
-    c.moveTo(pts[0][0], pts[0][1]);
-    let pPrev = pts[pts.length - 2];
-    const pEnd = pts[pts.length - 1];
+function smoothStrokePoints(pts, steps) {
+    if (!pts || pts.length < 2) return pts || [];
     if (pts.length === 2) {
-        c.lineTo(pEnd[0], pEnd[1]);
-    } else {
-        for (let i = 1; i < pts.length - 1; i++) {
-            const xc = (pts[i][0] + pts[i + 1][0]) / 2;
-            const yc = (pts[i][1] + pts[i + 1][1]) / 2;
-            c.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
-            if (i === pts.length - 2) {
-                pPrev = [xc, yc];
-            }
+        const out = [];
+        for (let s = 0; s <= steps; s++) {
+            const t = s / steps;
+            out.push([
+                pts[0][0] + (pts[1][0] - pts[0][0]) * t,
+                pts[0][1] + (pts[1][1] - pts[0][1]) * t
+            ]);
         }
-        c.lineTo(pEnd[0], pEnd[1]);
+        return out;
     }
-    c.stroke();
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+        const p0 = i > 1 ? [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2] : pts[0];
+        const p1 = pts[i];
+        const p2 = i < pts.length - 2 ? [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2] : pts[pts.length - 1];
+        for (let s = 1; s <= steps; s++) {
+            const t = s / steps;
+            const mt = 1 - t;
+            out.push([
+                mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0],
+                mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1]
+            ]);
+        }
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+}
 
-    // Small crisp arrowhead at the final tangent
+function computeOuterOffsetPts(pts, cx, cy, offsetPx) {
+    const dense = smoothStrokePoints(pts, 10);
+    const n = dense.length;
+    if (n < 2) return dense;
+
+    const normals = [];
+    for (let i = 0; i < n; i++) {
+        const pPrev = dense[Math.max(0, i - 1)];
+        const pNext = dense[Math.min(n - 1, i + 1)];
+        const dx = pNext[0] - pPrev[0];
+        const dy = pNext[1] - pPrev[1];
+        const len = Math.hypot(dx, dy) || 1;
+        normals.push([-dy / len, dx / len]);
+    }
+
+    // Automatically pick the OUTER side (farther from the glyph center)
+    let distPos = 0, distNeg = 0;
+    for (let i = 0; i < n; i++) {
+        const [x, y] = dense[i];
+        const [nx, ny] = normals[i];
+        distPos += Math.hypot(x + nx * offsetPx - cx, y + ny * offsetPx - cy);
+        distNeg += Math.hypot(x - nx * offsetPx - cx, y - ny * offsetPx - cy);
+    }
+    const sign = distPos >= distNeg ? 1 : -1;
+
+    // Smooth neighbor normals to avoid sharp miter jumps on tight bends
+    const out = [];
+    for (let i = 0; i < n; i++) {
+        let nx = 0, ny = 0;
+        for (let k = -2; k <= 2; k++) {
+            const j = Math.max(0, Math.min(n - 1, i + k));
+            const weight = 3 - Math.abs(k);
+            nx += normals[j][0] * weight;
+            ny += normals[j][1] * weight;
+        }
+        const nl = Math.hypot(nx, ny) || 1;
+        nx = (nx / nl) * sign;
+        ny = (ny / nl) * sign;
+        out.push([dense[i][0] + nx * offsetPx, dense[i][1] + ny * offsetPx]);
+    }
+    return out;
+}
+
+function drawArrowhead(c, pPrev, pEnd, color, headLen) {
     const angle = Math.atan2(pEnd[1] - pPrev[1], pEnd[0] - pPrev[0]);
-    const headLen = 9;
-    c.setLineDash([]);
     c.beginPath();
     c.moveTo(pEnd[0], pEnd[1]);
     c.lineTo(pEnd[0] - headLen * Math.cos(angle - Math.PI / 6), pEnd[1] - headLen * Math.sin(angle - Math.PI / 6));
     c.lineTo(pEnd[0] - headLen * Math.cos(angle + Math.PI / 6), pEnd[1] - headLen * Math.sin(angle + Math.PI / 6));
     c.closePath();
     c.fill();
+}
+
+function drawStrokePolyline(c, pts, color) {
+    if (!pts || pts.length < 2) return;
+    c.save();
+    c.strokeStyle = color;
+    c.fillStyle = color;
+    c.lineWidth = 1.9;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.setLineDash([]);
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+        c.lineTo(pts[i][0], pts[i][1]);
+    }
+    c.stroke();
+
+    // Crisp textbook arrowhead at the end
+    const pEnd = pts[pts.length - 1];
+    const pPrev = pts.length >= 3 ? pts[pts.length - 3] : pts[pts.length - 2];
+    drawArrowhead(c, pPrev, pEnd, color, 8.5);
+
+    // Mid-way directional arrow on long curved strokes (like 0, 1, loops)
+    let totalLen = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+        totalLen += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    }
+    if (totalLen > 160 && pts.length >= 12) {
+        const mid = Math.floor(pts.length * 0.48);
+        drawArrowhead(c, pts[Math.max(0, mid - 2)], pts[mid], color, 7.5);
+    }
     c.restore();
 }
 
@@ -583,22 +659,27 @@ function drawStrokeDirectionArrows(c, w, h, fontSize, letter) {
         bh = ry * 2;
     }
 
+    const cx = left + bw / 2;
+    const cy = top + bh / 2;
+    const offsetPx = Math.max(11, Math.min(18, Math.max(bw, bh) * 0.145));
+
     strokes.forEach((normPts, idx) => {
         const color = STROKE_GUIDE_COLORS[idx % STROKE_GUIDE_COLORS.length];
-        const pts = normPts.map(([nx, ny]) => [left + (nx + 1) * 0.5 * bw, top + (ny + 1) * 0.5 * bh]);
-        drawStrokePolyline(c, pts, color);
+        const basePts = normPts.map(([nx, ny]) => [left + (nx + 1) * 0.5 * bw, top + (ny + 1) * 0.5 * bh]);
+        const outerPts = computeOuterOffsetPts(basePts, cx, cy, offsetPx);
+        drawStrokePolyline(c, outerPts, color);
 
-        // Start dot with stroke order number
+        // Start dot with stroke order number on the outer arrow
         c.save();
         c.fillStyle = color;
         c.beginPath();
-        c.arc(pts[0][0], pts[0][1], 7.5, 0, Math.PI * 2);
+        c.arc(outerPts[0][0], outerPts[0][1], 7.5, 0, Math.PI * 2);
         c.fill();
         c.fillStyle = '#0b0f19';
         c.font = 'bold 9.5px sans-serif';
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        c.fillText(String(idx + 1), pts[0][0], pts[0][1] + 0.4);
+        c.fillText(String(idx + 1), outerPts[0][0], outerPts[0][1] + 0.4);
         c.restore();
     });
 }
