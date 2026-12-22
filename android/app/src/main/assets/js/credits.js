@@ -12,34 +12,15 @@
  */
 var SPONSORS_DATA = [
     {
-        nameEn: 'Founding Sponsor #1',
-        nameNe: 'संस्थापक प्रायोजक १',
-        roleEn: 'Major App Development Patron',
-        roleNe: 'मुख्य एप निर्माण सहयोगी',
-        amount: 'NPR 10,000',
-        photo: 'img/sponsors/sponsor1.jpg',
-        tierEn: 'Gold Patron',
-        tierNe: 'स्वर्ण सहयोगी'
-    },
-    {
-        nameEn: 'Community Contributor #2',
-        nameNe: 'समुदाय योगदानकर्ता २',
-        roleEn: 'Sirijonga Script & Audio Support',
-        roleNe: 'सिरीजङ्गा लिपि र ध्वनि सहयोग',
-        amount: 'NPR 5,000',
-        photo: 'img/sponsors/sponsor2.jpg',
-        tierEn: 'Silver Supporter',
-        tierNe: 'रजत सहयोगी'
-    },
-    {
-        nameEn: 'Yakthung Heritage Supporter #3',
-        nameNe: 'याक्थुङ सम्पदा सहयोगी ३',
-        roleEn: 'Language Preservation Donor',
-        roleNe: 'भाषा संरक्षण दाता',
-        amount: 'NPR 2,500',
-        photo: 'img/sponsors/sponsor3.jpg',
-        tierEn: 'Supporter',
-        tierNe: 'सहयोगी'
+        nameEn: 'Naresh Kumar Iwaram',
+        nameNe: 'नरेश कुमार इवारम',
+        roleEn: 'With heartfelt gratitude to Naresh Kumar Iwaram for helping build and keep Yakthung Pan free for everyone learning Phedape Limbu. Sewaro & Nogen!',
+        roleNe: 'फेदापे याक्थुङ पान सबैका लागि निःशुल्क राख्न र निर्माणमा सहयोग पुर्‍याउनु भएकोमा नरेश कुमार इवारमज्यूलाई हार्दिक धन्यवाद तथा कृतज्ञता। सेवारो र नोगेंन्!',
+        amount: '',
+        photo: 'img/sponsor_placeholder.jpg',
+        tierEn: 'Community Heritage Sponsor',
+        tierNe: 'सामुदायिक सम्पदा प्रायोजक',
+        featured: true
     }
 ];
 
@@ -72,21 +53,41 @@ function renderOnboardingSponsors() {
         const role = isNe ? (sp.roleNe || sp.roleEn) : sp.roleEn;
         const tier = isNe ? (sp.tierNe || sp.tierEn) : (sp.tierEn || 'Sponsor');
         const initials = String(name || 'YP').trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') || 'YP';
+        const amountBadge = sp.amount
+            ? `<span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 font-black text-[10px] shrink-0">${escapeCreditHtml(sp.amount)}</span>`
+            : '';
+
+        if (sp.featured) {
+            return `
+                <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#19233b] to-[#12192b] border border-amber-300/35 flex flex-col items-center text-center gap-3 shadow-xl cursor-pointer transition hover:border-amber-300/60" onclick="if (typeof openSponsorModal === 'function') openSponsorModal();">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 p-1 shadow-lg overflow-hidden shrink-0">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-[#0f172a] flex items-center justify-center">
+                            <img src="${escapeCreditHtml(sp.photo || '')}" alt="${escapeCreditHtml(name)}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span style="display:none" class="w-full h-full items-center justify-center text-white font-black text-xl">${escapeCreditHtml(initials)}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-[10px] font-black uppercase tracking-wider">${escapeCreditHtml(tier)}</span>
+                        <h4 class="font-black text-lg sm:text-xl text-white">${escapeCreditHtml(name)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-sm mx-auto">${escapeCreditHtml(role)}</p>
+                        <p class="text-[11px] font-bold text-sky-300 pt-1">${isNe ? 'पूर्ण प्रोफाइल हेर्न ट्याप गर्नुहोस् →' : 'Tap to view full sponsor profile →'}</p>
+                    </div>
+                </div>
+            `;
+        }
 
         return `
             <div class="p-3 rounded-2xl bg-[#151d30] border border-white/12 flex items-center gap-3 text-left transition hover:bg-[#1b253d]">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-700 border-2 border-amber-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-md relative">
-                    <img src="${escapeCreditHtml(sp.photo || '')}" alt="${escapeCreditHtml(name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="${escapeCreditHtml(sp.photo || '')}" alt="${escapeCreditHtml(name)}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none" class="w-full h-full items-center justify-center text-white font-black text-sm">${escapeCreditHtml(initials)}</span>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
                         <h4 class="font-black text-xs sm:text-sm text-white truncate">${escapeCreditHtml(name)}</h4>
-                        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 font-black text-[10px] shrink-0">
-                            ${escapeCreditHtml(sp.amount || '')}
-                        </span>
+                        ${amountBadge}
                     </div>
-                    <p class="text-[11px] text-slate-300 truncate mt-0.5">${escapeCreditHtml(role)}</p>
+                    <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">${escapeCreditHtml(role)}</p>
                     <span class="inline-block mt-1 text-[9px] font-bold uppercase tracking-wider text-sky-300">${escapeCreditHtml(tier)}</span>
                 </div>
             </div>
