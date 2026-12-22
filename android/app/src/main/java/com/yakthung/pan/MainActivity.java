@@ -6,6 +6,7 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
@@ -342,6 +343,7 @@ public class MainActivity extends AppCompatActivity {
         webView.addJavascriptInterface(new TtsBridge(), "AndroidNativeTTS");
         webView.addJavascriptInterface(new NotifyBridge(), "AndroidNotify");
         webView.addJavascriptInterface(new AdsBridge(), "AndroidAds");
+        webView.addJavascriptInterface(new ExternalLinkBridge(), "AndroidExternal");
 
         initAdMob();
 
@@ -413,6 +415,11 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url != null && (url.contains("facebook.com") || url.contains("fb.com")
+                        || url.contains("instagram.com") || url.contains("youtube.com") || url.contains("youtu.be"))) {
+                    openExternalBrowser(url);
+                    return true;
+                }
                 return false;
             }
 
@@ -659,6 +666,26 @@ public class MainActivity extends AppCompatActivity {
                         Log.w("YakthungPanAds", "Rewarded load failed: " + lastRewardedStatus);
                     }
                 });
+    }
+
+    private void openExternalBrowser(final String url) {
+        if (url == null || url.trim().isEmpty()) return;
+        runOnUiThread(() -> {
+            try {
+                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url.trim()));
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+            } catch (Exception e) {
+                Log.w("YakthungPan", "Failed opening external URL: " + e.getMessage());
+            }
+        });
+    }
+
+    public class ExternalLinkBridge {
+        @JavascriptInterface
+        public void openUrl(final String url) {
+            openExternalBrowser(url);
+        }
     }
 
     public class AdsBridge {

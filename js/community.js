@@ -668,6 +668,20 @@ function updateSponsorWidgets() {
     if (tagEl) tagEl.textContent = `Thank you, ${s.name}, for helping preserve Yakthung Pan →`;
 }
 
+function openExternalLink(url) {
+    if (!url) return;
+    if (typeof triggerHaptic === 'function') triggerHaptic('light');
+    if (typeof window !== 'undefined' && window.AndroidExternal && typeof window.AndroidExternal.openUrl === 'function') {
+        try {
+            window.AndroidExternal.openUrl(String(url));
+            return;
+        } catch (e) {}
+    }
+    if (typeof window !== 'undefined' && typeof window.open === 'function') {
+        window.open(String(url), '_blank', 'noopener,noreferrer');
+    }
+}
+
 function openSponsorModal() {
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
     const s = FEATURED_SPONSOR;
@@ -691,11 +705,11 @@ function openSponsorModal() {
         if (s.youtube) links.push({ icon: '▶️', label: 'Watch on YouTube', url: s.youtube, cls: 'bg-rose-600/25 border-rose-400/40 text-rose-100' });
         if (s.website) links.push({ icon: '🌐', label: 'Visit Website', url: s.website, cls: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-100' });
         socialBox.innerHTML = links.map(l => `
-            <a href="${l.url}" target="_blank" rel="noopener noreferrer"
-                class="tactile-btn w-full py-2.5 px-3 rounded-2xl border text-xs font-extrabold flex items-center justify-between gap-2 transition hover:brightness-110 ${l.cls}">
+            <button type="button" onclick="openExternalLink('${l.url}')"
+                class="tactile-btn w-full py-2.5 px-3 rounded-2xl border text-xs font-extrabold flex items-center justify-between gap-2 transition hover:brightness-110 cursor-pointer ${l.cls}">
                 <span class="flex items-center gap-2"><span>${l.icon}</span><span>${l.label}</span></span>
                 <span>↗</span>
-            </a>
+            </button>
         `).join('');
     }
 
@@ -786,6 +800,7 @@ if (typeof window !== 'undefined') {
     window.onNativeRewardedAdComplete = onNativeRewardedAdComplete;
     window.FEATURED_SPONSOR = FEATURED_SPONSOR;
     window.updateSponsorWidgets = updateSponsorWidgets;
+    window.openExternalLink = openExternalLink;
     window.openSponsorModal = openSponsorModal;
     window.closeSponsorModal = closeSponsorModal;
     window.selectDonateMethod = selectDonateMethod;

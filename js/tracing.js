@@ -443,72 +443,128 @@ function drawVisualGuide(w, h) {
     }
     ctx.restore();
 
-    // Directional stroke guide arrows ONLY for Topic 1: kudhak-sak (Levels 1-8 consonants)
+    // Textbook contour stroke guide arrows for consonants (kudhak-sak), vowels (kubung-sak), and Khanin digits (0-9)
     const activeLvlNum = Number(session && session.activeLevel && session.activeLevel.levelNum) || 0;
-    if (!session.ghostMode && activeLvlNum >= 1 && activeLvlNum <= 8 && letter.category === 'Consonant') {
-        drawStrokeDirectionArrows(ctx, w, h, fontSize);
+    const isIntroTopic = (activeLvlNum >= 1 && activeLvlNum <= 8)
+        || (activeLvlNum >= 11 && activeLvlNum <= 12)
+        || (activeLvlNum >= 29 && activeLvlNum <= 30);
+    if (!session.ghostMode && isIntroTopic && letter && STROKE_GUIDES[letter.id]) {
+        drawStrokeDirectionArrows(ctx, w, h, fontSize, letter);
     }
 }
 
-function drawGuideArrowLine(c, x1, y1, x2, y2, color) {
-    const headLen = 9;
-    const angle = Math.atan2(y2 - y1, x2 - x1);
+// Per-character normalized stroke-order polylines ([-1, 1] glyph space) matched to uploaded Sirijonga textbook charts
+const STROKE_GUIDES = {
+    // --- Consonants (kudhak-sak) ---
+    ka:   [[[-0.65,-0.95],[0.65,-0.95]], [[0.65,-0.80],[-0.62,0.82]], [[-0.62,0.96],[0.68,0.96]]],
+    kha:  [[[-0.65,-0.95],[0.65,-0.95]], [[-0.62,-0.78],[-0.68,0.22],[-0.35,0.88],[0.25,0.94],[0.65,0.58]]],
+    ga:   [[[-0.58,-0.95],[0.60,-0.95]], [[-0.40,-0.78],[0.15,-0.30],[0.55,0.30],[0.30,0.88],[-0.25,0.90],[-0.45,0.45],[0.05,0.02]]],
+    gha:  [[[-0.42,-0.82],[-0.62,0.05],[-0.30,0.85],[0.25,0.90],[0.55,0.45]], [[0.48,-0.55],[0.68,-0.45],[0.55,-0.25]]],
+    nga:  [[[-0.48,-0.85],[-0.62,0.12],[-0.25,0.85],[0.28,0.52]], [[0.62,-0.85],[0.62,0.90]]],
+    cha:  [[[-0.62,-0.95],[0.62,-0.95]], [[-0.55,-0.75],[-0.70,0.10],[-0.42,0.85],[0.35,0.92],[0.62,0.55]], [[-0.20,0.02],[0.65,0.02]]],
+    chha: [[[-0.62,-0.95],[0.62,-0.95]], [[0.60,-0.82],[0.60,0.90]], [[-0.42,-0.42],[0.20,-0.42],[-0.42,0.42],[0.25,0.42]]],
+    ja:   [[[-0.65,-0.95],[0.65,-0.95]], [[0.62,-0.82],[-0.55,0.82]], [[-0.12,0.02],[0.58,0.02]], [[-0.58,0.96],[0.68,0.96]]],
+    na:   [[[-0.30,-0.92],[0.45,-0.80],[0.55,-0.32],[-0.20,-0.02]], [[-0.20,-0.02],[0.58,0.22],[0.52,0.75],[-0.32,0.92]]],
+    ta:   [[[-0.55,-0.95],[0.55,-0.95]], [[0.45,-0.78],[0.55,0.22],[0.20,0.85],[-0.42,0.80],[-0.60,0.20],[-0.15,-0.35],[0.35,-0.25]]],
+    tha:  [[[-0.58,-0.82],[0.20,-0.82],[0.55,-0.62]], [[0.02,-0.72],[-0.55,0.05],[-0.32,0.82],[0.28,0.85],[0.55,0.38],[0.15,-0.05]]],
+    da:   [[[-0.62,-0.95],[0.62,-0.95]], [[-0.35,-0.72],[0.22,-0.68],[0.35,0.18],[0.02,0.82],[-0.52,0.68]], [[0.58,-0.80],[0.58,0.90]]],
+    dha:  [[[-0.62,-0.82],[-0.70,0.12],[-0.32,0.85],[0.10,0.42]], [[0.10,0.42],[0.42,0.85],[0.68,0.22],[0.60,-0.78]]],
+    pa:   [[[-0.28,-0.82],[-0.62,-0.10],[-0.28,0.72],[0.28,0.72],[0.60,0.02],[0.28,-0.65]], [[0.28,-0.65],[-0.15,-0.25],[0.05,0.25]]],
+    pha:  [[[-0.55,-0.95],[0.58,-0.95]], [[0.45,-0.75],[0.02,-0.15],[-0.42,0.42],[-0.10,0.85],[0.42,0.72],[0.55,0.22]]],
+    ba:   [[[-0.55,-0.95],[0.55,-0.95]], [[-0.35,-0.62],[-0.55,0.18],[-0.18,0.68],[0.28,0.42]], [[0.52,-0.82],[0.52,0.90]]],
+    bha:  [[[-0.55,-0.95],[0.55,-0.95]], [[0.42,-0.78],[-0.55,0.68],[0.55,0.85]], [[0.55,-0.78],[0.55,0.92]]],
+    ma:   [[[-0.55,-0.95],[0.55,-0.95]], [[0.42,-0.78],[-0.15,-0.02],[0.45,0.58],[-0.15,0.88],[-0.45,0.50]]],
+    ya:   [[[-0.55,-0.95],[0.55,-0.95]], [[0.02,-0.78],[-0.60,0.88]], [[0.02,-0.78],[0.62,0.88]]],
+    ra:   [[[-0.58,-0.80],[-0.12,-0.45],[0.45,-0.62]], [[0.55,-0.80],[0.55,0.90]]],
+    la:   [[[-0.55,-0.75],[-0.20,0.15],[0.45,0.20]], [[0.52,-0.80],[0.52,0.90]]],
+    wa:   [[[-0.58,-0.82],[-0.58,0.52],[-0.08,0.90],[0.42,0.52],[0.42,-0.78]], [[0.35,-0.82],[0.70,-0.82]]],
+    sha:  [[[-0.55,-0.78],[-0.58,0.55],[0.02,0.78],[0.42,0.35],[0.42,-0.75]], [[0.55,-0.80],[0.55,0.90]]],
+    sa:   [[[-0.58,-0.95],[0.58,-0.95]], [[0.55,-0.78],[-0.22,-0.25],[-0.45,0.45],[0.15,0.85],[0.58,0.58]]],
+    ha:   [[[-0.58,-0.95],[0.58,-0.95]], [[-0.38,-0.62],[-0.38,0.45],[0.18,0.68]], [[0.55,-0.82],[0.55,0.90]]],
+
+    // --- Vowels (kubung-sak: base ᤀ + matra) ---
+    v_a:  [[[-0.55,-0.95],[0.58,-0.95]], [[-0.52,-0.72],[0.10,-0.15],[-0.52,0.42],[0.42,0.88]], [[0.58,-0.80],[0.58,0.92]]],
+    v_aa: [[[-0.65,-0.85],[0.20,-0.85]], [[-0.62,-0.62],[-0.05,-0.10],[-0.62,0.42],[0.18,0.85]], [[0.62,-0.78],[0.78,0.02],[0.48,0.85]]],
+    v_i:  [[[-0.55,-0.68],[0.55,-0.68]], [[-0.50,-0.45],[0.08,0.05],[-0.50,0.50],[0.40,0.90]], [[-0.30,-0.98],[0.30,-1.18],[0.58,-0.75]]],
+    v_u:  [[[-0.55,-0.95],[0.55,-0.95]], [[-0.50,-0.72],[0.08,-0.20],[-0.50,0.28],[0.40,0.65]], [[-0.25,0.75],[0.02,1.12],[0.35,0.85]]],
+    v_e:  [[[-0.55,-0.82],[0.55,-0.82]], [[-0.50,-0.60],[0.08,-0.10],[-0.50,0.38],[0.40,0.82]], [[-0.35,-1.15],[0.25,-0.92]]],
+    v_ai: [[[-0.65,-0.75],[0.20,-0.75]], [[-0.60,-0.55],[-0.05,-0.08],[-0.60,0.42],[0.18,0.85]], [[0.45,-0.95],[0.78,-0.20],[0.55,0.82]]],
+    v_o:  [[[-0.65,-0.80],[0.22,-0.80]], [[-0.60,-0.58],[-0.05,-0.08],[-0.60,0.42],[0.20,0.85]], [[0.60,-0.85],[0.78,0.08],[0.55,0.85]]],
+    v_au: [[[-0.68,-0.80],[0.18,-0.80]], [[-0.62,-0.58],[-0.08,-0.08],[-0.62,0.42],[0.16,0.85]], [[0.48,-0.78],[0.75,0.12],[0.50,0.85]]],
+    v_ae: [[[-0.55,-0.82],[0.55,-0.82]], [[-0.50,-0.60],[0.08,-0.10],[-0.50,0.38],[0.40,0.82]], [[-0.25,-1.18],[0.25,-0.92]]],
+
+    // --- Khanin Numbers (0-9) ---
+    num_0: [[[-0.02,-0.90],[-0.58,-0.32],[-0.58,0.38],[0.02,0.92],[0.58,0.38],[0.58,-0.32],[0.05,-0.88]]],
+    num_1: [[[0.02,-0.88],[-0.55,-0.20],[-0.45,0.55],[0.12,0.90],[0.58,0.45],[0.35,-0.15]]],
+    num_2: [[[-0.55,0.85],[0.00,-0.88]], [[0.00,-0.88],[0.58,0.85]]],
+    num_3: [[[0.45,-0.75],[-0.15,-0.92],[-0.48,-0.45],[0.02,0.00],[0.52,0.42],[0.12,0.92],[-0.48,0.72]]],
+    num_4: [[[-0.55,-0.82],[0.55,0.85]], [[0.55,-0.82],[-0.55,0.85]]],
+    num_5: [[[-0.18,-0.88],[-0.52,-0.10],[-0.20,0.85],[0.42,0.68],[0.45,0.02],[-0.10,-0.12]]],
+    num_6: [[[0.38,-0.78],[-0.28,-0.82],[-0.55,-0.12],[-0.25,0.82],[0.42,0.62],[0.15,0.08]]],
+    num_7: [[[-0.45,-0.80],[0.45,-0.32],[-0.45,0.35],[0.12,0.88],[0.52,0.32],[-0.40,-0.32]]],
+    num_8: [[[-0.55,-0.85],[0.00,0.88]], [[0.00,0.88],[0.58,-0.85]]],
+    num_9: [[[-0.50,-0.88],[0.48,-0.88]], [[0.45,-0.75],[0.18,0.08],[0.02,0.88]]]
+};
+
+const STROKE_GUIDE_COLORS = ['#38bdf8', '#fbbf24', '#34d399', '#f472b6'];
+
+function drawStrokePolyline(c, pts, color) {
+    if (!pts || pts.length < 2) return;
     c.save();
     c.strokeStyle = color;
     c.fillStyle = color;
-    c.lineWidth = 2.2;
+    c.lineWidth = 2.0;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
     c.setLineDash([4, 3]);
     c.beginPath();
-    c.moveTo(x1, y1);
-    c.lineTo(x2, y2);
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+        c.lineTo(pts[i][0], pts[i][1]);
+    }
     c.stroke();
 
+    // Small crisp arrowhead at the final segment
+    const pPrev = pts[pts.length - 2];
+    const pEnd = pts[pts.length - 1];
+    const angle = Math.atan2(pEnd[1] - pPrev[1], pEnd[0] - pPrev[0]);
+    const headLen = 8;
     c.setLineDash([]);
     c.beginPath();
-    c.moveTo(x2, y2);
-    c.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
-    c.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+    c.moveTo(pEnd[0], pEnd[1]);
+    c.lineTo(pEnd[0] - headLen * Math.cos(angle - Math.PI / 6), pEnd[1] - headLen * Math.sin(angle - Math.PI / 6));
+    c.lineTo(pEnd[0] - headLen * Math.cos(angle + Math.PI / 6), pEnd[1] - headLen * Math.sin(angle + Math.PI / 6));
     c.closePath();
     c.fill();
     c.restore();
 }
 
-function drawStrokeDirectionArrows(c, w, h, fontSize) {
+function drawStrokeDirectionArrows(c, w, h, fontSize, letter) {
+    const strokes = letter && STROKE_GUIDES[letter.id];
+    if (!strokes || !strokes.length) return;
     const cx = w / 2;
     const cy = h / 2;
-    const half = Math.max(46, Math.min(fontSize * 0.42, w * 0.25, h * 0.30));
+    const rx = Math.max(42, Math.min(fontSize * 0.44, w * 0.28));
+    const ry = Math.max(44, Math.min(fontSize * 0.46, h * 0.34));
 
-    // Step 1: Left-to-right top guide arrow
-    const topY = cy - half * 0.92;
-    const leftX = cx - half * 0.68;
-    const rightX = cx + half * 0.68;
-    drawGuideArrowLine(c, leftX + 8, topY, rightX, topY, '#38bdf8');
+    strokes.forEach((normPts, idx) => {
+        const color = STROKE_GUIDE_COLORS[idx % STROKE_GUIDE_COLORS.length];
+        const pts = normPts.map(([nx, ny]) => [cx + nx * rx, cy + ny * ry]);
+        drawStrokePolyline(c, pts, color);
 
-    // Step 1 badge dot
-    c.save();
-    c.fillStyle = '#38bdf8';
-    c.beginPath();
-    c.arc(leftX, topY, 9, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = '#0b0f19';
-    c.font = 'bold 11px sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText('1', leftX, topY + 0.5);
-
-    // Step 2: Top-to-bottom downward flow arrow along side
-    const sideX = cx - half * 1.05;
-    const downTop = cy - half * 0.58;
-    const downBot = cy + half * 0.72;
-    drawGuideArrowLine(c, sideX, downTop + 10, sideX, downBot, '#fbbf24');
-
-    c.fillStyle = '#fbbf24';
-    c.beginPath();
-    c.arc(sideX, downTop, 9, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = '#0b0f19';
-    c.fillText('2', sideX, downTop + 0.5);
-    c.restore();
+        // Tiny start dot with stroke order number
+        c.save();
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(pts[0][0], pts[0][1], 7.5, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#0b0f19';
+        c.font = 'bold 9.5px sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(String(idx + 1), pts[0][0], pts[0][1] + 0.4);
+        c.restore();
+    });
 }
 
 function resetTracingCanvas() {
