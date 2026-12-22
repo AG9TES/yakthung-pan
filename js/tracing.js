@@ -457,7 +457,7 @@ function drawVisualGuide(w, h) {
 const STROKE_GUIDES = {
     // --- Consonants (kudhak-sak) ---
     ka:   [[[-0.85,-0.84],[0.88,-0.84]], [[0.78,-0.76],[-0.80,0.80]], [[-0.82,0.86],[0.88,0.86]]],
-    kha:  [[[-0.36,-0.78],[-0.72,-0.12],[-0.62,0.68],[-0.02,0.86],[0.48,0.48],[0.52,-0.68]], [[0.52,-0.78],[0.52,0.45],[0.72,0.82],[0.90,0.70]]],
+    kha:  [[[0.62,-0.84],[-0.45,-0.84],[-0.80,-0.25],[-0.62,0.58],[-0.02,0.88],[0.48,0.45]], [[0.52,-0.78],[0.52,0.45],[0.72,0.82],[0.90,0.70]]],
     ga:   [[[-0.80,-0.82],[0.82,-0.82]], [[-0.46,-0.70],[-0.05,-0.08],[0.42,0.46],[0.02,0.86],[-0.42,0.52],[-0.08,-0.06],[0.72,-0.78]]],
     gha:  [[[-0.80,-0.84],[0.78,-0.84]], [[-0.56,-0.74],[-0.54,0.12],[0.00,0.40],[0.56,0.14]], [[0.62,-0.78],[0.62,0.86]]],
     nga:  [[[-0.62,-0.64],[0.36,-0.64],[-0.28,-0.06]], [[-0.88,-0.40],[-0.80,0.38],[-0.05,0.86],[0.55,0.38],[0.18,-0.08],[-0.26,-0.08]], [[0.70,-0.74],[0.92,-0.52],[0.76,-0.14],[0.48,-0.32],[0.66,-0.72]]],
@@ -539,7 +539,7 @@ function smoothStrokePoints(pts, steps) {
     return out;
 }
 
-function computeOuterOffsetPts(pts, cx, cy, offsetPx) {
+function computeOuterOffsetPts(pts, cx, cy, offsetPx, maskData, maskW, maskH) {
     const dense = smoothStrokePoints(pts, 10);
     const n = dense.length;
     if (n < 2) return dense;
@@ -554,18 +554,16 @@ function computeOuterOffsetPts(pts, cx, cy, offsetPx) {
         normals.push([-dy / len, dx / len]);
     }
 
-    // Automatically pick the OUTER side (farther from the glyph center)
-    let distPos = 0, distNeg = 0;
-    for (let i = 0; i < n; i++) {
-        const [x, y] = dense[i];
-        const [nx, ny] = normals[i];
-        distPos += Math.hypot(x + nx * offsetPx - cx, y + ny * offsetPx - cy);
-        distNeg += Math.hypot(x - nx * offsetPx - cx, y - ny * offsetPx - cy);
-    }
-    const sign = distPos >= distNeg ? 1 : -1;
+    const maskHits = (x, y) => {
+        if (!maskData || maskW <= 0 || maskH <= 0) return false;
+        const ix = Math.round(x);
+        const iy = Math.round(y);
+        if (ix < 0 || iy < 0 || ix >= maskW || iy >= maskH) return false;
+        return maskData[(iy * maskW + ix) * 4 + 3] > 20;
+    };
 
-    // Smooth neighbor normals to avoid sharp miter jumps on tight bends
-    const out = [];
+    // Smooth neighbor normals first so tight bends don't spike
+    const smNormals = [];
     for (let i = 0; i < n; i++) {
         let nx = 0, ny = 0;
         for (let k = -2; k <= 2; k++) {
@@ -575,9 +573,53 @@ function computeOuterOffsetPts(pts, cx, cy, offsetPx) {
             ny += normals[j][1] * weight;
         }
         const nl = Math.hypot(nx, ny) || 1;
-        nx = (nx / nl) * sign;
-        ny = (ny / nl) * sign;
-        out.push([dense[i][0] + nx * offsetPx, dense[i][1] + ny * offsetPx]);
+        smNormals.push([nx / nl, ny / nl]);
+    }
+
+    // Automatically pick the OUTER side: fewer mask hits wins; break ties by farther from glyph center
+    let distPos = 0, distNeg = 0, hitPos = 0, hitNeg = 0;
+    for (let i = 0; i < n; i++) {
+        const [x, y] = dense[i];
+        const [nx, ny] = smNormals[i];
+        const px = x + nx * offsetPx, py = y + ny * offsetPx;
+        const qx = x - nx * offsetPx, qy = y - ny * offsetPx;
+        if (maskHits(px, py)) hitPos++;
+        if (maskHits(qx, qy)) hitNeg++;
+        distPos += Math.hypot(px - cx, py - cy);
+        distNeg += Math.hypot(qx - cx, qy - cy);
+    }
+    const sign = (hitPos !== hitNeg) ? (hitPos < hitNeg ? 1 : -1) : (distPos >= distNeg ? 1 : -1);
+
+    // Push every point past the glyph drawing hit-zone mask + clean gap
+    const dists = [];
+    for (let i = 0; i < n; i++) {
+        const [x, y] = dense[i];
+        const nx = smNormals[i][0] * sign;
+        const ny = smNormals[i][1] * sign;
+        let d = offsetPx;
+        if (maskData) {
+            while (d < offsetPx + 30 && maskHits(x + nx * d, y + ny * d)) {
+                d += 2;
+            }
+            d += 4;
+        }
+        dists.push(d);
+    }
+
+    // Smooth distances across neighbors so the outer line stays silky smooth
+    const out = [];
+    for (let i = 0; i < n; i++) {
+        let ds = 0, ws = 0;
+        for (let k = -3; k <= 3; k++) {
+            const j = Math.max(0, Math.min(n - 1, i + k));
+            const weight = 4 - Math.abs(k);
+            ds += dists[j] * weight;
+            ws += weight;
+        }
+        const dFinal = ds / ws;
+        const nx = smNormals[i][0] * sign;
+        const ny = smNormals[i][1] * sign;
+        out.push([dense[i][0] + nx * dFinal, dense[i][1] + ny * dFinal]);
     }
     return out;
 }
@@ -661,12 +703,20 @@ function drawStrokeDirectionArrows(c, w, h, fontSize, letter) {
 
     const cx = left + bw / 2;
     const cy = top + bh / 2;
-    const offsetPx = Math.max(11, Math.min(18, Math.max(bw, bh) * 0.145));
+    const offsetPx = Math.max(18, Math.min(34, Math.max(bw, bh) * 0.19));
+
+    // Read the exact pixel mask of the drawable letter zone so arrows NEVER touch it
+    let maskData = null;
+    try {
+        if (targetMaskCtx && targetMaskCanvas && targetMaskCanvas.width === w && targetMaskCanvas.height === h) {
+            maskData = targetMaskCtx.getImageData(0, 0, w, h).data;
+        }
+    } catch (e) { }
 
     strokes.forEach((normPts, idx) => {
         const color = STROKE_GUIDE_COLORS[idx % STROKE_GUIDE_COLORS.length];
         const basePts = normPts.map(([nx, ny]) => [left + (nx + 1) * 0.5 * bw, top + (ny + 1) * 0.5 * bh]);
-        const outerPts = computeOuterOffsetPts(basePts, cx, cy, offsetPx);
+        const outerPts = computeOuterOffsetPts(basePts, cx, cy, offsetPx, maskData, w, h);
         drawStrokePolyline(c, outerPts, color);
 
         // Start dot with stroke order number on the outer arrow
