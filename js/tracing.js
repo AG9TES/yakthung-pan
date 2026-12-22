@@ -443,12 +443,13 @@ function drawVisualGuide(w, h) {
     }
     ctx.restore();
 
-    // Textbook contour stroke guide arrows for consonants (kudhak-sak), vowels (kubung-sak), and Khanin digits (0-9)
+    // Temporarily disabled for clean sponsor presentation (set true to re-enable)
+    const SHOW_STROKE_GUIDE_ARROWS = false;
     const activeLvlNum = Number(session && session.activeLevel && session.activeLevel.levelNum) || 0;
     const isIntroTopic = (activeLvlNum >= 1 && activeLvlNum <= 8)
         || (activeLvlNum >= 11 && activeLvlNum <= 12)
         || (activeLvlNum >= 29 && activeLvlNum <= 30);
-    if (!session.ghostMode && isIntroTopic && letter && STROKE_GUIDES[letter.id]) {
+    if (SHOW_STROKE_GUIDE_ARROWS && !session.ghostMode && isIntroTopic && letter && STROKE_GUIDES[letter.id]) {
         drawStrokeDirectionArrows(ctx, w, h, fontSize, letter);
     }
 }
