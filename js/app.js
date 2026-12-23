@@ -1115,3 +1115,109 @@ window.onload = async function () {
     try { updateWelcomeScreenUI(); } catch (e) { }
 };
 
+/**
+ * Android Hardware / Gesture Back Button Handler
+ * Closes open overlays/modals first, navigates back inside lessons/tabs/onboarding,
+ * and returns 'exit' only when the user is on the root screen with nothing open.
+ */
+window.handleAndroidBackPress = function () {
+    const isOpen = (id) => {
+        const el = document.getElementById(id);
+        return !!(el && !el.classList.contains('hidden') && el.style.display !== 'none');
+    };
+
+    try {
+        // 1. Top-most overlays & modals
+        if (isOpen('namasteIntroOverlay')) {
+            if (typeof closeNamasteIntroOverlay === 'function') closeNamasteIntroOverlay();
+            else document.getElementById('namasteIntroOverlay').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('sectionIntroModal')) {
+            if (typeof closeSectionIntroModal === 'function') closeSectionIntroModal();
+            else document.getElementById('sectionIntroModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('rewardAdModal')) {
+            if (typeof closeRewardAdModal === 'function') closeRewardAdModal();
+            else document.getElementById('rewardAdModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('sponsorModal')) {
+            if (typeof closeSponsorModal === 'function') closeSponsorModal();
+            else document.getElementById('sponsorModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('donateModal')) {
+            if (typeof closeDonateModal === 'function') closeDonateModal();
+            else document.getElementById('donateModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('festivalCalendarModal')) {
+            if (typeof closeFestivalCalendarModal === 'function') closeFestivalCalendarModal();
+            else document.getElementById('festivalCalendarModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('themePickerModal')) {
+            if (typeof closeThemePickerModal === 'function') closeThemePickerModal();
+            else document.getElementById('themePickerModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('streakModal')) {
+            if (typeof closeStreakModal === 'function') closeStreakModal();
+            else document.getElementById('streakModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('supporterModal')) {
+            if (typeof closeSupporterModal === 'function') closeSupporterModal();
+            else document.getElementById('supporterModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('voiceStudioModal')) {
+            if (typeof closeVoiceStudioModal === 'function') closeVoiceStudioModal();
+            else document.getElementById('voiceStudioModal').classList.add('hidden');
+            return 'handled';
+        }
+        if (isOpen('creditsModal')) {
+            if (typeof closeCreditsModal === 'function') closeCreditsModal();
+            else document.getElementById('creditsModal').classList.add('hidden');
+            return 'handled';
+        }
+
+        // 2. Active lesson / tracing / quiz workspace
+        if (isOpen('lessonModal')) {
+            if (typeof closeLessonModal === 'function') closeLessonModal();
+            else document.getElementById('lessonModal').classList.add('hidden');
+            return 'handled';
+        }
+
+        // 3. Inside Welcome / Onboarding flow
+        if (isOpen('welcomeScreen')) {
+            if (typeof currentOnboardingStep === 'number' && currentOnboardingStep > 1) {
+                goToOnboardingStep(currentOnboardingStep - 1);
+                return 'handled';
+            }
+            if (currentOnboardingStep === 1 && document.getElementById('onboardingStepStart')) {
+                // Returning users or step 1 can step back to start card if available
+                const hasAccountOrProgress = !!(localStorage.getItem('yakthung_onboarded_v1') || localStorage.getItem('yakthung_progress_v1'));
+                if (hasAccountOrProgress) {
+                    goToOnboardingStep('start');
+                    return 'handled';
+                }
+            }
+            return 'exit';
+        }
+
+        // 4. Secondary tabs inside main pager (AI, Charts, Profile, etc.) -> return to Map
+        if (typeof currentMainPageIdx === 'number' && currentMainPageIdx !== 0) {
+            if (typeof switchNavTab === 'function') switchNavTab('map');
+            else if (typeof goToMainPage === 'function') goToMainPage(0);
+            return 'handled';
+        }
+    } catch (e) {
+        console.warn('[BackPress] error:', e);
+    }
+
+    return 'exit';
+};
+

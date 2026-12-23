@@ -29,6 +29,7 @@ import android.view.WindowManager;
 import android.view.View;
 import android.view.Gravity;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 import android.graphics.Color;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -84,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
     private GoogleSignInClient mGoogleSignInClient;
     private TextToSpeech nativeTts;
     private boolean ttsReady = false;
+    private long lastBackPressTime = 0L;
 
     public class TtsBridge {
         @JavascriptInterface
@@ -803,10 +805,29 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (webView == null) {
             super.onBackPressed();
+            return;
         }
+        webView.evaluateJavascript(
+            "(function(){ try { return (typeof window.handleAndroidBackPress === 'function') ? window.handleAndroidBackPress() : 'exit'; } catch(e) { return 'exit'; } })()",
+            result -> {
+                String res = result == null ? "" : result.replace("\"", "").trim();
+                if ("handled".equals(res)) {
+                    return;
+                }
+                if (webView.canGoBack()) {
+                    webView.goBack();
+                    return;
+                }
+                long now = System.currentTimeMillis();
+                if (now - lastBackPressTime < 2000L) {
+                    finish();
+                } else {
+                    lastBackPressTime = now;
+                    Toast.makeText(MainActivity.this, "Press back again to exit", Toast.LENGTH_SHORT).show();
+                }
+            }
+        );
     }
 }
