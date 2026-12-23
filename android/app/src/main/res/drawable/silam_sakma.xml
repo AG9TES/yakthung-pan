@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Deep indigo circular background -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M50,2 A48,48 0 1,1 49.99,2 Z" />
+    <!-- Vertical & Horizontal bamboo sticks of Silam Sakma -->
+    <path
+        android:strokeColor="#FBBF24"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M50,10 L50,90 M10,50 L90,50" />
+    <!-- Diagonal crossing bamboo sticks -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M24,24 L76,76 M76,24 L24,76" />
+    <!-- Outer woven diamond (gold) -->
+    <path
+        android:fillColor="#1E1B4B"
+        android:strokeColor="#FBBF24"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:pathData="M50,14 L86,50 L50,86 L14,50 Z" />
+    <!-- Middle woven diamond (crimson/amber) -->
+    <path
+        android:fillColor="#B91C1C"
+        android:strokeColor="#FDE68A"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round"
+        android:pathData="M50,25 L75,50 L50,75 L25,50 Z" />
+    <!-- Inner woven diamond (emerald) -->
+    <path
+        android:fillColor="#059669"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.0"
+        android:strokeLineJoin="round"
+        android:pathData="M50,36 L64,50 L50,64 L36,50 Z" />
+    <!-- Center sacred core dot -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M50,44 L56,50 L50,56 L44,50 Z" />
+</vector>
