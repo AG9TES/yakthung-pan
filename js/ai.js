@@ -920,11 +920,11 @@ function buildOfflineAiReply(userPrompt) {
         };
     }
 
-    if (aiState.context.askedWellBeing && /^(good|fine|great|ok|okay|well|i'?m good|i'?m fine|doing great|doing well|nuba|nubaro)[\s!?.]*$/i.test(qActive)) {
+    if (/^(good|fine|great|ok|okay|well|i'?m good|i am good|i'?m fine|i am fine|doing great|doing well|nuba|nubaro)(?:\s*\(.*?\))?[\s!?.]*$/i.test(qActive)) {
         aiState.context.askedWellBeing = false;
         return {
-            title: 'Wonderful to hear! (Nubaro)',
-            text: 'Glad you are doing well! In Limbu you can reply "ᤏᤢᤒᤠᤖᤥ" (Nubaro — I am well!), and "ᤏᤥᤃᤣᤴ" (Nogen — Thank you). What would you like to ask or learn next?',
+            title: 'Nubaro! Glad to hear it 😊',
+            text: 'In Limbu, "Nubaro" means "I am fine", and "Nogen" means "Thank you". What next?',
             limbu: '\u190f\u1922\u1912\u1920\u1916\u1925 • \u190f\u1925\u1903\u1923\u1934',
             latin: 'Nubaro • Nogen',
             speakText: 'Nubaro, Nogen',
@@ -935,24 +935,17 @@ function buildOfflineAiReply(userPrompt) {
     // 2. API / Model / Connection / Quota Status Questions (e.g. "are you working on API?")
     if (/\b(api|gemini|live ai|offline|online|working on|connected|powered by|which model|what model|proxy|vault|credits? left|how many credits)\b/i.test(qActive)) {
         const st = getLiveAiRuntimeStatus();
-        const tierLine = st.quota.isAdminBypass ? 'Admin Unlimited' : `${st.quota.label} (${st.quota.remaining}/${st.quota.limit} credits left)`;
+        const tierLine = st.quota.isAdminBypass ? 'Admin Unlimited' : `${st.quota.label} (${st.quota.remaining}/${st.quota.limit})`;
         if (st.isLiveReady) {
             return {
-                title: 'Live Gemini API Status ✅',
-                text: `Yes! I am connected to live Google Gemini API (${st.backend.model}) via ${st.modeName}.\n• Active Rank: ${tierLine}\n• Ask me anything naturally — meanings, grammar, conversation, or cultural context!`,
+                title: 'Live Gemini ✅',
+                text: `Yes — connected to ${st.backend.model} (${tierLine}). Ask me anything!`,
                 chips: ['💬 Practice Greeting', '🎓 Teach me a word', '❓ Quiz me']
             };
         }
-        const reason = !st.quota.canUseAi
-            ? 'Your account does not have active Rank AI credits yet.'
-            : (!st.isOnline
-                ? 'Your device appears to be offline right now.'
-                : (aiState.lastLiveError
-                    ? `Live Gemini call fell back due to: ${aiState.lastLiveError}`
-                    : 'No Live Gemini API key or proxy URL is saved for this session yet.'));
         return {
-            title: 'AI Engine Status: Built-in Mini-AI 🤖',
-            text: `Right now I am replying using the built-in Offline Yakthung Mini-AI engine (not live Gemini API).\n• Why: ${reason}\n• Rank Status: ${tierLine}\n• To enable live Gemini API (${st.backend.model}): save your key in Admin → Rank AI Key Vault (and publish Firestore rules) or paste a key in ⚙️ Settings.`,
+            title: 'Offline Mini-AI Mode',
+            text: `Running offline right now (${tierLine}).${st.quota.canUseAi ? ' Add your Gemini key in ⚙️ Settings to go live.' : ' Unlock a Rank pass for Live Gemini AI.'}`,
             chips: ['🎓 Teach me a word', '📖 Explain Chuk-sak', '❓ Quiz me']
         };
     }
@@ -961,12 +954,9 @@ function buildOfflineAiReply(userPrompt) {
     if (/\b(your name|who are you|what are you|who made you|tell me about yourself|are you (?:a |an )?(?:ai|bot|robot|real|human))\b/i.test(qActive)) {
         const st = getLiveAiRuntimeStatus();
         aiState.context.askedName = true;
-        const engineDesc = st.isLiveReady
-            ? `I'm powered live by Gemini API (${st.backend.model}) and grounded in authentic Phedape Limbu script rules.`
-            : `Right now I'm running on the built-in Offline Yakthung Mini-AI brain (always available without using external API calls).`;
         return {
-            title: 'Sewaro! I am Yakthung Pan AI 🤖',
-            text: `Hello! I am your Yakthung Pan AI Companion and Phedape Limbu Tutor.\n${engineDesc}\n\nYou can chat with me naturally, ask what Limbu words mean, practice greetings, or ask me to quiz you. What is your name?`,
+            title: 'Yakthung Pan AI 🤖',
+            text: `I'm your Phedape Limbu tutor (${st.isLiveReady ? 'Live Gemini' : 'Offline Mini-AI'}). What's your name?`,
             chips: ['💬 Practice Greeting', '❓ Quiz me', '🎓 Teach me a word']
         };
     }
@@ -996,12 +986,12 @@ function buildOfflineAiReply(userPrompt) {
     if (pureGreetingPattern.test(q) || (!isExplicitTranslationRequest(q) && !isExplainOrMeaningRequest(q) && /^(?:hi|hello|hey|sewaro|namaste)\b/i.test(q) && q.split(/\s+/).length <= 4 && !searchYakthungKnowledge(q).some(m => m.score >= 85 && q !== 'sewaro' && q !== 'namaste'))) {
         aiState.context.askedWellBeing = true;
         return {
-            title: 'Sewaro! Hello & Greetings 🙏',
-            text: 'Hello! Warm Yakthung greetings — "Sewaro!" (ᤛᤣᤘᤠᤖᤥ).\nHow can I help you today? You can ask me what a word means, chat with me, practice conversation, or take a quick quiz!',
+            title: 'Sewaro! 🙏',
+            text: 'Hello! How can I help you learn Limbu today?',
             limbu: '\u191b\u1923\u1918\u1920\u1916\u1925',
-            latin: 'Sewaro! (Hello / Greetings)',
+            latin: 'Sewaro! (Hello)',
             speakText: 'Sewaro',
-            chips: ['🗣️ Who are you?', '🎓 Teach me a word', '❓ Quiz me', '💚 I am fine']
+            chips: ['🗣️ Who are you?', '🎓 Teach me a word', '❓ Quiz me', '💚 Nubaro (I am fine)']
         };
     }
 
@@ -1261,14 +1251,11 @@ function buildOfflineAiReply(userPrompt) {
         }
     }
 
-    // 15. General Conversational Fallback (DO NOT word-translate English chat sentences!)
-    const st = getLiveAiRuntimeStatus();
+    // 15. General Conversational Fallback (short & natural — no yapping!)
     return {
-        title: 'Yakthung AI Chat Tutor 🤖',
-        text: st.isLiveReady
-            ? `I heard you! Could you clarify what you'd like help with? You can ask me anything in conversation, ask what a Limbu word means, or say "Translate ..." to convert a phrase.`
-            : `I'm listening! Right now I'm running on Offline Mini-AI, so I handle Phedape Limbu tutoring, word meanings, script breakdowns, greetings, and quizzes (while full open-ended chat activates automatically once your Live Gemini API key is saved in Admin → Rank AI Key Vault).\n\nWant to translate "${cleanedIcon.slice(0, 40)}" phonetically? Try saying "Translate ${cleanedIcon.slice(0, 30)}" or use the 🔄 Instant Translator tab!`,
-        chips: ['🎓 Teach me a word', '💬 Practice Greeting', '❓ Quiz me', '🗣️ Are you working on API?']
+        title: 'Offline Mini-AI',
+        text: `Not sure about that offline. Ask a Limbu word meaning, start a quiz, or try 🔄 Instant Translator.`,
+        chips: ['🎓 Teach me a word', '💬 Practice Greeting', '❓ Quiz me']
     };
 }
 
@@ -1441,12 +1428,12 @@ function ensureInitialAiGreeting() {
     if (aiState.messages.length === 0) {
         aiState.messages.push({
             role: 'ai',
-            title: 'Sewaro! Welcome to Yakthung AI Chat',
-            text: 'Hello! I am your Phedape Limbu AI Tutor. Chat with me naturally — greet me, ask what a Limbu word means, ask about my API status, or tap "Instant Translator" whenever you want quick word-by-word script translation.',
+            title: 'Sewaro! 🙏',
+            text: 'Ask a Limbu meaning, practice greetings, or take a quick quiz.',
             limbu: '\u191b\u1923\u1918\u1920\u1916\u1925 • \u1915\u1930\u190c\u1922\u1931 \u1910\u1920\u1934',
             latin: 'Sewaro • Yakthung Pan',
             speakText: 'Sewaro, Yakthung Pan',
-            chips: ['👋 Hi! Who are you?', '🔌 Are you working on API?', '💧 Meaning of "Water"', '❓ Quiz me']
+            chips: ['🎓 Teach me a word', '💬 Practice Greeting', '💧 Meaning of "Water"', '❓ Quiz me']
         });
     }
 }
