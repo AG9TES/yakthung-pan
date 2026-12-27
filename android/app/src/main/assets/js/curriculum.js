@@ -11646,170 +11646,6 @@ let ADVENTURE_LEVELS = [
     {
         "levelNum": 54,
         "chapter": 9,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Build Greetings & Well-Being",
-        "icon": "💬",
-        "xpReward": 100,
-        "items": [
-            {
-                "id": "phr_sewaro_ani",
-                "emoji": "🙏",
-                "english": "Hello friend (Respectful Sewaro)",
-                "nepali": "नेपाली: नमस्कार साथी",
-                "pronounce": "Sewaro Kam",
-                "pronounceDeva": "सेवारो काम्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_kusang_nuba",
-                "emoji": "✨",
-                "english": "How are you?",
-                "nepali": "नेपाली: सन्चै हुनुहुन्छ?",
-                "pronounce": "Kusang Nuba?",
-                "pronounceDeva": "कुसाङ् नुबा?",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤢᤛᤱ",
-                        "latin": "Kusang"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    },
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    }
-                ]
-            },
-            {
-                "id": "phr_nubaro_nogen",
-                "emoji": "💚",
-                "english": "I am fine, thank you",
-                "nepali": "नेपाली: सन्चै छु, धन्यवाद",
-                "pronounce": "Nubaro Nogen",
-                "pronounceDeva": "नुबारो नोगेन्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "latin": "Nubaro"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤔᤡᤱ",
-                        "latin": "Ming"
-                    }
-                ]
-            },
-            {
-                "id": "phr_khene_ming_the",
-                "emoji": "🪪",
-                "english": "What is your name?",
-                "nepali": "नेपाली: तपाईंको नाम के हो?",
-                "pronounce": "Khene ming the?",
-                "pronounceDeva": "खेने मिङ् थे?",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤔᤡᤱ",
-                        "latin": "Ming"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            },
-            {
-                "id": "phr_anga_ming_kiran",
-                "emoji": "🙋",
-                "english": "My name is Kiran",
-                "nepali": "नेपाली: मेरो नाम किरण हो",
-                "pronounce": "Anga ming Kiran",
-                "pronounceDeva": "आङ्गा मिङ् किरण",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤔᤡᤱ",
-                        "latin": "Ming"
-                    },
-                    {
-                        "limbu": "ᤁᤡᤖᤴ",
-                        "latin": "Kiran"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "latin": "Nubaro"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 55,
-        "chapter": 9,
         "type": "quiz",
         "isLanguageQuiz": true,
         "quizMode": "listen",
@@ -11834,7 +11670,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 56,
+        "levelNum": 55,
         "chapter": 9,
         "type": "saknam",
         "passThreshold": 70,
@@ -12013,7 +11849,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 57,
+        "levelNum": 56,
         "chapter": 9,
         "type": "speak",
         "speakMode": true,
@@ -12030,150 +11866,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 58,
-        "chapter": 9,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Build Introduction Conversations",
-        "icon": "🗣️",
-        "xpReward": 105,
-        "items": [
-            {
-                "id": "phr_anga_kam_ram",
-                "emoji": "🤝",
-                "english": "My friend Ram",
-                "nepali": "नेपाली: मेरो साथी राम",
-                "pronounce": "Anga Kam Ram",
-                "pronounceDeva": "आङ्गा काम् राम",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤖᤠᤶ",
-                        "latin": "Ram"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_ani_yakthung_pan",
-                "emoji": "🏔️",
-                "english": "Our Limbu language (Yakthung Pan)",
-                "nepali": "नेपाली: हाम्रो लिम्बु भाषा",
-                "pronounce": "Ani Yakthung Pan",
-                "pronounceDeva": "आनि याक्थुङ पान्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "id": "phr_yunge_kam_nogen",
-                "emoji": "🪑",
-                "english": "Please sit friend, thank you",
-                "nepali": "नेपाली: बस्नुहोस् साथी, धन्यवाद",
-                "pronounce": "Yung-e Kam, Nogen",
-                "pronounceDeva": "युङ्ए काम्, नोगेन्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤢᤱᤀᤣ",
-                        "latin": "Yung-e"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁᤢᤛᤱ",
-                        "latin": "Kusang"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_yam_tumsi_sewaro",
-                "emoji": "👋",
-                "english": "See you again, Sewaro!",
-                "nepali": "नेपाली: फेरि भेटौंला, सेवारो!",
-                "pronounce": "Yam tumsi Sewaro",
-                "pronounceDeva": "याम् तुम्सि सेवारो",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤶ",
-                        "latin": "Yam"
-                    },
-                    {
-                        "limbu": "ᤋᤢᤶᤛᤡ",
-                        "latin": "Tumsi"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 59,
+        "levelNum": 57,
         "chapter": 9,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12203,7 +11896,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 60,
+        "levelNum": 58,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -12221,7 +11914,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 61,
+        "levelNum": 59,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -12238,7 +11931,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 62,
+        "levelNum": 60,
         "chapter": 10,
         "type": "speak",
         "speakMode": true,
@@ -12254,7 +11947,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 63,
+        "levelNum": 61,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12281,163 +11974,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 64,
-        "chapter": 10,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Speak Quantities & Prices Aloud",
-        "icon": "🛍️",
-        "xpReward": 105,
-        "items": [
-            {
-                "id": "phr_chwa_thik",
-                "emoji": "💧",
-                "english": "One glass of water",
-                "nepali": "नेपाली: एक पानी",
-                "pronounce": "Chwa thik",
-                "pronounceDeva": "च्वा थिक्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "᥇",
-                        "latin": "Thik"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤛᤢᤶᤛᤡ",
-                        "latin": "Sumsi"
-                    },
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    }
-                ]
-            },
-            {
-                "id": "phr_kam_netchi",
-                "emoji": "🤝",
-                "english": "Two friends",
-                "nepali": "नेपाली: दुई साथी",
-                "pronounce": "Kam netchi",
-                "pronounceDeva": "काम् नेत्छि",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤏᤣᤳᤇᤡ",
-                        "latin": "Netchi"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "᥇",
-                        "latin": "Thik"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "id": "phr_phung_sumsi",
-                "emoji": "🌺",
-                "english": "Three flowers",
-                "nepali": "नेपाली: तीन फूल",
-                "pronounce": "Phung sumsi",
-                "pronounceDeva": "फुङ् सुम्सि",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
-                    },
-                    {
-                        "limbu": "ᤛᤢᤶᤛᤡ",
-                        "latin": "Sumsi"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤏᤣᤳᤇᤡ",
-                        "latin": "Netchi"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ]
-            },
-            {
-                "id": "phr_thiboong_yang",
-                "emoji": "💰",
-                "english": "Ten coins / rupees",
-                "nepali": "नेपाली: दस रुपैयाँ",
-                "pronounce": "Thiboong yang",
-                "pronounceDeva": "थिबुङ् याङ्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤌᤡᤒᤢᤱ",
-                        "latin": "Thiboong"
-                    },
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
-                    }
-                ]
-            },
-            {
-                "id": "phr_yang_the",
-                "emoji": "🛒",
-                "english": "What is the price? (How much?)",
-                "nepali": "नेपाली: मूल्य कति हो?",
-                "pronounce": "Yang the?",
-                "pronounceDeva": "याङ् थे?",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 65,
+        "levelNum": 62,
         "chapter": 10,
         "type": "saknam",
         "passThreshold": 70,
@@ -12616,7 +12153,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 66,
+        "levelNum": 63,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12644,7 +12181,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 67,
+        "levelNum": 64,
         "chapter": 10,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12675,7 +12212,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 68,
+        "levelNum": 65,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -12691,7 +12228,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 69,
+        "levelNum": 66,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -12707,7 +12244,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 70,
+        "levelNum": 67,
         "chapter": 11,
         "type": "speak",
         "speakMode": true,
@@ -12723,138 +12260,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 71,
-        "chapter": 11,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Talk About Your Family",
-        "icon": "❤️",
-        "xpReward": 105,
-        "items": [
-            {
-                "id": "phr_anga_amma",
-                "emoji": "🤱",
-                "english": "My mother",
-                "nepali": "नेपाली: मेरी आमा",
-                "pronounce": "Anga Amma",
-                "pronounceDeva": "आङ्गा आम्मा",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤶᤔᤠ",
-                        "latin": "Amma"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤠᤶᤒᤠ",
-                        "latin": "Amba"
-                    },
-                    {
-                        "limbu": "ᤜᤡᤶ",
-                        "latin": "Him"
-                    }
-                ]
-            },
-            {
-                "id": "phr_anga_amba",
-                "emoji": "👨",
-                "english": "My father",
-                "nepali": "नेपाली: मेरो बुबा",
-                "pronounce": "Anga Amba",
-                "pronounceDeva": "आङ्गा आम्बा",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤶᤒᤠ",
-                        "latin": "Amba"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤕᤢᤔᤠ",
-                        "latin": "Yuma"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "id": "phr_sewaro_yuma_theba",
-                "emoji": "🙏",
-                "english": "Greetings Grandmother & Grandfather",
-                "nepali": "नेपाली: हजुरआमा र हजुरबुबा सेवारो",
-                "pronounce": "Sewaro Yuma Theba",
-                "pronounceDeva": "सेवारो युमा थेबा",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    },
-                    {
-                        "limbu": "ᤕᤢᤔᤠ",
-                        "latin": "Yuma"
-                    },
-                    {
-                        "limbu": "ᤌᤣᤒᤠ",
-                        "latin": "Theba"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    },
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    }
-                ]
-            },
-            {
-                "id": "phr_samba_sewaro",
-                "emoji": "🎓",
-                "english": "Respectful hello to Teacher",
-                "nepali": "नेपाली: गुरुलाई सेवारो",
-                "pronounce": "Samba Sewaro",
-                "pronounceDeva": "साम्बा सेवारो",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛᤠᤶᤒᤠ",
-                        "latin": "Samba"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 72,
+        "levelNum": 68,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12883,7 +12289,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 73,
+        "levelNum": 69,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -12912,7 +12318,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 74,
+        "levelNum": 70,
         "chapter": 11,
         "type": "saknam",
         "passThreshold": 70,
@@ -13091,150 +12497,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 75,
-        "chapter": 11,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Speak About Your Home & School",
-        "icon": "🏫",
-        "xpReward": 115,
-        "items": [
-            {
-                "id": "phr_anga_him_phedap",
-                "emoji": "🏡",
-                "english": "My home is in Phedap",
-                "nepali": "नेपाली: मेरो घर फेदापमा छ",
-                "pronounce": "Anga him Phedap",
-                "pronounceDeva": "आङ्गा हिम् फेदाप्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤜᤡᤶ",
-                        "latin": "Him"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤍᤠᤵ",
-                        "latin": "Phedap"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "id": "phr_ani_laje_phedap",
-                "emoji": "🏔️",
-                "english": "Our homeland is Phedap",
-                "nepali": "नेपाली: हाम्रो भूमि फेदाप हो",
-                "pronounce": "Ani laje Phedap",
-                "pronounceDeva": "आनि लाजे फेदाप्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤗᤠᤈᤣ",
-                        "latin": "Laje"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤍᤠᤵ",
-                        "latin": "Phedap"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ]
-            },
-            {
-                "id": "phr_anga_nisamhim_pege",
-                "emoji": "🏫",
-                "english": "I go to school",
-                "nepali": "नेपाली: म विद्यालय जान्छु",
-                "pronounce": "Anga Nisam-him pege",
-                "pronounceDeva": "आङ्गा निसामहिम् पेगे",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤏᤡᤛᤠᤶᤜᤡᤶ",
-                        "latin": "Nisam-him"
-                    },
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    }
-                ]
-            },
-            {
-                "id": "phr_chhang_amma_him",
-                "emoji": "👨‍👩‍👧",
-                "english": "Child and Mother at home",
-                "nepali": "नेपाली: बच्चा र आमा घरमा",
-                "pronounce": "Chhang Amma him",
-                "pronounceDeva": "छाङ् आम्मा हिम्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤇᤠᤱ",
-                        "latin": "Chhang"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤶᤔᤠ",
-                        "latin": "Amma"
-                    },
-                    {
-                        "limbu": "ᤜᤡᤶ",
-                        "latin": "Him"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    },
-                    {
-                        "limbu": "ᤘᤠᤜᤡᤳ",
-                        "latin": "Wahit"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 76,
+        "levelNum": 71,
         "chapter": 11,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13263,7 +12526,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 77,
+        "levelNum": 72,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -13279,7 +12542,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 78,
+        "levelNum": 73,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -13295,7 +12558,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 79,
+        "levelNum": 74,
         "chapter": 12,
         "type": "speak",
         "speakMode": true,
@@ -13311,167 +12574,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 80,
-        "chapter": 12,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Speak Natural Phedape Requests (SOV)",
-        "icon": "💧",
-        "xpReward": 110,
-        "items": [
-            {
-                "id": "phr_chwa_thunge_spk",
-                "emoji": "💧",
-                "english": "Drink water (Phedape Chwa)",
-                "nepali": "नेपाली: पानी पिउनुहोस्",
-                "pronounce": "Chwa thung-e",
-                "pronounceDeva": "च्वा थुङ्ए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    }
-                ]
-            },
-            {
-                "id": "phr_chwa_pie_spk",
-                "emoji": "🤲",
-                "english": "Please give water",
-                "nepali": "नेपाली: पानी दिनुहोस्",
-                "pronounce": "Chwa pi-e",
-                "pronounceDeva": "च्वा पिए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤐᤡᤀᤣ",
-                        "latin": "Pi-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    }
-                ]
-            },
-            {
-                "id": "phr_chiya_thunge_spk",
-                "emoji": "☕",
-                "english": "Have some hot tea",
-                "nepali": "नेपाली: चिया पिउनुहोस्",
-                "pronounce": "Chiya thung-e",
-                "pronounceDeva": "चिया थुङ्ए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤡᤕᤠ",
-                        "latin": "Chiya"
-                    },
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤕᤢᤱᤀᤣ",
-                        "latin": "Yung-e"
-                    }
-                ]
-            },
-            {
-                "id": "phr_cha_choe_spk",
-                "emoji": "🍛",
-                "english": "Please eat your meal",
-                "nepali": "नेपाली: खाना खानुहोस्",
-                "pronounce": "Cha cho-e",
-                "pronounceDeva": "चा चोए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    }
-                ]
-            },
-            {
-                "id": "phr_yakthung_pan_pae",
-                "emoji": "🗣️",
-                "english": "Speak Limbu language",
-                "nepali": "नेपाली: लिम्बु भाषा बोल्नुहोस्",
-                "pronounce": "Yakthung Pan pa-e",
-                "pronounceDeva": "याक्थुङ पान् पाए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤀᤣ",
-                        "latin": "Pa-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 81,
+        "levelNum": 75,
         "chapter": 12,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13499,154 +12602,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 82,
-        "chapter": 12,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Build Everyday Action Sentences",
-        "icon": "📖",
-        "xpReward": 115,
-        "items": [
-            {
-                "id": "phr_ani_yakthung_nire",
-                "emoji": "📖",
-                "english": "We learn Limbu language",
-                "nepali": "नेपाली: हामी लिम्बु भाषा सिक्छौं",
-                "pronounce": "Ani Yakthung Pan nire",
-                "pronounceDeva": "आनि याक्थुङ पान् निरे",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤏᤡᤖᤣ",
-                        "latin": "Nire"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    }
-                ]
-            },
-            {
-                "id": "phr_khene_him_phee",
-                "emoji": "🫂",
-                "english": "Please come to our home",
-                "nepali": "नेपाली: हाम्रो घर आउनुहोस्",
-                "pronounce": "Ani him phe-e",
-                "pronounceDeva": "आनि हिम् फेए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤜᤡᤶ",
-                        "latin": "Him"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤀᤣ",
-                        "latin": "Phe-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_anga_sirijonga_sakte",
-                "emoji": "✍️",
-                "english": "I write in Limbu",
-                "nepali": "नेपाली: म लिम्बुमा लेख्छु",
-                "pronounce": "Anga Pan sakte",
-                "pronounceDeva": "आङ्गा पान् साक्ते",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤛᤰᤋᤣ",
-                        "latin": "Sakte"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    },
-                    {
-                        "limbu": "ᤆᤡᤕᤠ",
-                        "latin": "Chiya"
-                    }
-                ]
-            },
-            {
-                "id": "phr_khene_cha_choe",
-                "emoji": "🍚",
-                "english": "You eat the meal please",
-                "nepali": "नेपाली: तपाईं खाना खानुहोस्",
-                "pronounce": "Khene cha cho-e",
-                "pronounceDeva": "खेने चा चोए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 83,
+        "levelNum": 76,
         "chapter": 12,
         "type": "saknam",
         "passThreshold": 70,
@@ -13825,7 +12781,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 84,
+        "levelNum": 77,
         "chapter": 12,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -13853,7 +12809,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 85,
+        "levelNum": 78,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -13869,7 +12825,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 86,
+        "levelNum": 79,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -13886,7 +12842,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 87,
+        "levelNum": 80,
         "chapter": 13,
         "type": "speak",
         "speakMode": true,
@@ -13902,142 +12858,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 88,
-        "chapter": 13,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Ask Real Questions in Limbu",
-        "icon": "❔",
-        "xpReward": 115,
-        "items": [
-            {
-                "id": "phr_khene_aten_pege",
-                "emoji": "📍",
-                "english": "Where are you going?",
-                "nepali": "नेपाली: तपाईं कहाँ जाँदै हुनुहुन्छ?",
-                "pronounce": "Khene aten pege?",
-                "pronounceDeva": "खेने आतेन् पेगे?",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤋᤣᤴ",
-                        "latin": "Aten"
-                    },
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    },
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    }
-                ]
-            },
-            {
-                "id": "phr_khene_ase",
-                "emoji": "🕵️",
-                "english": "Who are you?",
-                "nepali": "नेपाली: तपाईं को हुनुहुन्छ?",
-                "pronounce": "Khene ase?",
-                "pronounceDeva": "खेने आसे?",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤛᤣ",
-                        "latin": "Ase"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤀᤠᤋᤣᤴ",
-                        "latin": "Aten"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_athen_phee",
-                "emoji": "⏰",
-                "english": "When will you come?",
-                "nepali": "नेपाली: कहिले आउनुहुन्छ?",
-                "pronounce": "Athen phe-e?",
-                "pronounceDeva": "आथेन् फेए?",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤌᤣᤴ",
-                        "latin": "Athen"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤀᤣ",
-                        "latin": "Phe-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    },
-                    {
-                        "limbu": "ᤕᤢᤱᤀᤣ",
-                        "latin": "Yung-e"
-                    }
-                ]
-            },
-            {
-                "id": "phr_chung_chwa_pie",
-                "emoji": "❄️",
-                "english": "Give cold water please",
-                "nepali": "नेपाली: चिसो पानी दिनुहोस्",
-                "pronounce": "Chung chwa pi-e",
-                "pronounceDeva": "चुङ् च्वा पिए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤆᤢᤱ",
-                        "latin": "Chung"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤐᤡᤀᤣ",
-                        "latin": "Pi-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 89,
+        "levelNum": 81,
         "chapter": 13,
         "type": "saknam",
         "passThreshold": 70,
@@ -14216,7 +13037,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 90,
+        "levelNum": 82,
         "chapter": 13,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14245,134 +13066,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 91,
-        "chapter": 13,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Talk About Nature & Feelings",
-        "icon": "🌺",
-        "xpReward": 120,
-        "items": [
-            {
-                "id": "phr_wahit_phee",
-                "emoji": "🌧️",
-                "english": "Rain is coming",
-                "nepali": "नेपाली: पानी पर्दैछ / आउँदैछ",
-                "pronounce": "Wahit phe-e",
-                "pronounceDeva": "वाहित् फेए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤘᤠᤜᤡᤳ",
-                        "latin": "Wahit"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤀᤣ",
-                        "latin": "Phe-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    },
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    }
-                ]
-            },
-            {
-                "id": "phr_phung_nuba",
-                "emoji": "🌺",
-                "english": "Beautiful / Good flower",
-                "nepali": "नेपाली: राम्रो फूल",
-                "pronounce": "Nuba phung",
-                "pronounceDeva": "नुबा फुङ्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    },
-                    {
-                        "limbu": "ᤑᤢᤱ",
-                        "latin": "Phung"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤢᤱ",
-                        "latin": "Chung"
-                    },
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    }
-                ]
-            },
-            {
-                "id": "phr_nam_nuba",
-                "emoji": "☀️",
-                "english": "Nice sunshine today",
-                "nepali": "नेपाली: राम्रो घाम",
-                "pronounce": "Nuba nam",
-                "pronounceDeva": "नुबा नाम्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    },
-                    {
-                        "limbu": "ᤏᤠᤶ",
-                        "latin": "Nam"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤘᤠᤜᤡᤳ",
-                        "latin": "Wahit"
-                    },
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    }
-                ]
-            },
-            {
-                "id": "phr_sewalungma_nuba",
-                "emoji": "🏔️",
-                "english": "Sacred Mt. Kanchenjunga",
-                "nepali": "नेपाली: पवित्र कञ्चनजङ्घा",
-                "pronounce": "Nuba Sewalungma",
-                "pronounceDeva": "नुबा सेवालुङ्मा",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤗᤢᤱᤔᤠ",
-                        "latin": "Sewalungma"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 92,
+        "levelNum": 83,
         "chapter": 13,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14402,7 +13096,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 93,
+        "levelNum": 84,
         "chapter": 14,
         "type": "speak",
         "speakMode": true,
@@ -14418,293 +13112,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 94,
-        "chapter": 14,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Respectful Elder & Hospitality Chat",
-        "icon": "🙏",
-        "xpReward": 125,
-        "items": [
-            {
-                "id": "phr_elder_sewaro_yunge",
-                "emoji": "👴",
-                "english": "Hello Grandfather, please sit",
-                "nepali": "नेपाली: हजुरबुबा सेवारो, बस्नुहोस्",
-                "pronounce": "Theba Sewaro, yung-e",
-                "pronounceDeva": "थेबा सेवारो, युङ्ए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤌᤣᤒᤠ",
-                        "latin": "Theba"
-                    },
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    },
-                    {
-                        "limbu": "ᤕᤢᤱᤀᤣ",
-                        "latin": "Yung-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤘᤠᤜᤡᤳ",
-                        "latin": "Wahit"
-                    },
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    }
-                ]
-            },
-            {
-                "id": "phr_yuma_chiya_pie",
-                "emoji": "👵",
-                "english": "Grandmother, give tea please",
-                "nepali": "नेपाली: हजुरआमा, चिया दिनुहोस्",
-                "pronounce": "Yuma chiya pi-e",
-                "pronounceDeva": "युमा चिया पिए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤕᤢᤔᤠ",
-                        "latin": "Yuma"
-                    },
-                    {
-                        "limbu": "ᤆᤡᤕᤠ",
-                        "latin": "Chiya"
-                    },
-                    {
-                        "limbu": "ᤐᤡᤀᤣ",
-                        "latin": "Pi-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤌᤣᤴ",
-                        "latin": "Athen"
-                    }
-                ]
-            },
-            {
-                "id": "phr_nogen_yuma",
-                "emoji": "💐",
-                "english": "Thank you Grandmother",
-                "nepali": "नेपाली: धन्यवाद हजुरआमा",
-                "pronounce": "Nogen Yuma",
-                "pronounceDeva": "नोगेन् युमा",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    },
-                    {
-                        "limbu": "ᤕᤢᤔᤠ",
-                        "latin": "Yuma"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤁᤢᤛᤱ",
-                        "latin": "Kusang"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_amma_cha_nuba",
-                "emoji": "🍛",
-                "english": "Mother, the meal is good",
-                "nepali": "नेपाली: आमा, खाना मिठो छ",
-                "pronounce": "Amma cha nuba",
-                "pronounceDeva": "आम्मा चा नुबा",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤶᤔᤠ",
-                        "latin": "Amma"
-                    },
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤢᤱ",
-                        "latin": "Chung"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤌᤣᤴ",
-                        "latin": "Athen"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 95,
-        "chapter": 14,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Speak Full Daily Life Stories",
-        "icon": "🌄",
-        "xpReward": 130,
-        "items": [
-            {
-                "id": "phr_anga_phedap_pege",
-                "emoji": "🗺️",
-                "english": "I am going to Phedap",
-                "nepali": "नेपाली: म फेदाप जाँदैछु",
-                "pronounce": "Anga Phedap pege",
-                "pronounceDeva": "आङ्गा फेदाप् पेगे",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤍᤠᤵ",
-                        "latin": "Phedap"
-                    },
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    },
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    }
-                ]
-            },
-            {
-                "id": "phr_ani_yakthung_pae",
-                "emoji": "🗣️",
-                "english": "We speak Limbu language",
-                "nepali": "नेपाली: हामी लिम्बु भाषा बोल्छौं",
-                "pronounce": "Ani Yakthung Pan pa-e",
-                "pronounceDeva": "आनि याक्थुङ पान् पाए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤀᤣ",
-                        "latin": "Pa-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤘᤠᤜᤡᤳ",
-                        "latin": "Wahit"
-                    }
-                ]
-            },
-            {
-                "id": "phr_kam_chyabrung_mundhum",
-                "emoji": "🥁",
-                "english": "Friend, Chyabrung and Mundhum",
-                "nepali": "नेपाली: साथी, च्याब्रुङ र मुन्धुम",
-                "pronounce": "Kam Chyabrung Mundhum",
-                "pronounceDeva": "काम् च्याब्रुङ मुन्धुम",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤆᤩᤠᤒᤪᤢᤱ",
-                        "latin": "Chyabrung"
-                    },
-                    {
-                        "limbu": "ᤔᤢᤴᤎᤢᤶ",
-                        "latin": "Mundhum"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    },
-                    {
-                        "limbu": "ᤕᤠᤱ",
-                        "latin": "Yang"
-                    }
-                ]
-            },
-            {
-                "id": "phr_kam_yam_tumsi",
-                "emoji": "🤝",
-                "english": "Friend, see you again",
-                "nepali": "नेपाली: साथी, फेरि भेटौंला",
-                "pronounce": "Kam yam tumsi",
-                "pronounceDeva": "काम् याम् तुम्सि",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤕᤶ",
-                        "latin": "Yam"
-                    },
-                    {
-                        "limbu": "ᤋᤢᤶᤛᤡ",
-                        "latin": "Tumsi"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤌᤣᤴ",
-                        "latin": "Athen"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 96,
+        "levelNum": 85,
         "chapter": 14,
         "type": "saknam",
         "passThreshold": 75,
@@ -14883,7 +13291,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 97,
+        "levelNum": 86,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14913,7 +13321,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 98,
+        "levelNum": 87,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -14952,211 +13360,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 99,
-        "chapter": 14,
-        "type": "tiles",
-        "mode": "dialogue",
-        "title": "Fluent Phedape Conversation Builder",
-        "icon": "🗣️",
-        "xpReward": 170,
-        "items": [
-            {
-                "id": "phr_sewaro_anga_ming_ram",
-                "emoji": "🙏",
-                "english": "Hello! My name is Ram",
-                "nepali": "नेपाली: सेवारो! मेरो नाम राम हो",
-                "pronounce": "Sewaro Anga ming Ram",
-                "pronounceDeva": "सेवारो आङ्गा मिङ् राम",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛᤣᤘᤠᤖᤥ",
-                        "latin": "Sewaro"
-                    },
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤔᤡᤱ",
-                        "latin": "Ming"
-                    },
-                    {
-                        "limbu": "ᤖᤠᤶ",
-                        "latin": "Ram"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤂᤣᤏᤣ",
-                        "latin": "Khene"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_kusang_nuba_nubaro_nogen",
-                "emoji": "✨",
-                "english": "How are you? Fine, thank you",
-                "nepali": "नेपाली: सन्चै हुनुहुन्छ? सन्चै छु, धन्यवाद",
-                "pronounce": "Kusang nuba? Nubaro nogen",
-                "pronounceDeva": "कुसाङ् नुबा? नुबारो नोगेन्",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤁᤢᤛᤱ",
-                        "latin": "Kusang"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠ",
-                        "latin": "Nuba"
-                    },
-                    {
-                        "limbu": "ᤏᤢᤒᤠᤖᤥ",
-                        "latin": "Nubaro"
-                    },
-                    {
-                        "limbu": "ᤏᤥᤃᤣᤴ",
-                        "latin": "Nogen"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    }
-                ]
-            },
-            {
-                "id": "phr_anga_kam_chung_chwa_pie",
-                "emoji": "💧",
-                "english": "My friend, give cold water please",
-                "nepali": "नेपाली: मेरो साथी, चिसो पानी दिनुहोस्",
-                "pronounce": "Anga kam chung chwa pi-e",
-                "pronounceDeva": "आङ्गा काम् चुङ् च्वा पिए",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤱᤃᤠ",
-                        "latin": "Anga"
-                    },
-                    {
-                        "limbu": "ᤁᤠᤶ",
-                        "latin": "Kam"
-                    },
-                    {
-                        "limbu": "ᤆᤢᤱ",
-                        "latin": "Chung"
-                    },
-                    {
-                        "limbu": "ᤆᤫᤠ",
-                        "latin": "Chwa"
-                    },
-                    {
-                        "limbu": "ᤐᤡᤀᤣ",
-                        "latin": "Pi-e"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤥᤀᤣ",
-                        "latin": "Cho-e"
-                    },
-                    {
-                        "limbu": "ᤘᤠᤜᤡᤳ",
-                        "latin": "Wahit"
-                    }
-                ]
-            },
-            {
-                "id": "phr_ani_phedap_him_pege",
-                "emoji": "🏡",
-                "english": "We are going to Phedap home",
-                "nepali": "नेपाली: हामी फेदाप घर जाँदैछौं",
-                "pronounce": "Ani Phedap him pege",
-                "pronounceDeva": "आनि फेदाप् हिम् पेगे",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤑᤣᤍᤠᤵ",
-                        "latin": "Phedap"
-                    },
-                    {
-                        "limbu": "ᤜᤡᤶ",
-                        "latin": "Him"
-                    },
-                    {
-                        "limbu": "ᤐᤣᤃᤣ",
-                        "latin": "Pege"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤌᤢᤱᤀᤣ",
-                        "latin": "Thung-e"
-                    },
-                    {
-                        "limbu": "ᤌᤣ",
-                        "latin": "The"
-                    }
-                ]
-            },
-            {
-                "id": "phr_samba_ani_pan_nire",
-                "emoji": "🎓",
-                "english": "Teacher, we learn Yakthung Pan",
-                "nepali": "नेपाली: गुरु, हामी याक्थुङ पान सिक्छौं",
-                "pronounce": "Samba ani Yakthung Pan nire",
-                "pronounceDeva": "साम्बा आनि याक्थुङ पान् निरे",
-                "isDialogue": true,
-                "tiles": [
-                    {
-                        "limbu": "ᤛᤠᤶᤒᤠ",
-                        "latin": "Samba"
-                    },
-                    {
-                        "limbu": "ᤀᤠᤏᤡ",
-                        "latin": "Ani"
-                    },
-                    {
-                        "limbu": "ᤕᤰᤌᤢᤱ",
-                        "latin": "Yakthung"
-                    },
-                    {
-                        "limbu": "ᤐᤠᤴ",
-                        "latin": "Pan"
-                    },
-                    {
-                        "limbu": "ᤏᤡᤖᤣ",
-                        "latin": "Nire"
-                    }
-                ],
-                "distractors": [
-                    {
-                        "limbu": "ᤆᤠ",
-                        "latin": "Cha"
-                    },
-                    {
-                        "limbu": "ᤔᤣᤴ",
-                        "latin": "Men"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "levelNum": 100,
+        "levelNum": 88,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
@@ -15194,7 +13398,7 @@ let ADVENTURE_LEVELS = [
         ]
     },
     {
-        "levelNum": 101,
+        "levelNum": 89,
         "chapter": 14,
         "type": "quiz",
         "isLanguageQuiz": true,
