@@ -31,10 +31,16 @@ const YAKTHUNG_KB_FINALS = [
 
 const YAKTHUNG_KB_CONSONANT_ROWS = [
     [
-        { ch: '\u1901', hint: 'ka' }, { ch: '\u1902', hint: 'kha' }, { ch: '\u1903', hint: 'ga' },
-        { ch: '\u1904', hint: 'gha' }, { ch: '\u1905', hint: 'nga' }, { ch: '\u1906', hint: 'cha' },
-        { ch: '\u1907', hint: 'chha' }, { ch: '\u1908', hint: 'ja' }, { ch: '\u1909', hint: 'jha' },
-        { ch: '\u190A', hint: 'nya' }
+        { ch: '\u1920', hint: 'aa' }, { ch: '\u1921', hint: 'i' }, { ch: '\u1922', hint: 'u' },
+        { ch: '\u1923', hint: 'e' }, { ch: '\u1924', hint: 'ai' }, { ch: '\u1925', hint: 'o' },
+        { ch: '\u1926', hint: 'au' }, { ch: '\u1927', hint: 'ae' }, { ch: '\u193B', hint: 'sa-i' },
+        { ch: '\u1928', hint: 'oo' }
+    ],
+    [
+        { ch: '\u1900', hint: 'a' }, { ch: '\u1901', hint: 'ka' }, { ch: '\u1902', hint: 'kha' },
+        { ch: '\u1903', hint: 'ga' }, { ch: '\u1904', hint: 'gha' }, { ch: '\u1905', hint: 'nga' },
+        { ch: '\u1906', hint: 'cha' }, { ch: '\u1907', hint: 'chha' }, { ch: '\u1908', hint: 'ja' },
+        { ch: '\u191C', hint: 'ha' }
     ],
     [
         { ch: '\u190B', hint: 'ta' }, { ch: '\u190C', hint: 'tha' }, { ch: '\u190D', hint: 'da' },
@@ -44,12 +50,23 @@ const YAKTHUNG_KB_CONSONANT_ROWS = [
     ],
     [
         { ch: '\u1915', hint: 'ya' }, { ch: '\u1916', hint: 'ra' }, { ch: '\u1917', hint: 'la' },
-        { ch: '\u1918', hint: 'wa' }, { ch: '\u1919', hint: 'sha' }, { ch: '\u191A', hint: 'ssa' },
-        { ch: '\u191B', hint: 'sa' }, { ch: '\u191C', hint: 'ha' }, { ch: '\u1900', hint: 'a' }
+        { ch: '\u1918', hint: 'wa' }, { ch: '\u1919', hint: 'sha' }, { ch: '\u191B', hint: 'sa' },
+        { ch: '\u1936', hint: '-m' }, { ch: '\u1934', hint: '-n' }
+    ],
+    [
+        { ch: '\u1938', hint: '-l' }, { ch: '\u1939', hint: 'ʔ' }, { ch: '\u1935', hint: '-p' },
+        { ch: '\u192B', hint: '-wa' }, { ch: '\u1930', hint: '-k' }, { ch: '\u1931', hint: '-ng' },
+        { ch: '\u0965', hint: '||' }, { ch: '\u1945', hint: '?' }
     ]
 ];
 
 const YAKTHUNG_KB_NUM_VOWEL_ROWS = [
+    [
+        { ch: '\u1944', hint: '!' }, { ch: '@', hint: '' }, { ch: '#', hint: '' },
+        { ch: '_', hint: '' }, { ch: '%', hint: '' }, { ch: '₹', hint: '' },
+        { ch: '&', hint: '' }, { ch: '*', hint: '' }, { ch: '(', hint: '' },
+        { ch: ')', hint: '' }
+    ],
     [
         { ch: '\u1946', hint: '0' }, { ch: '\u1947', hint: '1' }, { ch: '\u1948', hint: '2' },
         { ch: '\u1949', hint: '3' }, { ch: '\u194A', hint: '4' }, { ch: '\u194B', hint: '5' },
@@ -57,14 +74,20 @@ const YAKTHUNG_KB_NUM_VOWEL_ROWS = [
         { ch: '\u194F', hint: '9' }
     ],
     [
-        { ch: '\u1900', hint: 'a' }, { ch: '\u1900\u1920', hint: 'aa' }, { ch: '\u1900\u1921', hint: 'i' },
-        { ch: '\u1900\u1922', hint: 'u' }, { ch: '\u1900\u1923', hint: 'e' }, { ch: '\u1900\u1924', hint: 'ai' },
-        { ch: '\u1900\u1925', hint: 'o' }, { ch: '\u1900\u1926', hint: 'au' }, { ch: '\u1900\u1927', hint: 'ae' }
+        { ch: '\u192A', hint: '-ra' }, { ch: '\u1929', hint: '-ya' }, { ch: '\u1932', hint: 'ṃ' },
+        { ch: '\u1933', hint: '-t' }, { ch: '\u1937', hint: '-r' }, { ch: '\u193A', hint: '̈' },
+        { ch: ':', hint: '' }, { ch: '~', hint: '' }, { ch: '!', hint: '' },
+        { ch: '|', hint: '' }
     ],
     [
-        { ch: '\u1929', hint: '-ya' }, { ch: '\u192A', hint: '-ra' }, { ch: '\u192B', hint: '-wa' },
-        { ch: '\u1944', hint: '!' }, { ch: '\u1945', hint: '?' }, { ch: '\u0964', hint: '|' },
-        { ch: ',', hint: ',' }, { ch: '.', hint: '.' }, { ch: '-', hint: '-' }
+        { ch: '^', hint: '' }, { ch: '$', hint: '' }, { ch: '"', hint: '' },
+        { ch: "'", hint: '' }, { ch: ',', hint: '' }, { ch: '=', hint: '' },
+        { ch: '+', hint: '' }, { ch: '-', hint: '' }
+    ],
+    [
+        { ch: '/', hint: '' }, { ch: '\\', hint: '' }, { ch: '[', hint: '' },
+        { ch: ']', hint: '' }, { ch: '{', hint: '' }, { ch: '}', hint: '' },
+        { ch: '<', hint: '' }, { ch: '>', hint: '' }
     ]
 ];
 
@@ -706,62 +729,64 @@ function buildYakthungKeyboardInnerHtml(compact = true) {
             </div>
         `;
     } else {
-        const topKeys = kbState.topStrip === 'finals' ? YAKTHUNG_KB_FINALS : YAKTHUNG_KB_MATRAS;
-        const mainRows = kbState.scriptLayer === 'numbers' ? YAKTHUNG_KB_NUM_VOWEL_ROWS : YAKTHUNG_KB_CONSONANT_ROWS;
+        const isSymLayer = kbState.scriptLayer === 'numbers';
+        const mainRows = isSymLayer ? YAKTHUNG_KB_NUM_VOWEL_ROWS : YAKTHUNG_KB_CONSONANT_ROWS;
 
         bodyHtml = `
             <div class="space-y-1.5">
                 <!-- Quick Words Strip -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                     ${YAKTHUNG_KB_QUICK_WORDS.map(w => `
-                        <button type="button" onclick="insertTextAtCursor('${kbEscapeHtml(w.limbu)} ')" class="yakthung-kb-key shrink-0 px-2.5 py-1 rounded-xl bg-white/8 hover:bg-white/15 border border-white/10 flex items-center gap-1 cursor-pointer">
+                        <button type="button" onclick="insertTextAtCursor('${kbEscapeHtml(w.limbu)} ')" class="yakthung-kb-key shrink-0 px-2.5 py-1 rounded-xl bg-white/8 hover:bg-white/15 flex items-center gap-1 cursor-pointer" style="border:1px solid rgba(148,163,184,0.18);">
                             <span class="font-limbu text-amber-300 text-xs font-bold">${kbEscapeHtml(w.limbu)}</span>
                             <span class="text-[9px] text-slate-400 font-bold">${kbEscapeHtml(w.hint)}</span>
                         </button>
                     `).join('')}
                 </div>
 
-                <!-- Vowel Matra / Chuk-sak Finals Bar -->
-                <div class="flex items-center gap-1">
-                    <button type="button" onclick="setKeyboardTopStrip('${kbState.topStrip === 'matras' ? 'finals' : 'matras'}')" class="shrink-0 px-2 py-1.5 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-[10px] font-black text-indigo-200 cursor-pointer" title="Switch Vowel Matras / Chuk-sak Finals">
-                        ${kbState.topStrip === 'matras' ? 'Matras ⇄' : 'Finals ⇄'}
-                    </button>
-                    <div class="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
-                        ${topKeys.map(k => `
-                            <button type="button" onclick="insertTextAtCursor('${kbEscapeHtml(k.ch)}')" class="yakthung-kb-key shrink-0 min-w-[34px] py-1 px-1.5 rounded-xl bg-[#1a2540] border border-amber-400/25 flex flex-col items-center justify-center cursor-pointer">
-                                <span class="font-limbu text-base leading-none text-amber-300 font-bold">${kbEscapeHtml(k.ch)}</span>
-                                <span class="text-[8px] text-slate-300 font-bold mt-0.5">${kbEscapeHtml(k.hint)}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <!-- Main Sirijonga Key Rows -->
+                <!-- Authentic 5-Row Sirijonga Key Grid (matches Shift/Symbols screenshots) -->
                 <div class="space-y-1">
-                    ${mainRows.map(row => `
-                        <div class="grid gap-1" style="grid-template-columns: repeat(${row.length}, minmax(0, 1fr));">
-                            ${row.map(k => `
-                                <button type="button" onclick="insertTextAtCursor('${kbEscapeHtml(k.ch)}')" class="yakthung-kb-key py-1.5 px-0.5 rounded-xl bg-[#1b243b] hover:bg-[#233050] border border-white/12 flex flex-col items-center justify-center shadow-sm cursor-pointer">
-                                    <span class="font-limbu text-base sm:text-lg leading-tight text-white font-bold">${kbEscapeHtml(k.ch)}</span>
-                                    <span class="text-[8px] text-sky-300 font-bold leading-none mt-0.5">${kbEscapeHtml(k.hint)}</span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    `).join('')}
+                    ${mainRows.map((row, rIdx) => {
+                        const isLastRow = (rIdx === mainRows.length - 1);
+                        if (isLastRow) {
+                            const shiftStyle = isSymLayer
+                                ? 'background:#4CAF50;border:1px solid #4CAF50;color:#ffffff;'
+                                : 'background:#1e293b;border:1px solid rgba(148,163,184,0.22);color:#ffffff;';
+                            return `
+                                <div class="grid gap-1" style="grid-template-columns: 1.25fr repeat(${row.length}, minmax(0, 1fr)) 1.25fr;">
+                                    <button type="button" onclick="toggleKeyboardLayer()" class="yakthung-kb-key py-1.5 rounded-xl text-sm font-black flex items-center justify-center shadow-sm cursor-pointer" style="${shiftStyle}" title="Toggle Sirijonga / Numbers &amp; Symbols">⇧</button>
+                                    ${row.map((k, kIdx) => `
+                                        <button type="button" onclick="insertKbGridKey(${isSymLayer ? 1 : 0}, ${rIdx}, ${kIdx})" class="yakthung-kb-key py-1.5 px-0.5 rounded-xl bg-[#1b243b] hover:bg-[#233050] flex flex-col items-center justify-center shadow-sm cursor-pointer" style="border:1px solid rgba(148,163,184,0.18);">
+                                            <span class="font-limbu text-[15px] sm:text-base leading-tight text-white font-bold">${kbEscapeHtml(k.ch)}</span>
+                                            ${k.hint ? `<span class="text-[7px] text-sky-300 font-bold leading-none mt-0.5">${kbEscapeHtml(k.hint)}</span>` : ''}
+                                        </button>
+                                    `).join('')}
+                                    <button type="button" onclick="backspaceAtCursor()" class="yakthung-kb-key py-1.5 rounded-xl bg-slate-800 text-xs font-black text-rose-300 flex items-center justify-center shadow-sm cursor-pointer" style="border:1px solid rgba(148,163,184,0.22);" title="Backspace">⌫</button>
+                                </div>
+                            `;
+                        }
+                        return `
+                            <div class="grid gap-1" style="grid-template-columns: repeat(${row.length}, minmax(0, 1fr));">
+                                ${row.map((k, kIdx) => `
+                                    <button type="button" onclick="insertKbGridKey(${isSymLayer ? 1 : 0}, ${rIdx}, ${kIdx})" class="yakthung-kb-key py-1.5 px-0.5 rounded-xl bg-[#1b243b] hover:bg-[#233050] flex flex-col items-center justify-center shadow-sm cursor-pointer" style="border:1px solid rgba(148,163,184,0.18);">
+                                        <span class="font-limbu text-[15px] sm:text-base leading-tight text-white font-bold">${kbEscapeHtml(k.ch)}</span>
+                                        ${k.hint ? `<span class="text-[7px] text-sky-300 font-bold leading-none mt-0.5">${kbEscapeHtml(k.hint)}</span>` : ''}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        `;
+                    }).join('')}
                 </div>
 
-                <!-- Bottom Action Row: 123 / Space / Backspace / Enter -->
+                <!-- Bottom Action Row: Layer Toggle / Space / Enter -->
                 <div class="grid grid-cols-12 gap-1 pt-0.5">
-                    <button type="button" onclick="toggleKeyboardLayer()" class="yakthung-kb-key col-span-2 py-2 rounded-xl bg-slate-800 border border-white/15 text-[10px] font-black text-amber-300 cursor-pointer">
-                        ${kbState.scriptLayer === 'letters' ? '123/ᤀ' : 'ᤁᤂᤃ'}
+                    <button type="button" onclick="toggleKeyboardLayer()" class="yakthung-kb-key col-span-3 py-2 rounded-xl bg-slate-800 text-[10px] font-black text-amber-300 cursor-pointer" style="border:1px solid rgba(148,163,184,0.22);">
+                        ${isSymLayer ? 'ᤁᤂᤃ' : '123 / ?'}
                     </button>
-                    <button type="button" onclick="insertTextAtCursor(' ')" class="yakthung-kb-key col-span-6 py-2 rounded-xl bg-[#1e293b] border border-white/15 text-[11px] font-bold text-slate-200 cursor-pointer">
+                    <button type="button" onclick="insertTextAtCursor(' ')" class="yakthung-kb-key col-span-6 py-2 rounded-xl bg-[#1e293b] text-[11px] font-bold text-slate-200 cursor-pointer" style="border:1px solid rgba(148,163,184,0.22);">
                         Yakthung Space
                     </button>
-                    <button type="button" onclick="backspaceAtCursor()" class="yakthung-kb-key col-span-2 py-2 rounded-xl bg-slate-800 border border-white/15 text-xs font-black text-rose-300 cursor-pointer">
-                        ⌫
-                    </button>
-                    <button type="button" onclick="triggerKeyboardEnterAction()" class="yakthung-kb-key col-span-2 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 text-xs font-black text-white shadow cursor-pointer">
+                    <button type="button" onclick="triggerKeyboardEnterAction()" class="yakthung-kb-key col-span-3 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 text-xs font-black text-white shadow cursor-pointer">
                         ↵
                     </button>
                 </div>
@@ -898,12 +923,19 @@ function renderYakthungKeyboardRoot() {
     updateKeyboardPreviewBar();
 }
 
+function insertKbGridKey(isSym, rowIdx, colIdx) {
+    const rows = isSym ? YAKTHUNG_KB_NUM_VOWEL_ROWS : YAKTHUNG_KB_CONSONANT_ROWS;
+    const item = rows[rowIdx] && rows[rowIdx][colIdx];
+    if (item && item.ch) insertTextAtCursor(item.ch);
+}
+
 function initYakthungKeyboard() {
     renderYakthungKeyboardRoot();
 }
 
 if (typeof window !== 'undefined') {
     window.initYakthungKeyboard = initYakthungKeyboard;
+    window.insertKbGridKey = insertKbGridKey;
     window.openYakthungKeyboardForInput = openYakthungKeyboardForInput;
     window.toggleYakthungKeyboardDrawer = toggleYakthungKeyboardDrawer;
     window.closeYakthungKeyboardDrawer = closeYakthungKeyboardDrawer;
