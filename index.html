@@ -490,7 +490,7 @@
                 </div>
 
                 <!-- ================================================= -->
-                <!-- ONBOARDING STEP 3: SPONSORS & CONTRIBUTORS        -->
+                <!-- ONBOARDING STEP 3: OFFICIAL SPONSOR               -->
                 <!-- ================================================= -->
                 <div id="onboardingStep3"
                     class="hidden animate-card-in flex-1 flex flex-col justify-between py-4 space-y-4">
@@ -498,11 +498,11 @@
                         <div>
                             <span
                                 class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1.5"
-                                data-i18n="onboarding_step3_eyebrow">Step 3 of 3 • Sponsors &amp; Donors</span>
+                                data-i18n="onboarding_step3_eyebrow">Step 3 of 3 • Official Sponsor</span>
                             <h2 class="text-xl font-black text-white tracking-tight"
-                                data-i18n="onboarding_sponsors_title">Built With Community Support</h2>
+                                data-i18n="onboarding_sponsors_title">Made Possible by Our Sponsor</h2>
                             <p class="text-xs text-slate-300 mt-1" data-i18n="onboarding_sponsors_sub">Special gratitude
-                                to the generous people who contributed and donated to build Yakthung Pan.</p>
+                                to our generous sponsor who supported the creation of Yakthung Pan.</p>
                         </div>
 
                         <div id="onboardingSponsorsGrid" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
@@ -1127,21 +1127,12 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="devModeToggleBtn" onclick="triggerHaptic('light'); toggleDevMode()"
-                                class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer"
-                                title="Unlock all 100 levels for testing">
-                                <div class="text-sm"><span id="devModeIcon">🔓</span></div>
-                                <div id="devModeText" class="text-[11px] font-extrabold text-white mt-0.5">Developer
-                                    Mode</div>
-                                <div class="text-[9px] text-slate-400">Unlock 100 levels</div>
-                            </button>
-
                             <button onclick="triggerHaptic('light'); openCreditsModal()"
                                 class="tactile-btn p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition cursor-pointer">
                                 <div class="text-sm">👥</div>
                                 <div class="text-[11px] font-extrabold text-white mt-0.5" data-i18n="credits_btn">
-                                    Credits</div>
-                                <div class="text-[9px] text-slate-400">Scholars &amp; Sources</div>
+                                    Credits &amp; Team</div>
+                                <div class="text-[9px] text-slate-400">Vision, Media &amp; Dev</div>
                             </button>
 
                             <button onclick="triggerHaptic('light'); openSupporterModal()"
@@ -1168,33 +1159,16 @@
 
                             <button id="profileNamasteBtn"
                                 onclick="triggerHaptic('light'); if(typeof openNamasteIntroOverlay==='function') openNamasteIntroOverlay(true);"
-                                class="tactile-btn p-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-left transition cursor-pointer">
-                                <div class="text-sm">🙏</div>
-                                <div class="text-[11px] font-extrabold text-indigo-200 mt-0.5">Namaste Greeting</div>
-                                <div class="text-[9px] text-indigo-300/80">Replay Intro Sound</div>
-                            </button>
-
-                            <!-- Developer / Admin Only Voice Studio Launcher -->
-                            <button id="devVoiceStudioBtn" onclick="triggerHaptic('light'); openVoiceStudio()"
-                                class="hidden col-span-2 p-3 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-indigo-400/35 text-left transition active:scale-95 cursor-pointer flex items-center justify-between">
+                                class="col-span-2 tactile-btn p-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-left transition cursor-pointer flex items-center justify-between">
                                 <div>
-                                    <div class="text-[11px] font-black text-emerald-200 flex items-center gap-1.5">
-                                        <span>🎙️</span> <span>Developer Voice Studio</span>
+                                    <div class="text-[11px] font-extrabold text-indigo-200 flex items-center gap-1.5">
+                                        <span>🙏</span> <span>Namaste Greeting</span>
                                     </div>
-                                    <div class="text-[9px] text-slate-400 mt-0.5">Admin &amp; Developer audio tool</div>
+                                    <div class="text-[9px] text-indigo-300/80 mt-0.5">Replay Intro Sound</div>
                                 </div>
-                                <span class="text-emerald-300 font-bold text-xs">→</span>
+                                <span class="text-indigo-300 font-bold text-xs">→</span>
                             </button>
                         </div>
-                    </div>
-
-                    <!-- Admin Portal Discrete Link -->
-                    <div class="text-center pt-1 pb-2">
-                        <a href="admin.html"
-                            class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-emerald-300 transition font-bold py-1.5 px-3.5 rounded-full hover:bg-white/5 border border-white/10">
-                            <span>🛡️</span>
-                            <span>Admin Portal</span>
-                        </a>
                     </div>
                 </section>
 
@@ -2667,7 +2641,7 @@
     <script src="js/speak.js?v=1"></script>
     <script src="js/community.js?v=8"></script>
     <script src="js/keyboard.js?v=4"></script>
-    <script src="js/ai.js?v=13"></script>
+    <script src="js/ai.js?v=14"></script>
     <script src="js/app.js?v=51"></script>
 </body>
 

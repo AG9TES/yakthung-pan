@@ -102,17 +102,33 @@ if (typeof window !== 'undefined') {
 var CREDITS_DATA = [
     {
         categoryKey: 'core_team',
-        categoryEn: 'Core Project Team & Vision',
-        categoryNe: 'मूल परियोजना टोली तथा अवधारणा',
+        categoryEn: 'Core Project Vision',
+        categoryNe: 'मूल परियोजना अवधारणा तथा नेतृत्व',
         members: [
             {
-                nameEn: 'Yakthung Pan Initiative',
-                nameNe: 'याक्थुङ पान अभियान',
-                roleEn: 'Project Lead, Cultural Preservation & Creative Direction',
-                roleNe: 'परियोजना नेतृत्व, भाषा संरक्षण तथा रचनात्मक परिकल्पना',
+                nameEn: 'Swarnimhang Limbu',
+                nameNe: 'स्वर्णिमहाङ लिम्बू',
+                roleEn: 'Core Project Vision, Cultural Preservation & Creative Direction',
+                roleNe: 'मूल परियोजना अवधारणा, भाषा संरक्षण तथा रचनात्मक नेतृत्व',
                 avatar: '🌟',
-                badgeEn: 'Founder',
-                badgeNe: 'संस्थापक'
+                badgeEn: 'Core Vision',
+                badgeNe: 'मूल अवधारणा'
+            }
+        ]
+    },
+    {
+        categoryKey: 'media_partner',
+        categoryEn: 'Media Partner',
+        categoryNe: 'मिडिया पार्टनर',
+        members: [
+            {
+                nameEn: 'Numaphung Media',
+                nameNe: 'नुमाफुङ मिडिया',
+                roleEn: 'Official Media, Video Production & Community Outreach',
+                roleNe: 'आधिकारिक मिडिया, भिडियो उत्पादन तथा समुदाय प्रचारप्रसार',
+                avatar: '🎬',
+                badgeEn: 'Media',
+                badgeNe: 'मिडिया'
             }
         ]
     },
@@ -168,17 +184,17 @@ var CREDITS_DATA = [
     },
     {
         categoryKey: 'dev_design',
-        categoryEn: 'Software Architecture, Audio & UI/UX Design',
-        categoryNe: 'सफ्टवेयर निर्माण, अडियो इन्जिन तथा अनुभव डिजाइन',
+        categoryEn: 'Developer & Software Engineering',
+        categoryNe: 'डेभलपर तथा सफ्टवेयर निर्माण',
         members: [
             {
-                nameEn: 'Digital Yakthung Software Lab',
-                nameNe: 'डिजिटल याक्थुङ सफ्टवेयर ल्याब',
-                roleEn: 'Mobile-First PWA, IndexedDB Voice Studio, 60% Tracing Engine & Google Sync',
-                roleNe: 'मोबाइल-मैत्री पी.डब्ल्यु.ए, इन्डेक्सड्-डीबी आवाज स्टुडियो, ट्रेकिङ पाटी र गुगल सिङ्क',
+                nameEn: 'Ningwahang Limbu',
+                nameNe: 'निङ्वाहाङ लिम्बू',
+                roleEn: 'Lead App Developer — Android APK, Sirijonga Keyboard, AI Tutor & Firebase Sync',
+                roleNe: 'प्रमुख एप डेभलपर — एन्ड्रोइड ए.पी.के, सिरीजङ्गा किबोर्ड, ए.आई ट्युटर तथा फायरबेस सिङ्क',
                 avatar: '💻',
-                badgeEn: 'Engineering',
-                badgeNe: 'प्रविधि'
+                badgeEn: 'Developer',
+                badgeNe: 'डेभलपर'
             }
         ]
     },

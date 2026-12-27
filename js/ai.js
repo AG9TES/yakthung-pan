@@ -1577,6 +1577,33 @@ function swapAiTranslateDirection() {
     runInstantTranslator();
 }
 
+async function ensureRankAiBackendLoaded(quota) {
+    if (!quota || !quota.canUseAi) return resolveRankAiBackend(quota);
+    let backend = resolveRankAiBackend(quota);
+    if (backend.proxyUrl || backend.apiKey) return backend;
+
+    // Automatically fetch the Rank AI Vault config from Firestore if user has an active Rank
+    try {
+        if (window.firebase && typeof window.firebase.firestore === 'function') {
+            const db = window.firebase.firestore();
+            const snap = await db.collection('app_config').doc('ai_runtime').get();
+            if (snap && snap.exists) {
+                const cfg = snap.data() || {};
+                window.__rankAiRuntimeConfig = {
+                    geminiApiKey: String(cfg.geminiApiKey || '').trim(),
+                    proxyUrl: String(cfg.proxyUrl || '').trim(),
+                    normalModel: cfg.normalModel || 'gemini-3.5-flash-lite',
+                    deluxeModel: cfg.deluxeModel || 'gemini-3-flash-preview'
+                };
+                backend = resolveRankAiBackend(quota);
+            }
+        }
+    } catch (e) {
+        console.warn('[AI Tutor] Auto-load Rank AI Vault failed:', e);
+    }
+    return backend;
+}
+
 async function sendAiChatMessage(presetText = null) {
     if (aiState.isBusy) return;
     const inputEl = document.getElementById('aiChatInput');
@@ -1611,7 +1638,7 @@ async function sendAiChatMessage(presetText = null) {
     renderAiWorkspace();
 
     let reply = null;
-    const rankBackend = resolveRankAiBackend(quota);
+    const rankBackend = await ensureRankAiBackendLoaded(quota);
     if ((rankBackend.proxyUrl || rankBackend.apiKey) && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
         try {
             reply = await callGeminiTutor(text);
