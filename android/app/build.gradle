@@ -3,16 +3,22 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def releasePropsFile = file("C:/Users/ag9te/.yakthung_signing/keystore.properties")
+def releaseProps = new Properties()
+if (releasePropsFile.exists()) {
+    releasePropsFile.withInputStream { releaseProps.load(it) }
+}
+
 android {
     namespace 'com.yakthung.pan'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.yakthung.pan"
         minSdk 24
-        targetSdk 34
+        targetSdk 35
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0"
     }
 
     signingConfigs {
@@ -22,6 +28,14 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
+        release {
+            if (releasePropsFile.exists()) {
+                storeFile file(releaseProps.getProperty("storeFile"))
+                storePassword releaseProps.getProperty("storePassword")
+                keyAlias releaseProps.getProperty("keyAlias")
+                keyPassword releaseProps.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -29,7 +43,7 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            signingConfig signingConfigs.debug
+            signingConfig releasePropsFile.exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled false
         }
     }
