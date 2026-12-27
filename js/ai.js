@@ -1681,139 +1681,147 @@ function renderAiWorkspace() {
     const quota = getEffectiveAiQuota();
     const rankBackend = resolveRankAiBackend(quota);
     const isLive = Boolean(quota.canUseAi && (rankBackend.proxyUrl || rankBackend.apiKey));
-    const liveBadgeLabel = quota.isAdminBypass
-        ? 'Admin Unlimited'
-        : (quota.tier === 'deluxe'
-            ? `👑 Sewa Hang Deluxe • ${quota.remaining}/${quota.limit}`
-            : (quota.tier === 'normal'
-                ? `⚡ Ningwa Scholar • ${quota.remaining}/${quota.limit}`
-                : '🔒 Visitor • 0 Credits'));
-    const liveBadgeClass = quota.tier === 'deluxe'
-        ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
-        : (quota.tier === 'normal'
-            ? 'bg-sky-500/20 text-sky-300 border border-sky-400/35'
-            : 'bg-rose-500/15 text-rose-300 border border-rose-400/30');
+    const statusDotClass = isLive ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]' : 'bg-sky-400';
+    const statusShortText = isLive
+        ? `Live Gemini • ${rankBackend.model === 'gemini-3-flash-preview' ? '3 Flash' : '3.5 Lite'}`
+        : 'Offline Mini-AI • Phedape Tutor';
 
     const pctUsed = quota.limit > 0 ? Math.min(100, Math.round((quota.remaining / quota.limit) * 100)) : 0;
     const barColor = quota.tier === 'deluxe'
-        ? 'bg-gradient-to-r from-amber-400 to-yellow-300'
-        : (quota.remaining > 10 ? 'bg-gradient-to-r from-sky-400 to-emerald-400' : 'bg-rose-500');
+        ? 'bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500'
+        : (quota.remaining > 10 ? 'bg-gradient-to-r from-sky-400 to-emerald-400' : 'bg-gradient-to-r from-rose-500 to-orange-400');
+    const tierAccentBorder = quota.tier === 'deluxe'
+        ? 'border-amber-400/35'
+        : (quota.tier === 'normal' ? 'border-sky-400/30' : 'border-white/10');
+    const tierIcon = quota.isAdminBypass ? '🛡️' : (quota.tier === 'deluxe' ? '👑' : (quota.tier === 'normal' ? '⚡' : '🔒'));
+    const tierShortTitle = quota.isAdminBypass
+        ? 'Admin Unlimited'
+        : (quota.tier === 'deluxe' ? 'Sewa Hang Deluxe' : (quota.tier === 'normal' ? 'Ningwa Scholar' : 'Free Plan'));
+    const creditText = quota.isAdminBypass
+        ? 'Unlimited'
+        : `${quota.remaining} / ${quota.limit} credits`;
+    const ctaText = quota.tier === 'deluxe' ? 'Perks' : (quota.tier === 'normal' ? 'Upgrade' : 'Unlock AI');
 
     const creditStripHtml = `
-        <div class="rounded-2xl bg-[#151d30] border ${quota.tier === 'deluxe' ? 'border-amber-400/35' : (quota.tier === 'normal' ? 'border-sky-400/30' : 'border-rose-400/30')} p-3 space-y-2 shadow">
-            <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
-                    <span>${quota.isAdminBypass ? '🛡️' : (quota.tier === 'deluxe' ? '👑' : (quota.tier === 'normal' ? '⚡' : '🔒'))}</span>
-                    <span>${quota.label}</span>
-                    <span class="text-[11px] font-bold ${quota.canUseAi ? 'text-emerald-300' : 'text-rose-300'}">
-                        (${quota.isAdminBypass ? 'Unlimited' : `${quota.remaining} / ${quota.limit} API Credits Left`})
-                    </span>
+        <div class="rounded-2xl bg-[#11182c]/95 border ${tierAccentBorder} px-3.5 py-2.5 flex items-center gap-3 shadow-sm">
+            <div class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-sm shrink-0">${tierIcon}</div>
+            <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <span class="font-extrabold text-white truncate">${tierShortTitle}</span>
+                    <span class="font-bold shrink-0 ${quota.canUseAi ? 'text-emerald-300' : 'text-slate-400'}">${creditText}</span>
                 </div>
-                <button type="button" onclick="toggleAiPlansCard()" class="tactile-btn px-2.5 py-1 rounded-xl text-[10px] font-extrabold cursor-pointer ${quota.tier === 'deluxe' ? 'bg-amber-400/15 text-amber-200 border border-amber-400/35' : 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow'}">
-                    ${quota.tier === 'deluxe' ? 'View Rank Perks' : (quota.tier === 'normal' ? 'Upgrade: Sewa Hang Deluxe' : 'Unlock Rank AI')}
-                </button>
+                ${!quota.isAdminBypass ? `
+                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pctUsed}%"></div>
+                    </div>
+                ` : `
+                    <div class="w-full h-1.5 bg-emerald-400/20 rounded-full overflow-hidden">
+                        <div class="h-full w-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full"></div>
+                    </div>
+                `}
             </div>
-            ${!quota.isAdminBypass ? `
-                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                    <div class="h-full ${barColor} transition-all duration-300" style="width: ${pctUsed}%"></div>
-                </div>
-            ` : ''}
+            <button type="button" onclick="toggleAiPlansCard()" class="tactile-btn px-3 py-1.5 rounded-xl text-[10px] font-black shrink-0 cursor-pointer transition ${quota.tier === 'deluxe' ? 'bg-amber-400/15 text-amber-200 border border-amber-400/35 hover:bg-amber-400/25' : 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow hover:brightness-105'}">
+                ${ctaText}
+            </button>
         </div>
     `;
 
     const plansCardHtml = aiState.showUpgradeCard ? `
-        <div class="bg-[#151d30] rounded-2xl p-3.5 border border-amber-400/40 space-y-3 shadow-lg animate-card-in">
+        <div class="bg-[#11182c] rounded-2xl p-4 border border-amber-400/35 space-y-3 shadow-xl animate-card-in">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-amber-300 uppercase tracking-wider">✨ Choose Your Yakthung AI Rank</span>
-                <button type="button" onclick="toggleAiPlansCard()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
+                <button type="button" onclick="toggleAiPlansCard()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white cursor-pointer flex items-center justify-center">✕</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="p-3 rounded-2xl bg-slate-950/70 border ${quota.tier === 'normal' ? 'border-sky-400 ring-1 ring-sky-400/40' : 'border-white/12'} space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-sky-300">⚡ Ningwa Scholar (Rank 1)</span>
-                        ${quota.tier === 'normal' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">ACTIVE</span>' : ''}
+                <div class="p-3.5 rounded-2xl bg-slate-950/70 border ${quota.tier === 'normal' ? 'border-sky-400 ring-1 ring-sky-400/40' : 'border-white/10'} space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-sky-300">⚡ Ningwa Scholar</span>
+                        ${quota.tier === 'normal' ? '<span class="text-[9px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-bold">ACTIVE</span>' : '<span class="text-[9px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300 font-bold">RANK 1</span>'}
                     </div>
                     <div class="text-lg font-black text-white">50 Credits <span class="text-[11px] font-semibold text-slate-400">/ pass</span></div>
-                    <ul class="text-[10px] text-slate-300 space-y-0.5 list-disc list-inside">
-                        <li>Live Gemini Flash-Lite AI Tutor</li>
-                        <li>Bilingual Phedape &amp; Sirijonga chat help</li>
-                        <li>Ningwa Scholar profile rank badge</li>
+                    <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                        <li>Live Gemini 3.5 Flash-Lite tutor</li>
+                        <li>Bilingual Phedape &amp; Sirijonga chat</li>
+                        <li>Ningwa Scholar rank badge</li>
                     </ul>
                 </div>
-                <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-500/15 to-indigo-500/15 border ${quota.tier === 'deluxe' ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-amber-400/35'} space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-amber-300">👑 Sewa Hang Deluxe (Rank 2)</span>
-                        ${quota.tier === 'deluxe' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 font-bold">ACTIVE</span>' : '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">6× CREDITS</span>'}
+                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-indigo-500/10 to-slate-950/80 border ${quota.tier === 'deluxe' ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-amber-400/35'} space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-amber-300">👑 Sewa Hang Deluxe</span>
+                        ${quota.tier === 'deluxe' ? '<span class="text-[9px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold">ACTIVE</span>' : '<span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">6× CREDITS</span>'}
                     </div>
                     <div class="text-lg font-black text-amber-300">300 Credits <span class="text-[11px] font-semibold text-slate-300">/ pass</span></div>
-                    <ul class="text-[10px] text-slate-200 space-y-0.5 list-disc list-inside">
-                        <li>Flagship Gemini 3 Flash detailed AI tutor</li>
-                        <li>Golden Crown badge + 2× XP Booster eligible</li>
-                        <li>Priority Voice Studio &amp; VIP pass perks</li>
+                    <ul class="text-[11px] text-slate-200 space-y-1 list-disc list-inside">
+                        <li>Gemini 3 Flash detailed AI tutor</li>
+                        <li>Golden Crown + 2× XP eligible</li>
+                        <li>Priority Voice Studio &amp; VIP perks</li>
                     </ul>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
-                <span class="text-[10px] text-slate-300">Shared Rank API key unlocks automatically once your Rank is active:</span>
-                <button type="button" onclick="copyAiActivationUid()" class="tactile-btn px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black cursor-pointer">📋 Copy Account ID</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+                <span class="text-[11px] text-slate-300">Copy your ID and share with Admin to activate:</span>
+                <button type="button" onclick="copyAiActivationUid()" class="tactile-btn px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black cursor-pointer">📋 Copy Account ID</button>
             </div>
         </div>
     ` : '';
 
     const settingsHtml = aiState.showSettings ? `
-        <div class="bg-[#151d30] rounded-2xl p-3.5 border border-indigo-400/35 space-y-2.5 shadow-lg animate-card-in">
+        <div class="bg-[#11182c] rounded-2xl p-4 border border-indigo-400/35 space-y-2.5 shadow-xl animate-card-in">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-white">⚙️ Live Gemini API Settings</span>
-                <button type="button" onclick="toggleAiSettingsPanel()" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕</button>
+                <button type="button" onclick="toggleAiSettingsPanel()" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white cursor-pointer flex items-center justify-center">✕</button>
             </div>
             <p class="text-[11px] text-slate-300 leading-snug">
-                Rank Members automatically receive the app's Live AI backend when signed in. Optional overrides below work for Admin/Rank sessions only.
+                Rank Members automatically receive the app's Live AI backend from the Admin Vault when signed in. Optional overrides below work for Admin/Rank sessions only.
             </p>
-            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Rank Gemini API Key..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <input type="url" id="aiProxyUrlInput" value="${escapeAiHtml(aiState.proxyUrl)}" placeholder="Firebase/Cloud AI Proxy URL..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/12 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+            <input type="password" id="aiGeminiKeyInput" value="${escapeAiHtml(aiState.apiKey)}" placeholder="Or paste Rank Gemini API Key..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/12 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
             <div class="flex items-center gap-2">
-                <select id="aiGeminiModelSelect" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-xs text-white">
-                    <option value="" ${!aiState.model ? 'selected' : ''}>Auto by Rank Tier (Scholar: 3.5-lite / Deluxe: 3-flash)</option>
-                    <option value="gemini-3.5-flash-lite" ${aiState.model === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (Ningwa Scholar &amp; Deluxe)</option>
-                    <option value="gemini-3-flash-preview" ${aiState.model === 'gemini-3-flash-preview' ? 'selected' : ''}>gemini-3-flash-preview (Sewa Hang Deluxe Only)</option>
+                <select id="aiGeminiModelSelect" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950/80 border border-white/12 text-xs text-white focus:outline-none focus:border-indigo-400">
+                    <option value="" ${!aiState.model ? 'selected' : ''}>Auto by Rank Tier (Lite / 3 Flash)</option>
+                    <option value="gemini-3.5-flash-lite" ${aiState.model === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (Scholar &amp; Deluxe)</option>
+                    <option value="gemini-3-flash-preview" ${aiState.model === 'gemini-3-flash-preview' ? 'selected' : ''}>gemini-3-flash-preview (Deluxe Only)</option>
                 </select>
-                <button type="button" onclick="saveAiApiKeyFromUI()" class="tactile-btn px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold cursor-pointer">Save</button>
+                <button type="button" onclick="saveAiApiKeyFromUI()" class="tactile-btn px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold cursor-pointer">Save</button>
             </div>
         </div>
     ` : '';
 
     const liveWarningHtml = aiState.lastLiveError ? `
-        <div class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200 flex items-center justify-between gap-2">
-            <span>⚠️ Live Gemini unavailable (${escapeAiHtml(aiState.lastLiveError)}) — answered with Yakthung Mini-AI.</span>
-            <button type="button" onclick="aiState.lastLiveError=''; renderAiWorkspace();" class="text-xs font-bold cursor-pointer">✕</button>
+        <div class="px-3.5 py-2 rounded-xl bg-amber-500/12 border border-amber-400/30 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+            <span class="truncate">⚠️ Live Gemini unavailable (${escapeAiHtml(aiState.lastLiveError)}) — using Mini-AI.</span>
+            <button type="button" onclick="aiState.lastLiveError=''; renderAiWorkspace();" class="text-xs font-bold shrink-0 cursor-pointer hover:text-white">✕</button>
         </div>
     ` : '';
 
     let bodyHtml = '';
     if (aiState.mode === 'translate') {
         const dirLabel = aiState.direction === 'en-to-lim'
-            ? 'English / Name / Place → Sirijonga Limbu'
-            : 'Sirijonga Limbu → Pronunciation & Meaning';
+            ? 'English / Name / Place → Sirijonga'
+            : 'Sirijonga → Pronunciation & Meaning';
         bodyHtml = `
-            <div class="bg-[#151d30] rounded-3xl p-4 border border-white/15 space-y-3 shadow-lg">
+            <div class="bg-[#11182c] rounded-3xl p-4 border border-white/12 space-y-3.5 shadow-xl">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-sky-300">${dirLabel}</span>
+                    <span class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                        <span>${dirLabel}</span>
+                    </span>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" id="aiTransKeyboardBtn" onclick="if(typeof toggleYakthungKeyboardDrawer==='function') toggleYakthungKeyboardDrawer('aiTranslateInput')" class="tactile-btn px-2.5 py-1 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-[11px] font-bold text-amber-200 cursor-pointer" title="Open Yakthung Keyboard & Writing Pad">⌨️ KB</button>
-                        <button type="button" onclick="swapAiTranslateDirection()" class="tactile-btn px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-amber-300 cursor-pointer">⇄ Swap</button>
+                        <button type="button" id="aiTransKeyboardBtn" onclick="if(typeof toggleYakthungKeyboardDrawer==='function') toggleYakthungKeyboardDrawer('aiTranslateInput')" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-[11px] font-bold text-amber-200 cursor-pointer" title="Open Yakthung Keyboard & Writing Pad">⌨️ KB</button>
+                        <button type="button" onclick="swapAiTranslateDirection()" class="tactile-btn px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-[11px] font-bold text-indigo-200 cursor-pointer">⇄ Swap</button>
                     </div>
                 </div>
 
-                <textarea id="aiTranslateInput" rows="3" onfocus="if(typeof setKeyboardTarget==='function') setKeyboardTarget('aiTranslateInput')" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Water", "Thank you"), Names/Places ("Kiran", "Phedap", "Kathmandu")...' : 'Paste or type Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3 rounded-2xl bg-slate-950/60 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 font-limbu">${escapeAiHtml(aiState.translateInput)}</textarea>
+                <textarea id="aiTranslateInput" rows="3" onfocus="if(typeof setKeyboardTarget==='function') setKeyboardTarget('aiTranslateInput')" oninput="handleAiTranslateInput(this.value)" placeholder="${aiState.direction === 'en-to-lim' ? 'Type English ("Water", "Thank you") or Names/Places ("Kiran", "Phedap")...' : 'Paste or type Sirijonga script (e.g. ᤛᤣᤘᤠᤖᤥ)...'}" class="no-swipe-capture w-full p-3.5 rounded-2xl bg-slate-950/75 border border-white/12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/70 transition resize-none font-limbu"></textarea>
 
                 <div class="flex flex-wrap gap-1.5">
                     ${['Water', 'Sewaro', 'Thank you', 'Phedap', 'Kathmandu', 'I drink water'].map(w => `
-                        <button type="button" data-ai-action="fill-translate" data-ai-text="${escapeAiHtml(w)}" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-bold text-slate-300 cursor-pointer">${escapeAiHtml(w)}</button>
+                        <button type="button" data-ai-action="fill-translate" data-ai-text="${escapeAiHtml(w)}" class="tactile-btn px-3 py-1 rounded-full bg-white/5 hover:bg-white/12 border border-white/10 text-[11px] font-semibold text-slate-300 cursor-pointer transition">${escapeAiHtml(w)}</button>
                     `).join('')}
                 </div>
 
-                <div id="aiTranslateOutputBox" class="p-3 rounded-2xl bg-slate-950/45 border border-white/10 min-h-[110px]">
-                    <p class="text-xs text-slate-400 text-center py-4">Tap a suggestion or start typing to translate instantly.</p>
+                <div id="aiTranslateOutputBox" class="p-4 rounded-2xl bg-slate-950/60 border border-white/10 min-h-[120px] flex flex-col justify-center">
+                    <p class="text-xs text-slate-400 text-center">Tap a quick phrase or start typing to translate instantly.</p>
                 </div>
             </div>
         `;
@@ -1822,36 +1830,37 @@ function renderAiWorkspace() {
             if (m.role === 'user') {
                 return `
                     <div class="flex justify-end animate-card-in">
-                        <div class="max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 bg-gradient-to-br from-indigo-500 to-blue-600 text-white text-xs sm:text-sm font-semibold shadow-md">
+                        <div class="max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 bg-gradient-to-br from-indigo-500 to-blue-600 text-white text-[13px] leading-relaxed font-medium shadow-md">
                             ${escapeAiHtml(m.text)}
                         </div>
                     </div>
                 `;
             }
             const limbuBlock = m.limbu ? `
-                <div class="mt-2 p-2.5 rounded-xl bg-slate-950/60 border border-amber-400/25 flex items-center justify-between gap-2">
+                <div class="mt-2.5 p-3 rounded-xl bg-slate-950/70 border border-amber-400/25 border-l-4 border-l-amber-400 flex items-center justify-between gap-2.5">
                     <div class="min-w-0">
                         <div class="font-limbu text-xl sm:text-2xl text-amber-300 font-bold leading-snug break-words">${escapeAiHtml(m.limbu)}</div>
-                        ${m.latin ? `<div class="text-[11px] font-extrabold text-sky-300 mt-0.5">${escapeAiHtml(m.latin)}</div>` : ''}
+                        ${m.latin ? `<div class="text-[11px] font-bold text-sky-300 mt-0.5">${escapeAiHtml(m.latin)}</div>` : ''}
                     </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" data-ai-action="speak" data-ai-text="${escapeAiHtml(m.speakText || m.latin || '')}" class="tactile-btn w-8 h-8 rounded-xl bg-indigo-500/25 border border-indigo-400/40 text-xs cursor-pointer" title="Listen">🔊</button>
-                        <button type="button" data-ai-action="copy" data-ai-text="${escapeAiHtml(m.limbu)}" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 border border-white/15 text-xs cursor-pointer" title="Copy">📋</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-ai-action="speak" data-ai-text="${escapeAiHtml(m.speakText || m.latin || '')}" class="tactile-btn w-8 h-8 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/35 text-xs flex items-center justify-center cursor-pointer" title="Listen">🔊</button>
+                        <button type="button" data-ai-action="copy" data-ai-text="${escapeAiHtml(m.limbu)}" class="tactile-btn w-8 h-8 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-xs flex items-center justify-center cursor-pointer" title="Copy">📋</button>
                     </div>
                 </div>
             ` : '';
             const chipsHtml = (m.chips && m.chips.length) ? `
                 <div class="mt-2.5 flex flex-wrap gap-1.5">
                     ${m.chips.map(ch => `
-                        <button type="button" data-ai-action="chip" data-ai-text="${escapeAiHtml(ch)}" class="tactile-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/12 text-[10px] font-bold text-amber-200 cursor-pointer">${escapeAiHtml(ch)}</button>
+                        <button type="button" data-ai-action="chip" data-ai-text="${escapeAiHtml(ch)}" class="tactile-btn px-2.5 py-1 rounded-full bg-indigo-500/12 hover:bg-indigo-500/25 border border-indigo-400/25 text-[11px] font-semibold text-indigo-100 cursor-pointer transition">${escapeAiHtml(ch)}</button>
                     `).join('')}
                 </div>
             ` : '';
             return `
-                <div class="flex justify-start animate-card-in">
-                    <div class="max-w-[92%] rounded-2xl rounded-tl-sm p-3.5 bg-[#151d30] border border-white/15 shadow-md space-y-1">
-                        ${m.title ? `<div class="text-[11px] font-black text-emerald-300 flex items-center gap-1.5"><span>🤖</span><span>${escapeAiHtml(m.title)}</span></div>` : ''}
-                        <div class="text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed font-limbu">${escapeAiHtml(m.text)}</div>
+                <div class="flex items-start gap-2 animate-card-in">
+                    <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-xs shadow shrink-0 mt-0.5">🤖</div>
+                    <div class="flex-1 min-w-0 max-w-[88%] rounded-2xl rounded-tl-sm p-3.5 bg-[#161f36] border border-white/10 shadow-md space-y-1">
+                        ${m.title ? `<div class="text-[11px] font-extrabold text-emerald-300 tracking-wide">${escapeAiHtml(m.title)}</div>` : ''}
+                        <div class="text-[13px] text-slate-100 whitespace-pre-line leading-relaxed">${escapeAiHtml(m.text)}</div>
                         ${limbuBlock}
                         ${chipsHtml}
                     </div>
@@ -1860,25 +1869,29 @@ function renderAiWorkspace() {
         }).join('');
 
         const typingHtml = aiState.isBusy ? `
-            <div class="flex justify-start">
-                <div class="px-3.5 py-2 rounded-2xl bg-[#151d30] border border-white/10 text-xs text-sky-300 font-bold animate-pulse">
-                    Thinking in Phedape Limbu...
+            <div class="flex items-start gap-2">
+                <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-xs shadow shrink-0 mt-0.5">🤖</div>
+                <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-[#161f36] border border-white/10 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400 animate-bounce" style="animation-delay:0ms"></span>
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:150ms"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:300ms"></span>
+                    <span class="text-[11px] font-semibold text-slate-300 ml-1.5">Thinking...</span>
                 </div>
             </div>
         ` : '';
 
         bodyHtml = `
             <div class="flex flex-col gap-2.5">
-                <div id="aiChatMessages" class="no-swipe-capture space-y-3 max-h-[46vh] overflow-y-auto pr-1">
+                <div id="aiChatMessages" class="no-swipe-capture rounded-3xl bg-[#0c1222]/90 border border-white/10 p-3.5 space-y-3.5 min-h-[260px] max-h-[52vh] overflow-y-auto shadow-inner">
                     ${msgsHtml}
                     ${typingHtml}
                 </div>
 
-                <form onsubmit="event.preventDefault(); sendAiChatMessage();" class="bg-[#151d30] rounded-2xl p-2 border border-white/15 flex items-center gap-1.5 shadow-lg">
-                    <button type="button" id="aiChatKeyboardBtn" onclick="if(typeof toggleYakthungKeyboardDrawer==='function') toggleYakthungKeyboardDrawer('aiChatInput')" class="tactile-btn w-9 h-9 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-sm flex items-center justify-center shrink-0 cursor-pointer" title="Open Yakthung Keyboard & Writing Pad">⌨️</button>
-                    <input id="aiChatInput" type="text" autocomplete="off" onfocus="if(typeof setKeyboardTarget==='function') setKeyboardTarget('aiChatInput')" placeholder="Ask anything, write a name/place, or translate..." class="no-swipe-capture flex-1 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400 font-limbu" />
-                    <button type="submit" class="tactile-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:brightness-110 text-white text-xs font-extrabold shadow cursor-pointer shrink-0">
-                        Send →
+                <form onsubmit="event.preventDefault(); sendAiChatMessage();" class="bg-[#11182c] rounded-2xl p-2 border border-white/15 flex items-center gap-2 shadow-xl focus-within:border-indigo-400/70 transition">
+                    <button type="button" id="aiChatKeyboardBtn" onclick="if(typeof toggleYakthungKeyboardDrawer==='function') toggleYakthungKeyboardDrawer('aiChatInput')" class="tactile-btn w-10 h-10 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-sm flex items-center justify-center shrink-0 cursor-pointer" title="Open Yakthung Keyboard & Writing Pad">⌨️</button>
+                    <input id="aiChatInput" type="text" autocomplete="off" onfocus="if(typeof setKeyboardTarget==='function') setKeyboardTarget('aiChatInput')" placeholder="Ask your Limbu AI tutor anything..." class="no-swipe-capture flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-[13px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400/60" />
+                    <button type="submit" class="tactile-btn h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:brightness-110 text-white text-xs font-extrabold shadow-md cursor-pointer shrink-0 flex items-center gap-1">
+                        <span>Send</span><span>➤</span>
                     </button>
                 </form>
             </div>
@@ -1886,21 +1899,21 @@ function renderAiWorkspace() {
     }
 
     container.innerHTML = `
-        <div class="rounded-3xl bg-[#151d30] border border-white/15 px-4 py-3 flex items-center justify-between gap-2 shadow-lg">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-lg shadow-md shrink-0">🤖</div>
+        <div class="rounded-3xl bg-gradient-to-r from-[#131c35] via-[#151e38] to-[#111a30] border border-white/12 px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-500 flex items-center justify-center text-xl shadow-lg shadow-indigo-500/20 shrink-0">🤖</div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                        <h2 class="text-sm font-black text-white truncate">Yakthung Mini-AI</h2>
-                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${liveBadgeClass}">${liveBadgeLabel}</span>
+                    <h2 class="text-base font-black text-white leading-tight truncate">Yakthung AI Tutor</h2>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="w-2 h-2 rounded-full shrink-0 ${statusDotClass}"></span>
+                        <span class="text-[11px] font-semibold text-slate-300 truncate">${statusShortText}</span>
                     </div>
-                    <p class="text-[10px] text-slate-300 truncate">Translate, write names/places &amp; learn Sirijonga</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="if(typeof openYakthungKeyboardPractice==='function') openYakthungKeyboardPractice()" class="tactile-btn w-8 h-8 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-xs cursor-pointer" title="Yakthung Keyboard & Writing Studio">⌨️</button>
-                <button type="button" onclick="clearAiChatHistory()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs cursor-pointer" title="Clear Chat">🧹</button>
-                <button type="button" onclick="toggleAiSettingsPanel()" class="tactile-btn w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs cursor-pointer" title="AI Settings">⚙️</button>
+                <button type="button" onclick="if(typeof openYakthungKeyboardPractice==='function') openYakthungKeyboardPractice()" class="tactile-btn w-9 h-9 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-sm flex items-center justify-center cursor-pointer" title="Yakthung Keyboard & Writing Studio">⌨️</button>
+                <button type="button" onclick="clearAiChatHistory()" class="tactile-btn w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-sm flex items-center justify-center cursor-pointer" title="Clear Chat">🧹</button>
+                <button type="button" onclick="toggleAiSettingsPanel()" class="tactile-btn w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-sm flex items-center justify-center cursor-pointer" title="AI Settings">⚙️</button>
             </div>
         </div>
 
@@ -1909,11 +1922,11 @@ function renderAiWorkspace() {
         ${settingsHtml}
         ${liveWarningHtml}
 
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#151d30] border border-white/15">
-            <button type="button" onclick="setAiMode('chat')" class="tactile-btn py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${aiState.mode === 'chat' ? 'bg-indigo-500 text-white shadow' : 'text-slate-300 hover:bg-white/5'}">
-                💬 AI Chat Tutor
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#11182c] border border-white/12 shadow-sm">
+            <button type="button" onclick="setAiMode('chat')" class="tactile-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${aiState.mode === 'chat' ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white shadow-md' : 'text-slate-300 hover:bg-white/5'}">
+                💬 Chat Tutor
             </button>
-            <button type="button" onclick="setAiMode('translate')" class="tactile-btn py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${aiState.mode === 'translate' ? 'bg-indigo-500 text-white shadow' : 'text-slate-300 hover:bg-white/5'}">
+            <button type="button" onclick="setAiMode('translate')" class="tactile-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${aiState.mode === 'translate' ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white shadow-md' : 'text-slate-300 hover:bg-white/5'}">
                 🔄 Instant Translator
             </button>
         </div>
