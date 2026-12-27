@@ -121,19 +121,27 @@ public class YakthungKeyboardService extends InputMethodService {
         {"\u1932", "ṃ"}, {"\u1939", "ʔ"}
     };
 
-    // Authentic Sirijonga script layout (Kudhak-sak order in clean mobile rows)
+    // Authentic 5-row Sirijonga script layout (pixel-verified against Noto Sans Limbu)
     private static final String[][][] SIRIJONGA_ROWS = {
         {
-            {"\u1901", "ka"}, {"\u1902", "kha"}, {"\u1903", "ga"}, {"\u1904", "gha"}, {"\u1905", "nga"},
-            {"\u1906", "cha"}, {"\u1907", "chha"}, {"\u1908", "ja"}, {"\u1909", "jha"}, {"\u190A", "nya"}
+            {"\u1920", "aa"}, {"\u1921", "i"}, {"\u1922", "u"}, {"\u1923", "e"}, {"\u1924", "ai"},
+            {"\u1925", "o"}, {"\u1926", "au"}, {"\u1927", "ae"}, {"\u193B", "sa-i"}, {"\u1928", "oo"}
+        },
+        {
+            {"\u1900", "a"}, {"\u1901", "ka"}, {"\u1902", "kha"}, {"\u1903", "ga"}, {"\u1904", "gha"},
+            {"\u1905", "nga"}, {"\u1906", "cha"}, {"\u1907", "chha"}, {"\u1908", "ja"}, {"\u191C", "ha"}
         },
         {
             {"\u190B", "ta"}, {"\u190C", "tha"}, {"\u190D", "da"}, {"\u190E", "dha"}, {"\u190F", "na"},
             {"\u1910", "pa"}, {"\u1911", "pha"}, {"\u1912", "ba"}, {"\u1913", "bha"}, {"\u1914", "ma"}
         },
         {
-            {"\u1915", "ya"}, {"\u1916", "ra"}, {"\u1917", "la"}, {"\u1918", "wa"}, {"\u1919", "sha"},
-            {"\u191A", "ssa"}, {"\u191B", "sa"}, {"\u191C", "ha"}, {"\u1900", "a"}
+            {"\u1915", "ya"}, {"\u1916", "ra"}, {"\u1917", "la"}, {"\u1918", "wa"},
+            {"\u1919", "sha"}, {"\u191B", "sa"}, {"\u1936", "-m"}, {"\u1934", "-n"}
+        },
+        {
+            {"\u1938", "-l"}, {"\u1939", "ʔ"}, {"\u1935", "-p"}, {"\u192B", "-wa"},
+            {"\u1930", "-k"}, {"\u1931", "-ng"}, {"\u0965", "||"}, {"\u1945", "?"}
         }
     };
 
@@ -177,9 +185,9 @@ public class YakthungKeyboardService extends InputMethodService {
     };
 
     private static final String[][][] SYMBOL_ROWS_LIMBU = {
-        {{"\u1945","?"}, {"@",""}, {"#",""}, {"_",""}, {"%",""}, {"₹",""}, {"&",""}, {"*",""}, {"(",""}, {")",""}},
+        {{"\u1944","!"}, {"@",""}, {"#",""}, {"_",""}, {"%",""}, {"₹",""}, {"&",""}, {"*",""}, {"(",""}, {")",""}},
         {{"\u1946","0"}, {"\u1947","1"}, {"\u1948","2"}, {"\u1949","3"}, {"\u194A","4"}, {"\u194B","5"}, {"\u194C","6"}, {"\u194D","7"}, {"\u194E","8"}, {"\u194F","9"}},
-        {{"\u1929","-ya"}, {"\u192A","-ra"}, {"\u1931","-ng"}, {"\u1939","ʔ"}, {"\u193B","sa-i"}, {"\u193A","̈"}, {":",""}, {"~",""}, {"!",""}, {"|",""}},
+        {{"\u192A","-ra"}, {"\u1929","-ya"}, {"\u1932","ṃ"}, {"\u1933","-t"}, {"\u1937","-r"}, {"\u193A","̈"}, {":",""}, {"~",""}, {"!",""}, {"|",""}},
         {{"^",""}, {"$",""}, {"\"",""}, {"'",""}, {",",""}, {"=",""}, {"+",""}, {"-",""}},
         {{"/",""}, {"\\",""}, {"[",""}, {"]",""}, {"{",""}, {"}",""}, {"<",""}, {">",""}}
     };
@@ -466,7 +474,7 @@ public class YakthungKeyboardService extends InputMethodService {
             buildEmojiLayer();
         } else if (currentLayer == LAYER_SYMBOLS) {
             if (currentMode == MODE_LIMBU || currentMode == MODE_EN_LIMBU) {
-                buildLimbuSymbolRows(dp(40));
+                buildLimbuFiveRowLayout(SYMBOL_ROWS_LIMBU, true, dp(42));
             } else if (currentMode == MODE_NEPALI || currentMode == MODE_EN_NEPALI) {
                 buildScriptRows(SYMBOL_ROWS_NEPALI, dp(48));
             } else {
@@ -474,7 +482,7 @@ public class YakthungKeyboardService extends InputMethodService {
             }
         } else {
             if (currentMode == MODE_LIMBU) {
-                buildScriptRows(SIRIJONGA_ROWS, dp(48));
+                buildLimbuFiveRowLayout(SIRIJONGA_ROWS, false, dp(42));
             } else if (currentMode == MODE_NEPALI) {
                 buildScriptRows(NEPALI_ROWS, dp(40));
             } else {
@@ -570,15 +578,14 @@ public class YakthungKeyboardService extends InputMethodService {
     }
 
     private void buildExtraStrip() {
-        boolean showLimbu = (currentLayer == LAYER_ALPHA && currentMode == MODE_LIMBU);
         boolean showNepali = (currentLayer == LAYER_ALPHA && currentMode == MODE_NEPALI);
-        if (!showLimbu && !showNepali) {
+        if (!showNepali) {
             extraStripContainer.setVisibility(View.GONE);
             return;
         }
         extraStripContainer.setVisibility(View.VISIBLE);
 
-        if (showLimbu) {
+        if (false) {
             String[] stripLabels = {"Matra ⇄", "Final ⇄", "Sub ⇄"};
             TextView switchBtn = makePillButton(stripLabels[limbuStripPage], "#312E81", "#E0E7FF", true, "#6366F1", 10.5f);
             switchBtn.setOnClickListener(v -> {
@@ -759,9 +766,9 @@ public class YakthungKeyboardService extends InputMethodService {
         }
     }
 
-    private void buildLimbuSymbolRows(int rowHeightPx) {
-        for (int r = 0; r < SYMBOL_ROWS_LIMBU.length; r++) {
-            String[][] rowKeys = SYMBOL_ROWS_LIMBU[r];
+    private void buildLimbuFiveRowLayout(String[][][] rows, boolean isShiftLayer, int rowHeightPx) {
+        for (int r = 0; r < rows.length; r++) {
+            String[][] rowKeys = rows[r];
             LinearLayout rowLayout = new LinearLayout(this);
             rowLayout.setOrientation(LinearLayout.HORIZONTAL);
             rowLayout.setGravity(Gravity.CENTER);
@@ -769,14 +776,15 @@ public class YakthungKeyboardService extends InputMethodService {
                     LinearLayout.LayoutParams.MATCH_PARENT, rowHeightPx);
             rowLp.bottomMargin = dp(4);
 
-            // Row 5 (index 4): green toggle button on the left (returns to main Sirijonga layer)
-            if (r == SYMBOL_ROWS_LIMBU.length - 1) {
-                TextView shiftBtn = makeActionKey("⇧", "#4CAF50", "#FFFFFF");
+            // Row 5 (index 4): Shift toggle button on the left (green when on Shift/Symbols layer)
+            if (r == rows.length - 1) {
+                String shiftBg = isShiftLayer ? "#4CAF50" : "#1E293B";
+                TextView shiftBtn = makeActionKey("⇧", shiftBg, "#FFFFFF");
                 shiftBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
                 shiftBtn.setOnClickListener(v -> {
                     hapticTap(v);
                     commitComposingOnSwitch();
-                    currentLayer = LAYER_ALPHA;
+                    currentLayer = isShiftLayer ? LAYER_ALPHA : LAYER_SYMBOLS;
                     rebuildKeyboardUi();
                 });
                 addWeightedKey(rowLayout, shiftBtn, 1.25f, rowHeightPx);
@@ -795,7 +803,7 @@ public class YakthungKeyboardService extends InputMethodService {
             }
 
             // Row 5 (index 4): repeating Backspace on the right
-            if (r == SYMBOL_ROWS_LIMBU.length - 1) {
+            if (r == rows.length - 1) {
                 addWeightedKey(rowLayout, createRepeatBackspaceButton(), 1.25f, rowHeightPx);
             }
 
@@ -928,8 +936,9 @@ public class YakthungKeyboardService extends InputMethodService {
 
         // Backspace on layouts without an inline Backspace key
         boolean hasQwertyRowDel = (currentLayer == LAYER_ALPHA && (currentMode == MODE_ENGLISH || currentMode == MODE_EN_LIMBU || currentMode == MODE_EN_NEPALI));
-        boolean hasLimbuSymRowDel = (currentLayer == LAYER_SYMBOLS && (currentMode == MODE_LIMBU || currentMode == MODE_EN_LIMBU));
-        if (!hasQwertyRowDel && !hasLimbuSymRowDel) {
+        boolean hasLimbuInlineDel = (currentMode == MODE_LIMBU && (currentLayer == LAYER_ALPHA || currentLayer == LAYER_SYMBOLS))
+                || (currentMode == MODE_EN_LIMBU && currentLayer == LAYER_SYMBOLS);
+        if (!hasQwertyRowDel && !hasLimbuInlineDel) {
             addWeightedKey(bottomRow, createRepeatBackspaceButton(), 1.25f, dp(45));
         }
 
