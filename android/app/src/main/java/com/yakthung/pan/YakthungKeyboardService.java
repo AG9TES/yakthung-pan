@@ -177,9 +177,11 @@ public class YakthungKeyboardService extends InputMethodService {
     };
 
     private static final String[][][] SYMBOL_ROWS_LIMBU = {
+        {{"\u1945","?"}, {"@",""}, {"#",""}, {"_",""}, {"%",""}, {"₹",""}, {"&",""}, {"*",""}, {"(",""}, {")",""}},
         {{"\u1946","0"}, {"\u1947","1"}, {"\u1948","2"}, {"\u1949","3"}, {"\u194A","4"}, {"\u194B","5"}, {"\u194C","6"}, {"\u194D","7"}, {"\u194E","8"}, {"\u194F","9"}},
-        {{"\u1900","a"}, {"\u1900\u1920","aa"}, {"\u1900\u1921","i"}, {"\u1900\u1922","u"}, {"\u1900\u1923","e"}, {"\u1900\u1924","ai"}, {"\u1900\u1925","o"}, {"\u1900\u1926","au"}, {"\u1900\u1927","ae"}},
-        {{"\u1929","-ya"}, {"\u192A","-ra"}, {"\u192B","-wa"}, {"\u1944","!"}, {"\u1945","?"}, {"\u0964","|"}, {",",","}, {".","."}, {"-","-"}}
+        {{"\u1929","-ya"}, {"\u192A","-ra"}, {"\u1931","-ng"}, {"\u1939","ʔ"}, {"\u193B","sa-i"}, {"\u193A","̈"}, {":",""}, {"~",""}, {"!",""}, {"|",""}},
+        {{"^",""}, {"$",""}, {"\"",""}, {"'",""}, {",",""}, {"=",""}, {"+",""}, {"-",""}},
+        {{"/",""}, {"\\",""}, {"[",""}, {"]",""}, {"{",""}, {"}",""}, {"<",""}, {">",""}}
     };
 
     private static final String[][][] SYMBOL_ROWS_NEPALI = {
@@ -464,7 +466,7 @@ public class YakthungKeyboardService extends InputMethodService {
             buildEmojiLayer();
         } else if (currentLayer == LAYER_SYMBOLS) {
             if (currentMode == MODE_LIMBU || currentMode == MODE_EN_LIMBU) {
-                buildScriptRows(SYMBOL_ROWS_LIMBU, dp(48));
+                buildLimbuSymbolRows(dp(40));
             } else if (currentMode == MODE_NEPALI || currentMode == MODE_EN_NEPALI) {
                 buildScriptRows(SYMBOL_ROWS_NEPALI, dp(48));
             } else {
@@ -757,6 +759,50 @@ public class YakthungKeyboardService extends InputMethodService {
         }
     }
 
+    private void buildLimbuSymbolRows(int rowHeightPx) {
+        for (int r = 0; r < SYMBOL_ROWS_LIMBU.length; r++) {
+            String[][] rowKeys = SYMBOL_ROWS_LIMBU[r];
+            LinearLayout rowLayout = new LinearLayout(this);
+            rowLayout.setOrientation(LinearLayout.HORIZONTAL);
+            rowLayout.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, rowHeightPx);
+            rowLp.bottomMargin = dp(4);
+
+            // Row 5 (index 4): green toggle button on the left (returns to main Sirijonga layer)
+            if (r == SYMBOL_ROWS_LIMBU.length - 1) {
+                TextView shiftBtn = makeActionKey("⇧", "#4CAF50", "#FFFFFF");
+                shiftBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+                shiftBtn.setOnClickListener(v -> {
+                    hapticTap(v);
+                    commitComposingOnSwitch();
+                    currentLayer = LAYER_ALPHA;
+                    rebuildKeyboardUi();
+                });
+                addWeightedKey(rowLayout, shiftBtn, 1.25f, rowHeightPx);
+            }
+
+            for (final String[] pair : rowKeys) {
+                View keyBtn = createDualKey(pair[0], pair[1], "#19223A", "#F8FAFC", "#7DD3FC");
+                keyBtn.setOnClickListener(v -> {
+                    hapticTap(v);
+                    commitTextDirect(pair[0]);
+                });
+                LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(0, rowHeightPx, 1f);
+                klp.leftMargin = dp(1.5f);
+                klp.rightMargin = dp(1.5f);
+                rowLayout.addView(keyBtn, klp);
+            }
+
+            // Row 5 (index 4): repeating Backspace on the right
+            if (r == SYMBOL_ROWS_LIMBU.length - 1) {
+                addWeightedKey(rowLayout, createRepeatBackspaceButton(), 1.25f, rowHeightPx);
+            }
+
+            keyRowsContainer.addView(rowLayout, rowLp);
+        }
+    }
+
     private void buildQwertyRows() {
         for (int r = 0; r < QWERTY_ROWS.length; r++) {
             LinearLayout rowLayout = new LinearLayout(this);
@@ -880,9 +926,10 @@ public class YakthungKeyboardService extends InputMethodService {
         });
         addWeightedKey(bottomRow, spaceBtn, 3.6f, dp(45));
 
-        // Backspace on non-QWERTY layouts
+        // Backspace on layouts without an inline Backspace key
         boolean hasQwertyRowDel = (currentLayer == LAYER_ALPHA && (currentMode == MODE_ENGLISH || currentMode == MODE_EN_LIMBU || currentMode == MODE_EN_NEPALI));
-        if (!hasQwertyRowDel) {
+        boolean hasLimbuSymRowDel = (currentLayer == LAYER_SYMBOLS && (currentMode == MODE_LIMBU || currentMode == MODE_EN_LIMBU));
+        if (!hasQwertyRowDel && !hasLimbuSymRowDel) {
             addWeightedKey(bottomRow, createRepeatBackspaceButton(), 1.25f, dp(45));
         }
 
