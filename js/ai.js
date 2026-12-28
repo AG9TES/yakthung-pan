@@ -933,7 +933,7 @@ function buildOfflineAiReply(userPrompt) {
     }
 
     // 2. API / Model / Connection / Quota Status Questions (e.g. "are you working on API?")
-    if (/\b(api|gemini|live ai|offline|online|working on|connected|powered by|which model|what model|proxy|vault|credits? left|how many credits)\b/i.test(qActive)) {
+    if (/\b(api|gemini|live ai|live model|are you live|offline|online|working on|connected|powered by|which model|what model|proxy|vault|credits? left|how many credits)\b/i.test(qActive)) {
         const st = getLiveAiRuntimeStatus();
         const tierLine = st.quota.isAdminBypass ? 'Admin Unlimited' : `${st.quota.label} (${st.quota.remaining}/${st.quota.limit})`;
         if (st.isLiveReady) {
@@ -945,7 +945,7 @@ function buildOfflineAiReply(userPrompt) {
         }
         return {
             title: 'Offline Mini-AI Mode',
-            text: `Running offline right now (${tierLine}).${st.quota.canUseAi ? ' Add your Gemini key in ⚙️ Settings to go live.' : ' Unlock a Rank pass for Live Gemini AI.'}`,
+            text: `Running offline right now (${tierLine}).`,
             chips: ['🎓 Teach me a word', '📖 Explain Chuk-sak', '❓ Quiz me']
         };
     }
@@ -1905,7 +1905,6 @@ function renderAiWorkspace() {
                     <span>${tierIcon}</span>
                     <span>${compactQuotaLabel}</span>
                 </button>
-                <button type="button" onclick="toggleAiSettingsPanel()" class="tactile-btn w-8 h-8 rounded-xl bg-white/8 hover:bg-white/15 text-xs flex items-center justify-center cursor-pointer" style="border:1px solid rgba(148,163,184,0.2);" title="AI Settings">⚙️</button>
             </div>
         </div>
 
