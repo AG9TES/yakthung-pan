@@ -1577,7 +1577,7 @@ function swapAiTranslateDirection() {
     runInstantTranslator();
 }
 
-async function ensureRankAiBackendLoaded(quota) {
+async function ensureRankAiBackendLoaded(quota, shouldRerender = false) {
     if (!quota || !quota.canUseAi) return resolveRankAiBackend(quota);
     let backend = resolveRankAiBackend(quota);
     if (backend.proxyUrl || backend.apiKey) return backend;
@@ -1596,6 +1596,9 @@ async function ensureRankAiBackendLoaded(quota) {
                     deluxeModel: cfg.deluxeModel || 'gemini-3-flash-preview'
                 };
                 backend = resolveRankAiBackend(quota);
+                if (shouldRerender && (backend.proxyUrl || backend.apiKey)) {
+                    renderAiWorkspace();
+                }
             }
         }
     } catch (e) {
@@ -1935,7 +1938,11 @@ function renderAiWorkspace() {
 }
 
 if (typeof window !== 'undefined') {
-    window.initAiTutor = () => { loadAiSettings(); renderAiWorkspace(); };
+    window.initAiTutor = () => {
+        loadAiSettings();
+        renderAiWorkspace();
+        ensureRankAiBackendLoaded(getEffectiveAiQuota(), true);
+    };
     window.setAiMode = setAiMode;
     window.toggleAiPlansCard = toggleAiPlansCard;
     window.copyAiActivationUid = copyAiActivationUid;
