@@ -775,28 +775,6 @@
 
                 <!-- PAGE 7: FULL-SCREEN PROFILE, SYNC & SETTINGS PAGE -->
                 <section id="pageProfile" data-page="profile" class="swipe-page p-4 pb-28 space-y-4 no-scrollbar">
-                    <!-- Profile Header Card -->
-                    <div
-                        class="rounded-3xl bg-[#151d30] border border-white/15 px-4 py-3.5 flex items-center justify-between shadow-lg">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="w-11 h-11 rounded-2xl overflow-hidden border border-amber-400/45 shadow-md bg-[#070b24] shrink-0">
-                                <img src="img/new-logo.png" alt="Yakthung Pan" class="w-full h-full object-cover">
-                            </div>
-                            <div>
-                                <h2 id="authModalDynamicTitle"
-                                    class="text-sm font-black tracking-tight text-white leading-none">Account &amp;
-                                    Progress Sync</h2>
-                                <p id="authModalDynamicSub" class="text-[11px] text-sky-300 font-medium mt-1">Keep your
-                                    trail, stars &amp; XP synced across devices</p>
-                            </div>
-                        </div>
-                        <button type="button" onclick="goToMainPage('trail')"
-                            class="tactile-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-extrabold text-emerald-200 border border-white/15 cursor-pointer">
-                            🏔️ Trail
-                        </button>
-                    </div>
-
                     <!-- Guest Card (Shown when not signed in) -->
                     <div id="authGuestCard" class="space-y-4 animate-card-in">
                         <div
@@ -1050,25 +1028,6 @@
                                     <div class="text-[10px] text-slate-400 font-bold uppercase">Total XP</div>
                                     <div id="authProfileXp" class="text-sm font-black text-cyan-300">0 ⚡</div>
                                 </div>
-                            </div>
-
-                            <!-- Cloud Sync Status Bar -->
-                            <div
-                                class="bg-slate-950/60 rounded-2xl p-3.5 border border-white/15 flex items-center justify-between gap-2 text-left">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="text-xl">☁️</span>
-                                    <div>
-                                        <div class="font-extrabold text-xs text-emerald-300"
-                                            data-i18n="cloud_synced_badge">Cloud Sync Active ✓</div>
-                                        <div class="text-[10px] text-slate-400">Last synced: <span
-                                                id="authSyncTimestamp" class="text-white">Just now</span></div>
-                                    </div>
-                                </div>
-                                <button onclick="triggerHaptic('light'); syncCloudProgress(true)"
-                                    class="tactile-btn px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-[10px] shadow-sm transition cursor-pointer"
-                                    data-i18n="sync_now_btn">
-                                    Sync Now
-                                </button>
                             </div>
 
                             <div class="pt-2 border-t border-white/10">
