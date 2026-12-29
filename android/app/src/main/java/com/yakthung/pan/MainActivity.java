@@ -412,7 +412,8 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onReceivedSslError(WebView view, android.webkit.SslErrorHandler handler, android.net.http.SslError error) {
-                handler.proceed();
+                Log.w("YakthungPan", "SSL error encountered; cancelling unsafe connection: " + (error != null ? error.toString() : "unknown"));
+                handler.cancel();
             }
 
             @Override
