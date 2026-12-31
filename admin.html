@@ -19,7 +19,7 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- App Curriculum (101 Levels: L1-51 Reading + L52-101 Spoken Phedape) -->
-  <script src="js/curriculum.js?v=49"></script>
+  <script src="js/curriculum.js?v=53"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -454,7 +454,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button onclick="adminUnlockAllLevels100()" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
               <i class="fa-solid fa-unlock-keyhole"></i>
-              <span>Unlock All (1–101) @ 100%</span>
+              <span>Unlock All (1–205) @ 100%</span>
             </button>
 
             <button onclick="adminUnlockSpeakingTrack51()" class="py-2.5 px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-xs transition flex items-center justify-center gap-2">
@@ -526,7 +526,7 @@
             <span class="text-xs font-semibold text-slate-300 block">Direct Current Level &amp; Bar Override</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label class="text-[10px] text-slate-400 block mb-1">Current Level (1–100)</label>
+                <label class="text-[10px] text-slate-400 block mb-1">Current Level (1–205)</label>
                 <select id="override-current-level" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500">
                   <!-- Populated 1 to 100 -->
                 </select>
@@ -544,13 +544,13 @@
           </div>
         </div>
 
-        <!-- SECTION 3: Granular 100-Level & Label Progress Control -->
+        <!-- SECTION 3: Granular 205-Level & Label Progress Control -->
         <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
                 <i class="fa-solid fa-layer-group text-emerald-400"></i>
-                <span>Granular Level &amp; Label Control (1–100)</span>
+                <span>Granular Level &amp; Label Control (1–205)</span>
               </h4>
               <p class="text-[11px] text-slate-400">Toggle unlock status, drag 0–100% completion sliders, or click 100% per label</p>
             </div>
@@ -784,7 +784,7 @@ export async function syncUserSession(user, onOverridesUpdated = null) {
         (typeof data.shortTermUnlockExpiresAt === "number" &amp;&amp; data.shortTermUnlockExpiresAt &gt; now);
 
       const effectiveUnlockedLevels = hasActiveShortTermPass
-        ? Array.from({ length: 100 }, (_, i) => i + 1)
+        ? Array.from({ length: 205 }, (_, i) => i + 1)
         : (data.unlockedLevels || [1]);
 
       if (typeof onOverridesUpdated === "function") {
@@ -920,7 +920,7 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
     const YAKTHUNG_LEVEL_LABELS = (typeof ADVENTURE_LEVELS !== 'undefined' && Array.isArray(ADVENTURE_LEVELS) && ADVENTURE_LEVELS.length)
       ? ADVENTURE_LEVELS.map(l => {
           const num = Number(l.levelNum);
-          const track = num <= 51 ? 'Reading (L1-51)' : 'Speaking (L52-101)';
+          const track = num <= 51 ? 'Reading (L1-51)' : 'Speaking (L52-205)';
           return {
             level: num,
             key: `level_${num}`,
@@ -931,9 +931,9 @@ export async function recordUserProgress(uid, { xpToAdd = 0, widgetsToAdd = 0, n
             searchTags: `${track} Ch${l.chapter || 1} ${getLevelKindLabel(l)} ${l.type} ${l.quizMode || ''} ${l.speakMode ? 'speak' : ''}`
           };
         })
-      : Array.from({ length: 101 }, (_, i) => {
+      : Array.from({ length: 205 }, (_, i) => {
           const num = i + 1;
-          const track = num <= 51 ? 'Reading (L1-51)' : 'Speaking (L52-101)';
+          const track = num <= 51 ? 'Reading (L1-51)' : 'Speaking (L52-205)';
           return {
             level: num,
             key: `level_${num}`,
