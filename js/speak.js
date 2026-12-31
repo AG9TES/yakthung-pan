@@ -1,7 +1,7 @@
 /**
- * Yakthung Pan • Mode G: 3-Language Spoken Lesson Engine (Levels 51–100)
- * Replaces drawing/tracing after Level 50 with clear step-by-step:
- *   1. English ➔ 2. Nepali ➔ 3. Phedape Limbu + Neural Voice Playback
+ * Yakthung Pan • Mode G: 3-Language Spoken Lesson Engine (Levels 51–205)
+ * Clear step-by-step speaking flow:
+ *   1. Phedape Limbu ➔ 2. Nepali ➔ 3. English + Neural Voice Playback
  */
 
 function initSpeakLesson(lvl) {
@@ -43,7 +43,7 @@ function loadCurrentSpeakCard() {
     if (progEl) progEl.style.width = `${Math.round(((session.stepIdx + 1) / total) * 100)}%`;
 
     const badgeEl = document.getElementById('speakCategoryBadge');
-    if (badgeEl) badgeEl.textContent = `🗣️ 3-Language Flow • English ➔ Nepali ➔ Limbu`;
+    if (badgeEl) badgeEl.textContent = `🗣️ 3-Language Flow • Limbu ➔ Nepali ➔ English`;
 
     const engText = item.englishWord || item.meaning || item.latin;
     const nepText = item.nepaliMeaning || item.deva || '';

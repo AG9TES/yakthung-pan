@@ -75,7 +75,7 @@ function hideAllLessonWorkspaces() {
 }
 window.hideAllLessonWorkspaces = hideAllLessonWorkspaces;
 
-const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbers', 'ai', 'profile'];
+const MAIN_PAGES = ['trail', 'consonants', 'vowels', 'naukhari', 'marks', 'numbers', 'ai', 'keyboard', 'profile'];
 let currentMainPage = 'trail';
 let currentMainPageIdx = 0;
 
@@ -182,6 +182,8 @@ function goToMainPage(pageKeyOrIndex, instant = false) {
         }
     } else if (pageKey === 'ai') {
         if (typeof renderAiWorkspace === 'function') renderAiWorkspace();
+    } else if (pageKey === 'keyboard') {
+        if (typeof renderDedicatedKeyboardHub === 'function') renderDedicatedKeyboardHub();
     } else if (pageKey === 'profile') {
         if (typeof updateAuthUI === 'function') updateAuthUI();
         if (typeof updateDevModeUI === 'function') updateDevModeUI();

@@ -929,12 +929,110 @@ function insertKbGridKey(isSym, rowIdx, colIdx) {
     if (item && item.ch) insertTextAtCursor(item.ch);
 }
 
+function renderDedicatedKeyboardHub() {
+    const container = document.getElementById('keyboardHubContainer');
+    if (!container) return;
+
+    const androidKb = getAndroidKeyboardBridgeStatus();
+    const isEnabled = Boolean(androidKb.enabled);
+    const statusPill = androidKb.available
+        ? (isEnabled
+            ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300" style="border:1px solid rgba(52,211,153,0.4);">Enabled ✓</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-amber-400/20 text-amber-200" style="border:1px solid rgba(251,191,36,0.4);">Not Enabled</span>`)
+        : `<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-indigo-500/20 text-indigo-200" style="border:1px solid rgba(129,140,248,0.4);">Android APK</span>`;
+
+    const actionButtons = androidKb.available
+        ? `
+            <div class="grid grid-cols-1 gap-2.5">
+                <button type="button" onclick="triggerHaptic('medium'); openAndroidKeyboardSettings();"
+                    class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-sm shadow-lg flex items-center justify-between cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-slate-950/15 flex items-center justify-center text-xs font-black">1</span>
+                        <span>${isEnabled ? 'Keyboard Settings (Enabled ✓)' : 'Enable Yakthung Keyboard'}</span>
+                    </span>
+                    <span class="text-base">→</span>
+                </button>
+                <button type="button" onclick="triggerHaptic('medium'); showAndroidKeyboardPicker();"
+                    class="tactile-btn w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-black text-sm shadow-lg flex items-center justify-between cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs font-black">2</span>
+                        <span>Switch Active Keyboard</span>
+                    </span>
+                    <span class="text-base">⇄</span>
+                </button>
+            </div>
+        `
+        : `
+            <div class="rounded-2xl bg-indigo-500/12 p-3.5 space-y-1.5" style="border:1px solid rgba(129,140,248,0.3);">
+                <div class="text-xs font-black text-indigo-200">📱 System-Wide Android Keyboard</div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Open Yakthung Pan on Android to enable &amp; switch the 5-mode Sirijonga keyboard system-wide in WhatsApp, Messenger, Notes, and every app.
+                </p>
+            </div>
+        `;
+
+    container.innerHTML = `
+        <div class="rounded-3xl bg-gradient-to-r from-[#131c35] via-[#151e38] to-[#111a30] p-4 shadow-lg space-y-3" style="border:1px solid rgba(148,163,184,0.18);">
+            <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400/15 flex items-center justify-center text-2xl shrink-0" style="border:1px solid rgba(251,191,36,0.35);">⌨️</div>
+                    <div class="min-w-0">
+                        <h2 class="text-base font-black text-white leading-tight truncate">Yakthung Keyboard</h2>
+                        <p class="text-[11px] text-slate-300 truncate">Enable &amp; switch in 2 taps</p>
+                    </div>
+                </div>
+                ${statusPill}
+            </div>
+
+            ${actionButtons}
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+                ${['ᤁ Sirijonga', 'EN→ᤁ', 'ने Nepali', 'EN→ने', 'EN', '🎤 Voice'].map(tag => `
+                    <span class="px-2.5 py-1 rounded-full bg-slate-950/60 text-[10px] font-bold text-slate-200 font-limbu" style="border:1px solid rgba(148,163,184,0.18);">${tag}</span>
+                `).join('')}
+            </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#11182c] p-4 shadow-lg space-y-3" style="border:1px solid rgba(148,163,184,0.18);">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-sky-300">✍️ Test Typing Box</span>
+                <button type="button" onclick="triggerHaptic('light'); openYakthungKeyboardPractice();"
+                    class="tactile-btn px-3 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/25 text-[10px] font-extrabold text-amber-200 cursor-pointer" style="border:1px solid rgba(251,191,36,0.35);">
+                    In-App Pad &amp; Draw →
+                </button>
+            </div>
+            <textarea id="kbHubTestInput" rows="3" placeholder="Tap here to test your active keyboard (e.g. ᤛᤣᤘᤠᤖᤥ)..."
+                oninput="kbState.practiceText = this.value;"
+                class="no-swipe-capture w-full p-3.5 rounded-2xl bg-slate-950/75 text-lg text-amber-300 font-limbu placeholder-slate-500 focus:outline-none resize-none" style="border:1px solid rgba(148,163,184,0.2);">${kbEscapeHtml(kbState.practiceText)}</textarea>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="const el=document.getElementById('kbHubTestInput'); if(el && el.value.trim() && typeof speakAiPhrase==='function') speakAiPhrase(el.value);"
+                    class="tactile-btn flex-1 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-xs font-bold cursor-pointer" style="border:1px solid rgba(129,140,248,0.35);">🔊 Speak</button>
+                <button type="button" onclick="const el=document.getElementById('kbHubTestInput'); if(el && typeof copyAiText==='function') copyAiText(el.value);"
+                    class="tactile-btn flex-1 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-slate-200 text-xs font-bold cursor-pointer" style="border:1px solid rgba(148,163,184,0.2);">📋 Copy</button>
+                <button type="button" onclick="const el=document.getElementById('kbHubTestInput'); if(el){ el.value=''; kbState.practiceText=''; }"
+                    class="tactile-btn flex-1 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-slate-300 text-xs font-bold cursor-pointer" style="border:1px solid rgba(148,163,184,0.2);">🧹 Clear</button>
+            </div>
+        </div>
+    `;
+}
+
 function initYakthungKeyboard() {
     renderYakthungKeyboardRoot();
+    renderDedicatedKeyboardHub();
+    if (typeof window !== 'undefined' && !window.__kbHubFocusBound) {
+        window.__kbHubFocusBound = true;
+        window.addEventListener('focus', () => {
+            if (document.getElementById('keyboardHubContainer')) renderDedicatedKeyboardHub();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && document.getElementById('keyboardHubContainer')) renderDedicatedKeyboardHub();
+        });
+    }
 }
 
 if (typeof window !== 'undefined') {
     window.initYakthungKeyboard = initYakthungKeyboard;
+    window.renderDedicatedKeyboardHub = renderDedicatedKeyboardHub;
     window.insertKbGridKey = insertKbGridKey;
     window.openYakthungKeyboardForInput = openYakthungKeyboardForInput;
     window.toggleYakthungKeyboardDrawer = toggleYakthungKeyboardDrawer;
