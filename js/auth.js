@@ -190,9 +190,9 @@ async function handleFirebaseAuthStateChanged(user) {
             switchUserProgress(profile);
         }
 
-        // Real-time Firestore users/{uid} sync + Admin Toolbox onSnapshot overrides + Heartbeat
+        // Real-time Firestore users/{uid} sync (including Anonymous Guest learners for Admin Dashboard tracking)
         const dbInstance = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
-        if (dbInstance && !user.isAnonymous) {
+        if (dbInstance) {
             syncUserSession(user, applyAdminOverridesToLocalApp).catch(err => {
                 console.warn('[Firestore] syncUserSession notice:', err);
             });
@@ -236,6 +236,25 @@ async function handleFirebaseAuthStateChanged(user) {
             updateAuthHUD();
             updateAuthUI();
         }
+        // Silently attach an Anonymous Firebase UID for guest progress tracking in Admin Dashboard
+        setTimeout(() => {
+            if (typeof firebaseAuth !== 'undefined' && firebaseAuth && !firebaseAuth.currentUser && !currentUser) {
+                ensureGuestTrackingSession();
+            }
+        }, 2500);
+    }
+}
+
+async function ensureGuestTrackingSession() {
+    if (typeof window === 'undefined' || !firebaseAuth) return null;
+    if (firebaseAuth.currentUser || currentUser) return firebaseAuth.currentUser;
+    try {
+        const cred = await firebaseAuth.signInAnonymously();
+        return cred ? cred.user : null;
+    } catch (err) {
+        // Gracefully ignore if Anonymous sign-in isn't enabled yet in Firebase Console
+        console.debug('[Auth] Anonymous guest tracking skipped:', err && err.code ? err.code : err);
+        return null;
     }
 }
 
@@ -245,7 +264,7 @@ async function handleFirebaseAuthStateChanged(user) {
 
 async function syncUserSession(user, onOverridesUpdated = null) {
     const db = firestoreDb || (window.firebase && window.firebase.firestore ? window.firebase.firestore() : null);
-    if (!db || !user || !user.uid || user.isAnonymous) return null;
+    if (!db || !user || !user.uid) return null;
 
     if (activeUserSessionUid === user.uid) {
         if (activeUserSessionControls) return activeUserSessionControls;
